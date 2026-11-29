@@ -45,11 +45,11 @@ input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;
 .moves{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;color:var(--muted)}
 .moves b{color:var(--ink);display:block;font-size:14px}
 /* Kamera */
-#cam{position:fixed;z-index:15;top:calc(var(--st) + 64px);right:calc(var(--sr) + 10px);width:92px;height:124px;border-radius:14px;overflow:hidden;
+#cam{position:fixed;z-index:15;top:calc(var(--st) + 64px);right:calc(var(--sr) + 10px);width:var(--cw,96px);height:auto;aspect-ratio:var(--car,3/4);border-radius:14px;overflow:hidden;
   background:#000;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.5)}
 #cam.on{display:block}
-#cam.big{top:calc(var(--st) + 20px);left:50%;right:auto;transform:translateX(-50%);width:min(78vw,52vh*.75);height:auto;aspect-ratio:3/4;z-index:25;border-color:var(--sun)}
-#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#cam.big{top:calc(var(--st) + 20px);left:50%;right:auto;transform:translateX(-50%);width:auto;height:min(52vh,78vw / var(--carn,.75));z-index:25;border-color:var(--sun)}
+#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
 #calibBox{position:fixed;z-index:26;left:0;right:0;bottom:calc(var(--sb) + 16px);padding:0 16px;display:none;flex-direction:column;align-items:center;gap:10px;text-align:center}
 #calibBox.show{display:flex}
 #calibMsg{margin:0;font-size:19px;font-weight:800;max-width:420px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
@@ -80,6 +80,26 @@ input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;
 .stats span{font-size:13px;color:var(--muted)}
 #loading{position:fixed;z-index:40;inset:0;display:none;align-items:center;justify-content:center;background:rgba(29,22,56,.85);font-weight:800;font-size:18px;text-align:center;padding:24px}
 #loading.show{display:flex}
+#tvHelp{font-size:14px;color:var(--muted)}
+#tvHelp summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:32px}
+#tvHelp ol{margin:6px 0 0;padding-left:20px}
+@media (orientation:landscape){
+  #cam{top:calc(var(--st) + 12px);right:calc(var(--sr) + 12px)}
+  #cam.big{top:calc(var(--st) + 10px);height:min(60vh,60vw / var(--carn,.75))}
+  #calibBox{bottom:calc(var(--sb) + 8px);gap:6px}
+  #calibBox .moves{display:none}
+  #calibMsg{font-size:22px}
+  #hud{padding-left:calc(var(--sl) + 16px);padding-right:calc(var(--sr) + 16px)}
+  #hud .hrow{justify-content:flex-start;gap:12px}
+  #score{font-size:34px}
+  #timer{font-size:22px}
+  #hearts{font-size:26px}
+  .sub .pill{font-size:18px}
+  #hint{font-size:72px;top:30%}
+  #tempo{width:min(380px,40vw);font-size:15px}
+  #tempo .prog{height:14px;border-radius:7px}
+  .card{max-width:640px}
+}
 @media (prefers-reduced-motion:reduce){#hint{transition:none}}
 </style>
 </head>
@@ -132,6 +152,13 @@ input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;
     <label class="row"><span>Körpergewicht (für kcal)</span><span><input id="weight" type="number" inputmode="numeric" min="30" max="250" value="75"> kg</span></label>
     <button id="btnCam" class="primary">Mit Kamera starten</button>
     <button id="btnDemo" class="ghost">Ohne Kamera testen (Wischen)</button>
+    <details id="tvHelp"><summary>Auf dem Fernseher spielen (AirPlay)</summary>
+      <ol>
+        <li>Ausrichtungssperre im Kontrollzentrum ausschalten und Handy quer aufstellen.</li>
+        <li>Kontrollzentrum öffnen, Bildschirmsynchronisierung wählen, Apple TV oder AirPlay-Fernseher antippen.</li>
+        <li>Handy quer neben oder unter den Fernseher stellen, Kamera zu dir. Etwa 3 bis 4 m Abstand.</li>
+      </ol>
+    </details>
     <p id="startMsg" class="msg"></p>
     <p class="small">Bestwert: <b id="best">0</b></p>
   </div>
@@ -557,6 +584,20 @@ const M = {
     if (!this.squat && Math.abs(rise) < .08) { B.hy += (s.hy - B.hy) * .01; if (this.feet) { B.al += (s.al - B.al) * .01; B.ar += (s.ar - B.ar) * .01; } }
   }
 };
+function fitCam() {
+  const w = video.videoWidth, h = video.videoHeight; if (!w || !h) return;
+  const cs = $('cam').style; cs.setProperty('--car', w + '/' + h); cs.setProperty('--carn', String(w / h));
+  const land = innerWidth > innerHeight;
+  cs.setProperty('--cw', (w > h ? (land ? 200 : 140) : (land ? 120 : 96)) + 'px');
+}
+video.addEventListener('loadedmetadata', fitCam); video.addEventListener('resize', fitCam);
+let wasLand = innerWidth > innerHeight;
+addEventListener('resize', () => {
+  const land = innerWidth > innerHeight; fitCam();
+  if (land === wasLand) return; wasLand = land;
+  // Nach dem Drehen stimmt die Kalibrierung nicht mehr
+  if (camMode && ['play', 'count', 'lost', 'paused'].includes(state)) { $('count').classList.remove('show'); startCalib(); }
+});
 function drawPose(lm) {
   if (ov.width !== video.videoWidth) { ov.width = video.videoWidth || 480; ov.height = video.videoHeight || 640; }
   octx.clearRect(0, 0, ov.width, ov.height);
