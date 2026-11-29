@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulsrun">
+<meta name="theme-color" content="#1d1638">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<title>Pulsrun</title>
+<style>
+:root{--plum:#1d1638;--plum2:#2c2252;--coral:#ff6b4a;--sun:#ffd166;--ink:#fff7ee;--muted:#c9bfe0;
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--plum);color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;border:0;border-radius:16px;min-height:48px;padding:12px 18px;cursor:pointer;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.primary{background:var(--coral);font-weight:800;font-size:18px;box-shadow:0 6px 0 #c2432a}
+.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #c2432a}
+.ghost{background:rgba(255,255,255,.1)}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:20;
+  padding:calc(var(--st) + 16px) calc(var(--sr) + 16px) calc(var(--sb) + 16px) calc(var(--sl) + 16px);
+  background:linear-gradient(180deg,rgba(29,22,56,.55),rgba(29,22,56,.92))}
+.screen.show{display:flex}
+.card{width:100%;max-width:440px;max-height:100%;overflow:auto;background:rgba(29,22,56,.88);border-radius:24px;padding:22px;
+  display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);touch-action:pan-y}
+h1{margin:0;font-size:46px;line-height:1;font-weight:900;letter-spacing:-1px}
+h1 span{color:var(--coral)}
+h2{margin:0;font-size:32px;line-height:1.1;font-weight:900}
+.lead{margin:0;color:var(--muted)}
+.setup{margin:0;padding-left:20px;color:var(--ink);font-size:15px}
+.setup li{margin:4px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.seg{display:flex;gap:6px}
+.seg button{min-height:44px;min-width:48px;padding:8px 10px;background:rgba(255,255,255,.1);font-weight:700}
+.seg button.on{background:var(--sun);color:var(--plum)}
+input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;border:0;padding:8px 10px;background:rgba(255,255,255,.12);color:var(--ink);text-align:right}
+.msg{margin:0;color:var(--sun);font-size:14px;min-height:1em}
+.small{margin:0;color:var(--muted);font-size:13px}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;color:var(--muted)}
+.moves b{color:var(--ink);display:block;font-size:14px}
+/* Kamera */
+#cam{position:fixed;z-index:15;top:calc(var(--st) + 64px);right:calc(var(--sr) + 10px);width:92px;height:124px;border-radius:14px;overflow:hidden;
+  background:#000;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.5)}
+#cam.on{display:block}
+#cam.big{top:calc(var(--st) + 20px);left:50%;right:auto;transform:translateX(-50%);width:min(78vw,52vh*.75);height:auto;aspect-ratio:3/4;z-index:25;border-color:var(--sun)}
+#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#calibBox{position:fixed;z-index:26;left:0;right:0;bottom:calc(var(--sb) + 16px);padding:0 16px;display:none;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#calibBox.show{display:flex}
+#calibMsg{margin:0;font-size:19px;font-weight:800;max-width:420px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.prog{width:min(320px,80vw);height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--sun)}
+/* HUD */
+#hud{position:fixed;z-index:10;left:0;right:0;top:0;padding:calc(var(--st) + 10px) calc(var(--sr) + 12px) 0 calc(var(--sl) + 12px);display:none;pointer-events:none}
+#hud.show{display:block}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:rgba(29,22,56,.7);border-radius:14px;padding:6px 12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#score{font-size:24px}
+#hearts{color:var(--coral);letter-spacing:2px;font-size:20px}
+#pauseBtn{pointer-events:auto;min-height:44px;width:44px;padding:0;background:rgba(29,22,56,.7);font-weight:900}
+.sub{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.sub .pill{font-size:14px;font-weight:700}
+#tempo{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 14px);width:min(260px,60vw);display:none;pointer-events:none;text-align:center;font-size:12px;font-weight:700;color:var(--ink)}
+#tempo.show{display:block}
+#tempo .prog{width:100%;margin-top:4px;background:rgba(29,22,56,.6)}
+#tempo .prog i{background:linear-gradient(90deg,var(--coral),var(--sun));transition:width .2s}
+#hint{position:fixed;z-index:12;left:0;right:0;top:38%;text-align:center;font-size:44px;font-weight:900;color:var(--sun);
+  text-shadow:0 4px 0 rgba(0,0,0,.35);opacity:0;transition:opacity .15s;pointer-events:none}
+#hint.show{opacity:1}
+#count{position:fixed;z-index:30;inset:0;display:none;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:var(--ink);text-shadow:0 8px 0 rgba(0,0,0,.3);pointer-events:none}
+#count.show{display:flex}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+#loading{position:fixed;z-index:40;inset:0;display:none;align-items:center;justify-content:center;background:rgba(29,22,56,.85);font-weight:800;font-size:18px;text-align:center;padding:24px}
+#loading.show{display:flex}
+@media (prefers-reduced-motion:reduce){#hint{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div class="hrow">
+    <button id="pauseBtn" aria-label="Pause">II</button>
+    <div class="pill" id="score">0</div>
+    <div class="pill" id="timer">0:00</div>
+  </div>
+  <div class="sub">
+    <div class="pill" id="hearts">♥♥♥</div>
+    <div class="pill" id="coins">● 0</div>
+    <div class="pill" id="kcal">0 kcal</div>
+  </div>
+</div>
+<div id="tempo">Tempo: lauf auf der Stelle<div class="prog"><i id="tempoBar"></i></div></div>
+<div id="hint"></div>
+<div id="count"></div>
+<div id="cam"><video id="video" playsinline muted autoplay></video><canvas id="overlay"></canvas></div>
+
+<div id="calibBox">
+  <p id="calibMsg">Stell dich vor die Kamera</p>
+  <div class="prog"><i id="calibBar"></i></div>
+  <div class="moves" style="max-width:420px">
+    <div><b>Schritt zur Seite</b>Spur wechseln</div>
+    <div><b>Hochspringen</b>über Absperrungen</div>
+    <div><b>Kniebeuge</b>unter Balken ducken</div>
+    <div><b>Auf der Stelle laufen</b>Tempo halten</div>
+  </div>
+  <button id="calibCancel" class="ghost">Abbrechen</button>
+</div>
+
+<section id="sStart" class="screen show">
+  <div class="card">
+    <h1>Puls<span>run</span></h1>
+    <p class="lead">Lauf durch die Stadt mit deinem ganzen Körper. Die Kamera erkennt, wenn du springst, dich duckst oder zur Seite trittst.</p>
+    <ol class="setup">
+      <li>Handy hochkant aufstellen oder anlehnen, Bildschirm zu dir.</li>
+      <li>2 bis 3 m zurücktreten: Kopf bis Füße müssen im Bild sein.</li>
+      <li>Gutes Licht, freie Fläche, rutschfester Boden.</li>
+    </ol>
+    <div class="row"><span>Dauer</span>
+      <div class="seg" id="dur">
+        <button data-d="180">3</button><button data-d="300" class="on">5</button><button data-d="600">10</button><button data-d="0" aria-label="Endlos">∞</button>
+      </div>
+    </div>
+    <label class="row"><span>Körpergewicht (für kcal)</span><span><input id="weight" type="number" inputmode="numeric" min="30" max="250" value="75"> kg</span></label>
+    <button id="btnCam" class="primary">Mit Kamera starten</button>
+    <button id="btnDemo" class="ghost">Ohne Kamera testen (Wischen)</button>
+    <p id="startMsg" class="msg"></p>
+    <p class="small">Bestwert: <b id="best">0</b></p>
+  </div>
+</section>
+
+<section id="sPause" class="screen">
+  <div class="card">
+    <h2 id="pauseTitle">Pause</h2>
+    <p class="lead" id="pauseText">Kurz durchatmen.</p>
+    <button id="btnResume" class="primary">Weiter</button>
+    <button id="btnRecal" class="ghost">Neu kalibrieren</button>
+    <button id="btnQuit" class="ghost">Beenden</button>
+  </div>
+</section>
+
+<section id="sEnd" class="screen">
+  <div class="card">
+    <h2 id="endTitle">Geschafft!</h2>
+    <div class="stats" id="stats"></div>
+    <p class="small" id="endNote"></p>
+    <button id="btnAgain" class="primary">Nochmal</button>
+    <button id="btnMenu" class="ghost">Zum Menü</button>
+  </div>
+</section>
+
+<div id="loading">Kamera und Bewegungserkennung werden geladen ...</div>
+
+<script type="module">
+import * as THREE from './lib/three.module.min.js';
+{
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = n => Math.floor(Math.random() * n);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('pulsrun.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pulsrun.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- Szene ---------- */
+const LANE_W = 1.9, LANES = [-LANE_W, 0, LANE_W], SPAWN_Z = -140;
+const renderer = new THREE.WebGLRenderer({ canvas: $('game'), antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xee8a70, 40, 150);
+const camera = new THREE.PerspectiveCamera(65, 1, 0.1, 420);
+
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+scene.background = canvasTex(4, 256, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#231f5c'); gr.addColorStop(.4, '#6d3f86'); gr.addColorStop(.62, '#e2786d'); gr.addColorStop(.8, '#ffb37a'); gr.addColorStop(1, '#ffd49a');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(34, 48), new THREE.MeshBasicMaterial({ color: 0xffe0a0, fog: false }));
+sunDisc.position.set(-30, 26, -360); scene.add(sunDisc);
+
+scene.add(new THREE.HemisphereLight(0xffd9c4, 0x3b2f55, 1.25));
+const sunLight = new THREE.DirectionalLight(0xffb98a, 1.7); sunLight.position.set(-6, 10, -8); scene.add(sunLight);
+
+// Straße
+const ROAD_LEN = 340, ROAD_REP = 34, TILE = ROAD_LEN / ROAD_REP, ROAD_W = LANE_W * 3 + 0.6;
+const roadTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#3a3a4a'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.08)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  g.fillStyle = '#efe6d6'; g.fillRect(4, 0, 6, h); g.fillRect(w - 10, 0, 6, h);
+  const d1 = (0.3 + LANE_W) / ROAD_W * w, d2 = w - d1;
+  g.fillRect(d1 - 3, 0, 6, h * .5); g.fillRect(d2 - 3, 0, 6, h * .5);
+});
+roadTex.wrapS = roadTex.wrapT = THREE.RepeatWrapping; roadTex.repeat.set(1, ROAD_REP); roadTex.anisotropy = 8;
+const road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W, ROAD_LEN), new THREE.MeshLambertMaterial({ map: roadTex }));
+road.rotation.x = -Math.PI / 2; road.position.z = -ROAD_LEN / 2 + 25; scene.add(road);
+
+const walkTex = canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#a99cae'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8c7f95'; g.lineWidth = 3;
+  for (let i = 0; i <= 2; i++) { g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); }
+});
+walkTex.wrapS = walkTex.wrapT = THREE.RepeatWrapping; walkTex.repeat.set(1, ROAD_LEN / 3);
+const walkMat = new THREE.MeshLambertMaterial({ map: walkTex });
+for (const s of [-1, 1]) {
+  const w = new THREE.Mesh(new THREE.BoxGeometry(3, .22, ROAD_LEN), walkMat);
+  w.position.set(s * (ROAD_W / 2 + 1.5), .11, road.position.z); scene.add(w);
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, ROAD_LEN), new THREE.MeshLambertMaterial({ color: 0x3b2f4f }));
+ground.rotation.x = -Math.PI / 2; ground.position.set(0, -.02, road.position.z); scene.add(ground);
+
+// Gebäude
+const WALLS = ['#c4645a', '#d8996c', '#8a6c9c', '#5d6a94', '#dcae7a', '#7b8db0', '#b5577a'];
+const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+const buildMats = WALLS.map(col => {
+  const lit = [];
+  const map = canvasTex(64, 128, (g, w, h) => {
+    g.fillStyle = col; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) {
+      const on = Math.random() < .35; lit.push(on);
+      g.fillStyle = on ? '#ffe2a0' : 'rgba(30,25,60,.55)'; g.fillRect(x * 16 + 4, y * 16 + 4, 8, 9);
+    }
+  });
+  let i = 0;
+  const em = canvasTex(64, 128, (g, w, h) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) { if (lit[i++]) { g.fillStyle = '#ffc870'; g.fillRect(x * 16 + 4, y * 16 + 4, 8, 9); } }
+  });
+  return new THREE.MeshLambertMaterial({ map, emissive: 0xffffff, emissiveMap: em, emissiveIntensity: .8 });
+});
+const buildings = [];
+for (const s of [-1, 1]) {
+  let z = 25;
+  while (z > -230) {
+    const w = 4 + Math.random() * 4, d = 6 + Math.random() * 8, h = 8 + Math.random() * 24;
+    const m = new THREE.Mesh(boxGeo, buildMats[rnd(buildMats.length)]);
+    m.scale.set(w, h, d); m.position.set(s * (ROAD_W / 2 + 3.2 + w / 2 + Math.random()), h / 2, z - d / 2);
+    m.userData = { s, d }; scene.add(m); buildings.push(m); z -= d + .6 + Math.random() * 2;
+  }
+}
+// Laternen
+const poleMat = new THREE.MeshLambertMaterial({ color: 0x2a2540 });
+const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffe7b0 });
+const lamps = [];
+for (const s of [-1, 1]) for (let i = 0; i < 12; i++) {
+  const g = new THREE.Group();
+  const p = new THREE.Mesh(boxGeo, poleMat); p.scale.set(.12, 4.6, .12); p.position.y = 2.3; g.add(p);
+  const a = new THREE.Mesh(boxGeo, poleMat); a.scale.set(.9, .1, .1); a.position.set(-s * .4, 4.55, 0); g.add(a);
+  const b = new THREE.Mesh(boxGeo, bulbMat); b.scale.set(.4, .14, .26); b.position.set(-s * .8, 4.45, 0); g.add(b);
+  g.position.set(s * (ROAD_W / 2 + .5), .22, 20 - i * 20); scene.add(g); lamps.push(g);
+}
+
+/* ---------- Hindernisse ---------- */
+const stripe = (a, b) => { const t = canvasTex(128, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? a : b; g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16 + 16, 0); g.lineTo(i * 16 + 8, h); g.lineTo(i * 16 - 8, h); g.fill(); } }); return t; };
+const MAT = {
+  rw: new THREE.MeshLambertMaterial({ map: stripe('#ffffff', '#e8432f') }),
+  yk: new THREE.MeshLambertMaterial({ map: stripe('#1c1b26', '#ffc42e'), emissive: 0x332200 }),
+  post: new THREE.MeshLambertMaterial({ color: 0x9aa0b4 }),
+  glass: new THREE.MeshLambertMaterial({ color: 0x24304c }),
+  wheel: new THREE.MeshLambertMaterial({ color: 0x15151c }),
+  vans: [0xeef0f4, 0x3b7fe0, 0xf3c232, 0x48b78a].map(c => new THREE.MeshLambertMaterial({ color: c })),
+  coin: new THREE.MeshLambertMaterial({ color: 0xffc531, emissive: 0x7a4c00 })
+};
+const wheelGeo = new THREE.CylinderGeometry(.36, .36, .26, 16); wheelGeo.rotateZ(Math.PI / 2);
+const coinGeo = new THREE.CylinderGeometry(.3, .3, .07, 20); coinGeo.rotateX(Math.PI / 2);
+function part(mat, sx, sy, sz, x, y, z) { const m = new THREE.Mesh(boxGeo, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); return m; }
+const BUILD = {
+  barrier() { const g = new THREE.Group(); g.add(part(MAT.post, .08, .8, .08, -.68, .4, 0), part(MAT.post, .08, .8, .08, .68, .4, 0), part(MAT.rw, 1.6, .26, .1, 0, .64, 0), part(MAT.rw, 1.6, .18, .1, 0, .3, 0)); return { g, half: .15 }; },
+  bar() { const g = new THREE.Group(); g.add(part(MAT.post, .1, 1.9, .1, -.86, .95, 0), part(MAT.post, .1, 1.9, .1, .86, .95, 0), part(MAT.yk, 1.8, .46, .14, 0, 1.47, 0)); return { g, half: .12 }; },
+  van() {
+    const g = new THREE.Group(), c = MAT.vans[rnd(MAT.vans.length)];
+    g.add(part(c, 1.6, 2.0, 3.6, 0, 1.35, -.6), part(c, 1.6, 1.4, 1.1, 0, 1.05, 1.65), part(MAT.glass, 1.46, .55, .05, 0, 1.4, 2.21));
+    for (const x of [-.76, .76]) for (const z of [1.4, -1.7]) { const w = new THREE.Mesh(wheelGeo, MAT.wheel); w.position.set(x, .36, z); g.add(w); }
+    return { g, half: 2.3, off: -.1 };
+  }
+};
+
+/* ---------- Läufer ---------- */
+const R = (() => {
+  const L = c => new THREE.MeshLambertMaterial({ color: c });
+  const shirt = L(0xff6b4a), shorts = L(0x2b3050), skin = L(0xf0c09a), shoe = L(0xf6f6f6), hair = L(0x3a2a22);
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.23, .4, 4, 10), shirt); torso.position.y = 1.22; body.add(torso);
+  const hip = new THREE.Mesh(new THREE.CapsuleGeometry(.2, .1, 4, 10), shorts); hip.position.y = .95; body.add(hip);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.19, 18, 14), skin); head.position.y = 1.73; body.add(head);
+  const hr = new THREE.Mesh(new THREE.SphereGeometry(.2, 18, 14, 0, Math.PI * 2, 0, Math.PI * .55), hair); hr.position.y = 1.75; body.add(hr);
+  const limb = (mat, len, r, x, y, foot) => {
+    const p = new THREE.Group(); p.position.set(x, y, 0);
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 4, 8), mat); m.position.y = -len / 2 - r * .5; p.add(m);
+    if (foot) { const f = part(shoe, .17, .1, .3, 0, -len - r - .02, .06); p.add(f); }
+    body.add(p); return p;
+  };
+  const legL = limb(shorts, .58, .1, -.12, .9, true), legR = limb(shorts, .58, .1, .12, .9, true);
+  const armL = limb(skin, .44, .075, -.33, 1.47), armR = limb(skin, .44, .075, .33, 1.47);
+  armL.children[0].material = armR.children[0].material = skin;
+  scene.add(g);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(.45, 24), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .3 }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .02; scene.add(shadow);
+  return { g, body, legL, legR, armL, armR, shadow, phase: 0 };
+})();
+
+/* ---------- Kamera-Ansicht ---------- */
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  if (w < h) { camera.fov = 72; camera.userData = { y: 5, z: 9 }; } else { camera.fov = 58; camera.userData = { y: 3.9, z: 7.5 }; }
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- Ton ---------- */
+let ac = null;
+function initAudio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} }
+function tone(f1, f2, dur, type = 'sine', vol = .14) {
+  if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+const sfx = {
+  coin: () => tone(988, 1480, .12, 'triangle', .12), jump: () => tone(300, 640, .16, 'sine', .08),
+  hit: () => tone(220, 55, .4, 'sawtooth', .18), beep: () => tone(660, 660, .12, 'square', .07), go: () => tone(990, 1320, .3, 'square', .08)
+};
+let wakeLock = null;
+async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state === 'play') keepAwake();
+  if (document.visibilityState === 'hidden' && state === 'play') pause('Pause', 'Kurz durchatmen.');
+});
+
+/* ---------- Spielzustand ---------- */
+let state = 'menu', duration = 300, camMode = false;
+const P = { lane: 1, x: 0, y: 0, vy: 0, duck: 0, duckHold: false, inv: 0 };
+let obs = [], coins = [], speed = 4, penalty = 1, dist = 0, elapsed = 0, lives = 3, score = 0, spawnAcc = 0, nextGap = 40, shake = 0;
+let stats = {};
+const weightIn = $('weight'); weightIn.value = store.get('weight', 75);
+$('best').textContent = store.get('best', 0);
+
+function ducking() { return P.duckHold || P.duck > 0; }
+const game = {
+  onLane(l) { l = clamp(l, 0, 2); if (state === 'play' && l !== P.lane) { P.lane = l; stats.lanes++; } else if (state !== 'play') P.lane = l; },
+  onJump() { if (state !== 'play' || P.y > .05) return; P.vy = 7.8; P.duck = 0; stats.jumps++; sfx.jump(); },
+  onSquat(on) {
+    if (state !== 'play') { P.duckHold = false; return; }
+    if (on && !P.duckHold) { stats.squats++; if (P.y > .05) P.vy = -12; }
+    P.duckHold = on;
+  },
+  onSwipeDuck() { if (state !== 'play') return; stats.squats++; P.duck = .8; if (P.y > .05) P.vy = -12; }
+};
+
+function clearWorld() { for (const o of obs) scene.remove(o.g); for (const c of coins) scene.remove(c.m); obs = []; coins = []; }
+function newGame() {
+  clearWorld();
+  Object.assign(P, { lane: 1, x: 0, y: 0, vy: 0, duck: 0, duckHold: false, inv: 0 });
+  speed = 8; penalty = 1; dist = 0; elapsed = 0; lives = 3; score = 0; spawnAcc = 0; nextGap = 8; shake = 0;
+  stats = { jumps: 0, squats: 0, lanes: 0, coins: 0, kcal: 0, hits: 0, active: 0 };
+  M.lane = 1;
+}
+function diff() { const span = duration || 240; return clamp(elapsed / span, 0, 1); }
+
+function addObs(type, lane, z) {
+  const b = BUILD[type](); b.g.position.set(LANES[lane], 0, z); scene.add(b.g);
+  obs.push({ type, lane, z, half: b.half, off: b.off || 0, g: b.g, done: false, hinted: false });
+}
+function addCoins(lane, z, n, arc) {
+  for (let i = 0; i < n; i++) {
+    const zz = z + i * 2.2, y = arc ? .9 + Math.sin(i / (n - 1) * Math.PI) * 1.2 : .9;
+    const m = new THREE.Mesh(coinGeo, MAT.coin); m.position.set(LANES[lane], y, zz); scene.add(m);
+    coins.push({ lane, z: zz, y, m });
+  }
+}
+function spawnPattern(z) {
+  const r = Math.random(), free = rnd(3), other = (free + 1 + rnd(2)) % 3;
+  if (r < .22) { for (let l = 0; l < 3; l++) addObs('barrier', l, z); addCoins(rnd(3), z - 4.4, 5, true); }
+  else if (r < .42) { for (let l = 0; l < 3; l++) addObs('bar', l, z); addCoins(rnd(3), z - 3, 3); }
+  else if (r < .62) { for (let l = 0; l < 3; l++) if (l !== free) addObs('van', l, z); addCoins(free, z - 2, 5); }
+  else if (r < .82) { const t = ['barrier', 'bar', 'van'].sort(() => Math.random() - .5); for (let l = 0; l < 3; l++) addObs(t[l], l, z); }
+  else { addObs('van', free, z); addObs(Math.random() < .5 ? 'barrier' : 'bar', other, z - 10); addCoins(3 - free - other, z - 6, 6); }
+}
+
+function hurt() {
+  lives--; stats.hits++; P.inv = 1.6; shake = .45; penalty = .55; sfx.hit();
+  if (lives <= 0) endGame(false);
+}
+let hintT = 0;
+function showHint(t, s = .9) { $('hint').textContent = t; $('hint').classList.add('show'); hintT = s; }
+
+function update(dt) {
+  elapsed += dt;
+  const d = diff();
+  const base = lerp(9, 15.5, d);
+  let moveF = 1;
+  if (camMode) moveF = clamp(.55 + M.energy * .22, .55, 1.15);
+  penalty = Math.min(1, penalty + dt * .35);
+  speed += (base * moveF * penalty - speed) * Math.min(1, dt * 2);
+  const dz = speed * dt; dist += dz; score += dz * moveF;
+
+  // kcal: MET-Schätzung aus Bewegungsintensität (nur Kameramodus)
+  if (camMode) {
+    const met = M.visible ? clamp(3 + M.energy * 2.2, 3, 10) : 1.5;
+    stats.kcal += met * (parseFloat(weightIn.value) || 75) * dt / 3600;
+    if (M.energy > .8) stats.active += dt;
+  }
+
+  // Spieler
+  P.x += (LANES[P.lane] - P.x) * Math.min(1, dt * 12);
+  P.vy -= 24 * dt; P.y = Math.max(0, P.y + P.vy * dt); if (P.y === 0) P.vy = 0;
+  P.duck = Math.max(0, P.duck - dt); P.inv = Math.max(0, P.inv - dt);
+
+  // Spawnen
+  spawnAcc += dz;
+  if (spawnAcc >= nextGap) { spawnAcc = 0; nextGap = lerp(34, 21, d) + Math.random() * 7; spawnPattern(SPAWN_Z); }
+
+  // Hindernisse
+  for (const o of obs) {
+    o.z += dz; o.g.position.z = o.z;
+    const near = Math.abs(P.x - LANES[o.lane]) < .8;
+    if (!o.hinted && o.z > -speed * 1.4 && near && o.type !== 'van') { o.hinted = true; showHint(o.type === 'barrier' ? 'SPRING!' : 'DUCKEN!'); }
+    const zc = o.z + o.off;
+    if (!o.done && near && Math.abs(zc) < o.half + .3) {
+      let hit = o.type === 'van' || (o.type === 'barrier' && P.y < .5) || (o.type === 'bar' && !ducking());
+      if (hit) { o.done = true; if (P.inv <= 0) hurt(); }
+    }
+    if (zc > o.half + .3) o.done = true;
+  }
+  obs = obs.filter(o => { if (o.z > 18) { scene.remove(o.g); return false; } return true; });
+  const cy = P.y + (ducking() ? .5 : .95);
+  for (const c of coins) {
+    c.z += dz; c.m.position.z = c.z; c.m.rotation.y += dt * 4;
+    if (!c.got && Math.abs(c.z) < .7 && Math.abs(P.x - LANES[c.lane]) < .7 && Math.abs(cy - c.y) < .95) {
+      c.got = true; scene.remove(c.m); stats.coins++; score += 25; sfx.coin();
+    }
+  }
+  coins = coins.filter(c => { if (c.got || c.z > 18) { scene.remove(c.m); return false; } return true; });
+
+  if (camMode && M.visible && M.energy < .6 && elapsed > 4 && hintT <= 0 && Math.random() < dt * .5) showHint('LAUF WEITER!', 1.2);
+  if (duration && elapsed >= duration) endGame(true);
+}
+
+function moveScenery(dz) {
+  roadTex.offset.y += dz / TILE; walkTex.offset.y += dz / 3;
+  for (const b of buildings) {
+    b.position.z += dz;
+    if (b.position.z - b.userData.d / 2 > 30) {
+      let min = Infinity; for (const o of buildings) if (o.userData.s === b.userData.s) min = Math.min(min, o.position.z - o.userData.d / 2);
+      b.material = buildMats[rnd(buildMats.length)];
+      b.position.z = min - .6 - Math.random() * 2 - b.userData.d / 2;
+    }
+  }
+  for (const l of lamps) { l.position.z += dz; if (l.position.z > 25) l.position.z -= 240; }
+}
+
+function animateRunner(dt, spd) {
+  R.g.position.set(P.x, P.y, 0); R.shadow.position.x = P.x;
+  const s = 1 - Math.min(.6, P.y * .3); R.shadow.scale.set(s, s, s);
+  const dk = ducking();
+  R.body.scale.y = lerp(R.body.scale.y, dk ? .55 : 1, Math.min(1, dt * 18));
+  R.body.rotation.x = lerp(R.body.rotation.x, dk ? -.35 : -.08, Math.min(1, dt * 12));
+  if (P.y > .05) {
+    R.legL.rotation.x = -.9; R.legR.rotation.x = .5; R.armL.rotation.x = .9; R.armR.rotation.x = -1.2;
+  } else {
+    R.phase += dt * (4 + spd * .55);
+    const a = Math.sin(R.phase) * .95;
+    R.legL.rotation.x = a; R.legR.rotation.x = -a; R.armL.rotation.x = -a * .8; R.armR.rotation.x = a * .8;
+    R.body.position.y = Math.abs(Math.cos(R.phase)) * .06;
+  }
+  R.g.rotation.z = (LANES[P.lane] - P.x) * -.12;
+  R.g.visible = P.inv <= 0 || Math.floor(P.inv * 12) % 2 === 0;
+}
+
+function updateHud() {
+  $('score').textContent = Math.floor(score);
+  const t = duration ? Math.max(0, duration - elapsed) : elapsed;
+  $('timer').textContent = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  $('hearts').textContent = '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(3 - Math.max(0, lives));
+  $('coins').textContent = '● ' + stats.coins;
+  $('kcal').textContent = camMode ? Math.round(stats.kcal) + ' kcal' : 'Testmodus';
+  if (camMode) $('tempoBar').style.width = clamp(M.energy / 2.7, 0, 1) * 100 + '%';
+}
+
+/* ---------- Bildschirme ---------- */
+function show(id) { for (const s of document.querySelectorAll('.screen')) s.classList.toggle('show', s.id === id); }
+let countT = 0, countLast = 0, afterCount = null;
+function countdown(fn) { state = 'count'; countT = 3; countLast = 4; afterCount = fn; show(null); $('count').classList.add('show'); }
+function startPlay() {
+  state = 'play'; $('hud').classList.add('show'); $('tempo').classList.toggle('show', camMode);
+  $('cam').classList.toggle('on', camMode); $('cam').classList.remove('big'); keepAwake();
+}
+function pause(title, text, auto = false) {
+  if (state !== 'play') return;
+  state = auto ? 'lost' : 'paused'; $('pauseTitle').textContent = title; $('pauseText').textContent = text;
+  $('btnRecal').style.display = camMode ? '' : 'none'; show('sPause');
+}
+function endGame(done) {
+  state = 'end'; $('hud').classList.remove('show'); $('tempo').classList.remove('show'); $('cam').classList.remove('on');
+  const fs = Math.floor(score), best = store.get('best', 0);
+  if (fs > best) store.set('best', fs);
+  $('best').textContent = Math.max(fs, best);
+  $('endTitle').textContent = done ? 'Geschafft!' : 'Keine Leben mehr';
+  const mm = Math.floor(elapsed / 60) + ':' + String(Math.floor(elapsed % 60)).padStart(2, '0');
+  const items = [[fs, fs > best ? 'Punkte (neuer Bestwert)' : 'Punkte'], [mm, 'Zeit'], [stats.jumps, 'Sprünge'], [stats.squats, 'Kniebeugen'],
+    [stats.lanes, 'Seitenschritte'], [stats.coins, 'Münzen'], [camMode ? Math.round(stats.kcal) : 'nur Kamera', 'kcal (Schätzung)'], [Math.round(dist) + ' m', 'Strecke im Spiel']];
+  $('stats').innerHTML = items.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+  $('endNote').textContent = camMode ? 'Kalorien sind eine grobe Schätzung aus Körpergewicht und Bewegungsintensität (MET), kein Messwert.' : '';
+  show('sEnd');
+  try { wakeLock?.release(); } catch (e) {}
+}
+
+/* ---------- Bewegungserkennung ---------- */
+const video = $('video'), ov = $('overlay'), octx = ov.getContext('2d');
+let landmarker = null, lastVT = -1;
+const BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]];
+const M = {
+  base: null, s: null, visible: false, feet: false, lane: 1, squat: false, armed: true, energy: 0, prev: null, prevT: 0, lostT: 0, seenT: 0,
+  update(lm, t) {
+    const v = i => lm && lm[i] && (lm[i].visibility ?? 1) > .5;
+    if (!lm || ![11, 12, 23, 24].every(v)) { this.visible = false; this.prev = null; this.energy *= .97; return; }
+    this.visible = true; this.feet = v(27) && v(28);
+    const f = { hx: (lm[23].x + lm[24].x) / 2, hy: (lm[23].y + lm[24].y) / 2, sy: (lm[11].y + lm[12].y) / 2,
+      kl: lm[25].y, kr: lm[26].y, al: lm[27].y, ar: lm[28].y };
+    if (!this.s) this.s = { ...f }; else for (const k in f) this.s[k] = lerp(this.s[k], f[k], .65);
+    const s = this.s, B = this.base;
+    if (this.prev && t > this.prevT) {
+      const dt = t - this.prevT, T = B ? B.torso : Math.max(.05, s.hy - s.sy);
+      const vel = (Math.abs(s.kl - this.prev.kl) + Math.abs(s.kr - this.prev.kr) + Math.abs(s.hy - this.prev.hy)) / dt / T;
+      this.energy += (Math.min(vel, 8) - this.energy) * Math.min(1, dt * 2.5);
+    }
+    this.prev = { kl: s.kl, kr: s.kr, hy: s.hy }; this.prevT = t;
+    if (!B) return;
+    const T = B.torso;
+    // Seitenschritt (Rohbild der Frontkamera ist nicht gespiegelt)
+    const right = -(s.hx - B.hx) / T;
+    let lane = this.lane;
+    if (right > .6) lane = 2; else if (right < -.6) lane = 0; else if (Math.abs(right) < .35) lane = 1;
+    if (lane !== this.lane) { this.lane = lane; game.onLane(lane); }
+    // Kniebeuge
+    const drop = (s.hy - B.hy) / T;
+    if (!this.squat && drop > .33) { this.squat = true; game.onSquat(true); }
+    else if (this.squat && drop < .18) { this.squat = false; game.onSquat(false); }
+    // Sprung: Hüfte hoch und beide Füße vom Boden
+    const rise = (B.hy - s.hy) / T;
+    const feetRise = this.feet ? Math.min(B.al - s.al, B.ar - s.ar) / T : rise - .06;
+    if (this.armed && rise > .17 && feetRise > .11) { this.armed = false; game.onJump(); }
+    if (!this.armed && rise < .07) this.armed = true;
+    // langsame Nachführung der Standhöhe
+    if (!this.squat && Math.abs(rise) < .08) { B.hy += (s.hy - B.hy) * .01; if (this.feet) { B.al += (s.al - B.al) * .01; B.ar += (s.ar - B.ar) * .01; } }
+  }
+};
+function drawPose(lm) {
+  if (ov.width !== video.videoWidth) { ov.width = video.videoWidth || 480; ov.height = video.videoHeight || 640; }
+  octx.clearRect(0, 0, ov.width, ov.height);
+  if (!lm) return;
+  const W = ov.width, H = ov.height;
+  octx.lineWidth = Math.max(3, W / 90); octx.strokeStyle = M.visible ? '#ffd166' : '#ff6b4a'; octx.lineCap = 'round';
+  for (const [a, b] of BONES) { if ((lm[a].visibility ?? 1) < .4 || (lm[b].visibility ?? 1) < .4) continue; octx.beginPath(); octx.moveTo(lm[a].x * W, lm[a].y * H); octx.lineTo(lm[b].x * W, lm[b].y * H); octx.stroke(); }
+  if (M.base && state === 'play') {
+    octx.strokeStyle = 'rgba(255,255,255,.5)'; octx.lineWidth = 2;
+    for (const k of [-.6, .6]) { const x = (M.base.hx - k * M.base.torso) * W; octx.beginPath(); octx.moveTo(x, 0); octx.lineTo(x, H); octx.stroke(); }
+  }
+}
+async function initCam() {
+  if (!window.isSecureContext) throw new Error('insecure');
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+  video.srcObject = stream; await video.play();
+  if (landmarker) return;
+  const { PoseLandmarker, FilesetResolver } = await import('./lib/vision_bundle.mjs');
+  const fsr = await FilesetResolver.forVisionTasks(new URL('./lib/wasm', location.href).href);
+  const opts = d => ({ baseOptions: { modelAssetPath: new URL('./models/pose_landmarker_lite.task', location.href).href, delegate: d },
+    runningMode: 'VIDEO', numPoses: 1, minPoseDetectionConfidence: .5, minPosePresenceConfidence: .5, minTrackingConfidence: .5 });
+  try { landmarker = await PoseLandmarker.createFromOptions(fsr, opts('GPU')); }
+  catch (e) { landmarker = await PoseLandmarker.createFromOptions(fsr, opts('CPU')); }
+}
+function processPose(now) {
+  if (!landmarker || video.readyState < 2 || video.currentTime === lastVT) return;
+  lastVT = video.currentTime;
+  let lm = null;
+  try { const r = landmarker.detectForVideo(video, now); lm = r.landmarks && r.landmarks[0]; } catch (e) { return; }
+  M.update(lm, now / 1000); drawPose(lm);
+}
+
+/* Kalibrierung */
+const C = { t: 0, samples: [] };
+function startCalib() {
+  M.base = null; C.t = 0; C.samples = [];
+  state = 'calib'; show(null); $('cam').classList.add('on', 'big'); $('calibBox').classList.add('show');
+  $('hud').classList.remove('show'); $('tempo').classList.remove('show');
+}
+function calibStep(dt) {
+  const s = M.s; let msg = '', ok = false;
+  if (!M.visible || !s) msg = 'Stell dich vor die Kamera, ganzer Körper ins Bild';
+  else if (!M.feet) msg = 'Geh etwas weiter zurück, bis deine Füße im Bild sind';
+  else if (s.hx < .3 || s.hx > .7) msg = 'Stell dich in die Bildmitte';
+  else if (s.hy - s.sy < .1) msg = 'Komm etwas näher';
+  else { ok = true; msg = 'Gut so! Bleib kurz ruhig stehen'; }
+  if (ok) { C.t += dt; C.samples.push({ ...s }); } else { C.t = 0; C.samples = []; }
+  $('calibMsg').textContent = msg; $('calibBar').style.width = clamp(C.t / 2, 0, 1) * 100 + '%';
+  if (C.t >= 2) {
+    const n = C.samples.length, avg = k => C.samples.reduce((a, b) => a + b[k], 0) / n;
+    M.base = { hx: avg('hx'), hy: avg('hy'), al: avg('al'), ar: avg('ar'), torso: Math.max(.05, avg('hy') - avg('sy')) };
+    M.lane = 1; M.squat = false; M.armed = true;
+    $('calibBox').classList.remove('show'); $('cam').classList.remove('big');
+    if (!stats.jumps && !elapsed) newGame();
+    countdown(startPlay);
+  }
+}
+
+/* ---------- Hauptschleife ---------- */
+let last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (camMode) processPose(now);
+  if (state === 'calib') calibStep(dt);
+  if (state === 'count') {
+    countT -= dt; const n = Math.ceil(countT);
+    if (n !== countLast) { countLast = n; $('count').textContent = n > 0 ? n : 'LOS!'; n > 0 ? sfx.beep() : sfx.go(); }
+    if (countT <= -.5) { $('count').classList.remove('show'); afterCount && afterCount(); }
+  }
+  if (state === 'play') {
+    update(dt);
+    if (camMode) {
+      if (!M.visible) { M.lostT += dt; if (M.lostT > 1.3) pause('Ich sehe dich nicht', 'Stell dich wieder vor die Kamera. Es geht automatisch weiter.', true); }
+      else M.lostT = 0;
+    }
+  } else if (state === 'lost') {
+    if (M.visible) { M.seenT += dt; if (M.seenT > 1) { M.seenT = 0; M.lostT = 0; countdown(startPlay); } } else M.seenT = 0;
+  } else if (state === 'menu' || state === 'calib' || state === 'end') {
+    speed = lerp(speed, 4, dt);
+  }
+  const moving = state === 'play' ? speed * dt : (state === 'paused' || state === 'lost' || state === 'count') ? 0 : speed * dt;
+  moveScenery(moving);
+  animateRunner(state === 'paused' || state === 'lost' ? 0 : dt, state === 'play' ? speed : 4);
+  if (hintT > 0) { hintT -= dt; if (hintT <= 0) $('hint').classList.remove('show'); }
+  shake = Math.max(0, shake - dt);
+  const cu = camera.userData;
+  camera.position.set(P.x * .45 + (Math.random() - .5) * shake * .6, cu.y + (Math.random() - .5) * shake * .4, cu.z);
+  camera.lookAt(P.x * .3, 1.1, -8);
+  if (state === 'play') updateHud();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(loop);
+
+/* ---------- Eingaben ---------- */
+for (const b of $('dur').children) b.addEventListener('click', () => {
+  for (const o of $('dur').children) o.classList.toggle('on', o === b); duration = +b.dataset.d; store.set('dur', duration);
+});
+{ const d = store.get('dur', 300); for (const b of $('dur').children) if (+b.dataset.d === d) b.click(); }
+weightIn.addEventListener('change', () => store.set('weight', clamp(+weightIn.value || 75, 30, 250)));
+
+$('btnCam').addEventListener('click', async () => {
+  initAudio(); $('startMsg').textContent = ''; $('loading').classList.add('show');
+  try { await initCam(); camMode = true; newGame(); $('loading').classList.remove('show'); startCalib(); }
+  catch (e) {
+    $('loading').classList.remove('show');
+    $('startMsg').textContent = e && e.name === 'NotAllowedError' ? 'Kamerazugriff verweigert. In Safari: aA links in der Adresszeile, Website-Einstellungen, Kamera erlauben.'
+      : e && e.message === 'insecure' ? 'Die Kamera funktioniert nur über eine https-Adresse.'
+      : 'Kamera oder Erkennung konnte nicht starten: ' + (e && (e.message || e.name) || e);
+  }
+});
+$('btnDemo').addEventListener('click', () => { initAudio(); camMode = false; newGame(); countdown(startPlay); });
+$('calibCancel').addEventListener('click', () => { $('calibBox').classList.remove('show'); $('cam').classList.remove('on', 'big'); state = 'menu'; show('sStart'); });
+$('pauseBtn').addEventListener('click', () => pause('Pause', 'Kurz durchatmen.'));
+$('btnResume').addEventListener('click', () => { initAudio(); M.lostT = 0; countdown(startPlay); });
+$('btnRecal').addEventListener('click', () => startCalib());
+$('btnQuit').addEventListener('click', () => endGame(false));
+$('btnAgain').addEventListener('click', () => { newGame(); camMode ? startCalib() : countdown(startPlay); });
+$('btnMenu').addEventListener('click', () => { state = 'menu'; clearWorld(); show('sStart'); });
+
+addEventListener('keydown', e => {
+  if (state !== 'play') return;
+  if (e.key === 'ArrowLeft' || e.key === 'a') game.onLane(P.lane - 1);
+  else if (e.key === 'ArrowRight' || e.key === 'd') game.onLane(P.lane + 1);
+  else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') game.onJump();
+  else if (e.key === 'ArrowDown' || e.key === 's') game.onSwipeDuck();
+  else if (e.key === 'Escape' || e.key === 'p') pause('Pause', 'Kurz durchatmen.');
+});
+let ts = null;
+addEventListener('touchstart', e => { if (e.target.closest('button,input,.card')) return; const t = e.touches[0]; ts = { x: t.clientX, y: t.clientY }; }, { passive: true });
+addEventListener('touchend', e => {
+  if (!ts || state !== 'play') { ts = null; return; }
+  const t = e.changedTouches[0], dx = t.clientX - ts.x, dy = t.clientY - ts.y; ts = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 28) return;
+  if (Math.abs(dx) > Math.abs(dy)) game.onLane(P.lane + (dx > 0 ? 1 : -1)); else dy < 0 ? game.onJump() : game.onSwipeDuck();
+}, { passive: true });
+
+window.__pulsrun = { game, M, get state() { return state; }, P };
+}
+</script>
+</body>
+</html>
