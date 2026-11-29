@@ -52,7 +52,7 @@ input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;
 #cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
 #calibBox{position:fixed;z-index:26;left:0;right:0;bottom:calc(var(--sb) + 16px);padding:0 16px;display:none;flex-direction:column;align-items:center;gap:10px;text-align:center}
 #calibBox.show{display:flex}
-#calibMsg{margin:0;font-size:19px;font-weight:800;max-width:420px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.calibmsg,#calibMsg{margin:0;font-size:19px;font-weight:800;max-width:420px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .prog{width:min(320px,80vw);height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--sun)}
 /* HUD */
@@ -129,6 +129,54 @@ input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;
 .seg.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg.three button{font-size:14px;padding:8px 4px}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Modus-Reiter */
+.modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.07);padding:4px;border-radius:16px}
+.modeTabs button{min-height:44px;border-radius:12px;background:transparent;font-weight:800}
+.modeTabs button.on{background:var(--ink);color:var(--plum)}
+.panel{display:flex;flex-direction:column;gap:12px}
+.panel[hidden]{display:none}
+.tile{background:rgba(255,255,255,.06);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tile h3{margin:0;font-size:22px;font-weight:900}
+.tile p{margin:0;color:var(--muted);font-size:14px}
+.seg.four{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg.four button{font-size:14px;padding:8px 6px}
+.quizList{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qitem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px}
+.qitem span{font-weight:800;font-size:15px}
+.qitem small{color:var(--muted);font-size:12px}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.check input{width:26px;height:26px;min-height:0;accent-color:var(--coral)}
+/* Quiz */
+.padui{position:fixed;inset:0;z-index:12;display:none;pointer-events:none}
+.padui.show{display:block}
+.padui button{pointer-events:auto}
+#quizUI{padding:calc(var(--st) + 12px) calc(var(--sr) + 14px) calc(var(--sb) + 14px) calc(var(--sl) + 14px);flex-direction:column;gap:12px}
+#quizUI.show{display:flex}
+.qtop{display:flex;gap:8px;align-items:center;padding-right:110px}
+.qtop .pill{font-size:15px}
+.qbar{height:10px;border-radius:5px;background:rgba(29,22,56,.55);overflow:hidden}
+.qbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--coral),var(--sun))}
+#qQuestion{margin-top:auto;background:rgba(29,22,56,.85);border-radius:22px;padding:18px 20px;font-size:clamp(22px,4.2vw,40px);font-weight:900;line-height:1.2;text-align:center;text-wrap:balance}
+.qans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ans{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:clamp(90px,18vh,160px);
+  background:rgba(29,22,56,.85);border:3px solid rgba(255,255,255,.25);border-radius:22px;padding:12px}
+.ans span{position:relative;z-index:1;font-size:clamp(18px,3.4vw,34px);font-weight:900;line-height:1.15;text-align:center}
+.ans small{position:relative;z-index:1;font-size:clamp(12px,1.6vw,17px);color:var(--muted);font-weight:700}
+.ans .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,209,102,.35)}
+.ans.right{border-color:#5fd38a;background:rgba(40,140,80,.85)}
+.ans.wrong{border-color:#ff6b4a;background:rgba(180,50,40,.85)}
+#qStatus{margin:0;text-align:center;font-weight:800;min-height:1.3em;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.missed{margin:0;padding-left:18px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.missed b{color:var(--ink);display:block}
+#padExtra h3{margin:4px 0 0;font-size:18px}
+/* Federjagd */
+#shootCv{position:fixed;inset:0;width:100%;height:100%;z-index:11;display:none;touch-action:none}
+#shootCv.show{display:block}
+#shootUI{z-index:13}
+#sPauseBtn{position:absolute;top:calc(var(--st) + 12px);left:calc(var(--sl) + 12px);width:48px;padding:0;background:rgba(29,22,56,.7);font-weight:900}
+#sReload{position:absolute;bottom:calc(var(--sb) + 16px);left:calc(var(--sl) + 16px);background:rgba(29,22,56,.75);font-weight:800}
+#padCalib{position:fixed;z-index:26;left:0;right:0;bottom:calc(var(--sb) + 16px);padding:0 16px;display:none;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#padCalib.show{display:flex}
 @media (orientation:landscape){#sShop{align-items:stretch;justify-content:flex-end}#sShop .card{max-height:100%;max-width:min(460px,55vw)}}
 </style>
 </head>
@@ -167,6 +215,8 @@ input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;
 <section id="sStart" class="screen show">
   <div class="card">
     <div class="shopHead"><h1>Puls<span>run</span></h1><div class="wallet" id="walletStart">● 0</div></div>
+    <div class="modeTabs" id="modeTabs"><button data-t="run" class="on">Laufen</button><button data-t="pad">Laufband</button></div>
+    <div class="panel" id="panelRun">
     <div class="mapPick" id="maps">
       <button id="mapCity" data-m="city">Stadt</button>
       <button id="mapTemple" data-m="temple">Tempel</button>
@@ -186,6 +236,26 @@ input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;
         <button data-l="small" class="on">Schritt klein</button><button data-l="big">Schritt groß</button><button data-l="lean">Neigen</button>
       </div>
     </div>
+    </div>
+    <div class="panel" id="panelPad" hidden>
+      <label class="row"><span>Laufband-Tempo</span><span><input id="padSpeed" type="number" inputmode="decimal" step="0.1" min="0.5" max="12" value="4"> km/h</span></label>
+      <div class="tile">
+        <h3>Federjagd</h3>
+        <p>Ziel mit der Hand, schieß, indem du den anderen Arm über die Schulter hebst. Beide Arme runterhängen lassen: nachladen.</p>
+        <div class="row"><span>Dauer (Min.)</span><div class="seg" id="shootDur"><button data-d="120">2</button><button data-d="180">3</button><button data-d="300">5</button></div></div>
+        <div class="row"><span>Zielhand</span><div class="seg" id="aimHand"><button data-h="right">Rechts</button><button data-h="left">Links</button></div></div>
+        <button id="btnShoot" class="primary">Federjagd starten</button>
+        <button id="btnShootTest" class="ghost">Test ohne Kamera (Tippen)</button>
+      </div>
+      <div class="tile">
+        <h3>Quiz</h3>
+        <p>Antwort wählen: Kopf nach links oder rechts neigen und kurz halten.</p>
+        <div class="seg four" id="quizCats"></div>
+        <div class="quizList" id="quizList"></div>
+        <label class="check"><span>Mit Kamera (Kopf neigen)</span><input type="checkbox" id="quizCam" checked></label>
+      </div>
+      <p id="padMsg" class="msg"></p>
+    </div>
     <label class="row"><span>Körpergewicht (für kcal)</span><span><input id="weight" type="number" inputmode="numeric" min="30" max="250" value="75"> kg</span></label>
     <p id="startMsg" class="msg"></p>
     <details id="tvHelp"><summary>Aufstellen</summary>
@@ -204,6 +274,43 @@ input{font:inherit;font-size:16px;width:76px;min-height:44px;border-radius:12px;
       </ol>
     </details>
     <p class="small">Bestwert: <b id="best">0</b></p>
+  </div>
+</section>
+
+<div id="quizUI" class="padui">
+  <div class="qtop"><button id="qPause" class="ghost" style="min-width:48px;padding:0;background:rgba(29,22,56,.7)">II</button><div class="pill" id="qTitle"></div><div class="pill" id="qCount"></div></div>
+  <div class="qbar"><i id="qTime"></i></div>
+  <div id="qQuestion"></div>
+  <div class="qans">
+    <button id="qA" class="ans"><i class="fill"></i><small></small><span></span></button>
+    <button id="qB" class="ans"><i class="fill"></i><small></small><span></span></button>
+  </div>
+  <p id="qStatus"></p>
+</div>
+<canvas id="shootCv"></canvas>
+<div id="shootUI" class="padui"><button id="sPauseBtn">II</button><button id="sReload">Nachladen</button></div>
+<div id="padCalib">
+  <p id="padCalibMsg" class="calibmsg">Stell dich vor die Kamera</p>
+  <div class="prog"><i id="padCalibBar"></i></div>
+  <button id="padCalibCancel" class="ghost">Abbrechen</button>
+</div>
+
+<section id="sPadPause" class="screen">
+  <div class="card">
+    <h2>Pause</h2>
+    <p class="lead">Weitergehen nicht vergessen.</p>
+    <button id="padResume" class="primary">Weiter</button>
+    <button id="padQuit" class="ghost">Beenden</button>
+  </div>
+</section>
+
+<section id="sPadEnd" class="screen">
+  <div class="card">
+    <h2 id="padEndTitle">Fertig</h2>
+    <div class="stats" id="padStats"></div>
+    <div id="padExtra"></div>
+    <button id="padAgain" class="primary">Nochmal</button>
+    <button id="padMenu" class="ghost">Zum Menü</button>
   </div>
 </section>
 

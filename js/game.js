@@ -2,6 +2,8 @@
 import * as THREE from '../lib/three.module.min.js';
 import { createWorlds, LANE_W } from './world.js';
 import { createRunner, SHOP, DEFAULT_OUTFIT, itemOf, swatch, freeItems } from './runner.js';
+import { video, initCam, detect } from './pose.js';
+import { initPad } from './pad.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -63,6 +65,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- Spielzustand ---------- */
+let render3D = true, padWalk = 1.1;
 let state = 'menu', duration = 300, camMode = false, laneMode = store.get('laneMode', 'small');
 const P = { lane: 1, x: 0, y: 0, vy: 0, duck: 0, duckHold: false, inv: 0 };
 let obs = [], coins = [], speed = 4, penalty = 1, dist = 0, elapsed = 0, lives = 3, score = 0, spawnAcc = 0, nextGap = 8, shake = 0;
@@ -267,8 +270,7 @@ addEventListener('pointermove', e => { if (dragX !== null) { spin += (e.clientX 
 addEventListener('pointerup', () => { dragX = null; });
 
 /* ---------- Bewegungserkennung ---------- */
-const video = $('video'), ov = $('overlay'), octx = ov.getContext('2d');
-let landmarker = null, lastVT = -1;
+const ov = $('overlay'), octx = ov.getContext('2d');
 const BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]];
 // Schwellen in Rumpflängen (Schulter bis Hüfte): [Spur wechseln ab, zurück zur Mitte unter]
 const LANE_THR = { small: [.32, .16], big: [.6, .35], lean: [.2, .09] };
@@ -334,24 +336,9 @@ function drawPose(lm) {
     for (const d of [-k, k]) { const x = (M.base.hx + d * M.base.torso) * W; octx.beginPath(); octx.moveTo(x, 0); octx.lineTo(x, H); octx.stroke(); }
   }
 }
-async function initCam() {
-  if (!window.isSecureContext) throw new Error('insecure');
-  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
-  video.srcObject = stream; await video.play();
-  if (landmarker) return;
-  const { PoseLandmarker, FilesetResolver } = await import('../lib/vision_bundle.mjs');
-  const fsr = await FilesetResolver.forVisionTasks(new URL('../lib/wasm', import.meta.url).href);
-  const opts = d => ({ baseOptions: { modelAssetPath: new URL('../models/pose_landmarker_lite.task', import.meta.url).href, delegate: d },
-    runningMode: 'VIDEO', numPoses: 1, minPoseDetectionConfidence: .5, minPosePresenceConfidence: .5, minTrackingConfidence: .5 });
-  try { landmarker = await PoseLandmarker.createFromOptions(fsr, opts('GPU')); }
-  catch (e) { landmarker = await PoseLandmarker.createFromOptions(fsr, opts('CPU')); }
-}
 function processPose(now) {
-  if (!landmarker || video.readyState < 2 || video.currentTime === lastVT) return;
-  lastVT = video.currentTime;
-  let lm = null;
-  try { const r = landmarker.detectForVideo(video, now); lm = r.landmarks && r.landmarks[0]; } catch (e) { return; }
-  M.update(lm, now / 1000); drawPose(lm);
+  const r = detect(now); if (!r.fresh) return;
+  M.update(r.lm, now / 1000); drawPose(r.lm);
 }
 
 /* Kalibrierung */
@@ -400,13 +387,15 @@ function loop(now) {
     }
   } else if (state === 'lost') {
     if (M.visible) { M.seenT += dt; if (M.seenT > 1) { M.seenT = 0; M.lostT = 0; countdown(startPlay); } } else M.seenT = 0;
+  } else if (state === 'pad') {
+    speed = lerp(speed, padWalk, Math.min(1, dt * 2));
   } else if (state === 'menu' || state === 'calib' || state === 'end' || state === 'shop') {
     speed = lerp(speed, state === 'shop' ? 0 : 4, Math.min(1, dt * 3));
   }
   const frozen = state === 'paused' || state === 'lost' || state === 'count';
   world.move(frozen ? 0 : speed * dt, now / 1000);
   const showcase = state === 'shop';
-  animateRunner(frozen ? 0 : dt, state === 'play' ? speed : 4, showcase);
+  animateRunner(frozen ? 0 : dt, state === 'play' || state === 'pad' ? speed : 4, showcase);
   if (hintT > 0) { hintT -= dt; if (hintT <= 0) $('hint').classList.remove('show'); }
   shake = Math.max(0, shake - dt);
   if (showcase) {
@@ -426,7 +415,7 @@ function loop(now) {
     camera.lookAt(P.x * .3, 1.1, -8);
   }
   if (state === 'play') updateHud();
-  renderer.render(scene, camera);
+  if (render3D) renderer.render(scene, camera);
 }
 requestAnimationFrame(loop);
 
@@ -442,6 +431,19 @@ duration = store.get('dur', 300);
 seg('dur', 'd', duration, v => { duration = +v; store.set('dur', duration); });
 seg('laneMode', 'l', laneMode, v => { laneMode = v; store.set('laneMode', v); });
 seg('maps', 'm', mapId, v => { mapId = v; store.set('map', v); world.set(v); });
+{
+  const tabs = $('modeTabs'), pick = t => { for (const b of tabs.children) b.classList.toggle('on', b.dataset.t === t); $('panelRun').hidden = t !== 'run'; $('panelPad').hidden = t !== 'pad'; store.set('tab', t); };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.t); });
+  pick(store.get('tab', 'run'));
+}
+initPad({
+  enter() { camMode = false; clearWorld(); P.x = 0; P.y = 0; P.lane = 1; state = 'pad'; show(null); $('hud').classList.remove('show'); $('tempo').classList.remove('show'); keepAwake(); },
+  exit() { render3D = true; try { wakeLock?.release(); } catch (e) {} toMenu(); },
+  addCoins(n) { wallet += n; store.set('wallet', wallet); showWallet(); return wallet; },
+  setRender(on) { render3D = on; }, setWalk(kmh) { padWalk = kmh / 3.6; },
+  weight: () => parseFloat(weightIn.value) || 75,
+  initAudio, tone, getAC: () => ac, store, show
+});
 weightIn.addEventListener('change', () => store.set('weight', clamp(+weightIn.value || 75, 30, 250)));
 
 $('btnCam').addEventListener('click', async () => {
