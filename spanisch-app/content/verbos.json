@@ -1,0 +1,244 @@
+{
+  "verbs": [
+    {
+      "id": "ser",
+      "de": "sein (wer, was)",
+      "core": true
+    },
+    {
+      "id": "estar",
+      "de": "sein (wo, wie)",
+      "core": true
+    },
+    {
+      "id": "tener",
+      "de": "haben",
+      "core": true
+    },
+    {
+      "id": "ir",
+      "de": "gehen, fahren",
+      "core": true
+    },
+    {
+      "id": "querer",
+      "de": "wollen, mögen",
+      "core": true
+    },
+    {
+      "id": "poder",
+      "de": "können",
+      "core": true
+    },
+    {
+      "id": "necesitar",
+      "de": "brauchen",
+      "core": true
+    },
+    {
+      "id": "hacer",
+      "de": "machen",
+      "core": true
+    },
+    {
+      "id": "haber",
+      "de": "es gibt (hay)",
+      "core": true
+    },
+    {
+      "id": "gustar",
+      "de": "gefallen",
+      "core": true
+    },
+    {
+      "id": "trabajar",
+      "de": "arbeiten",
+      "core": true
+    },
+    {
+      "id": "hablar",
+      "de": "sprechen",
+      "core": true
+    },
+    {
+      "id": "llamarse",
+      "de": "heißen",
+      "core": true
+    },
+    {
+      "id": "quedarse",
+      "de": "bleiben",
+      "core": false
+    },
+    {
+      "id": "pagar",
+      "de": "bezahlen",
+      "core": false
+    },
+    {
+      "id": "salir",
+      "de": "ausgehen",
+      "core": false
+    },
+    {
+      "id": "viajar",
+      "de": "reisen",
+      "core": false
+    },
+    {
+      "id": "vivir",
+      "de": "wohnen, leben",
+      "core": false
+    },
+    {
+      "id": "entender",
+      "de": "verstehen",
+      "core": false
+    },
+    {
+      "id": "recomendar",
+      "de": "empfehlen",
+      "core": false
+    },
+    {
+      "id": "poner",
+      "de": "stellen, hinstellen",
+      "core": false
+    },
+    {
+      "id": "dar",
+      "de": "geben",
+      "core": false
+    },
+    {
+      "id": "traer",
+      "de": "bringen",
+      "core": false
+    },
+    {
+      "id": "tomar",
+      "de": "nehmen",
+      "core": false
+    },
+    {
+      "id": "coger",
+      "de": "nehmen (Spanien)",
+      "core": false
+    },
+    {
+      "id": "llevar",
+      "de": "tragen, enthalten",
+      "core": false
+    },
+    {
+      "id": "seguir",
+      "de": "weitergehen, folgen",
+      "core": false
+    },
+    {
+      "id": "girar",
+      "de": "abbiegen",
+      "core": false
+    },
+    {
+      "id": "buscar",
+      "de": "suchen",
+      "core": false
+    },
+    {
+      "id": "tardar",
+      "de": "dauern, brauchen",
+      "core": false
+    },
+    {
+      "id": "levantarse",
+      "de": "aufstehen",
+      "core": false
+    },
+    {
+      "id": "encantar",
+      "de": "sehr gefallen",
+      "core": false
+    },
+    {
+      "id": "aprender",
+      "de": "lernen",
+      "core": false
+    },
+    {
+      "id": "dedicarse",
+      "de": "beruflich tun",
+      "core": false
+    },
+    {
+      "id": "repetir",
+      "de": "wiederholen",
+      "core": false
+    },
+    {
+      "id": "ver",
+      "de": "sehen",
+      "core": false
+    },
+    {
+      "id": "picar",
+      "de": "scharf sein, stechen",
+      "core": false
+    },
+    {
+      "id": "cruzar",
+      "de": "überqueren",
+      "core": false
+    },
+    {
+      "id": "enseñar",
+      "de": "zeigen, lehren",
+      "core": false
+    },
+    {
+      "id": "mostrar",
+      "de": "zeigen",
+      "core": false
+    },
+    {
+      "id": "bailar",
+      "de": "tanzen",
+      "core": false
+    },
+    {
+      "id": "controlar",
+      "de": "kontrollieren",
+      "core": false
+    },
+    {
+      "id": "entrenar",
+      "de": "trainieren",
+      "core": false
+    },
+    {
+      "id": "abrir",
+      "de": "öffnen",
+      "core": false
+    },
+    {
+      "id": "correr",
+      "de": "laufen",
+      "core": false
+    },
+    {
+      "id": "cocinar",
+      "de": "kochen",
+      "core": false
+    },
+    {
+      "id": "escuchar",
+      "de": "hören",
+      "core": false
+    },
+    {
+      "id": "leer",
+      "de": "lesen",
+      "core": false
+    }
+  ]
+}

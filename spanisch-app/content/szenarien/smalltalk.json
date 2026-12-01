@@ -1,0 +1,350 @@
+{
+  "id": "smalltalk",
+  "title": "Small Talk über mich",
+  "icon": "💬",
+  "claude": {
+    "topic": "Small Talk und Kennenlernen: über mich erzählen (Name, Herkunft, Beruf, Hobbys, Familie, Reisen) und Fragen zurückstellen",
+    "roleplay": "Wir lernen uns abends an der Bar eines Hostels in Valencia kennen. Du bist ein lockerer Spanier Anfang 30. Stell mir Fragen zu meinem Leben und erzähl auch etwas von dir, damit ich zurückfragen kann.",
+    "roleplayMx": "Wir lernen uns abends auf einer Dachterrasse in Ciudad de México kennen. Du bist ein lockerer Mexikaner Anfang 30. Stell mir Fragen zu meinem Leben und erzähl auch etwas von dir, damit ich zurückfragen kann."
+  },
+  "lessons": [
+    {
+      "id": "sm-l1",
+      "title": "Sich vorstellen",
+      "tip": {
+        "text": "„Me llamo …“ = Ich heiße … Wörtlich: Ich nenne mich. Die Frage dazu: „¿Cómo te llamas?“",
+        "bridge": "me/te/se/nos = mich/dich/sich/uns, wie im Deutschen. Sie stehen vor dem Verb: me llamo, te llamas."
+      },
+      "sentences": ["sm-02", "sm-01", "sm-03", "sm-04", "sm-05", "sm-06", "sm-07", "sm-08", "sm-09", "sm-10", "sm-11", "sm-12", "sm-13"]
+    },
+    {
+      "id": "sm-l2",
+      "title": "Arbeit und Alltag",
+      "tip": {
+        "text": "Beruf ohne Artikel: „Soy ingeniero“, nicht „Soy un ingeniero“. Die übliche Frage nach dem Beruf: „¿A qué te dedicas?“",
+        "bridge": "Endung -s = du: trabajas (du arbeitest). Ohne -s = er/sie/Sie: trabaja. Mit -o = ich: trabajo."
+      },
+      "sentences": ["sm-14", "@beruf", "sm-15", "sm-16", "sm-17", "sm-18", "@arbeitsort", "@aufstehen"]
+    },
+    {
+      "id": "sm-l3",
+      "title": "Freizeit und Hobbys",
+      "tip": {
+        "text": "„Me gusta“ + Grundform = Ich … gern. Me gusta viajar = Ich reise gern. Wörtlich: Reisen gefällt mir. Steigerung: „Me encanta“.",
+        "bridge": "Bei gustar heißt „ich auch“: „a mí también“. Und „und du?“: „¿y a ti?“"
+      },
+      "sentences": ["sm-19", "@hobbys", "sm-20", "sm-21", "sm-22", "sm-23"]
+    },
+    {
+      "id": "sm-l4",
+      "title": "Familie, Reisen und Verabschieden",
+      "tip": {
+        "text": "Alter und Familie mit „tener“: Tengo dos hermanos. Tengo 35 años (nicht „Soy 35“). Zukunft ganz einfach mit „voy a“ + Grundform.",
+        "bridge": "Alter „hat“ man auf Spanisch: Ich habe 35 Jahre. Zukunft: voy a ir = ich werde gehen (wie „I'm going to“)."
+      },
+      "sentences": ["sm-24", "@familie", "@kinder", "sm-25", "sm-26", "sm-27", "sm-28", "sm-29", "sm-30", "sm-31", "sm-32", "sm-33", "sm-34"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sm-01", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me llamo {nombre}.",
+      "de": "Ich heiße {nombre}.",
+      "verbs": ["llamarse"],
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "sm-02", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Cómo te llamas?",
+      "de": "Wie heißt du?",
+      "verbs": ["llamarse"],
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "sm-03", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Y tú?",
+      "de": "Und du?",
+      "note": "„tú“ mit Akzent = du. „tu“ ohne Akzent = dein."
+    },
+    {
+      "id": "sm-04", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "[[Encantado|Encantada]].",
+      "de": "Freut mich.",
+      "note": "Als Mann „encantado“, als Frau „encantada“.",
+      "traps": ["genus-endung"]
+    },
+    {
+      "id": "sm-05", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿De dónde eres?",
+      "de": "Woher kommst du?",
+      "verbs": ["ser"]
+    },
+    {
+      "id": "sm-06", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Soy de Alemania.",
+      "de": "Ich komme aus Deutschland.",
+      "verbs": ["ser"],
+      "note": "Herkunft mit ser: soy de = ich bin aus. Oder: Soy alemán (Deutscher) / alemana (Deutsche).",
+      "alt": ["Soy [[alemán|alemana]]."],
+      "traps": ["ser-estar"]
+    },
+    {
+      "id": "sm-07", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Vivo en {ciudad}.",
+      "de": "Ich wohne in {ciudad}.",
+      "verbs": ["vivir"],
+      "traps": ["a-en"]
+    },
+    {
+      "id": "sm-08", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Es tu primera vez en España?", "mx": "¿Es tu primera vez en México?",
+      "de": "Bist du zum ersten Mal in Spanien?", "deMx": "Bist du zum ersten Mal in Mexiko?",
+      "verbs": ["ser"]
+    },
+    {
+      "id": "sm-09", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Sí, es mi primera vez.",
+      "de": "Ja, das ist mein erstes Mal.",
+      "alt": ["No, no es mi primera vez."],
+      "verbs": ["ser"]
+    },
+    {
+      "id": "sm-10", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Cuánto tiempo te quedas?",
+      "de": "Wie lange bleibst du?",
+      "verbs": ["quedarse"],
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "sm-11", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me quedo dos semanas.",
+      "de": "Ich bleibe zwei Wochen.",
+      "alt": ["Me quedo una semana.", "Me quedo tres semanas."],
+      "parts": ["Me quedo", "dos semanas."],
+      "verbs": ["quedarse"],
+      "tip": "Ich bleibe = me quedo (mit „me“)",
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "sm-12", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¡Hablas muy bien español!",
+      "de": "Du sprichst sehr gut Spanisch!",
+      "verbs": ["hablar"],
+      "note": "Endung -s = du: hablas. Ohne -s: habla = er/sie spricht oder Sie sprechen.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "sm-13", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Bueno, un poco. Estoy aprendiendo.",
+      "de": "Na ja, ein bisschen. Ich lerne gerade.",
+      "parts": ["Bueno, un poco.", "Estoy aprendiendo."],
+      "verbs": ["estar", "aprender"],
+      "note": "estar + -ando/-iendo = gerade dabei sein: estoy aprendiendo = ich lerne gerade."
+    },
+    {
+      "id": "sm-14", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿A qué te dedicas?",
+      "de": "Was machst du beruflich?",
+      "verbs": ["dedicarse"],
+      "note": "Wörtlich: „Wem widmest du dich?“ Auch üblich: „¿En qué trabajas?“"
+    },
+    {
+      "id": "sm-15", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Y te gusta?",
+      "de": "Und gefällt es dir?",
+      "verbs": ["gustar"],
+      "traps": ["gustar"]
+    },
+    {
+      "id": "sm-16", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Sí, me gusta bastante.",
+      "de": "Ja, das gefällt mir ziemlich gut.",
+      "parts": ["Sí,", "me gusta bastante."],
+      "verbs": ["gustar"],
+      "traps": ["gustar"]
+    },
+    {
+      "id": "sm-17", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Trabajas mucho?",
+      "de": "Arbeitest du viel?",
+      "verbs": ["trabajar"],
+      "traps": ["muy-mucho", "verbendung"]
+    },
+    {
+      "id": "sm-18", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Sí, demasiado.",
+      "de": "Ja, zu viel."
+    },
+    {
+      "id": "sm-19", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Qué haces en tu tiempo libre?",
+      "de": "Was machst du in deiner Freizeit?",
+      "verbs": ["hacer"],
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "sm-20", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¡Qué guay!", "mx": "¡Qué padre!",
+      "de": "Wie cool!",
+      "note": "„Guay“ ist typisch Spanien.",
+      "noteMx": "„¡Qué padre!“ heißt in Mexiko „wie cool“ und hat nichts mit Vater zu tun."
+    },
+    {
+      "id": "sm-21", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Y a ti? ¿Qué te gusta hacer?",
+      "de": "Und du? Was machst du gern?",
+      "parts": ["¿Y a ti?", "¿Qué te gusta hacer?"],
+      "verbs": ["gustar", "hacer"],
+      "note": "Bei gustar fragt man „¿y a ti?“ (und dir?), nicht „¿y tú?“.",
+      "traps": ["gustar"]
+    },
+    {
+      "id": "sm-22", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "A mí me gusta mucho bailar.",
+      "de": "Ich tanze sehr gern.",
+      "verbs": ["gustar", "bailar"],
+      "traps": ["gustar", "muy-mucho"]
+    },
+    {
+      "id": "sm-23", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¡A mí también!",
+      "de": "Ich auch!",
+      "note": "Bei gustar-Sätzen heißt „ich auch“ „a mí también“, nicht „yo también“. Verneint: „a mí tampoco“ (ich auch nicht).",
+      "traps": ["gustar"]
+    },
+    {
+      "id": "sm-24", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Tienes hijos?",
+      "de": "Hast du Kinder?",
+      "verbs": ["tener"],
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "sm-25", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Cuántos años tienes?",
+      "de": "Wie alt bist du?",
+      "verbs": ["tener"]
+    },
+    {
+      "id": "sm-26", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Tengo {edad} años.",
+      "de": "Ich bin {edad} Jahre alt.",
+      "parts": ["Tengo", "{edad} años."],
+      "verbs": ["tener"],
+      "tip": "Alter mit tener: Ich habe … Jahre",
+      "traps": ["ser-estar"]
+    },
+    {
+      "id": "sm-27", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Viajas mucho?",
+      "de": "Reist du viel?",
+      "verbs": ["viajar"],
+      "traps": ["muy-mucho"]
+    },
+    {
+      "id": "sm-28", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "El año pasado fui a {zuletzt}.",
+      "de": "Letztes Jahr war ich {zuletztIn}.",
+      "parts": ["El año pasado", "fui a {zuletzt}."],
+      "verbs": ["ir"], "tense": "pasado",
+      "note": "„fui“ = ich ging / ich war (gleiche Form für ir und ser). Wichtigste Vergangenheitsform überhaupt.",
+      "traps": ["a-en"]
+    },
+    {
+      "id": "sm-29", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "El año que viene voy a ir a {ziel}.",
+      "de": "Nächstes Jahr fahre ich {zielNach}.",
+      "parts": ["El año que viene", "voy a ir", "a {ziel}."],
+      "verbs": ["ir"], "tense": "futuro",
+      "tip": "Zukunft = voy a + Grundform",
+      "traps": ["a-en", "infinitiv"]
+    },
+    {
+      "id": "sm-30", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Qué me recomiendas ver aquí?",
+      "de": "Was sollte ich mir hier anschauen?",
+      "parts": ["¿Qué me recomiendas", "ver aquí?"],
+      "verbs": ["recomendar", "ver"],
+      "note": "Wörtlich: „Was empfiehlst du mir hier zu sehen?“",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "sm-31", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "Tienes que ir al casco antiguo.", "mx": "Tienes que ir al centro histórico.",
+      "de": "Du musst in die Altstadt gehen.",
+      "verbs": ["tener", "ir"],
+      "note": "tener que + Grundform = müssen. Das „que“ nicht vergessen.",
+      "traps": ["tener-que", "al-del"]
+    },
+    {
+      "id": "sm-32", "who": "ich", "reg": "locker", "prio": 2,
+      "es": "¿Tienes WhatsApp?",
+      "de": "Hast du WhatsApp?",
+      "verbs": ["tener"],
+      "aus": "¿TJE-neß GWA-ßap?",
+      "ausMx": "¿TJE-neß WATS-ap?",
+      "note": "In Spanien spricht man es „guasap“ aus. „Te mando un guasap“ = Ich schick dir eine Nachricht.",
+      "noteMx": "In Mexiko sagt man oft kurz „el whats“: „¿Me pasas tu whats?“"
+    },
+    {
+      "id": "sm-33", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "Bueno, me voy. ¡Hasta luego!", "mx": "Bueno, me voy. ¡Nos vemos!",
+      "de": "So, ich geh dann. Bis später!", "deMx": "So, ich geh dann. Bis bald!",
+      "parts": ["Bueno, me voy.", "¡Hasta luego!"], "partsMx": ["Bueno, me voy.", "¡Nos vemos!"],
+      "verbs": ["ir"],
+      "note": "„me voy“ = ich gehe (weg). Mit „me“, weil man sich entfernt."
+    },
+    {
+      "id": "sm-34", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¡Venga, hasta luego!", "mx": "¡Órale, nos vemos!",
+      "de": "Na gut, bis dann!",
+      "note": "„Venga“ heißt in Spanien so viel wie „okay, na los“.",
+      "noteMx": "„Órale“: okay, na gut, los geht's."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "sm-d1",
+      "title": "Kennenlernen an der Bar",
+      "lesson": "sm-l1",
+      "turns": [
+        { "lokal": "sm-02" },
+        { "ich": "sm-01", "wrong": ["sm-23", "sm-18"] },
+        { "ich": "sm-03", "wrong": ["sm-33", "sm-09"] },
+        { "info": "Er stellt sich vor." },
+        { "ich": "sm-04", "wrong": ["sm-18", "sm-16"] },
+        { "lokal": "sm-05" },
+        { "ich": "sm-06", "wrong": ["sm-11", "sm-23"] },
+        { "lokal": "sm-08" },
+        { "ich": "sm-09", "wrong": ["sm-04", "sm-18"] },
+        { "lokal": "sm-10" },
+        { "ich": "sm-11", "wrong": ["sm-06", "sm-16"] },
+        { "lokal": "sm-12" },
+        { "ich": "sm-13", "wrong": ["sm-23", "sm-01"] }
+      ]
+    },
+    {
+      "id": "sm-d2",
+      "title": "Was machst du so?",
+      "lesson": "sm-l4",
+      "turns": [
+        { "lokal": "sm-14" },
+        { "ich": "@beruf", "wrong": ["sm-11", "sm-23"] },
+        { "lokal": "sm-15" },
+        { "ich": "sm-16", "wrong": ["sm-06", "sm-03"] },
+        { "lokal": "sm-19" },
+        { "ich": "@hobbys", "wrong": ["sm-13", "sm-09"] },
+        { "lokal": "sm-20" },
+        { "ich": "sm-21", "wrong": ["sm-03", "sm-04"] },
+        { "lokal": "sm-22" },
+        { "ich": "sm-23", "wrong": ["sm-18", "sm-01"] },
+        { "lokal": "sm-27" },
+        { "ich": "sm-28", "wrong": ["sm-11", "sm-26"] },
+        { "ich": "sm-30", "wrong": ["sm-03", "sm-21"] },
+        { "lokal": "sm-31" },
+        { "ich": "sm-33", "wrong": ["sm-04", "sm-09"] },
+        { "lokal": "sm-34" }
+      ]
+    }
+  ]
+}

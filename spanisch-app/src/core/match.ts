@@ -1,0 +1,245 @@
+/**
+ * Toleranter Antwortabgleich.
+ *
+ * Grundsätze:
+ * - Akzente, Groß-/Kleinschreibung, Satzzeichen und Ziffern spielen keine Rolle.
+ * - Wörter, die gleich klingen (b/v, s/z/c, ll/y, stummes h), gelten als richtig:
+ *   Das sind fast immer Spracherkennungsfehler, keine Fehler des Lernenden.
+ * - Ein unbekanntes Wort anstelle des erwarteten wird NICHT als Fehler gewertet,
+ *   sondern löst eine Rückfrage aus („Meintest du …?“).
+ * - Füllwörter (vale, pues, bueno …) und ein fehlendes „por favor“ sind kein Fehler.
+ * - Es werden höchstens die 2 wichtigsten Abweichungen gezeigt.
+ */
+import type { ErrorType } from './types';
+import { levenshtein, phoneticKey, stripAccents, tokenize } from './text';
+import { classifyDiff, errorPriority } from './errors';
+
+/** Diese Füllwörter dürfen fehlen oder zusätzlich vorkommen, ohne dass es ein Fehler ist. */
+const OPTIONAL = new Set(['vale', 'pues', 'bueno', 'oye', 'eh', 'em', 'mm', 'mira', 'venga', 'por', 'favor', 'gracias', 'entonces', 'ah', 'ok', 'okay', 'listo', 'lista']);
+
+export type OpKind = 'gleich' | 'klang' | 'nah' | 'ersetzt' | 'fehlt' | 'extra';
+
+export interface AlignOp {
+  kind: OpKind;
+  said?: string;
+  expected?: string;
+}
+
+export interface Diff {
+  said?: string;
+  expected?: string;
+  type: ErrorType;
+}
+
+export interface Doubt {
+  heard: string;
+  meant: string;
+}
+
+export interface MatchResult {
+  verdict: 'richtig' | 'fast' | 'falsch' | 'unklar';
+  /** Die passendste richtige Lösung */
+  target: string;
+  /** Wichtigste Abweichungen, maximal 2 */
+  diffs: Diff[];
+  /** Alle echten Abweichungen (für den Tracker) */
+  allDiffs: Diff[];
+  /** Mögliche Erkennungsfehler, bei denen nachgefragt wird */
+  doubts: Doubt[];
+  /** Anteil richtiger Wörter 0..1 */
+  score: number;
+  ops: AlignOp[];
+}
+
+/** Sind zwei Wörter für die Spracherkennung „dasselbe“? */
+export function soundsSame(a: string, b: string): boolean {
+  if (a === b) return true;
+  return phoneticKey(a) === phoneticKey(b);
+}
+
+/** Sind zwei Wörter nah beieinander (kleiner Tipp- oder Hörfehler)? */
+export function isNear(a: string, b: string): boolean {
+  const d = levenshtein(a, b);
+  const len = Math.max(a.length, b.length);
+  if (len <= 3) return d <= 1 && a[0] === b[0];
+  if (len <= 6) return d <= 1;
+  return d <= 2;
+}
+
+/** Wortweise Ausrichtung (Levenshtein auf Wortebene) mit Rückverfolgung. */
+export function align(said: string[], target: string[]): { cost: number; ops: AlignOp[] } {
+  const n = said.length, m = target.length;
+  const subCost = (a: string, b: string): number => {
+    if (a === b || soundsSame(a, b)) return 0;
+    if (isNear(a, b)) return 0.6;
+    return 1;
+  };
+  const delCost = (w: string) => (OPTIONAL.has(w) ? 0.15 : 1); // Wort fehlt in Antwort
+  const insCost = (w: string) => (OPTIONAL.has(w) ? 0.1 : 1); // Wort zu viel
+  const dp: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = 1; i <= n; i++) dp[i][0] = dp[i - 1][0] + insCost(said[i - 1]);
+  for (let j = 1; j <= m; j++) dp[0][j] = dp[0][j - 1] + delCost(target[j - 1]);
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j - 1] + subCost(said[i - 1], target[j - 1]),
+        dp[i - 1][j] + insCost(said[i - 1]),
+        dp[i][j - 1] + delCost(target[j - 1]),
+      );
+    }
+  }
+  const ops: AlignOp[] = [];
+  let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0) {
+      const a = said[i - 1], b = target[j - 1];
+      const c = subCost(a, b);
+      if (Math.abs(dp[i][j] - (dp[i - 1][j - 1] + c)) < 1e-9) {
+        const kind: OpKind = a === b ? 'gleich' : c === 0 ? 'klang' : c < 1 ? 'nah' : 'ersetzt';
+        ops.push({ kind, said: a, expected: b });
+        i--; j--;
+        continue;
+      }
+    }
+    if (i > 0 && Math.abs(dp[i][j] - (dp[i - 1][j] + insCost(said[i - 1]))) < 1e-9) {
+      ops.push({ kind: 'extra', said: said[i - 1] });
+      i--;
+      continue;
+    }
+    ops.push({ kind: 'fehlt', expected: target[j - 1] });
+    j--;
+  }
+  ops.reverse();
+  return { cost: dp[n][m], ops };
+}
+
+/**
+ * Gilt ein gehörtes Wort als echtes spanisches Wort?
+ * Neben dem Wortschatz zählen auch -o/-a-Varianten (cansado/cansada) und
+ * Formen mit gleichem Stamm wie das erwartete Wort (ein echter Endungsfehler).
+ */
+function isKnownWord(said: string, expected: string, vocab: Set<string>): boolean {
+  const s = stripAccents(said);
+  if (vocab.has(s)) return true;
+  const swap = s.replace(/o$/, '#').replace(/a$/, 'o').replace(/#$/, 'a');
+  if (swap !== s && (vocab.has(swap) || swap === stripAccents(expected))) return true;
+  return false;
+}
+
+function sortedKey(words: string[]): string {
+  return words.filter((w) => !OPTIONAL.has(w)).map((w) => phoneticKey(w)).sort().join(' ');
+}
+
+/**
+ * Vergleicht eine (gesprochene oder getippte) Antwort mit allen richtigen Lösungen.
+ * vocab: bekannte spanische Wörter (ohne Akzente). Unbekannte Wörter lösen Rückfragen aus.
+ */
+export function compareAnswer(answer: string, solutions: string[], vocab: Set<string>): MatchResult {
+  const said = tokenize(answer);
+  let best: { sol: string; cost: number; ops: AlignOp[]; target: string[] } | null = null;
+  for (const sol of solutions) {
+    const target = tokenize(sol);
+    const { cost, ops } = align(said, target);
+    if (!best || cost < best.cost) best = { sol, cost, ops, target };
+  }
+  if (!best) throw new Error('Keine Lösung angegeben');
+  const { ops, target, sol } = best;
+
+  // Gleiche Wörter, andere Reihenfolge -> ein einziger Hinweis "Wortstellung"
+  const realTarget = target.filter((w) => !OPTIONAL.has(w));
+  const core = (ws: string[]) => ws.filter((w) => !OPTIONAL.has(w)).map((w) => phoneticKey(w)).join(' ');
+  if (said.length > 1 && sortedKey(said) === sortedKey(target) && core(said) !== core(target)) {
+    const d: Diff = { said: answer.trim(), expected: sol, type: 'wortstellung' };
+    return { verdict: 'fast', target: sol, diffs: [d], allDiffs: [d], doubts: [], score: 0.8, ops };
+  }
+
+  const diffs: Diff[] = [];
+  const doubts: Doubt[] = [];
+  for (const op of ops) {
+    if (op.kind === 'gleich' || op.kind === 'klang') continue;
+    if (op.kind === 'fehlt' && OPTIONAL.has(op.expected!)) continue;
+    if (op.kind === 'extra' && OPTIONAL.has(op.said!)) continue;
+    if ((op.kind === 'nah' || op.kind === 'ersetzt') && op.said && op.expected) {
+      const known = isKnownWord(op.said, op.expected, vocab);
+      if (!known) {
+        // Unplausibles Wort: wahrscheinlich Erkennungsfehler -> nachfragen statt werten
+        doubts.push({ heard: op.said, meant: op.expected });
+        continue;
+      }
+    }
+    if (op.kind === 'extra' && op.said && !vocab.has(stripAccents(op.said))) {
+      // Unbekanntes zusätzliches Wort: ignorieren (meist Rauschen der Erkennung)
+      continue;
+    }
+    diffs.push({ said: op.said, expected: op.expected, type: classifyDiff(op.said, op.expected, { target }) });
+  }
+
+  // "al" als "a el" erkannt usw. zusammenfassen: ein Fehler pro Typ und Position reicht
+  const ranked = [...diffs].sort((a, b) => errorPriority(b.type) - errorPriority(a.type));
+  const correct = ops.filter((o) => o.kind === 'gleich' || o.kind === 'klang').length;
+  const score = realTarget.length ? Math.min(1, correct / Math.max(target.length, 1)) : 1;
+
+  let verdict: MatchResult['verdict'];
+  if (said.length === 0) verdict = 'falsch';
+  else if (diffs.length === 0 && doubts.length === 0) verdict = 'richtig';
+  else if (diffs.length === 0) verdict = 'unklar';
+  else if (diffs.length === 1 && target.length >= 3) verdict = 'fast';
+  else verdict = 'falsch';
+
+  // Ganz anderer Satz: Einzelabweichungen wären sinnlos -> ein einziger Wortschatz-Eintrag, keine Detailliste
+  const realCorrect = ops.filter((o) => (o.kind === 'gleich' || o.kind === 'klang') && !OPTIONAL.has(o.expected!)).length;
+  if (verdict === 'falsch' && said.length > 0 && realTarget.length >= 4 && realCorrect < realTarget.length * 0.4) {
+    return { verdict, target: sol, diffs: [], allDiffs: [{ said: answer.trim(), expected: sol, type: 'wortschatz' }], doubts: [], score, ops };
+  }
+  return { verdict, target: sol, diffs: ranked.slice(0, 2), allDiffs: diffs, doubts, score, ops };
+}
+
+/**
+ * Nach einer Rückfrage („Meintest du …?“): Hat der Lernende bestätigt,
+ * werden die Zweifel als richtig gewertet, sonst als Wortschatz-Fehler.
+ */
+export function resolveDoubts(result: MatchResult, confirmed: boolean): MatchResult {
+  if (!result.doubts.length) return result;
+  if (confirmed) {
+    const verdict = result.allDiffs.length === 0 ? 'richtig' : result.allDiffs.length === 1 ? 'fast' : 'falsch';
+    return { ...result, verdict, doubts: [] };
+  }
+  const extra: Diff[] = result.doubts.map((d) => ({ said: d.heard, expected: d.meant, type: 'wortschatz' as ErrorType }));
+  const all = [...result.allDiffs, ...extra];
+  const ranked = [...all].sort((a, b) => errorPriority(b.type) - errorPriority(a.type));
+  return { ...result, verdict: all.length === 1 ? 'fast' : 'falsch', diffs: ranked.slice(0, 2), allDiffs: all, doubts: [] };
+}
+
+/** Erkennt Sprachbefehle am Ende der Antwort („listo“, „repite“ …). */
+export function detectCommand(text: string): { command: 'listo' | 'repite' | 'nose' | 'para' | null; rest: string } {
+  const t = stripAccents(text.toLowerCase()).replace(/[.,!?¿¡]/g, ' ').replace(/\s+/g, ' ').trim();
+  const rules: [RegExp, 'listo' | 'repite' | 'nose' | 'para'][] = [
+    [/\b(listo|lista|fertig)$/, 'listo'],
+    [/\b(repite|repitelo|otra vez|nochmal)$/, 'repite'],
+    [/\b(no se|ni idea|keine ahnung|loesung|losung)$/, 'nose'],
+    [/\b(para|stop|stopp|basta)$/, 'para'],
+  ];
+  for (const [re, cmd] of rules) {
+    if (re.test(t)) {
+      const rest = text.replace(/[\s,.;!?¿¡]*(listo|lista|fertig|repite|repítelo|otra vez|nochmal|no sé|no se|ni idea|keine ahnung|lösung|para|stop|stopp|basta)[\s.!?]*$/i, '').trim();
+      return { command: cmd, rest };
+    }
+  }
+  return { command: null, rest: text };
+}
+
+/**
+ * Hinweis zu Akzenten beim Tippen: Fehlende á, é, ñ … zählen nicht als Fehler,
+ * werden aber als freundlicher Hinweis gezeigt. Liefert die korrekt geschriebenen Wörter.
+ */
+export function accentHints(said: string, target: string): string[] {
+  const words = (t: string) => t.toLowerCase().replace(/[¿?¡!.,;:"“”„«»()…]/g, ' ').split(/\s+/).filter(Boolean);
+  const saidSet = new Set(words(said));
+  const saidPlain = new Set([...saidSet].map(stripAccents));
+  const out: string[] = [];
+  for (const w of words(target)) {
+    if (w === stripAccents(w)) continue; // Wort ohne Sonderzeichen
+    if (!saidSet.has(w) && saidPlain.has(stripAccents(w)) && !out.includes(w)) out.push(w);
+  }
+  return out;
+}

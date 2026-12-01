@@ -1,0 +1,81 @@
+/**
+ * Wiederholungsplan (Spaced Repetition) auf Satzebene mit FSRS.
+ *
+ * FSRS schätzt für jeden Satz, wie lange du ihn noch sicher weißt („Stabilität“),
+ * und plant die nächste Wiederholung kurz bevor du ihn vergessen würdest.
+ * Bewertung: 1 = nochmal, 2 = schwer, 3 = gut, 4 = leicht.
+ */
+import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card, type Grade } from 'ts-fsrs';
+
+const scheduler = fsrs(generatorParameters({ request_retention: 0.9, maximum_interval: 365, enable_fuzz: false }));
+
+export interface CardState {
+  id: string;
+  card: Card;
+  /** Erstmals gelernt (ms) */
+  introducedAt: number;
+  /** Zuletzt geübt (ms) */
+  lastSeen: number;
+  reviews: number;
+  lastGrade: number;
+}
+
+export type Verdict = 'richtig' | 'fast' | 'falsch' | 'unklar';
+
+export function newCardState(id: string, now = Date.now()): CardState {
+  return { id, card: createEmptyCard(new Date(now)), introducedAt: now, lastSeen: now, reviews: 0, lastGrade: 0 };
+}
+
+/** Übersetzt das Übungsergebnis in eine FSRS-Bewertung. */
+export function gradeFromResult(verdict: Verdict, hintLevel: number): Grade {
+  if (verdict === 'falsch') return Rating.Again;
+  if (verdict === 'fast') return Rating.Hard;
+  if (hintLevel >= 3) return Rating.Again; // ganze Lösung gebraucht
+  if (hintLevel >= 1) return Rating.Hard;
+  return Rating.Good;
+}
+
+/** Wendet eine Bewertung an und liefert den neuen Zustand (Original bleibt unverändert). */
+export function reviewCard(state: CardState, grade: Grade, now = Date.now()): CardState {
+  const card = reviveCard(state.card);
+  const { card: next } = scheduler.next(card, new Date(now), grade);
+  return { ...state, card: next, lastSeen: now, reviews: state.reviews + 1, lastGrade: grade };
+}
+
+/** Für den Einstufungstest: Satz als bereits bekannt markieren (zweimal „leicht“). */
+export function markKnown(state: CardState, now = Date.now()): CardState {
+  let s = reviewCard(state, Rating.Easy, now);
+  s = reviewCard(s, Rating.Easy, now + 60_000);
+  return s;
+}
+
+export function isDue(state: CardState, now = Date.now()): boolean {
+  if (state.card.state === State.New) return false;
+  return new Date(state.card.due).getTime() <= now;
+}
+
+/** „Gefestigt“: Satz sitzt voraussichtlich mindestens 3 Wochen. */
+export function isStable(state: CardState): boolean {
+  return state.card.state === State.Review && state.card.stability >= 21;
+}
+
+/** „Gelernt“: mindestens einmal erfolgreich geübt. */
+export function isLearned(state: CardState): boolean {
+  return state.reviews > 0 && state.card.state !== State.New;
+}
+
+/** Fällige Karten, die am längsten überfälligen zuerst. */
+export function dueCards(states: CardState[], now = Date.now()): CardState[] {
+  return states.filter((s) => isDue(s, now)).sort((a, b) => new Date(a.card.due).getTime() - new Date(b.card.due).getTime());
+}
+
+/** Nach JSON-Import sind Daten Strings: wieder in Date umwandeln. */
+export function reviveCard(c: Card): Card {
+  return {
+    ...c,
+    due: new Date(c.due),
+    last_review: c.last_review ? new Date(c.last_review) : undefined,
+  };
+}
+
+export { Rating, State };
