@@ -121,33 +121,43 @@ export function recognitionSupported(): boolean {
 export interface ListenerCallbacks {
   /** Laufender Gesamttext (vorläufig + endgültig) */
   onText?: (text: string) => void;
-  /** Endgültiges Ende mit Gesamttext */
+  /** Endgültiges Ende mit Gesamttext (erst nachdem der Browser die letzten Ergebnisse geliefert hat) */
   onDone?: (text: string) => void;
   /** Erkennung nicht erlaubt oder nicht verfügbar */
   onUnavailable?: (reason: string) => void;
+  /** Mikrofon hört gerade zu (true) oder hat pausiert (false) */
+  onListening?: (on: boolean) => void;
+  /**
+   * iPhone: Die Erkennung hat sich nach einer Pause selbst beendet und kann ohne Antippen
+   * nicht neu starten. Der bisherige Text bleibt erhalten; resume() setzt die Aufnahme fort.
+   */
+  onPause?: (text: string) => void;
   /** Stille seit x ms (für den Freihand-Modus) */
   silenceMs?: number;
   onSilence?: (text: string) => void;
+  /** Protokoll für die Fehlersuche (Einstellungen › Spracherkennung testen) */
+  onLog?: (line: string) => void;
 }
 
 /**
- * Hört zu, bis stop() aufgerufen wird. Pausen beenden die Aufnahme NICHT:
- * Wenn der Browser die Erkennung von sich aus beendet, wird sie neu gestartet.
+ * Hört zu, bis stop() aufgerufen wird. Pausen beenden die Antwort NICHT:
+ * - Android/Desktop: Beendet der Browser die Erkennung von sich aus, startet sie still neu.
+ * - iPhone: Ein stiller Neustart ist dort oft nicht erlaubt. Der Text bleibt erhalten,
+ *   die App zeigt „Weitersprechen“ (Antippen setzt fort) und „Fertig“.
+ * stop() wartet auf die letzten Ergebnisse, denn Safari liefert den Text oft erst beim Beenden.
  */
 export class Listener {
   private rec: SR | null = null;
+  private Ctor: (new () => SR) | null = null;
   private finalText = '';
   private interim = '';
   private active = false;
+  private stopping = false;
   private restarts = 0;
   private silenceTimer: ReturnType<typeof setTimeout> | null = null;
   private doneSent = false;
-
-  private emitDone() {
-    if (this.doneSent) return;
-    this.doneSent = true;
-    this.cb.onDone?.(this.text);
-  }
+  private t0 = Date.now();
+  private readonly ios = isIOS();
 
   constructor(private lang: string, private cb: ListenerCallbacks) {}
 
@@ -155,12 +165,35 @@ export class Listener {
     return (this.finalText + ' ' + this.interim).replace(/\s+/g, ' ').trim();
   }
 
+  private log(msg: string) {
+    this.cb.onLog?.(`${((Date.now() - this.t0) / 1000).toFixed(1)} s: ${msg}`);
+  }
+
+  private emitDone() {
+    if (this.doneSent) return;
+    this.doneSent = true;
+    this.log(`fertig, Text: „${this.text}“`);
+    this.cb.onDone?.(this.text);
+  }
+
   start(): void {
     const Ctor = recognitionCtor();
     if (!Ctor) { this.cb.onUnavailable?.('Spracherkennung wird von diesem Browser nicht unterstützt.'); return; }
+    this.Ctor = Ctor;
     this.active = true;
+    this.stopping = false;
     this.doneSent = false;
-    this.launch(Ctor);
+    this.t0 = Date.now();
+    this.log(`Start (${this.lang}${this.ios ? ', iPhone' : ''}${isStandalone() ? ', Homescreen-App' : ''})`);
+    this.launch();
+  }
+
+  /** Nach einer Pause weitersprechen (muss durch Antippen ausgelöst werden). */
+  resume(): void {
+    if (!this.Ctor || this.stopping) return;
+    this.active = true;
+    this.log('Weitersprechen');
+    this.launch();
   }
 
   private armSilence() {
@@ -169,63 +202,85 @@ export class Listener {
     this.silenceTimer = setTimeout(() => { if (this.active) this.cb.onSilence?.(this.text); }, this.cb.silenceMs);
   }
 
-  private launch(Ctor: new () => SR) {
-    const rec = new Ctor();
+  private launch() {
+    const rec = new this.Ctor!();
     this.rec = rec;
     rec.lang = this.lang;
     rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
+    const r2 = rec as unknown as { onaudiostart: (() => void) | null; onspeechstart: (() => void) | null };
+    r2.onaudiostart = () => { this.log('Mikrofon an'); this.cb.onListening?.(true); };
+    r2.onspeechstart = () => this.log('Sprache erkannt');
     rec.onresult = (e) => {
-      let interim = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) {
+      // Alle Ergebnisse dieser Sitzung neu zusammensetzen (robuster als nur ab resultIndex,
+      // weil Safari Ergebnisse teils mehrfach oder umsortiert liefert)
+      let fin = '', interim = '';
+      for (let i = 0; i < e.results.length; i++) {
         const r = e.results[i];
-        if (r.isFinal) this.finalText += ' ' + r[0].transcript;
+        if (r.isFinal) fin += ' ' + r[0].transcript;
         else interim += ' ' + r[0].transcript;
       }
-      this.interim = interim;
+      this.sessionFinal = fin;
+      this.interim = (this.sessionFinal + ' ' + interim).trim();
+      this.log(`Ergebnis: „${this.interim}“`);
       this.cb.onText?.(this.text);
       this.armSilence();
     };
     rec.onerror = (e) => {
+      this.log(`Fehler: ${e.error}`);
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') {
+        if (this.text) { this.active = false; this.cb.onPause?.(this.text); return; }
         this.active = false;
-        this.cb.onUnavailable?.(e.error === 'audio-capture' ? 'Kein Mikrofon gefunden.' : 'Mikrofon oder Spracherkennung ist nicht erlaubt.');
+        this.cb.onUnavailable?.(e.error === 'audio-capture' ? 'Kein Mikrofon gefunden.' : 'Mikrofon oder Spracherkennung ist nicht erlaubt (iPhone: Einstellungen › Datenschutz › Spracherkennung und Mikrofon).');
       }
-      // "no-speech", "aborted", "network": onend startet ggf. neu
     };
     rec.onend = () => {
-      // vorläufigen Text sichern, damit beim Neustart nichts verloren geht
+      this.log('Erkennung beendet');
+      this.cb.onListening?.(false);
+      // Text dieser Sitzung sichern, damit beim Fortsetzen nichts verloren geht
       if (this.interim) { this.finalText += ' ' + this.interim; this.interim = ''; }
-      if (this.active && this.restarts < 60) {
+      this.sessionFinal = '';
+      if (this.stopping || !this.active) { this.emitDone(); return; }
+      if (this.ios) {
+        // Kein stiller Neustart auf dem iPhone: Nutzer entscheidet (Weitersprechen oder Fertig)
+        this.active = false;
+        this.cb.onPause?.(this.text);
+        return;
+      }
+      if (this.restarts < 60) {
         this.restarts++;
-        setTimeout(() => { if (this.active) { try { this.launch(Ctor); } catch { /* ignorieren */ } } }, 150);
-      } else if (!this.active) {
-        this.emitDone();
+        setTimeout(() => { if (this.active) { try { this.launch(); } catch { /* ignorieren */ } } }, 150);
       }
     };
     try {
       rec.start();
       this.armSilence();
-    } catch {
-      this.cb.onUnavailable?.('Spracherkennung konnte nicht gestartet werden.');
+    } catch (err) {
+      this.log(`Start fehlgeschlagen: ${String(err)}`);
       this.active = false;
+      if (this.text) this.cb.onPause?.(this.text);
+      else this.cb.onUnavailable?.('Spracherkennung konnte nicht gestartet werden.');
     }
   }
 
-  /** Beendet das Zuhören; onDone liefert den Gesamttext. */
-  stop(): string {
-    this.active = false;
+  private sessionFinal = '';
+
+  /** Beendet das Zuhören. onDone kommt, sobald die letzten Ergebnisse da sind. */
+  stop(): void {
     if (this.silenceTimer) clearTimeout(this.silenceTimer);
-    try { this.rec?.stop(); } catch { /* bereits beendet */ }
-    const t = this.text;
-    // Falls onend nicht mehr kommt
-    setTimeout(() => this.emitDone(), 400);
-    return t;
+    this.stopping = true;
+    const wasActive = this.active;
+    this.active = false;
+    if (!wasActive) { this.emitDone(); return; }
+    try { this.rec?.stop(); } catch { this.emitDone(); return; }
+    // Sicherheitsnetz, falls Safari kein „end“ mehr meldet
+    setTimeout(() => this.emitDone(), 2500);
   }
 
   abort(): void {
     this.active = false;
+    this.stopping = true;
     if (this.silenceTimer) clearTimeout(this.silenceTimer);
     this.cb.onDone = undefined;
     try { this.rec?.abort(); } catch { /* egal */ }

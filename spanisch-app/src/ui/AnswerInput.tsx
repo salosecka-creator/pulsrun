@@ -35,22 +35,30 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten' }: { solut
 }
 
 function MicInput({ onAnswer, onFail, label }: { onAnswer: (a: Answer) => void; onFail: () => void; label: string }) {
-  const [listening, setListening] = useState(false);
+  /** aus: Startknopf · hoert: Aufnahme läuft · pause: iPhone hat pausiert · auswerten: warte auf letzte Ergebnisse · leer: nichts verstanden */
+  const [state, setState] = useState<'aus' | 'hoert' | 'pause' | 'auswerten' | 'leer'>('aus');
   const [text, setText] = useState('');
+  const [micOn, setMicOn] = useState(false);
   const [problem, setProblem] = useState('');
   const listener = useRef<Listener | null>(null);
   const finished = useRef(false);
 
   useEffect(() => () => listener.current?.abort(), []);
 
-  const finish = (raw: string) => {
+  /** Endgültiger Text ist da: auswerten oder „nichts verstanden“ zeigen (wird nie als Fehler gewertet). */
+  const deliver = (raw: string) => {
     if (finished.current) return;
-    finished.current = true;
-    listener.current?.abort();
-    setListening(false);
     const { rest } = detectCommand(raw);
-    if (rest.trim() && getState().micStatus !== 'ok') setMicStatus('ok');
+    if (!rest.trim()) { setState('leer'); return; }
+    finished.current = true;
+    if (getState().micStatus !== 'ok') setMicStatus('ok');
     onAnswer({ text: rest });
+  };
+
+  const done = () => {
+    if (!listener.current) return;
+    setState('auswerten');
+    listener.current.stop();
   };
 
   const start = () => {
@@ -58,39 +66,51 @@ function MicInput({ onAnswer, onFail, label }: { onAnswer: (a: Answer) => void; 
     finished.current = false;
     setText('');
     setProblem('');
+    setMicOn(false);
     const l = new Listener(LANG[getState().settings.region], {
       onText: (t) => {
         setText(t);
-        const cmd = detectCommand(t);
-        if (cmd.command === 'listo') finish(t);
+        if (detectCommand(t).command === 'listo') done();
       },
+      onListening: setMicOn,
+      onPause: (t) => { setText(t); setState('pause'); },
+      onDone: (t) => deliver(t),
       onUnavailable: (reason) => {
-        setListening(false);
+        setState('aus');
         setProblem(`${reason} Du kannst stattdessen tippen oder mit der Tastatur diktieren.`);
         setMicStatus('nein');
-        setTimeout(onFail, 2500);
+        setTimeout(onFail, 3000);
       },
     });
     listener.current = l;
-    setListening(true);
+    setState('hoert');
     l.start();
   };
 
-  if (!listening) {
+  if (state === 'aus' || state === 'leer') {
     return (
       <div className="mic-area">
+        {state === 'leer' && <div className="warn">Ich habe leider nichts verstanden. Das zählt nicht als Fehler. Versuch es nochmal, etwas lauter und näher am Handy, oder wechsle oben auf „Tippen“.</div>}
         <button className="mic" onClick={start} aria-label={label}>🎤</button>
-        <div className="hint">Tippen und sprechen. Beenden mit „Fertig“ oder indem du „listo“ sagst.</div>
+        <div className="hint">Antippen und sprechen. Beenden mit „Fertig“ oder indem du „listo“ sagst.</div>
         {problem && <div className="warn">{problem}</div>}
       </div>
     );
   }
   return (
     <div className="mic-area">
-      <div className="live">{text || <span className="muted">Ich höre zu …</span>}</div>
+      <div className="mic-status">
+        {state === 'hoert' && (micOn ? '🔴 Ich höre zu' : '⏳ Mikrofon startet …')}
+        {state === 'pause' && '⏸ Aufnahme pausiert'}
+        {state === 'auswerten' && '⏳ Werte aus …'}
+      </div>
+      <div className={`live ${state === 'hoert' ? '' : 'still'}`}>
+        {text ? <>Verstanden: „{text}“</> : <span className="muted">{state === 'hoert' ? 'Sprich jetzt. Der erkannte Text erscheint hier.' : 'Noch nichts erkannt.'}</span>}
+      </div>
+      {state === 'pause' && <button className="btn btn-secondary btn-big" onClick={() => { setState('hoert'); listener.current?.resume(); }}>🎤 Weitersprechen</button>}
       <div className="row">
-        <button className="btn btn-ghost" onClick={() => { listener.current?.abort(); setListening(false); setText(''); }}>Neu</button>
-        <button className="btn btn-primary btn-big mic-done" onClick={() => finish(listener.current?.text ?? text)}>Fertig</button>
+        <button className="btn btn-ghost" onClick={() => { listener.current?.abort(); setState('aus'); setText(''); }}>Neu</button>
+        <button className="btn btn-primary btn-big mic-done" disabled={state === 'auswerten'} onClick={done}>Fertig</button>
       </div>
     </div>
   );

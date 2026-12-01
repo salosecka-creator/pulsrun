@@ -56,6 +56,9 @@ export function Freihand() {
         onUnavailable: () => { micRef.current = false; setMicStatus('nein'); end(''); },
         silenceMs,
         onSilence: (t) => { if (t.trim()) end(t); },
+        // iPhone: Erkennung pausiert nach Stille von selbst -> im Freihand-Modus gilt das als Ende der Antwort
+        onPause: (t) => end(t),
+        onDone: (t) => end(t),
       });
       listener.current = l;
       l.start();
