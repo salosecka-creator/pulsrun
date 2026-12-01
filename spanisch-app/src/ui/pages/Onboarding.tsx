@@ -8,12 +8,10 @@ import type { Profile, Region } from '../../core/types';
 import { Btn, Card, go, sayEs } from '../components';
 import { saveProfile, saveSettings, useApp } from '../store';
 
-/** Vorbelegung (aus deinen Angaben im Gespräch, jederzeit änderbar) */
-const DEFAULT_ANSWERS: Record<string, string[]> = { beruf: ['controller'], hobbys: ['gym', 'reisen', 'feiern'] };
 
 export function Onboarding() {
   const app = useApp();
-  const [p, setP] = useState<Profile>(app.profile ?? { name: '', ciudad: '', edad: '', gender: 'm', answers: DEFAULT_ANSWERS, extra: '' });
+  const [p, setP] = useState<Profile>(app.profile ?? { name: '', ciudad: '', edad: '', gender: 'm', answers: {}, extra: '' });
   const [region, setRegion] = useState<Region>(app.settings.region);
   const [step, setStep] = useState(0);
   const total = 2 + PROFILE_QUESTIONS.length + 1;
