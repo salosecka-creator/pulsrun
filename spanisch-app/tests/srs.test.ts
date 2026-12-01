@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import { dueCards, gradeFromResult, isDue, isStable, markKnown, newCardState, Rating, reviewCard, reviveCard } from '../src/core/srs';
+
+const DAY = 86_400_000;
+const t0 = new Date('2026-01-01T10:00:00Z').getTime();
+
+describe('Wiederholungsplan (FSRS)', () => {
+  it('neue Karte ist nicht fällig, bis sie geübt wurde', () => {
+    expect(isDue(newCardState('a', t0), t0)).toBe(false);
+  });
+  it('„gut“ verlängert den Abstand, „nochmal“ macht sie bald wieder fällig', () => {
+    let s = reviewCard(newCardState('a', t0), Rating.Good, t0);
+    s = reviewCard(s, Rating.Good, t0 + 10 * 60_000);
+    const dueGood = new Date(s.card.due).getTime();
+    expect(dueGood).toBeGreaterThan(t0 + DAY - 1);
+    const again = reviewCard(s, Rating.Again, dueGood);
+    expect(new Date(again.card.due).getTime() - dueGood).toBeLessThan(DAY);
+  });
+  it('Abstände wachsen mit jeder erfolgreichen Wiederholung', () => {
+    let s = reviewCard(newCardState('a', t0), Rating.Good, t0);
+    let now = t0;
+    const gaps: number[] = [];
+    for (let i = 0; i < 5; i++) {
+      now = new Date(s.card.due).getTime();
+      s = reviewCard(s, Rating.Good, now);
+      gaps.push(new Date(s.card.due).getTime() - now);
+    }
+    for (let i = 1; i < gaps.length; i++) expect(gaps[i]).toBeGreaterThan(gaps[i - 1]);
+    expect(isStable(s)).toBe(true);
+  });
+  it('Ergebnis -> Bewertung', () => {
+    expect(gradeFromResult('richtig', 0)).toBe(Rating.Good);
+    expect(gradeFromResult('richtig', 1)).toBe(Rating.Hard);
+    expect(gradeFromResult('richtig', 3)).toBe(Rating.Again);
+    expect(gradeFromResult('fast', 0)).toBe(Rating.Hard);
+    expect(gradeFromResult('falsch', 0)).toBe(Rating.Again);
+  });
+  it('fällige Karten nach Überfälligkeit sortiert', () => {
+    const a = reviewCard(newCardState('a', t0), Rating.Again, t0);
+    const b = reviewCard(newCardState('b', t0), Rating.Good, t0);
+    const due = dueCards([b, a], t0 + 30 * DAY);
+    expect(due.map((d) => d.id)).toEqual(['a', 'b']);
+  });
+  it('Einstufungstest markiert als bekannt (mehrere Tage Abstand)', () => {
+    const s = markKnown(newCardState('a', t0), t0);
+    expect(new Date(s.card.due).getTime() - t0).toBeGreaterThan(2 * DAY);
+  });
+  it('übersteht JSON-Export/Import', () => {
+    const s = reviewCard(newCardState('a', t0), Rating.Good, t0);
+    const back = JSON.parse(JSON.stringify(s));
+    back.card = reviveCard(back.card);
+    const next = reviewCard(back, Rating.Good, t0 + DAY);
+    expect(next.reviews).toBe(2);
+  });
+});

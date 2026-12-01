@@ -1,0 +1,704 @@
+{
+  "id": "camino",
+  "title": "Nach dem Weg fragen",
+  "icon": "🧭",
+  "claude": {
+    "topic": "Nach dem Weg fragen und Wegbeschreibungen verstehen, nachfragen, Entfernungen",
+    "roleplay": "Du bist eine hilfsbereite Einheimische in Sevilla. Ich spreche dich auf der Straße an und suche verschiedene Orte (Bahnhof, Apotheke, Strand, Bushaltestelle). Beschreib den Weg so, wie Spanier es wirklich tun: mit siga, gire, coja, al lado de, enfrente de.",
+    "roleplayMx": "Du bist eine hilfsbereite Einheimische in Guadalajara. Ich spreche dich auf der Straße an und suche verschiedene Orte (Bahnhof, Apotheke, Bushaltestelle, Markt). Beschreib den Weg so, wie Mexikaner es wirklich tun: mit siga derecho, dé vuelta, tome, a una cuadra."
+  },
+  "lessons": [
+    {
+      "id": "cam-l1",
+      "title": "Fragen, wo etwas ist",
+      "tip": {
+        "text": "„¿Dónde está…?“ für etwas Bestimmtes (der Bahnhof). „¿Hay un/una … por aquí?“, wenn du nicht weißt, ob es so etwas gibt (eine Apotheke).",
+        "bridge": "Orte immer mit estar: está = es ist (irgendwo). Eselsbrücke: estar wie „Standort“."
+      },
+      "sentences": [
+        "cam-01",
+        "cam-02",
+        "cam-03",
+        "cam-04",
+        "cam-05",
+        "cam-06",
+        "cam-28",
+        "cam-29"
+      ]
+    },
+    {
+      "id": "cam-l2",
+      "title": "Wegbeschreibung verstehen",
+      "tip": {
+        "text": "Wegbeschreibungen kommen meist in der Sie-Befehlsform: siga, gire, coja. Unter Jüngeren in der du-Form: sigue, gira, coge.",
+        "textMx": "Wegbeschreibungen kommen meist in der Sie-Befehlsform: siga, dé vuelta, tome. Achtung: „derecho“ heißt in Mexiko geradeaus, „a la derecha“ rechts.",
+        "bridge": "derecha = rechts (wie „direkt rechts“), izquierda = links. al = a + el, del = de + el."
+      },
+      "sentences": [
+        "cam-07",
+        "cam-08",
+        "cam-09",
+        "cam-10",
+        "cam-11",
+        "cam-12",
+        "cam-13",
+        "cam-14",
+        "cam-15",
+        "cam-16"
+      ]
+    },
+    {
+      "id": "cam-l3",
+      "title": "Nachfragen und absichern",
+      "tip": {
+        "text": "„¿Puede…?“ + Grundform = Können Sie …? Damit bittest du höflich um fast alles: más despacio, repetir, enseñar.",
+        "textMx": "„¿Puede…?“ + Grundform = Können Sie …? Damit bittest du höflich um fast alles: más despacio, repetir, mostrar.",
+        "bridge": "Nach „puede“ kommt immer die Grundform: ¿Puede repetir? (nicht „¿Puede repite?“). Wie im Deutschen: Können Sie wiederholen."
+      },
+      "sentences": [
+        "cam-17",
+        "cam-18",
+        "cam-19",
+        "cam-20",
+        "cam-21",
+        "cam-30",
+        "cam-22",
+        "cam-23",
+        "cam-24",
+        "cam-25",
+        "cam-26",
+        "cam-27"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "cam-01",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "es": "Perdone, ¿dónde está la estación?",
+      "mx": "Disculpe, ¿dónde está la estación?",
+      "de": "Entschuldigung, wo ist der Bahnhof?",
+      "parts": [
+        "Perdone,",
+        "¿dónde está",
+        "la estación?"
+      ],
+      "partsMx": [
+        "Disculpe,",
+        "¿dónde está",
+        "la estación?"
+      ],
+      "verbs": [
+        "estar"
+      ],
+      "note": "„Perdone“ (Sie) für Fremde, „perdona“ (du) unter Jüngeren.",
+      "noteMx": "In Mexiko spricht man Fremde fast immer mit „disculpe“ an.",
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "cam-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "¿Hay una farmacia por aquí?",
+      "de": "Gibt es hier in der Nähe eine Apotheke?",
+      "parts": [
+        "¿Hay",
+        "una farmacia",
+        "por aquí?"
+      ],
+      "verbs": [
+        "haber"
+      ],
+      "tip": "gibt es = hay"
+    },
+    {
+      "id": "cam-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "¿Está lejos?",
+      "de": "Ist es weit?",
+      "verbs": [
+        "estar"
+      ],
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "cam-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "¿Se puede ir andando?",
+      "mx": "¿Se puede ir caminando?",
+      "de": "Kann man zu Fuß hingehen?",
+      "parts": [
+        "¿Se puede ir",
+        "andando?"
+      ],
+      "partsMx": [
+        "¿Se puede ir",
+        "caminando?"
+      ],
+      "verbs": [
+        "poder",
+        "ir"
+      ],
+      "tip": "zu Fuß = andando",
+      "tipMx": "zu Fuß = caminando",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "cam-05",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Está a unos cinco minutos.",
+      "de": "Das ist ungefähr fünf Minuten entfernt.",
+      "verbs": [
+        "estar"
+      ],
+      "note": "Entfernung mit „a“: está a cinco minutos = ist fünf Minuten weg.",
+      "traps": [
+        "a-en"
+      ]
+    },
+    {
+      "id": "cam-06",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "es": "Está un poco lejos. Mejor coja un taxi.",
+      "mx": "Está un poco lejos. Mejor tome un taxi.",
+      "de": "Das ist ein bisschen weit. Nehmen Sie lieber ein Taxi.",
+      "verbs": [
+        "estar",
+        "coger"
+      ],
+      "verbsMx": [
+        "estar",
+        "tomar"
+      ],
+      "note": "In Spanien ist „coger“ ganz normal: coger el bus, coger un taxi.",
+      "noteMx": "Achtung: „coger“ ist in Mexiko vulgär. Dort sagt man immer „tomar“."
+    },
+    {
+      "id": "cam-07",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "es": "Siga todo recto.",
+      "mx": "Siga todo derecho.",
+      "de": "Gehen Sie immer geradeaus.",
+      "verbs": [
+        "seguir"
+      ],
+      "noteMx": "„Derecho“ = geradeaus, „a la derecha“ = rechts. Leicht zu verwechseln!"
+    },
+    {
+      "id": "cam-08",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "es": "Gire a la derecha.",
+      "mx": "Dé vuelta a la derecha.",
+      "de": "Biegen Sie rechts ab.",
+      "verbs": [
+        "girar"
+      ],
+      "verbsMx": [
+        "dar"
+      ]
+    },
+    {
+      "id": "cam-09",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "es": "Coja la segunda a la izquierda.",
+      "mx": "Tome la segunda a la izquierda.",
+      "de": "Nehmen Sie die zweite Straße links.",
+      "verbs": [
+        "coger"
+      ],
+      "verbsMx": [
+        "tomar"
+      ]
+    },
+    {
+      "id": "cam-10",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Al final de la calle.",
+      "de": "Am Ende der Straße.",
+      "note": "al = a + el.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "cam-11",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Está al lado del banco.",
+      "de": "Es ist neben der Bank.",
+      "verbs": [
+        "estar"
+      ],
+      "note": "al lado de = neben. de + el banco wird zu „del banco“.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "cam-12",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Está enfrente de la iglesia.",
+      "de": "Es ist gegenüber der Kirche.",
+      "verbs": [
+        "estar"
+      ]
+    },
+    {
+      "id": "cam-13",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Justo en la esquina.",
+      "de": "Direkt an der Ecke."
+    },
+    {
+      "id": "cam-14",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 3,
+      "es": "Cruce la plaza.",
+      "de": "Gehen Sie über den Platz.",
+      "verbs": [
+        "cruzar"
+      ]
+    },
+    {
+      "id": "cam-15",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 3,
+      "es": "No tiene pérdida.",
+      "mx": "Es muy fácil, no se va a perder.",
+      "de": "Sie können es nicht verfehlen.",
+      "deMx": "Ganz einfach, Sie werden sich nicht verlaufen.",
+      "verbs": [
+        "tener"
+      ],
+      "verbsMx": [
+        "ser",
+        "ir"
+      ]
+    },
+    {
+      "id": "cam-16",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Lo siento, no soy de aquí.",
+      "de": "Tut mir leid, ich bin nicht von hier.",
+      "verbs": [
+        "ser"
+      ],
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "cam-17",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "es": "¿Puede hablar más despacio, por favor?",
+      "de": "Können Sie bitte langsamer sprechen?",
+      "parts": [
+        "¿Puede hablar",
+        "más despacio,",
+        "por favor?"
+      ],
+      "verbs": [
+        "poder",
+        "hablar"
+      ],
+      "tip": "langsam = despacio",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "cam-18",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "es": "¿Puede repetirlo, por favor?",
+      "de": "Können Sie das bitte wiederholen?",
+      "alt": [
+        "¿Puede repetir, por favor?"
+      ],
+      "parts": [
+        "¿Puede repetirlo,",
+        "por favor?"
+      ],
+      "verbs": [
+        "poder",
+        "repetir"
+      ],
+      "note": "„repetirlo“ = es wiederholen: „lo“ (es) hängt sich an die Grundform.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "cam-19",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "es": "Perdone, no entiendo.",
+      "mx": "Disculpe, no entendí.",
+      "de": "Entschuldigung, ich verstehe nicht.",
+      "deMx": "Entschuldigung, ich habe nicht verstanden.",
+      "verbs": [
+        "entender"
+      ],
+      "tenseMx": "pasado",
+      "noteMx": "„entendí“ = ich habe verstanden (einfache Vergangenheit, Ich-Form endet auf -í)."
+    },
+    {
+      "id": "cam-20",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
+      "es": "¿Me lo puede enseñar en el mapa?",
+      "mx": "¿Me lo puede mostrar en el mapa?",
+      "de": "Können Sie es mir auf der Karte zeigen?",
+      "parts": [
+        "¿Me lo puede enseñar",
+        "en el mapa?"
+      ],
+      "partsMx": [
+        "¿Me lo puede mostrar",
+        "en el mapa?"
+      ],
+      "verbs": [
+        "poder",
+        "enseñar"
+      ],
+      "verbsMx": [
+        "poder",
+        "mostrar"
+      ],
+      "note": "Stadtplan = el mapa (männlich, obwohl auf -a). Speisekarte = la carta.",
+      "traps": [
+        "artikel",
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "cam-21",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Entonces, todo recto y luego a la derecha, ¿no?",
+      "mx": "Entonces, todo derecho y luego a la derecha, ¿verdad?",
+      "de": "Also geradeaus und dann rechts, oder?",
+      "parts": [
+        "Entonces,",
+        "todo recto",
+        "y luego a la derecha,",
+        "¿no?"
+      ],
+      "partsMx": [
+        "Entonces,",
+        "todo derecho",
+        "y luego a la derecha,",
+        "¿verdad?"
+      ],
+      "note": "Mit „Entonces…“ wiederholst du die Beschreibung. So merkst du sofort, ob du richtig verstanden hast."
+    },
+    {
+      "id": "cam-30",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Sí, eso es.",
+      "de": "Ja, genau.",
+      "verbs": [
+        "ser"
+      ]
+    },
+    {
+      "id": "cam-22",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Busco esta dirección.",
+      "de": "Ich suche diese Adresse.",
+      "verbs": [
+        "buscar"
+      ],
+      "note": "„dirección“ heißt Adresse und Richtung."
+    },
+    {
+      "id": "cam-23",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 3,
+      "es": "¿Cómo se llama esta calle?",
+      "de": "Wie heißt diese Straße?",
+      "verbs": [
+        "llamarse"
+      ],
+      "traps": [
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "cam-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "¿Dónde está la parada de autobús más cercana?",
+      "mx": "¿Dónde está la parada de camión más cercana?",
+      "de": "Wo ist die nächste Bushaltestelle?",
+      "parts": [
+        "¿Dónde está",
+        "la parada de autobús",
+        "más cercana?"
+      ],
+      "partsMx": [
+        "¿Dónde está",
+        "la parada de camión",
+        "más cercana?"
+      ],
+      "verbs": [
+        "estar"
+      ],
+      "note": "„más cercana“ = nächstgelegene. Steht hinter dem Nomen.",
+      "noteMx": "Stadtbus heißt in Mexiko „camión“. „más cercana“ = nächstgelegene.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "cam-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "¿Cuánto se tarda andando?",
+      "mx": "¿Cuánto tiempo se tarda caminando?",
+      "de": "Wie lange braucht man zu Fuß?",
+      "parts": [
+        "¿Cuánto se tarda",
+        "andando?"
+      ],
+      "partsMx": [
+        "¿Cuánto tiempo se tarda",
+        "caminando?"
+      ],
+      "verbs": [
+        "tardar"
+      ]
+    },
+    {
+      "id": "cam-26",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Muchas gracias, muy amable.",
+      "de": "Vielen Dank, sehr nett.",
+      "parts": [
+        "Muchas gracias,",
+        "muy amable."
+      ],
+      "traps": [
+        "muy-mucho"
+      ]
+    },
+    {
+      "id": "cam-27",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "es": "De nada, ¡que le vaya bien!",
+      "de": "Gern geschehen, alles Gute!",
+      "verbs": [
+        "ir"
+      ]
+    },
+    {
+      "id": "cam-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "¿Voy bien para la playa?",
+      "mx": "¿Por aquí se va a la playa?",
+      "de": "Bin ich hier richtig zum Strand?",
+      "deMx": "Geht es hier zum Strand?",
+      "parts": [
+        "¿Voy bien",
+        "para la playa?"
+      ],
+      "partsMx": [
+        "¿Por aquí",
+        "se va a la playa?"
+      ],
+      "verbs": [
+        "ir"
+      ],
+      "note": "Wörtlich „Gehe ich gut zum Strand?“. Sehr typisch in Spanien."
+    },
+    {
+      "id": "cam-29",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "es": "Sí, sí, siga por aquí.",
+      "de": "Ja, ja, gehen Sie hier weiter.",
+      "verbs": [
+        "seguir"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "cam-d1",
+      "title": "Der Weg zum Bahnhof",
+      "lesson": "cam-l3",
+      "turns": [
+        {
+          "ich": "cam-01",
+          "wrong": [
+            "cam-26",
+            "cam-23"
+          ]
+        },
+        {
+          "lokal": "cam-07"
+        },
+        {
+          "lokal": "cam-08"
+        },
+        {
+          "ich": "cam-19",
+          "wrong": [
+            "cam-22",
+            "cam-26"
+          ]
+        },
+        {
+          "ich": "cam-17",
+          "wrong": [
+            "cam-24",
+            "cam-02"
+          ]
+        },
+        {
+          "lokal": "cam-07"
+        },
+        {
+          "lokal": "cam-08"
+        },
+        {
+          "ich": "cam-21",
+          "wrong": [
+            "cam-28",
+            "cam-04"
+          ]
+        },
+        {
+          "lokal": "cam-30"
+        },
+        {
+          "ich": "cam-03",
+          "wrong": [
+            "cam-22",
+            "cam-24"
+          ]
+        },
+        {
+          "lokal": "cam-05"
+        },
+        {
+          "ich": "cam-26",
+          "wrong": [
+            "cam-19",
+            "cam-02"
+          ]
+        },
+        {
+          "lokal": "cam-27"
+        }
+      ]
+    },
+    {
+      "id": "cam-d2",
+      "title": "Apotheke gesucht",
+      "lesson": "cam-l2",
+      "turns": [
+        {
+          "ich": "cam-02",
+          "wrong": [
+            "cam-03",
+            "cam-21"
+          ]
+        },
+        {
+          "lokal": "cam-16"
+        },
+        {
+          "info": "Du fragst eine andere Person."
+        },
+        {
+          "ich": "cam-02",
+          "wrong": [
+            "cam-26",
+            "cam-25"
+          ]
+        },
+        {
+          "lokal": "cam-09"
+        },
+        {
+          "lokal": "cam-11"
+        },
+        {
+          "ich": "cam-04",
+          "wrong": [
+            "cam-22",
+            "cam-01"
+          ]
+        },
+        {
+          "lokal": "cam-05"
+        },
+        {
+          "ich": "cam-26",
+          "wrong": [
+            "cam-17",
+            "cam-03"
+          ]
+        },
+        {
+          "lokal": "cam-27"
+        }
+      ]
+    }
+  ]
+}
