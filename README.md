@@ -11,3 +11,10 @@ Lauf-Spiel als Cardio-Workout: Die Frontkamera erkennt Springen, Kniebeugen und 
 - `js/quizdata.js`: Quizfragen
 
 Bibliotheken lokal in `lib/`: three.js 0.160.0 (MIT), MediaPipe Tasks Vision 0.10.14 (Apache-2.0). Modell: pose_landmarker_lite (Apache-2.0).
+
+## Weitere Apps in diesem Repository
+
+- `wissen/`: **Schlaukopf**, Allgemeinwissens-Quiz mit über 1.600 Fragen in 15 Themen, drei Schwierigkeitsstufen, Karriere-Modus, Tagesquiz, Blitzrunde, Überleben, Fehler-Training und Abzeichen. Fragen liegen in `wissen/data/` (Format: `Frage|richtig|falsch|falsch|falsch|Info`).
+- `englisch/`: **Sprachpfad**, Englisch lernen im Stil eines Lernpfads mit 22 Einheiten (A1 bis B1), Übungen zum Auswählen, Zuordnen, Satzbauen, Tippen, Hören und Lückenfüllen. Inhalte in `englisch/data1.js` und `englisch/data2.js`.
+
+Beide laufen ohne Server-Logik direkt über GitHub Pages und lassen sich auf dem Handy zum Home-Bildschirm hinzufügen. Der Fortschritt wird lokal im Browser gespeichert.
