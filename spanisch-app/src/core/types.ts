@@ -48,10 +48,28 @@ export interface RawSentence {
   prio?: 1 | 2 | 3;
 }
 
+/** Erklärung im Stil „Beispiel zuerst“: Beispielsatz groß, Schlüsselwort markiert, kurze Erklärung. */
 export interface LessonTip {
+  example: string;
+  exampleMx?: string;
+  de: string;
+  deMx?: string;
+  /** Schlüsselwort im Beispielsatz, wird farbig hervorgehoben */
+  highlight: string;
+  highlightMx?: string;
   text: string;
   textMx?: string;
   bridge?: string;
+  bridgeMx?: string;
+}
+
+/** Missionskarte für das freie Gespräch mit Claude */
+export interface Mission {
+  situation: string;
+  situationMx?: string;
+  goals: string[];
+  /** Satz-IDs als Spickzettel */
+  phrases: string[];
 }
 
 export interface RawLesson {
@@ -88,6 +106,7 @@ export interface RawScenario {
   titleMx?: string;
   icon: string;
   claude: { topic: string; roleplay: string; roleplayMx?: string };
+  mission: Mission;
   lessons: RawLesson[];
   sentences: RawSentence[];
   dialogs: RawDialog[];
@@ -150,7 +169,7 @@ export interface Lesson {
   id: string;
   scenario: string;
   title: string;
-  tip: { text: string; bridge?: string };
+  tip: { example: string; de: string; highlight: string; text: string; bridge?: string; aus: string };
   sentenceIds: string[];
 }
 
@@ -167,6 +186,7 @@ export interface Scenario {
   title: string;
   icon: string;
   claude: { topic: string; roleplay: string };
+  mission: { situation: string; goals: string[]; phrases: string[] };
   lessons: Lesson[];
   dialogs: Dialog[];
 }

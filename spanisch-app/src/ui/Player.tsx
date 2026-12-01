@@ -6,10 +6,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buildContent } from '../core/content';
 import { buildSession, findSentenceWithWord, pickMerksaetze, practiceStep, type Session, type Step } from '../core/session';
 import { stopSpeaking } from '../services/speech';
-import { Btn, go, ProgressBar } from './components';
+import { BottomBar, Btn, go, ProgressBar } from './components';
+import { Icon } from './icons';
 import { getSession, setRecent, setSession } from './sessionHolder';
 import { getState, setLastScenario, setMerksaetze, useApp, useContent } from './store';
-import { AssembleStep, BuildStep, DialogStep, ListenStep, MerksaetzeView, RecallStep, RepeatStep, TipStep, type StepResult } from './steps';
+import { AssembleStep, BuildStep, DialogStep, ListenStep, RecallStep, RepeatStep, ResultView, TipStep, type StepResult } from './steps';
 
 export function startLesson(scenarioId: string, lessonId?: string) {
   const st = getState();
@@ -32,11 +33,12 @@ export function Player() {
   const [confirmExit, setConfirmExit] = useState(false);
   /** Sätze, die schon einmal zur Wiederholung ans Ende gestellt wurden (nur einmal pro Einheit) */
   const requeued = useRef(new Set<string>());
+  /** Punkte zu Beginn der Einheit (für die Ergebnisanzeige) */
+  const xpStart = useRef(app.xp);
 
   useEffect(() => () => stopSpeaking(), []);
   useEffect(() => { window.scrollTo(0, 0); }, [idx]);
 
-  // Abschnitts-Überschriften automatisch überspringen, aber kurz anzeigen
   const step = steps[idx];
 
   useEffect(() => {
@@ -97,11 +99,13 @@ export function Player() {
   if (!step) {
     body = <div className="center"><Btn onClick={() => go('/')}>Zur Startseite</Btn></div>;
   } else if (step.kind === 'section') {
+    const kicker = { aufwaermen: 'Schritt 1', thema: 'Schritt 2', anwenden: 'Schritt 3', wiederholen: 'Wiederholung', abschluss: 'Abschluss' }[step.phase];
     body = (
       <div className={`section-card phase-${step.phase}`}>
+        <div className="section-kicker">{kicker}</div>
         <div className="section-title">{step.title}</div>
         {step.text && <div className="section-text">{step.text}</div>}
-        <Btn big onClick={() => next()}>Weiter</Btn>
+        <BottomBar><Btn big onClick={() => next()}>Weiter</Btn></BottomBar>
       </div>
     );
   } else if (step.kind === 'tip') body = <TipStep key={idx} lessonId={step.lessonId} {...props} />;
@@ -112,16 +116,18 @@ export function Player() {
   else if (step.kind === 'assemble') body = <AssembleStep key={idx} step={step} {...props} />;
   else if (step.kind === 'dialog') body = <DialogStep key={idx} dialogId={step.dialogId} {...props} />;
   else if (step.kind === 'merksaetze') {
+    const graded = results;
     body = merk ? (
-      <MerksaetzeView
+      <ResultView
         ids={merk}
         content={content}
+        stats={{ correct: graded.filter((r) => r.ok).length, total: graded.length, fresh: session.newIds.length, xp: app.xp - xpStart.current }}
         onConversation={() => go('/gespraech')}
         onMore={() => {
           const st = getState();
           const sc = session.scenarioId || st.lastScenario;
           const s2 = buildSession({ content, cards: st.cards, errors: st.errors, merksaetze: [], scenarioId: sc });
-          setSession(s2); setLocal(s2); setSteps(s2.steps); setIdx(0); setResults([]); setMerk(null); requeued.current.clear();
+          setSession(s2); setLocal(s2); setSteps(s2.steps); setIdx(0); setResults([]); setMerk(null); requeued.current.clear(); xpStart.current = st.xp;
         }}
         onEnd={() => go('/')}
       />
@@ -131,7 +137,7 @@ export function Player() {
   return (
     <div className="page player">
       <div className="player-top">
-        <button className="close" aria-label="Einheit beenden" onClick={() => setConfirmExit(true)}>✕</button>
+        <button className="close" aria-label="Einheit beenden" onClick={() => setConfirmExit(true)}><Icon name="x" size={26} /></button>
         <ProgressBar value={doneCount} max={practiceCount} />
       </div>
       {confirmExit && (

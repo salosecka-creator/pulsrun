@@ -13,312 +13,683 @@
       "id": "res-l1",
       "title": "Ankommen und Platz finden",
       "tip": {
-        "text": "„para + Zahl“ = für so viele Personen: una mesa para dos. Antworten mit „somos“ = wir sind.",
-        "bridge": "somos = wir sind, sois = ihr seid. Endung -mos ist immer „wir“."
+        "example": "Una mesa para dos, por favor.",
+        "de": "Einen Tisch für zwei, bitte.",
+        "highlight": "para",
+        "text": "para = für. Danach einfach die Anzahl: para dos, para cuatro.",
+        "bridge": "Fragt der Kellner nach der Anzahl, antwortest du: Somos dos (wir sind zwei)."
       },
-      "sentences": ["res-01", "res-02", "res-03", "res-04", "res-05", "res-06", "res-07", "res-08", "res-09", "res-10"]
+      "sentences": [
+        "res-01",
+        "res-02",
+        "res-03",
+        "res-04",
+        "res-05",
+        "res-06",
+        "res-07",
+        "res-08",
+        "res-09",
+        "res-10"
+      ]
     },
     {
       "id": "res-l2",
       "title": "Getränke bestellen",
       "tip": {
-        "text": "„¿Me pone…?“ ist in Spanien die Standardformel an der Bar, wörtlich „Stellen Sie mir … hin?“. Klingt höflich und ganz normal.",
-        "textMx": "In Mexiko bestellt man mit „¿Me da…?“ (Geben Sie mir…?) oder „¿Me trae…?“ (Bringen Sie mir…?).",
-        "bridge": "me = mir/mich, te = dir/dich, nos = uns. Steht vor dem Verb: „me pone“ = „mir stellt“."
+        "example": "¿Me pone una caña?",
+        "exampleMx": "¿Me da una cerveza?",
+        "de": "Bekomme ich ein kleines Bier?",
+        "deMx": "Geben Sie mir ein Bier?",
+        "highlight": "Me pone",
+        "highlightMx": "Me da",
+        "text": "So bestellt man in Spanien an der Bar. Wörtlich: „Stellen Sie mir hin?“ Klingt normal und höflich.",
+        "textMx": "So bestellt man in Mexiko. Wörtlich: „Geben Sie mir?“ Klingt normal und höflich.",
+        "bridge": "me = mir. Es steht vor dem Verb."
       },
-      "sentences": ["res-11", "res-12", "res-13", "res-14", "res-15", "res-16", "res-17", "res-18"]
+      "sentences": [
+        "res-11",
+        "res-12",
+        "res-13",
+        "res-14",
+        "res-15",
+        "res-16",
+        "res-17",
+        "res-18"
+      ]
     },
     {
       "id": "res-l3",
       "title": "Essen bestellen und Sonderwünsche",
       "tip": {
-        "text": "„Quería…“ (ich wollte) klingt beim Bestellen höflicher als „Quiero…“ (ich will). Wie „Ich hätte gern…“.",
-        "textMx": "In Mexiko bestellt man oft direkt mit „Me da…, por favor“ (Geben Sie mir…, bitte). „Quería…“ verstehen trotzdem alle.",
-        "bridge": "„¿Qué lleva?“ = Was ist drin? Wörtlich: Was trägt es? Die Antwort beginnt mit „Lleva…“."
+        "example": "Quería una ración de croquetas.",
+        "exampleMx": "Me da una orden de tacos, por favor.",
+        "de": "Ich hätte gern eine Portion Kroketten.",
+        "deMx": "Eine Portion Tacos, bitte.",
+        "highlight": "Quería",
+        "highlightMx": "Me da",
+        "text": "Quería = ich hätte gern. Höflicher als quiero (ich will).",
+        "textMx": "Me da … = Geben Sie mir … So bestellt man in Mexiko.",
+        "bridge": "Was ist da drin? = ¿Qué lleva?"
       },
-      "sentences": ["res-19", "res-20", "res-21", "res-22", "res-23", "res-24", "res-25", "res-26", "res-27", "res-28"]
+      "sentences": [
+        "res-19",
+        "res-20",
+        "res-21",
+        "res-22",
+        "res-23",
+        "res-24",
+        "res-25",
+        "res-26",
+        "res-27",
+        "res-28"
+      ]
     },
     {
       "id": "res-l4",
       "title": "Rechnung und Bezahlen",
       "tip": {
-        "text": "Mit Karte = con tarjeta. Bar = en efectivo (nicht „con efectivo“). Preise mit „con“: veintitrés con cincuenta = 23,50.",
-        "bridge": "efectivo = „effektives“ Geld, also Bargeld."
+        "example": "¿Puedo pagar con tarjeta?",
+        "de": "Kann ich mit Karte zahlen?",
+        "highlight": "con tarjeta",
+        "text": "con tarjeta = mit Karte. Bar heißt en efectivo.",
+        "bridge": "Eselsbrücke: efectivo = „effektives“ Geld, also Bargeld."
       },
-      "sentences": ["res-29", "res-30", "res-31", "res-32", "res-33", "res-34", "res-35", "res-36", "res-37", "res-38"]
+      "sentences": [
+        "res-29",
+        "res-30",
+        "res-31",
+        "res-32",
+        "res-33",
+        "res-34",
+        "res-35",
+        "res-36",
+        "res-37",
+        "res-38"
+      ]
     }
   ],
   "sentences": [
     {
-      "id": "res-01", "who": "ich", "reg": "neutral", "prio": 1,
-      "es": "Hola, buenas.", "mx": "Buenas tardes.",
-      "de": "Hallo, guten Tag.", "deMx": "Guten Tag.",
+      "id": "res-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Hola, buenas.",
+      "mx": "Buenas tardes.",
+      "de": "Hallo, guten Tag.",
+      "deMx": "Guten Tag.",
       "note": "In Spanien grüßt man in Bars und Läden fast immer mit „Hola, buenas“, egal zu welcher Tageszeit.",
       "noteMx": "Ab Mittag sagt man „buenas tardes“, nach Einbruch der Dunkelheit „buenas noches“. Morgens „buenos días“."
     },
     {
-      "id": "res-02", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "Una mesa para dos, por favor.",
       "de": "Einen Tisch für zwei, bitte.",
-      "parts": ["Una mesa", "para dos", "por favor."],
+      "parts": [
+        "Una mesa",
+        "para dos",
+        "por favor."
+      ],
       "tip": "Tisch = mesa (weiblich)",
-      "traps": ["artikel"]
+      "traps": [
+        "artikel"
+      ]
     },
     {
-      "id": "res-03", "who": "lokal", "reg": "locker", "prio": 1,
-      "es": "¿Cuántos sois?", "mx": "¿Cuántas personas?",
-      "de": "Wie viele seid ihr?", "deMx": "Wie viele Personen?",
-      "verbs": ["ser"], "verbsMx": [],
+      "id": "res-03",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "es": "¿Cuántos sois?",
+      "mx": "¿Cuántas personas?",
+      "de": "Wie viele seid ihr?",
+      "deMx": "Wie viele Personen?",
+      "verbs": [
+        "ser"
+      ],
+      "verbsMx": [],
       "note": "„sois“ ist die ihr-Form von ser. Die gibt es nur in Spanien."
     },
     {
-      "id": "res-04", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "Somos cuatro.",
       "de": "Wir sind vier.",
-      "verbs": ["ser"],
+      "verbs": [
+        "ser"
+      ],
       "tip": "wir sind = somos"
     },
     {
-      "id": "res-05", "who": "lokal", "reg": "neutral", "prio": 2,
-      "es": "¿Dentro o fuera?", "mx": "¿Adentro o afuera?",
+      "id": "res-05",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "¿Dentro o fuera?",
+      "mx": "¿Adentro o afuera?",
       "de": "Drinnen oder draußen?"
     },
     {
-      "id": "res-06", "who": "ich", "reg": "neutral", "prio": 2,
-      "es": "En la terraza, si puede ser.", "mx": "En la terraza, si se puede.",
+      "id": "res-06",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "En la terraza, si puede ser.",
+      "mx": "En la terraza, si se puede.",
       "de": "Auf der Terrasse, wenn möglich.",
-      "parts": ["En la terraza,", "si puede ser."], "partsMx": ["En la terraza,", "si se puede."],
-      "verbs": ["poder"],
+      "parts": [
+        "En la terraza,",
+        "si puede ser."
+      ],
+      "partsMx": [
+        "En la terraza,",
+        "si se puede."
+      ],
+      "verbs": [
+        "poder"
+      ],
       "tip": "Terrasse = terraza"
     },
     {
-      "id": "res-07", "who": "lokal", "reg": "neutral", "prio": 2,
-      "es": "Ahora mismo está todo lleno.", "mx": "Ahorita está todo lleno.",
+      "id": "res-07",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Ahora mismo está todo lleno.",
+      "mx": "Ahorita está todo lleno.",
       "de": "Gerade ist alles voll.",
-      "verbs": ["estar"],
+      "verbs": [
+        "estar"
+      ],
       "noteMx": "„Ahorita“ heißt in Mexiko „gleich“ oder „gerade eben“, manchmal aber auch „irgendwann später“."
     },
     {
-      "id": "res-08", "who": "ich", "reg": "neutral", "prio": 2,
+      "id": "res-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
       "es": "¿Cuánto hay que esperar?",
       "de": "Wie lange muss man warten?",
-      "alt": ["¿Cuánto tiempo hay que esperar?"],
-      "parts": ["¿Cuánto", "hay que esperar?"],
-      "verbs": ["haber"],
+      "alt": [
+        "¿Cuánto tiempo hay que esperar?"
+      ],
+      "parts": [
+        "¿Cuánto",
+        "hay que esperar?"
+      ],
+      "verbs": [
+        "haber"
+      ],
       "tip": "man muss = hay que"
     },
     {
-      "id": "res-09", "who": "lokal", "reg": "neutral", "prio": 2,
+      "id": "res-09",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
       "es": "Unos diez minutos.",
       "de": "Ungefähr zehn Minuten."
     },
     {
-      "id": "res-10", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-10",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "¿Dónde está el baño?",
       "de": "Wo ist die Toilette?",
-      "verbs": ["estar"],
+      "verbs": [
+        "estar"
+      ],
       "note": "In Spanien steht auf Schildern oft „aseos“ oder „servicios“. „Baño“ verstehen alle.",
-      "traps": ["ser-estar"]
+      "traps": [
+        "ser-estar"
+      ]
     },
     {
-      "id": "res-11", "who": "lokal", "reg": "locker", "prio": 1,
-      "es": "¿Qué os pongo?", "mx": "¿Qué les traigo?",
-      "de": "Was darf ich euch bringen?", "deMx": "Was darf ich Ihnen bringen?",
-      "verbs": ["poner"], "verbsMx": ["traer"],
+      "id": "res-11",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "es": "¿Qué os pongo?",
+      "mx": "¿Qué les traigo?",
+      "de": "Was darf ich euch bringen?",
+      "deMx": "Was darf ich Ihnen bringen?",
+      "verbs": [
+        "poner"
+      ],
+      "verbsMx": [
+        "traer"
+      ],
       "note": "Wörtlich: „Was stelle ich euch hin?“ os = euch.",
       "noteMx": "„les“ = euch/Ihnen (Mehrzahl). In Lateinamerika gibt es kein „vosotros“."
     },
     {
-      "id": "res-12", "who": "ich", "reg": "neutral", "prio": 1,
-      "es": "¿Me pone una caña, por favor?", "mx": "¿Me da una cerveza, por favor?",
-      "de": "Ein kleines Bier vom Fass, bitte.", "deMx": "Ein Bier, bitte.",
-      "parts": ["¿Me pone", "una caña,", "por favor?"], "partsMx": ["¿Me da", "una cerveza,", "por favor?"],
-      "verbs": ["poner"], "verbsMx": ["dar"],
-      "tip": "kleines Fassbier = caña", "tipMx": "Geben Sie mir…? = ¿Me da…?",
+      "id": "res-12",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "¿Me pone una caña, por favor?",
+      "mx": "¿Me da una cerveza, por favor?",
+      "de": "Ein kleines Bier vom Fass, bitte.",
+      "deMx": "Ein Bier, bitte.",
+      "parts": [
+        "¿Me pone",
+        "una caña,",
+        "por favor?"
+      ],
+      "partsMx": [
+        "¿Me da",
+        "una cerveza,",
+        "por favor?"
+      ],
+      "verbs": [
+        "poner"
+      ],
+      "verbsMx": [
+        "dar"
+      ],
+      "tip": "kleines Fassbier = caña",
+      "tipMx": "Geben Sie mir…? = ¿Me da…?",
       "note": "Eine „caña“ ist ein kleines gezapftes Bier, etwa 0,2 bis 0,25 l. Flasche mit 0,33 l: „un tercio“."
     },
     {
-      "id": "res-13", "who": "ich", "reg": "neutral", "prio": 1,
-      "es": "Para mí, un agua con gas.", "mx": "Para mí, un agua mineral.",
+      "id": "res-13",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Para mí, un agua con gas.",
+      "mx": "Para mí, un agua mineral.",
       "de": "Für mich ein Wasser mit Kohlensäure.",
-      "parts": ["Para mí,", "un agua con gas."], "partsMx": ["Para mí,", "un agua mineral."],
+      "parts": [
+        "Para mí,",
+        "un agua con gas."
+      ],
+      "partsMx": [
+        "Para mí,",
+        "un agua mineral."
+      ],
       "note": "„Agua“ ist weiblich, aber man sagt „un agua“ und „el agua“: Das betonte a am Anfang verträgt kein „una“. Ohne Kohlensäure: „agua sin gas“.",
       "noteMx": "„Agua mineral“ ist in Mexiko immer mit Kohlensäure. Stilles Wasser: „agua natural“.",
-      "traps": ["artikel"]
+      "traps": [
+        "artikel"
+      ]
     },
     {
-      "id": "res-14", "who": "ich", "reg": "formell", "prio": 2,
+      "id": "res-14",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
       "es": "¿Tienen vino de la casa?",
       "de": "Haben Sie Hauswein?",
-      "parts": ["¿Tienen", "vino de la casa?"],
-      "verbs": ["tener"],
+      "parts": [
+        "¿Tienen",
+        "vino de la casa?"
+      ],
+      "verbs": [
+        "tener"
+      ],
       "note": "„Tienen“ mit -n: Du fragst das ganze Lokal, also Mehrzahl.",
-      "traps": ["verbendung"]
+      "traps": [
+        "verbendung"
+      ]
     },
     {
-      "id": "res-15", "who": "lokal", "reg": "neutral", "prio": 2,
+      "id": "res-15",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
       "es": "¿Tinto o blanco?",
       "de": "Rot oder weiß?"
     },
     {
-      "id": "res-16", "who": "ich", "reg": "neutral", "prio": 2,
-      "es": "Una copa de tinto, por favor.", "mx": "Una copa de vino tinto, por favor.",
+      "id": "res-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Una copa de tinto, por favor.",
+      "mx": "Una copa de vino tinto, por favor.",
       "de": "Ein Glas Rotwein, bitte.",
-      "parts": ["Una copa", "de tinto,", "por favor."], "partsMx": ["Una copa", "de vino tinto,", "por favor."],
+      "parts": [
+        "Una copa",
+        "de tinto,",
+        "por favor."
+      ],
+      "partsMx": [
+        "Una copa",
+        "de vino tinto,",
+        "por favor."
+      ],
       "note": "Weinglas = copa, Wasserglas = vaso. Rotwein heißt „vino tinto“, nicht „vino rojo“.",
-      "traps": ["falsche-freunde", "wortstellung"]
+      "traps": [
+        "falsche-freunde",
+        "wortstellung"
+      ]
     },
     {
-      "id": "res-17", "who": "lokal", "reg": "neutral", "prio": 1,
+      "id": "res-17",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
       "es": "¿Algo más?",
       "de": "Noch etwas?"
     },
     {
-      "id": "res-18", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-18",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "No, nada más, gracias.",
       "de": "Nein, sonst nichts, danke.",
-      "parts": ["No,", "nada más,", "gracias."]
+      "parts": [
+        "No,",
+        "nada más,",
+        "gracias."
+      ]
     },
     {
-      "id": "res-19", "who": "ich", "reg": "formell", "prio": 1,
+      "id": "res-19",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
       "es": "¿Qué me recomienda?",
       "de": "Was empfehlen Sie mir?",
-      "verbs": ["recomendar"],
+      "verbs": [
+        "recomendar"
+      ],
       "note": "Mit „usted“ (Sie). Unter Gleichaltrigen: „¿Qué me recomiendas?“",
-      "traps": ["verbendung"]
+      "traps": [
+        "verbendung"
+      ]
     },
     {
-      "id": "res-20", "who": "lokal", "reg": "neutral", "prio": 2,
-      "es": "Las croquetas están muy buenas.", "mx": "Las enchiladas están muy buenas.",
-      "de": "Die Kroketten sind sehr gut.", "deMx": "Die Enchiladas sind sehr gut.",
-      "verbs": ["estar"],
+      "id": "res-20",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Las croquetas están muy buenas.",
+      "mx": "Las enchiladas están muy buenas.",
+      "de": "Die Kroketten sind sehr gut.",
+      "deMx": "Die Enchiladas sind sehr gut.",
+      "verbs": [
+        "estar"
+      ],
       "note": "Bei Essen heißt „está bueno“ „schmeckt gut“. Über Menschen gesagt bedeutet „está bueno/buena“: sieht heiß aus.",
-      "traps": ["ser-estar"]
+      "traps": [
+        "ser-estar"
+      ]
     },
     {
-      "id": "res-21", "who": "ich", "reg": "neutral", "prio": 1,
-      "es": "Quería una ración de patatas bravas.", "mx": "Me da una orden de tacos al pastor, por favor.",
-      "de": "Ich hätte gern eine Portion Patatas bravas.", "deMx": "Eine Portion Tacos al pastor, bitte.",
-      "parts": ["Quería", "una ración", "de patatas bravas."], "partsMx": ["Me da", "una orden", "de tacos al pastor,", "por favor."],
-      "verbs": ["querer"], "verbsMx": ["dar"],
-      "tense": "pasado", "tenseMx": "presente",
-      "tip": "große Portion = ración", "tipMx": "Portion = orden",
+      "id": "res-21",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Quería una ración de patatas bravas.",
+      "mx": "Me da una orden de tacos al pastor, por favor.",
+      "de": "Ich hätte gern eine Portion Patatas bravas.",
+      "deMx": "Eine Portion Tacos al pastor, bitte.",
+      "parts": [
+        "Quería",
+        "una ración",
+        "de patatas bravas."
+      ],
+      "partsMx": [
+        "Me da",
+        "una orden",
+        "de tacos al pastor,",
+        "por favor."
+      ],
+      "verbs": [
+        "querer"
+      ],
+      "verbsMx": [
+        "dar"
+      ],
+      "tense": "pasado",
+      "tenseMx": "presente",
+      "tip": "große Portion = ración",
+      "tipMx": "Portion = orden",
       "note": "Tapa = kleines Tellerchen, media ración = halbe Portion, ración = große Portion zum Teilen. Patatas bravas = Kartoffeln mit scharfer Soße.",
       "noteMx": "Tacos al pastor: mariniertes Schweinefleisch vom Drehspieß, oft mit Ananas."
     },
     {
-      "id": "res-22", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-22",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "¿Qué lleva?",
       "de": "Was ist da drin?",
-      "verbs": ["llevar"],
+      "verbs": [
+        "llevar"
+      ],
       "note": "Wörtlich „Was trägt es?“. Die Standardfrage nach den Zutaten."
     },
     {
-      "id": "res-23", "who": "lokal", "reg": "neutral", "prio": 2,
-      "es": "Lleva jamón y queso.", "mx": "Lleva pollo, queso y crema.",
-      "de": "Da sind Schinken und Käse drin.", "deMx": "Da sind Hähnchen, Käse und Sauerrahm drin.",
-      "verbs": ["llevar"]
+      "id": "res-23",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Lleva jamón y queso.",
+      "mx": "Lleva pollo, queso y crema.",
+      "de": "Da sind Schinken und Käse drin.",
+      "deMx": "Da sind Hähnchen, Käse und Sauerrahm drin.",
+      "verbs": [
+        "llevar"
+      ]
     },
     {
-      "id": "res-24", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "Sin cebolla, por favor.",
       "de": "Ohne Zwiebeln, bitte.",
       "note": "Auf Spanisch in der Einzahl: „sin cebolla“."
     },
     {
-      "id": "res-25", "who": "ich", "reg": "neutral", "prio": 2,
-      "es": "Soy [[alérgico|alérgica]] a los frutos secos.", "mx": "Soy [[alérgico|alérgica]] a las nueces.",
+      "id": "res-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Soy [[alérgico|alérgica]] a los frutos secos.",
+      "mx": "Soy [[alérgico|alérgica]] a las nueces.",
       "de": "Ich bin allergisch gegen Nüsse.",
-      "parts": ["Soy [[alérgico|alérgica]]", "a los frutos secos."], "partsMx": ["Soy [[alérgico|alérgica]]", "a las nueces."],
-      "verbs": ["ser"],
+      "parts": [
+        "Soy [[alérgico|alérgica]]",
+        "a los frutos secos."
+      ],
+      "partsMx": [
+        "Soy [[alérgico|alérgica]]",
+        "a las nueces."
+      ],
+      "verbs": [
+        "ser"
+      ],
       "note": "„ser“ für dauerhafte Eigenschaften. „Frutos secos“ = Nüsse allgemein.",
-      "traps": ["ser-estar", "genus-endung"]
+      "traps": [
+        "ser-estar",
+        "genus-endung"
+      ]
     },
     {
-      "id": "res-26", "who": "ich", "reg": "neutral", "prio": 2,
-      "es": "¿Es picante?", "mx": "¿Pica mucho?",
-      "de": "Ist das scharf?", "deMx": "Ist das sehr scharf?",
-      "verbs": ["ser"], "verbsMx": ["picar"],
+      "id": "res-26",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "¿Es picante?",
+      "mx": "¿Pica mucho?",
+      "de": "Ist das scharf?",
+      "deMx": "Ist das sehr scharf?",
+      "verbs": [
+        "ser"
+      ],
+      "verbsMx": [
+        "picar"
+      ],
       "noteMx": "In Mexiko fragt man „¿Pica?“ (Brennt es?). Vorsicht: „No pica“ bedeutet oft trotzdem „ein bisschen scharf“."
     },
     {
-      "id": "res-27", "who": "lokal", "reg": "neutral", "prio": 3,
+      "id": "res-27",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 3,
       "es": "¿Para compartir?",
       "de": "Zum Teilen?"
     },
     {
-      "id": "res-28", "who": "ich", "reg": "neutral", "prio": 2,
-      "es": "Otra de croquetas, por favor.", "mx": "Otra orden de tacos, por favor.",
-      "de": "Noch eine Portion Kroketten, bitte.", "deMx": "Noch eine Portion Tacos, bitte.",
-      "parts": ["Otra de croquetas,", "por favor."], "partsMx": ["Otra orden de tacos,", "por favor."],
+      "id": "res-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Otra de croquetas, por favor.",
+      "mx": "Otra orden de tacos, por favor.",
+      "de": "Noch eine Portion Kroketten, bitte.",
+      "deMx": "Noch eine Portion Tacos, bitte.",
+      "parts": [
+        "Otra de croquetas,",
+        "por favor."
+      ],
+      "partsMx": [
+        "Otra orden de tacos,",
+        "por favor."
+      ],
       "note": "Typisch an der Bar: „otra de …“ = noch eine (Portion) von …"
     },
     {
-      "id": "res-29", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "La cuenta, por favor.",
       "de": "Die Rechnung, bitte.",
       "note": "In Spanien kommt die Rechnung erst, wenn du danach fragst. Langes Warten ist kein schlechter Service, sondern Höflichkeit.",
       "noteMx": "Auch in Mexiko bringt man die Rechnung erst auf Nachfrage."
     },
     {
-      "id": "res-30", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-30",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "¿Puedo pagar con tarjeta?",
       "de": "Kann ich mit Karte zahlen?",
-      "parts": ["¿Puedo pagar", "con tarjeta?"],
-      "verbs": ["poder", "pagar"],
+      "parts": [
+        "¿Puedo pagar",
+        "con tarjeta?"
+      ],
+      "verbs": [
+        "poder",
+        "pagar"
+      ],
       "tip": "Nach „puedo“ kommt die Grundform: pagar",
-      "traps": ["infinitiv"]
+      "traps": [
+        "infinitiv"
+      ]
     },
     {
-      "id": "res-31", "who": "lokal", "reg": "neutral", "prio": 2,
-      "es": "¿Juntos o por separado?", "mx": "¿Todo junto o separado?",
+      "id": "res-31",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "¿Juntos o por separado?",
+      "mx": "¿Todo junto o separado?",
       "de": "Zusammen oder getrennt?"
     },
     {
-      "id": "res-32", "who": "ich", "reg": "neutral", "prio": 2,
+      "id": "res-32",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
       "es": "Todo junto, por favor.",
       "de": "Alles zusammen, bitte."
     },
     {
-      "id": "res-33", "who": "lokal", "reg": "neutral", "prio": 1,
-      "es": "Son veintitrés con cincuenta.", "mx": "Son trescientos cincuenta pesos.",
-      "de": "Das macht 23,50 Euro.", "deMx": "Das macht 350 Pesos.",
-      "verbs": ["ser"],
+      "id": "res-33",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Son veintitrés con cincuenta.",
+      "mx": "Son trescientos cincuenta pesos.",
+      "de": "Das macht 23,50 Euro.",
+      "deMx": "Das macht 350 Pesos.",
+      "verbs": [
+        "ser"
+      ],
       "note": "Bei Preisen sagt man meist nur die Zahlen: veintitrés con cincuenta = 23,50."
     },
     {
-      "id": "res-34", "who": "lokal", "reg": "formell", "prio": 2,
-      "es": "Ya puede acercar la tarjeta.", "mx": "Claro, ahorita le traigo la terminal.",
-      "de": "Sie können die Karte jetzt hinhalten.", "deMx": "Klar, ich bringe Ihnen gleich das Kartengerät.",
-      "verbs": ["poder"], "verbsMx": ["traer"]
+      "id": "res-34",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "es": "Ya puede acercar la tarjeta.",
+      "mx": "Claro, ahorita le traigo la terminal.",
+      "de": "Sie können die Karte jetzt hinhalten.",
+      "deMx": "Klar, ich bringe Ihnen gleich das Kartengerät.",
+      "verbs": [
+        "poder"
+      ],
+      "verbsMx": [
+        "traer"
+      ]
     },
     {
-      "id": "res-35", "who": "ich", "reg": "neutral", "prio": 2,
+      "id": "res-35",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
       "es": "En efectivo.",
       "de": "Bar.",
       "note": "Bar zahlen = pagar en efectivo. Nicht „con efectivo“."
     },
     {
-      "id": "res-36", "who": "ich", "reg": "neutral", "prio": 2,
+      "id": "res-36",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
       "es": "Así está bien, gracias.",
       "de": "Stimmt so, danke.",
-      "alt": ["Quédese con el cambio."],
-      "parts": ["Así está bien,", "gracias."],
-      "verbs": ["estar"],
+      "alt": [
+        "Quédese con el cambio."
+      ],
+      "parts": [
+        "Así está bien,",
+        "gracias."
+      ],
+      "verbs": [
+        "estar"
+      ],
       "note": "Trinkgeld in Spanien: aufrunden oder etwa 5 bis 10 % bei gutem Service, keine Pflicht.",
       "noteMx": "In Mexiko sind 10 bis 15 % Trinkgeld (la propina) üblich."
     },
     {
-      "id": "res-37", "who": "ich", "reg": "neutral", "prio": 1,
+      "id": "res-37",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
       "es": "Estaba todo muy rico.",
       "de": "Es war alles sehr lecker.",
-      "parts": ["Estaba todo", "muy rico."],
-      "verbs": ["estar"], "tense": "pasado",
+      "parts": [
+        "Estaba todo",
+        "muy rico."
+      ],
+      "verbs": [
+        "estar"
+      ],
+      "tense": "pasado",
       "note": "„Estaba“ = es war (Vergangenheit von estar). „Rico“ heißt beim Essen „lecker“.",
-      "traps": ["muy-mucho"]
+      "traps": [
+        "muy-mucho"
+      ]
     },
     {
-      "id": "res-38", "who": "lokal", "reg": "neutral", "prio": 2,
+      "id": "res-38",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
       "es": "¿Qué tal todo?",
       "de": "Ist alles in Ordnung?"
     }
@@ -330,19 +701,73 @@
       "titleMx": "Abends im Restaurant",
       "lesson": "res-l3",
       "turns": [
-        { "ich": "res-01", "wrong": ["res-29", "res-35"] },
-        { "lokal": "res-03" },
-        { "ich": "res-04", "wrong": ["res-32", "res-22"] },
-        { "lokal": "res-05" },
-        { "ich": "res-06", "wrong": ["res-30", "res-24"] },
-        { "lokal": "res-11" },
-        { "ich": "res-12", "wrong": ["res-29", "res-08"] },
-        { "lokal": "res-17" },
-        { "ich": "res-19", "wrong": ["res-36", "res-10"] },
-        { "lokal": "res-20" },
-        { "ich": "res-22", "wrong": ["res-35", "res-04"] },
-        { "lokal": "res-23" },
-        { "ich": "res-21", "wrong": ["res-37", "res-32"] }
+        {
+          "ich": "res-01",
+          "wrong": [
+            "res-29",
+            "res-35"
+          ]
+        },
+        {
+          "lokal": "res-03"
+        },
+        {
+          "ich": "res-04",
+          "wrong": [
+            "res-32",
+            "res-22"
+          ]
+        },
+        {
+          "lokal": "res-05"
+        },
+        {
+          "ich": "res-06",
+          "wrong": [
+            "res-30",
+            "res-24"
+          ]
+        },
+        {
+          "lokal": "res-11"
+        },
+        {
+          "ich": "res-12",
+          "wrong": [
+            "res-29",
+            "res-08"
+          ]
+        },
+        {
+          "lokal": "res-17"
+        },
+        {
+          "ich": "res-19",
+          "wrong": [
+            "res-36",
+            "res-10"
+          ]
+        },
+        {
+          "lokal": "res-20"
+        },
+        {
+          "ich": "res-22",
+          "wrong": [
+            "res-35",
+            "res-04"
+          ]
+        },
+        {
+          "lokal": "res-23"
+        },
+        {
+          "ich": "res-21",
+          "wrong": [
+            "res-37",
+            "res-32"
+          ]
+        }
       ]
     },
     {
@@ -350,16 +775,71 @@
       "title": "Zahlen, bitte",
       "lesson": "res-l4",
       "turns": [
-        { "lokal": "res-38" },
-        { "ich": "res-37", "wrong": ["res-08", "res-25"] },
-        { "ich": "res-29", "wrong": ["res-13", "res-02"] },
-        { "lokal": "res-31" },
-        { "ich": "res-32", "wrong": ["res-04", "res-24"] },
-        { "lokal": "res-33" },
-        { "ich": "res-30", "wrong": ["res-14", "res-19"] },
-        { "lokal": "res-34" },
-        { "ich": "res-36", "wrong": ["res-18", "res-26"] }
+        {
+          "lokal": "res-38"
+        },
+        {
+          "ich": "res-37",
+          "wrong": [
+            "res-08",
+            "res-25"
+          ]
+        },
+        {
+          "ich": "res-29",
+          "wrong": [
+            "res-13",
+            "res-02"
+          ]
+        },
+        {
+          "lokal": "res-31"
+        },
+        {
+          "ich": "res-32",
+          "wrong": [
+            "res-04",
+            "res-24"
+          ]
+        },
+        {
+          "lokal": "res-33"
+        },
+        {
+          "ich": "res-30",
+          "wrong": [
+            "res-14",
+            "res-19"
+          ]
+        },
+        {
+          "lokal": "res-34"
+        },
+        {
+          "ich": "res-36",
+          "wrong": [
+            "res-18",
+            "res-26"
+          ]
+        }
       ]
     }
-  ]
+  ],
+  "mission": {
+    "situation": "Du kommst abends mit einem Freund in eine volle Tapas-Bar in Madrid. Ich spiele den Kellner.",
+    "situationMx": "Du kommst abends mit einem Freund in ein Restaurant in Ciudad de México. Ich spiele den Kellner.",
+    "goals": [
+      "Einen Tisch bekommen",
+      "Zwei Getränke bestellen",
+      "Nach einer Empfehlung fragen",
+      "Mit Karte bezahlen"
+    ],
+    "phrases": [
+      "res-02",
+      "res-12",
+      "res-19",
+      "res-22",
+      "res-30"
+    ]
+  }
 }

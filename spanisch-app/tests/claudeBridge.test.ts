@@ -64,3 +64,17 @@ describe('Gesprächsauftrag', () => {
     expect(parseResult(p).merksaetze.every((m) => m.es.startsWith('<'))).toBe(true);
   });
 });
+
+describe('Gesprächsauftrag mit Mission und Hilfen', () => {
+  it('enthält Mission, Pista-Hilfe und Hilfe-Befehl', () => {
+    const p = buildPrompt({
+      region: 'mx', profile: null, profileSummary: '', levelLabel: 'A1 bis A2', scenarioTopic: 'Weg', roleplay: 'Einheimische',
+      mission: { situation: 'Du suchst den Bahnhof.', goals: ['Nach dem Weg fragen', 'Nachfragen'] }, recentSentences: [], topErrors: [],
+    });
+    expect(p).toContain('Du suchst den Bahnhof.');
+    expect(p).toContain('Pista:');
+    expect(p).toContain('„Hilfe“');
+    expect(p).toContain('¿Empezamos?');
+    expect(p).toContain('ustedes');
+  });
+});

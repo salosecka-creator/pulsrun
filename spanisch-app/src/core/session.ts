@@ -116,14 +116,13 @@ export function buildSession(input: SessionInput): Session {
     if (s && !used.has(s.id) && warm.length < 7) { warm.push(s); used.add(s.id); }
   }
   if (warm.length) {
-    steps.push({ kind: 'section', phase: 'aufwaermen', title: 'Aufwärmen', text: 'Deine Fehler und Merksätze vom letzten Mal.' });
+    steps.push({ kind: 'section', phase: 'aufwaermen', title: 'Aufwärmen', text: 'Zum Start die Sätze, die beim letzten Mal noch nicht saßen, und deine Merksätze.' });
     for (const s of warm) steps.push(practiceStep(s, content, rng));
   }
 
   // 2. Thema des Tages
   const sc = content.scenarios.find((x) => x.id === scenarioId)!;
   const lesson = (input.lessonId && sc.lessons.find((l) => l.id === input.lessonId)) || nextLesson(content, scenarioId, cards)!;
-  steps.push({ kind: 'section', phase: 'thema', title: 'Thema des Tages', text: `${sc.icon} ${sc.title}: ${lesson.title}` });
   steps.push({ kind: 'tip', lessonId: lesson.id });
 
   // 3. Anwenden: neue Sätze (oder Vertiefung, wenn alles bekannt ist)
@@ -133,7 +132,7 @@ export function buildSession(input: SessionInput): Session {
     fresh = shuffle(lesson.sentenceIds.filter((id) => !used.has(id)), rng).slice(0, newPer);
   }
   const freshS = fresh.map(get).filter((s): s is Sentence => !!s);
-  steps.push({ kind: 'section', phase: 'anwenden', title: deepen ? 'Vertiefen' : 'Neue Sätze', text: deepen ? 'Diese Sätze kennst du schon. Jetzt sitzen sie richtig.' : `${freshS.length} Sätze, Schritt für Schritt.` });
+  steps.push({ kind: 'section', phase: 'anwenden', title: deepen ? 'Vertiefen' : 'Neue Sätze', text: deepen ? 'Diese Sätze kennst du schon. Jetzt festigen wir sie.' : `${freshS.length} Sätze: erst hören und nachsprechen, dann selbst sagen.` });
   for (const s of freshS) {
     used.add(s.id);
     if (deepen) { steps.push(practiceStep(s, content, rng)); continue; }
@@ -153,14 +152,14 @@ export function buildSession(input: SessionInput): Session {
   const due = dueCards([...cards.values()], now).filter((c) => !used.has(c.id)).slice(0, maxReviews);
   const dueS = due.map((c) => get(c.id)).filter((s): s is Sentence => !!s);
   if (dueS.length) {
-    steps.push({ kind: 'section', phase: 'wiederholen', title: 'Wiederholen', text: 'Fällige Sätze aus früheren Einheiten.' });
+    steps.push({ kind: 'section', phase: 'wiederholen', title: 'Wiederholen', text: 'Sätze aus früheren Einheiten, kurz bevor du sie vergessen würdest.' });
     for (const s of shuffle(dueS, rng)) { used.add(s.id); steps.push(practiceStep(s, content, rng)); }
   }
 
   // Rollenspiel der Lektion (oder des Szenarios)
   const dialog = sc.dialogs.find((d) => d.lesson === lesson.id);
   if (dialog && dialog.turns.length) {
-    steps.push({ kind: 'section', phase: 'anwenden', title: 'Rollenspiel', text: dialog.title });
+    steps.push({ kind: 'section', phase: 'anwenden', title: 'Rollenspiel', text: `${dialog.title}. Jetzt wendest du die Sätze im Gespräch an.` });
     steps.push({ kind: 'dialog', dialogId: dialog.id });
   }
 
