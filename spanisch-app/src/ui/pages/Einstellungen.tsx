@@ -48,15 +48,26 @@ export function Einstellungen() {
     } catch { setMsg('Datei konnte nicht gelesen werden.'); }
   };
 
+  const testRef = useRef<Listener | null>(null);
+  const [testLog, setTestLog] = useState<string[]>([]);
+  const [testing, setTesting] = useState(false);
   const testMic = () => {
-    setMicTest('Sag etwas auf Spanisch, z. B. „Hola, buenas“ …');
-    let got = false;
+    setTestLog([]);
+    setMicTest('Sag etwas auf Spanisch, z. B. „Hola, buenas“, dann auf „Stopp“ tippen.');
+    setTesting(true);
     const l = new Listener(lang, {
-      onText: (t) => { got = true; setMicTest(`Erkannt: „${t}“`); },
-      onUnavailable: (r) => { setMicTest(`Nicht verfügbar: ${r} Die App nutzt dann Tippen/Diktieren oder Selbstprüfung.`); setMicStatus('nein'); },
+      onLog: (line) => setTestLog((x) => [...x, line]),
+      onText: (t) => setMicTest(`Erkannt: „${t}“`),
+      onPause: () => { l.stop(); },
+      onDone: (t) => {
+        setTesting(false);
+        if (t) { setMicStatus('ok'); setMicTest(`Erkannt: „${t}“ ✓ Spracherkennung funktioniert.`); }
+        else setMicTest('Nichts erkannt. Siehe Protokoll unten. Schick mir gern ein Bildschirmfoto davon.');
+      },
+      onUnavailable: (r) => { setTesting(false); setMicTest(`Nicht verfügbar: ${r}`); setMicStatus('nein'); },
     });
+    testRef.current = l;
     l.start();
-    setTimeout(() => { l.abort(); if (got) { setMicStatus('ok'); setMicTest((m) => m + ' ✓ Spracherkennung funktioniert.'); } else setMicTest((m) => (m.startsWith('Nicht') ? m : 'Nichts erkannt. Mikrofon erlaubt? Nochmal versuchen.')); }, 6000);
   };
 
   return (
@@ -109,9 +120,11 @@ export function Einstellungen() {
         </div>
         <p className="muted small">Spracherkennung in diesem Browser: {recognitionSupported() ? (app.micStatus === 'nein' ? 'vorhanden, aber zuletzt nicht erlaubt' : app.micStatus === 'ok' ? 'funktioniert' : 'vorhanden, noch nicht getestet') : 'nicht vorhanden'}.
           {isIOS() && isStandalone() && ' In der Homescreen-App kann die Erkennung je nach iOS-Version eingeschränkt sein.'}</p>
-        {recognitionSupported() && <Btn kind="secondary" onClick={testMic}>Spracherkennung testen</Btn>}
+        {recognitionSupported() && !testing && <Btn kind="secondary" onClick={testMic}>Spracherkennung testen</Btn>}
+        {testing && <Btn kind="primary" onClick={() => testRef.current?.stop()}>Stopp</Btn>}
         {app.micStatus === 'nein' && <button className="link" onClick={() => setMicStatus('unbekannt')}>Mikrofon wieder anbieten</button>}
         {micTest && <p>{micTest}</p>}
+        {testLog.length > 0 && <pre className="mic-log">{testLog.join('\n')}</pre>}
       </Card>
 
       <Card>
