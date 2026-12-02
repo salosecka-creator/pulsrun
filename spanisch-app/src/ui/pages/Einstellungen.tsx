@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AnswerMode } from '../../core/types';
 import { exportAll, validateBackup } from '../../services/db';
+import { preloadVariant } from '../../services/clips';
 import { hasExactVoice, isIOS, isStandalone, Listener, loadVoices, recognitionSupported, speechLangFor, voicesFor } from '../../services/speech';
 import { Btn, Card, go, Header, sayDe, sayEs } from '../components';
 import { deleteReport, importBackup, resetEverything, saveSettings, setMicStatus, switchLanguage, useApp } from '../store';
@@ -17,6 +18,7 @@ export function Einstellungen() {
   const [micTest, setMicTest] = useState<string>('');
   const fileRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [preload, setPreload] = useState<string | null>(null);
 
   useEffect(() => { loadVoices().then(setVoices); }, []);
   const lang = speechLangFor(s.region);
@@ -100,7 +102,22 @@ export function Einstellungen() {
 
       <Card>
         <h3>Stimmen und Tempo</h3>
-        <label>Stimme für {L.ui.name}
+        <label className="check inline">
+          <input type="checkbox" checked={s.naturalVoice !== false} onChange={() => saveSettings({ naturalVoice: s.naturalVoice === false })} />
+          Natürliche Stimme (Aufnahmen von Muttersprachler-Stimmen)
+        </label>
+        <p className="muted small">Fast alle Sätze sind als natürliche Aufnahme hinterlegt. Sätze mit deinem Namen, Wohnort oder Alter, einzelne Wörter und Merksätze aus Claude-Gesprächen liest die Handystimme vor.</p>
+        {s.naturalVoice !== false && (
+          <div className="row">
+            <Btn kind="ghost" disabled={preload !== null && preload !== 'fertig'} onClick={async () => {
+              setPreload('0 %');
+              const n = await preloadVariant(`${s.language}-${s.region}`, (d, t) => setPreload(`${Math.round((d / t) * 100)} %`));
+              setPreload(n ? 'fertig' : 'nicht verfügbar');
+            }}>Aufnahmen für unterwegs laden</Btn>
+            {preload && <span className="muted small">{preload === 'fertig' ? 'Alle Aufnahmen sind offline verfügbar.' : preload}</span>}
+          </div>
+        )}
+        <label>Handystimme für {L.ui.name} (Ersatz)
           <select value={s.voices?.[s.region] ?? (s.region === 'mx' ? s.voiceMx : s.region === 'es' ? s.voiceEs : '') ?? ''} onChange={(e) => saveSettings({ voices: { ...(s.voices ?? {}), [s.region]: e.target.value } })}>
             <option value="">Automatisch</option>
             {esVoices.map((v) => <option key={v.name} value={v.name}>{v.name} ({v.lang})</option>)}

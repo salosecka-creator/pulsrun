@@ -29,7 +29,23 @@ export default defineConfig({
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
+        // Sprachaufnahmen nicht vorab laden (zu groß), sondern beim ersten Abspielen speichern
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'charla-audio', expiration: { maxEntries: 8000 } },
+          },
+          {
+            // Verzeichnis der Aufnahmen: möglichst aktuell, offline aus dem Speicher
+            urlPattern: ({ url }) => url.pathname.includes('/audio/') && url.pathname.endsWith('index.json'),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'charla-audio-index' },
+          },
+        ],
+      },
     }),
   ],
   test: { include: ['tests/**/*.test.ts'] },

@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "audio:texts": "TEXTS_OUT=scripts/texts.json vitest run --config scripts/vitest.config.ts",
+    "audio": "npm run audio:texts && python3 scripts/make_audio.py"
   },
   "dependencies": {
     "idb": "^8.0.4",
