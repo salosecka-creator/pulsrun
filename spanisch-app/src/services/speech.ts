@@ -56,7 +56,37 @@ export interface SpeakOptions {
 
 let unlocked = false;
 /** Muss einmal in einem Tipp-Ereignis laufen, damit iOS Ton erlaubt. */
+/*
+ * iPhone-Fehler (WebKit-Bugs 317741 und 321436): Nachdem Ton abgespielt wurde, deaktiviert iOS die
+ * Audio-Sitzung. Die nächste Spracherkennung nimmt dann nichts mehr auf, ohne Fehlermeldung.
+ * Umgehung: Über die Web-Audio-Schnittstelle läuft dauerhaft ein unhörbar leiser Ton, damit die
+ * Audio-Sitzung aktiv bleibt. Ein Entwickler berichtet, dass Web Audio die Erkennung nicht stört.
+ */
+let keepAliveCtx: AudioContext | null = null;
+export function keepAudioSessionAlive(): void {
+  if (typeof window === 'undefined' || !isIOS()) return;
+  try {
+    if (!keepAliveCtx) {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return;
+      keepAliveCtx = new AC();
+      const osc = keepAliveCtx.createOscillator();
+      const gain = keepAliveCtx.createGain();
+      gain.gain.value = 0.0001; // unhörbar, aber nicht null (sonst wird die Ausgabe ggf. abgeschaltet)
+      osc.frequency.value = 30;
+      osc.connect(gain);
+      gain.connect(keepAliveCtx.destination);
+      osc.start();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') keepAliveCtx?.resume();
+      });
+    }
+    if (keepAliveCtx.state !== 'running') keepAliveCtx.resume();
+  } catch { /* nicht unterstützt */ }
+}
+
 export function unlockAudio(): void {
+  keepAudioSessionAlive();
   if (unlocked || !ttsSupported()) return;
   unlocked = true;
   const u = new SpeechSynthesisUtterance(' ');
