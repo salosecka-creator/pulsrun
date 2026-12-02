@@ -243,3 +243,35 @@ export function accentHints(said: string, target: string): string[] {
   }
   return out;
 }
+
+/**
+ * Freundliche Schreib-Hinweise für eine RICHTIG gewertete Antwort:
+ * Akzente, Groß-/Kleinschreibung und kleine Tippfehler zählen nie als Fehler,
+ * werden aber kurz genannt („para klein“, „está mit Akzent“, „favor“).
+ */
+export function spellingHints(said: string, target: string): string[] {
+  const clean = (t: string) => t.replace(/[¿?¡!.,;:"“”„«»()…]/g, ' ').split(/\s+/).filter(Boolean);
+  const saidW = clean(said);
+  const targetW = clean(target);
+  const hints: string[] = [];
+  const add = (h: string) => { if (!hints.includes(h)) hints.push(h); };
+  const { ops } = align(saidW.map((w) => tokenize(w)[0] ?? w), targetW.map((w) => tokenize(w)[0] ?? w));
+  let si = 0, ti = 0;
+  for (const op of ops) {
+    if (op.kind === 'extra') { si++; continue; }
+    if (op.kind === 'fehlt') { ti++; continue; }
+    const s = saidW[si] ?? '', t = targetW[ti] ?? '';
+    si++; ti++;
+    if (!s || !t || s === t) continue;
+    if (s.toLowerCase() === t.toLowerCase()) {
+      // Großschreibung am Satzanfang ist immer in Ordnung
+      if (ti !== 1 && t === t.toLowerCase()) add(`„${t}“ klein`);
+      else if (t !== t.toLowerCase() && s === s.toLowerCase() && ti !== 1) add(`„${t}“ groß`);
+      continue;
+    }
+    if (stripAccents(s.toLowerCase()) === stripAccents(t.toLowerCase())) { add(`„${t}“ mit Akzent`); continue; }
+    if (/^\d+$/.test(s)) continue; // Ziffern statt Zahlwort: kein Hinweis
+    if (op.kind === 'klang' || op.kind === 'nah') add(`„${t}“`);
+  }
+  return hints.slice(0, 3);
+}

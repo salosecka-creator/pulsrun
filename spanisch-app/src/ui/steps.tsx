@@ -9,7 +9,7 @@ import type { Sentence } from '../core/types';
 import type { Step } from '../core/session';
 import { compareAnswer } from '../core/match';
 import { AudioButtons, BottomBar, Btn, Card, RegisterBadge, sayDe, sayEs, SentenceView, Sheet, TappableText, TaskHead, type TaskInfo } from './components';
-import { SpeakTask, type SpeakOutcome } from './SpeakTask';
+import { SpeakTask, SpellingHint, type SpeakOutcome } from './SpeakTask';
 import { AnswerInput } from './AnswerInput';
 import { recordPractice } from './store';
 import { Icon } from './icons';
@@ -139,6 +139,7 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
       {heard && (
         <Sheet ok={heard.ok} title={heard.ok ? '¡Bien! Gut nachgesprochen' : 'Hör nochmal genau hin'}>
           {heard.text && <div className="said">Verstanden: „{heard.text}“</div>}
+          {heard.ok && heard.text && <SpellingHint said={heard.text} target={s.text} />}
           {!heard.ok && <><div className="es">{s.text}</div><AudioButtons text={s.text} /></>}
           <div className="row">
             {!heard.ok && <Btn kind="ghost" onClick={() => { setHeard(null); setAttempt((n) => n + 1); }}>Nochmal</Btn>}
@@ -177,15 +178,17 @@ export function BuildStep({ sid, content, onComplete, onLookup }: StepProps & { 
           <div className="de">{s.de}</div>
           <AudioButtons text={partial} compact />
         </Card>
-        <p className="center muted small">Sprich nach: <b>„{partial}“</b></p>
+        <p className="center muted small">Sprich nach: <b>„{partial}“</b>{stage > 1 && <><br />Nur das neue Stück „{s.parts[stage - 1]}“ reicht auch.</>}</p>
         {!res && <AnswerInput key={`${stage}-${attempt}`} solution={partial} label="Nachsprechen" onAnswer={(a) => {
           if (a.self) { setRes({ ok: a.self !== 'falsch' }); return; }
-          const r = compareAnswer(a.text ?? '', [partial], content.vocab);
-          const ok = r.verdict === 'richtig' || r.verdict === 'unklar';
+          // Richtig ist das ganze bisherige Stück oder nur das neue Teil (Groß-/Kleinschreibung,
+          // Akzente und Satzzeichen zählen nie). Beim Nachsprechen reicht auch „fast“.
+          const r = compareAnswer(a.text ?? '', [partial, s.parts[stage - 1]], content.vocab);
+          const ok = r.verdict === 'richtig' || r.verdict === 'unklar' || r.verdict === 'fast';
           setRes({ ok, text: a.text });
-          if (ok) setTimeout(next, 900);
+          if (ok) setTimeout(next, 1600);
         }} />}
-        {res && res.ok && <Sheet ok title={stage < n ? '¡Bien! Nächstes Stück' : '¡Bien! Jetzt der ganze Satz'}>{res.text && <div className="said">Verstanden: „{res.text}“</div>}</Sheet>}
+        {res && res.ok && <Sheet ok title={stage < n ? '¡Bien! Nächstes Stück' : '¡Bien! Jetzt der ganze Satz'}>{res.text && <><div className="said">Verstanden: „{res.text}“</div><SpellingHint said={res.text} target={res.text.split(/\s+/).length <= s.parts[stage - 1].split(/\s+/).length ? s.parts[stage - 1] : partial} /></>}</Sheet>}
         {res && !res.ok && (
           <Sheet ok={false} title="Noch nicht ganz">
             {res.text && <div className="said">Verstanden: „{res.text}“</div>}
