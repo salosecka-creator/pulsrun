@@ -3,11 +3,12 @@
  */
 import { useMemo, useState } from 'react';
 import { buildPrompt, parseResult, type ParsedResult } from '../../core/claudeBridge';
-import { PROFILE_QUESTIONS } from '../../core/content';
+import { answerKey, profileQuestions } from '../../core/content';
 import { estimateLevel } from '../../core/progress';
 import type { Profile } from '../../core/types';
 import { Btn, Card, go, Header, sayEs } from '../components';
 import { Icon } from '../icons';
+import { pack } from '../../lang';
 import { getRecent } from '../sessionHolder';
 import { addConversationResult, useApp, useContent } from '../store';
 
@@ -21,8 +22,8 @@ export function profileSummary(p: Profile | null): string {
   if (p.ciudad) lines.push(`- Wohnort: ${p.ciudad}`);
   if (p.edad) lines.push(`- Alter: ${p.edad}`);
   lines.push(`- Geschlecht für Ich-Sätze: ${p.gender === 'f' ? 'weiblich' : 'männlich'}`);
-  for (const q of PROFILE_QUESTIONS) {
-    const labels = q.options.filter((o) => (p.answers[q.id] ?? []).includes(o.id)).map((o) => o.label);
+  for (const q of profileQuestions()) {
+    const labels = q.options.filter((o) => (p.answers[answerKey(q.id)] ?? []).includes(o.id)).map((o) => o.label);
     if (labels.length) lines.push(`- ${q.question.replace(/\?$/, '')}: ${labels.join(', ')}`);
   }
   if (p.extra.trim()) lines.push(`- Außerdem: ${p.extra.trim()}`);
@@ -115,11 +116,11 @@ export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
         <ol className="steps">
           <li><span>Unten auf <b>„Mission kopieren und Claude öffnen“</b> tippen.</span></li>
           <li><span>In Claude ins Textfeld tippen, <b>„Einsetzen“</b> wählen und senden.</span></li>
-          <li><span>Rechts unten den <b>Sprachmodus</b> starten (Symbol mit den Linien). Claude erklärt kurz auf Deutsch, worum es geht, und fragt „¿Empezamos?“. Sag „Sí“.</span></li>
-          <li><span>Jetzt auf Spanisch sprechen. Nach jeder Frage bekommst du einen Antwortanfang als Hilfe („Pista“).</span></li>
+          <li><span>Rechts unten den <b>Sprachmodus</b> starten (Symbol mit den Linien). Claude erklärt kurz auf Deutsch, worum es geht, und fragt „{pack().claude.letsStart}“. Sag „Sí“.</span></li>
+          <li><span>Jetzt auf {pack().ui.name} sprechen. Nach jeder Frage bekommst du einen Antwortanfang als Hilfe („{pack().claude.hintWord}“).</span></li>
           <li><span>Am Ende <b>„Fertig“</b> sagen. Claude schreibt dir Merksätze und Fehler. Diese Nachricht kopieren und unten einfügen.</span></li>
         </ol>
-        <p className="small muted">Sprachbefehle im Gespräch: <span className="cmd">Hilfe</span> Erklärung auf Deutsch · <span className="cmd">sin pistas</span> ohne Hilfen · <span className="cmd">con pistas</span> mit Hilfen · <span className="cmd">Fertig</span> beenden</p>
+        <p className="small muted">Sprachbefehle im Gespräch: <span className="cmd">Hilfe</span> Erklärung auf Deutsch · <span className="cmd">{pack().claude.noHints}</span> ohne Hilfen · <span className="cmd">{pack().claude.withHints}</span> mit Hilfen · <span className="cmd">Fertig</span> beenden</p>
         <Btn big onClick={copyAndOpen}><Icon name="copy" />Mission kopieren und Claude öffnen</Btn>
         {copied === 'ja' && <p className="ok-text">Kopiert. Jetzt in Claude einsetzen und senden.</p>}
         {copied === 'fehler' && <p className="warn">Kopieren hat nicht geklappt. Text unten lange antippen, „Alles auswählen“ und „Kopieren“.</p>}

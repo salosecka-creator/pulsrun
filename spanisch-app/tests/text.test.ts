@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { normalize, numberToSpanish, phoneticKey } from '../src/core/text';
+import { normalize, phoneticKey } from '../src/core/text';
+import { numberToSpanish } from '../src/lang/es';
 
 describe('Text normalisieren', () => {
   it('ignoriert Akzente, Groß-/Kleinschreibung und Satzzeichen', () => {

@@ -10,7 +10,7 @@ import { gradeFromResult, markKnown, newCardState, reviewCard, reviveCard, Ratin
 import { dayKey, xpFor, type DayLog } from '../core/progress';
 import type { Diff } from '../core/match';
 import type { ParsedResult } from '../core/claudeBridge';
-import { toLautschrift } from '../core/lautschrift';
+import { pack, PACKS, setLanguage, type LangId } from '../lang';
 
 export interface Report { id: string; sentenceId: string; text: string; comment: string; at: number }
 
@@ -35,6 +35,7 @@ export interface AppState {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
+  language: 'es',
   region: 'es',
   rate: 1,
   answerMode: 'mikro',
@@ -65,13 +66,38 @@ export function useApp(): AppState {
 /** Inhalte passend zu Region, Profil und eigenen Sätzen (neu berechnet, wenn sich diese ändern). */
 export function useContent(): Content {
   const s = useApp();
-  return useMemo(() => buildContent(s.settings.region, s.profile, s.custom), [s.settings.region, s.profile, s.custom]);
+  return useMemo(() => buildContent(s.settings.region, s.profile, customFor(s.custom)), [s.settings.language, s.settings.region, s.profile, s.custom]);
+}
+
+/** Eigene Sätze nur der aktiven Sprache (alte Einträge ohne Sprache gehören zu Spanisch) */
+export function customFor(custom: Sentence[]): Sentence[] {
+  const id = pack().id;
+  return custom.filter((c) => (c.lang ?? 'es') === id);
+}
+
+/** Schlüssel für sprachabhängige Werte (Spanisch ohne Zusatz, damit alte Daten weiter gelten) */
+function langKey(name: string): string {
+  const id = pack().id;
+  return id === 'es' ? name : `${name}:${id}`;
+}
+
+/** Sprache wechseln: Variante, Merksätze und zuletzt geübtes Szenario der neuen Sprache laden. */
+export async function switchLanguage(id: LangId, region?: string) {
+  const regions = { ...(state.settings.regions ?? {}), [state.settings.language]: state.settings.region };
+  setLanguage(id);
+  const nextRegion = region ?? regions[id] ?? PACKS[id].regions[0].id;
+  const settings = { ...state.settings, language: id, region: nextRegion, regions: { ...regions, [id]: nextRegion } };
+  const [merksaetze, lastScenario] = await Promise.all([db.getKV<string[]>(langKey('merksaetze')), db.getKV<string>(langKey('lastScenario'))]);
+  set({ settings, merksaetze: merksaetze ?? [], lastScenario: lastScenario ?? PACKS[id].scenarios[0].id });
+  await db.setKV('settings', settings);
 }
 
 export async function init(): Promise<void> {
+  const savedSettings = { ...DEFAULT_SETTINGS, ...((await db.getKV<Settings>('settings')) ?? {}) };
+  setLanguage(savedSettings.language);
   const [profile, settings, merksaetze, dayLog, xp, lastScenario, micStatus, coachSeen, introSeen] = await Promise.all([
-    db.getKV<Profile>('profile'), db.getKV<Settings>('settings'), db.getKV<string[]>('merksaetze'),
-    db.getKV<DayLog>('dayLog'), db.getKV<number>('xp'), db.getKV<string>('lastScenario'), db.getKV<AppState['micStatus']>('micStatus'),
+    db.getKV<Profile>('profile'), Promise.resolve(savedSettings), db.getKV<string[]>(langKey('merksaetze')),
+    db.getKV<DayLog>('dayLog'), db.getKV<number>('xp'), db.getKV<string>(langKey('lastScenario')), db.getKV<AppState['micStatus']>('micStatus'),
     db.getKV<string[]>('coachSeen'), db.getKV<boolean>('introSeen'),
   ]);
   const cards = await db.getAll<CardState>('cards');
@@ -81,13 +107,13 @@ export async function init(): Promise<void> {
   set({
     loaded: true,
     profile: profile ?? null,
-    settings: { ...DEFAULT_SETTINGS, ...(settings ?? {}) },
+    settings,
     cards: new Map(cards.map((c) => [c.id, { ...c, card: reviveCard(c.card) }])),
     errors, custom, reports,
     merksaetze: merksaetze ?? [],
     dayLog: dayLog ?? {},
     xp: xp ?? 0,
-    lastScenario: lastScenario ?? 'restaurante',
+    lastScenario: lastScenario ?? pack().scenarios[0].id,
     micStatus: micStatus ?? 'unbekannt',
     coachSeen: coachSeen ?? [],
     introSeen: introSeen ?? false,
@@ -125,12 +151,12 @@ export async function setMicStatus(micStatus: AppState['micStatus']) {
 
 export async function setLastScenario(id: string) {
   set({ lastScenario: id });
-  await db.setKV('lastScenario', id);
+  await db.setKV(langKey('lastScenario'), id);
 }
 
 export async function setMerksaetze(ids: string[]) {
   set({ merksaetze: ids });
-  await db.setKV('merksaetze', ids);
+  await db.setKV(langKey('merksaetze'), ids);
 }
 
 function addXp(points: number) {
@@ -235,21 +261,21 @@ export async function addConversationResult(parsed: ParsedResult, keep: { merksa
   const merkIds: string[] = [];
   parsed.merksaetze.forEach((m, i) => {
     if (!keep.merksaetze[i]) return;
-    const id = `gs-${hash(m.es)}`;
+    const id = `${pack().idPrefix}gs-${hash(m.es)}`;
     merkIds.push(id);
     newCustom.push({
       id, scenario: 'gespraech', lesson: 'gespraech', text: m.es, de: m.de, who: 'ich', reg: 'neutral', verbs: [], tense: 'presente',
-      parts: [], start: m.es.split(/\s+/).slice(0, 2).join(' ') + ' …', alt: [], traps: [], aus: toLautschrift(m.es, region), prio: 1, source: 'gespraech',
+      parts: [], start: m.es.split(/\s+/).slice(0, 2).join(' ') + ' …', alt: [], traps: [], aus: pack().pronounce(m.es, region), prio: 1, source: 'gespraech', lang: pack().id,
     });
   });
   const newErrors: ErrorEntry[] = [];
   parsed.fehler.forEach((f, i) => {
     if (!keep.fehler[i]) return;
-    const id = `gf-${hash(f.correct)}`;
+    const id = `${pack().idPrefix}gf-${hash(f.correct)}`;
     newCustom.push({
       id, scenario: 'gespraech', lesson: 'gespraech', text: f.correct, de: `Sag es richtig: „${f.said}“`, who: 'ich', reg: 'neutral', verbs: [], tense: 'presente',
-      parts: [], start: f.correct.split(/\s+/).slice(0, 2).join(' ') + ' …', alt: [], traps: [f.type], aus: toLautschrift(f.correct, region),
-      note: f.explain || undefined, prio: 1, source: 'fehler',
+      parts: [], start: f.correct.split(/\s+/).slice(0, 2).join(' ') + ' …', alt: [], traps: [f.type], aus: pack().pronounce(f.correct, region),
+      note: f.explain || undefined, prio: 1, source: 'fehler', lang: pack().id,
     });
     newErrors.push({
       id: `e-g-${now}-${i}`, sentenceId: id, said: f.said, expected: f.correct, type: f.type as ErrorType, explain: f.explain,
@@ -265,7 +291,7 @@ export async function addConversationResult(parsed: ParsedResult, keep: { merksa
   }
   const merksaetze = [...merkIds, ...state.merksaetze.filter((x) => !merkIds.includes(x))].slice(0, 6);
   set({ custom, errors: [...state.errors, ...newErrors], cards, merksaetze });
-  await Promise.all([db.putMany('custom', newCustom), db.putMany('errors', newErrors), db.putMany('cards', newCards), db.setKV('merksaetze', merksaetze)]);
+  await Promise.all([db.putMany('custom', newCustom), db.putMany('errors', newErrors), db.putMany('cards', newCards), db.setKV(langKey('merksaetze'), merksaetze)]);
   return { added: merkIds.length, errors: newErrors.length };
 }
 

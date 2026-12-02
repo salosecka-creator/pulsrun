@@ -2,11 +2,12 @@
  * Einstellungen: Region, Stimmen, Tempo, Antwortart, Freihand, Design, Sicherung.
  */
 import { useEffect, useRef, useState } from 'react';
-import type { AnswerMode, Region } from '../../core/types';
+import type { AnswerMode } from '../../core/types';
 import { exportAll, validateBackup } from '../../services/db';
-import { hasExactVoice, isIOS, isStandalone, LANG, Listener, loadVoices, recognitionSupported, voicesFor } from '../../services/speech';
+import { hasExactVoice, isIOS, isStandalone, Listener, loadVoices, recognitionSupported, speechLangFor, voicesFor } from '../../services/speech';
 import { Btn, Card, go, Header, sayDe, sayEs } from '../components';
-import { deleteReport, importBackup, resetEverything, saveSettings, setMicStatus, useApp } from '../store';
+import { deleteReport, importBackup, resetEverything, saveSettings, setMicStatus, switchLanguage, useApp } from '../store';
+import { LANG_ORDER, pack, PACKS } from '../../lang';
 
 export function Einstellungen() {
   const app = useApp();
@@ -18,7 +19,8 @@ export function Einstellungen() {
   const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => { loadVoices().then(setVoices); }, []);
-  const lang = LANG[s.region];
+  const lang = speechLangFor(s.region);
+  const L = pack();
   const esVoices = voices.length ? voicesFor(lang) : [];
   const deVoices = voices.length ? voicesFor('de-DE') : [];
 
@@ -53,7 +55,7 @@ export function Einstellungen() {
   const [testing, setTesting] = useState(false);
   const testMic = () => {
     setTestLog([]);
-    setMicTest('Sag etwas auf Spanisch, z. B. „Hola, buenas“, dann auf „Stopp“ tippen.');
+    setMicTest(`Sag etwas auf ${L.ui.name}, z. B. „${L.ui.sample}“, dann auf „Stopp“ tippen.`);
     setTesting(true);
     const l = new Listener(lang, {
       onLog: (line) => setTestLog((x) => [...x, line]),
@@ -75,22 +77,31 @@ export function Einstellungen() {
       <Header title="Einstellungen" />
 
       <Card>
-        <h3>Spanisch-Variante</h3>
-        <div className="choices">
-          {(['es', 'mx'] as Region[]).map((r) => (
-            <button key={r} className={`chip ${s.region === r ? 'on' : ''}`} onClick={() => saveSettings({ region: r })}>
-              {r === 'es' ? '🇪🇸 Spanien' : '🇲🇽 Mexiko'}
+        <h3>Sprache</h3>
+        <div className="choices wrap">
+          {LANG_ORDER.map((id) => (
+            <button key={id} className={`chip ${s.language === id ? 'on' : ''}`} onClick={() => switchLanguage(id)}>
+              {PACKS[id].flag} {PACKS[id].ui.name}
             </button>
           ))}
         </div>
-        <p className="muted small">Steuert Stimme, Wortschatz (coche/carro, móvil/celular), vosotros/ustedes und die Lautschrift ({s.region === 'es' ? 'mit Lispeln bei z und c' : 'ohne Lispeln'}).</p>
-        {voices.length > 0 && !hasExactVoice(lang) && <p className="warn">Auf diesem Gerät gibt es keine Stimme für {lang}. Eine andere spanische Stimme wird benutzt. Auf dem iPhone: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Spanisch.</p>}
+        <p className="muted small">Jede Sprache hat ihren eigenen Lernstand. Profil, Punkte und Tagesserie gelten für alle.</p>
+        <h3>Variante</h3>
+        <div className="choices">
+          {L.regions.map((r) => (
+            <button key={r.id} className={`chip ${s.region === r.id ? 'on' : ''}`} onClick={() => switchLanguage(L.id, r.id)}>
+              {r.flag} {r.label}
+            </button>
+          ))}
+        </div>
+        <p className="muted small">Steuert Stimme, Wortschatz, Anrede und Lautschrift ({(L.regions.find((r) => r.id === s.region) ?? L.regions[0]).note}).</p>
+        {voices.length > 0 && !hasExactVoice(lang) && <p className="warn">Auf diesem Gerät gibt es keine Stimme für {lang}. Eine ähnliche Stimme wird benutzt. Auf dem iPhone: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › {L.ui.name}.</p>}
       </Card>
 
       <Card>
         <h3>Stimmen und Tempo</h3>
-        <label>Spanische Stimme
-          <select value={(s.region === 'mx' ? s.voiceMx : s.voiceEs) ?? ''} onChange={(e) => saveSettings(s.region === 'mx' ? { voiceMx: e.target.value || undefined } : { voiceEs: e.target.value || undefined })}>
+        <label>Stimme für {L.ui.name}
+          <select value={s.voices?.[s.region] ?? (s.region === 'mx' ? s.voiceMx : s.region === 'es' ? s.voiceEs : '') ?? ''} onChange={(e) => saveSettings({ voices: { ...(s.voices ?? {}), [s.region]: e.target.value } })}>
             <option value="">Automatisch</option>
             {esVoices.map((v) => <option key={v.name} value={v.name}>{v.name} ({v.lang})</option>)}
           </select>
@@ -105,8 +116,8 @@ export function Einstellungen() {
           <input type="range" min={0.6} max={1.2} step={0.05} value={s.rate} onChange={(e) => saveSettings({ rate: parseFloat(e.target.value) })} />
         </label>
         <div className="row">
-          <Btn kind="secondary" onClick={() => sayEs('¿Me pone una caña, por favor?')}>Probe Spanisch</Btn>
-          <Btn kind="ghost" onClick={() => sayDe('Ein kleines Bier, bitte.')}>Probe Deutsch</Btn>
+          <Btn kind="secondary" onClick={() => sayEs(L.ui.settingsSample)}>Probe {L.ui.name}</Btn>
+          <Btn kind="ghost" onClick={() => sayDe('Die Rechnung, bitte.')}>Probe Deutsch</Btn>
         </div>
         <p className="muted small">Tipp: Bessere Stimmen („Erweitert“/„Premium“) lassen sich auf dem iPhone kostenlos laden: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen.</p>
       </Card>

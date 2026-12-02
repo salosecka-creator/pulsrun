@@ -10,8 +10,15 @@
  *   Fällt sie aus, nutzt die App Tastatur-Diktat oder Selbstbewertung.
  */
 import type { Region } from '../core/types';
+import { pack } from '../lang';
 
-export const LANG: Record<Region | 'de', string> = { es: 'es-ES', mx: 'es-MX', de: 'de-DE' };
+export const LANG = { de: 'de-DE' } as const;
+
+/** Sprachcode der Variante im aktiven Sprachpaket (z. B. es-MX, pt-BR) */
+export function speechLangFor(region: Region): string {
+  const p = pack();
+  return (p.regions.find((r) => r.id === region) ?? p.regions[0]).speech;
+}
 
 export function ttsSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;

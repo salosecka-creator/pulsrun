@@ -1,0 +1,21 @@
+{
+  "traps": [
+    { "id": "verbendung", "title": "Verbendung (ich, du, er, wir, sie)", "text": "Endung -o = ich (falo), -s = du (falas), ohne Endung = er/sie/você (fala), -mos = wir, -m = sie/vocês (falam)." },
+    { "id": "infinitiv", "title": "Grundform oder konjugiert?", "text": "Nach posso, quero, vou, dá para kommt die Grundform (pagar, ir). Sonst wird konjugiert: eu falo, nicht eu falar." },
+    { "id": "tener-que", "title": "ter de / ter que = müssen", "text": "Tenho de ir (Portugal) oder tenho que ir (Brasilien) = ich muss gehen. Das „de“ bzw. „que“ gehört immer dazu." },
+    { "id": "reflexiv", "title": "me, te, se", "text": "me/te/se/nos = mich/dich/sich/uns. In Portugal meist hinter dem Verb (chamo-me), in Brasilien davor (me chamo)." },
+    { "id": "artikel", "title": "Genus und Artikel", "text": "o/um = männlich, a/uma = weiblich. Meist -o männlich, -a weiblich, aber: o mapa, o dia, a mão. Beruf ohne Artikel: sou engenheiro." },
+    { "id": "al-del", "title": "no, na, do, da, ao …", "text": "Präposition und Artikel verschmelzen: em + o = no, de + a = da, a + o = ao, a + a = à. Das passiert fast immer." },
+    { "id": "a-en", "title": "a oder em?", "text": "a/para = Richtung, wohin (vou a Lisboa). em = Ort, wo (estou em Lisboa, moro em Berlim)." },
+    { "id": "por-para", "title": "por oder para?", "text": "para = für, Ziel (para mim, para dois). por = durch, ungefähr wo (por aqui, por favor)." },
+    { "id": "ser-estar", "title": "ser oder estar?", "text": "ser = wer/was (Herkunft, Beruf, Eigenschaft, Entfernung: é longe). estar = wie gerade (Zustand: estou cansado). Alter mit ter." },
+    { "id": "muy-mucho", "title": "muito", "text": "muito vor Eigenschaften bleibt gleich (muito bom). Vor Nomen passt es sich an: muitos números, muitas pessoas." },
+    { "id": "wortstellung", "title": "Wortstellung", "text": "Das Beschreibende steht meist hinten: música techno, vinho tinto, a paragem mais próxima." },
+    { "id": "genus-endung", "title": "Endung -o oder -a", "text": "Manche Wörter passen sich an dich an: als Mann obrigado, cansado, als Frau obrigada, cansada." },
+    { "id": "gustar", "title": "gostar de", "text": "gostar braucht immer „de“: gosto de viajar, gosto do Porto (de + o). Ich auch = eu também." },
+    { "id": "falsche-freunde", "title": "Falsche Freunde", "text": "esquisito = seltsam (nicht exquisit). puxe = ziehen (Türschild!). perceber = verstehen (Portugal). propina = Studiengebühr (Portugal) bzw. Bestechung (Brasilien)." },
+    { "id": "betonung", "title": "Akzente", "text": "Akzente zeigen Betonung und Aussprache: avó (Oma, offen) und avô (Opa, geschlossen), é (ist) und e (und)." },
+    { "id": "fehlendes-wort", "title": "Fehlendes Wort", "text": "Ein Wort hat gefehlt. Oft sind es kleine Wörter wie de, a, que oder o Artikel." },
+    { "id": "wortschatz", "title": "Wortschatz", "text": "Ein anderes Wort war gemeint. Hör dir den Satz langsam an und sprich ihn nach." }
+  ]
+}

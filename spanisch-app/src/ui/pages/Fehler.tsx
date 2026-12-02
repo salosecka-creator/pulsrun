@@ -3,8 +3,8 @@
  * Ein Fehler gilt als behoben, wenn der Satz zweimal hintereinander richtig war.
  */
 import { useState } from 'react';
-import { ERROR_LABELS } from '../../core/errors';
-import { TRAPS } from '../../core/content';
+import { errorLabel } from '../../core/errors';
+import { traps } from '../../core/content';
 import { buildReviewSession } from '../../core/session';
 import type { ErrorType } from '../../core/types';
 import { Btn, Card, Header } from '../components';
@@ -26,15 +26,15 @@ export function Fehler() {
   return (
     <div className="page">
       <Header title="Meine Fehler" />
-      {!open.length && <Card><p>Keine offenen Fehler. ¡Genial!</p><p className="muted">Fehler aus Übungen und Claude-Gesprächen landen hier automatisch.</p></Card>}
+      {!open.length && <Card><p>Keine offenen Fehler. Super!</p><p className="muted">Fehler aus Übungen und Claude-Gesprächen landen hier automatisch.</p></Card>}
       {open.length > 0 && <Btn big onClick={() => practice(open.map((e) => e.sentenceId), 'Alle offenen Fehler')}>Alle {open.length} üben</Btn>}
       {groups.map(([type, list]) => {
-        const trap = TRAPS.find((t) => t.id === type);
+        const trap = traps().find((t) => t.id === type);
         return (
           <Card key={type} className="error-group">
             <div className="row between">
-              <h3>{ERROR_LABELS[type]} <small className="muted">({list.length})</small></h3>
-              <Btn kind="secondary" onClick={() => practice(list.map((e) => e.sentenceId), ERROR_LABELS[type])}>Üben</Btn>
+              <h3>{errorLabel(type)} <small className="muted">({list.length})</small></h3>
+              <Btn kind="secondary" onClick={() => practice(list.map((e) => e.sentenceId), errorLabel(type))}>Üben</Btn>
             </div>
             {trap && <p className="trap">{trap.text}</p>}
             <ul className="error-list">
@@ -54,7 +54,7 @@ export function Fehler() {
       {resolved.length > 0 && (
         <>
           <button className="link" onClick={() => setShowResolved(!showResolved)}>{showResolved ? 'Behobene ausblenden' : `${resolved.length} behobene Fehler anzeigen`}</button>
-          {showResolved && <Card><ul className="error-list">{resolved.map((e) => <li key={e.id}><s>{e.said}</s> → <b>{e.expected}</b> <small className="muted">{ERROR_LABELS[e.type]}</small></li>)}</ul></Card>}
+          {showResolved && <Card><ul className="error-list">{resolved.map((e) => <li key={e.id}><s>{e.said}</s> → <b>{e.expected}</b> <small className="muted">{errorLabel(e.type)}</small></li>)}</ul></Card>}
         </>
       )}
     </div>

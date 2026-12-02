@@ -13,9 +13,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       manifest: {
-        name: 'Charla: Spanisch sprechen',
+        name: 'Charla: Sprachen sprechen',
         short_name: 'Charla',
-        description: 'Spanisch für Alltag und Urlaub: sprechen und verstehen',
+        description: 'Spanisch und Portugiesisch für Alltag und Urlaub: sprechen und verstehen',
         lang: 'de',
         start_url: './',
         scope: './',

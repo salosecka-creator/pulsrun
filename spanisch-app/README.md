@@ -1,15 +1,23 @@
-# Charla: Spanisch sprechen und verstehen
+# Charla: Sprachen sprechen und verstehen
 
-Private Lern-App (PWA) für Alltags- und Urlaubsspanisch. Quellcode in diesem Ordner, die fertige App liegt in `../spanisch/` und wird über GitHub Pages ausgeliefert.
+Private Lern-App (PWA) für Alltags- und Urlaubssprache, mit Sprachauswahl: Spanisch (Spanien/Mexiko) und Portugiesisch (Portugal/Brasilien). Quellcode in diesem Ordner, die fertige App liegt in `../spanisch/` und wird über GitHub Pages ausgeliefert (der Ordnername bleibt, damit installierte Apps und Lernstände erhalten bleiben).
+
+## Neue Sprache hinzufügen
+
+1. Inhalte in `content/<kürzel>/` anlegen (Szenarien, perfil, glosario, stolpersteine, verbos). Haupttext unter dem Kürzel der Hauptvariante, Zweitvariante unter ihrem Kürzel, weitere Felder mit Endung (z. B. `deBr`).
+2. Sprachpaket in `src/lang/<kürzel>/index.ts` (Zahlwörter, Klangschlüssel, Fehlerwörter, Lautschrift, Texte, Claude-Begriffe).
+3. In `src/lang/index.ts` eintragen und `LangId` in `src/lang/types.ts` ergänzen.
+4. Test `tests/content-<kürzel>.test.ts` mit `contentSuite('<kürzel>')` anlegen.
 
 ## Aufbau
 
-- `content/`: alle Lerninhalte als JSON, getrennt vom Code
+- `content/es`, `content/pt`: alle Lerninhalte als JSON, getrennt vom Code
   - `szenarien/*.json`: Szenarien mit Lektionen, Sätzen, Dialogen und Claude-Rollenspiel
   - `perfil.json`: Profilfragen und persönliche Sätze (Beruf, Hobbys, Familie, Reiseziele)
   - `glosario.json`: Wörterbuch zum Nachschlagen (jedes Wort aus den Sätzen muss drin sein, ein Test prüft das)
   - `stolpersteine.json`, `verbos.json`
-- `src/core/`: Logik ohne Oberfläche, vollständig getestet
+- `src/lang/`: Sprachpakete (alles, was an einer Sprache hängt)
+- `src/core/`: sprachunabhängige Logik, vollständig getestet
   - `match.ts`: toleranter Antwortabgleich, Rückfragen bei Erkennungszweifeln, Akzent-Hinweise
   - `errors.ts`: Fehlertypen (ser/estar, Verbendung, al/del …)
   - `srs.ts`: Wiederholungsplan mit FSRS (ts-fsrs)

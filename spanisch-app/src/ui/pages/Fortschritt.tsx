@@ -1,7 +1,7 @@
 /**
  * Fortschritt pro Szenario und Verb, Niveau-Schätzung mit grober Prognose.
  */
-import { VERBS } from '../../core/content';
+import { verbs } from '../../core/content';
 import { computeStreak, estimateLevel, LEVEL_TARGETS, scenarioProgress, verbProgress } from '../../core/progress';
 import { Card, go, Header, ProgressBar } from '../components';
 import { useApp, useContent } from '../store';
@@ -16,10 +16,10 @@ function weeksText(w: number | null): string {
 export function Fortschritt() {
   const app = useApp();
   const content = useContent();
-  const cards = [...app.cards.values()];
+  const cards = [...app.cards.values()].filter((c) => content.sentences.has(c.id));
   const level = estimateLevel(cards);
   const sc = scenarioProgress(content, app.cards);
-  const verbs = verbProgress(content, app.cards, VERBS);
+  const verbBars = verbProgress(content, app.cards, verbs());
   const totalSentences = content.scenarios.reduce((n, s) => n + s.lessons.reduce((m, l) => m + l.sentenceIds.length, 0), 0);
 
   return (
@@ -55,7 +55,7 @@ export function Fortschritt() {
         <table className="verbs">
           <thead><tr><th>Verb</th><th>Gegenwart</th><th>Vergangenheit</th><th>Zukunft</th><th>gesamt</th></tr></thead>
           <tbody>
-            {verbs.sort((a, b) => b.total - a.total).map((v) => (
+            {verbBars.sort((a, b) => b.total - a.total).map((v) => (
               <tr key={v.id}>
                 <td>{v.label}</td>
                 <td>{v.tenses.presente || '·'}</td>

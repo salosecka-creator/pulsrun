@@ -5,7 +5,8 @@
  * "Aufgelöste" Typen (Resolved*) sind fertig für Region, Geschlecht und Profil.
  */
 
-export type Region = 'es' | 'mx';
+/** Sprachvariante, z. B. 'es', 'mx', 'pt', 'br' (siehe Sprachpaket) */
+export type Region = string;
 export type Gender = 'm' | 'f';
 export type Speaker = 'ich' | 'lokal';
 export type Register = 'formell' | 'locker' | 'neutral';
@@ -161,6 +162,8 @@ export interface Sentence {
   traps: string[];
   aus: string;
   prio: number;
+  /** Sprache eigener Sätze (fehlt bei alten spanischen Sätzen) */
+  lang?: string;
   /** Herkunft: Inhalt, Profil oder aus einem Claude-Gespräch */
   source: 'inhalt' | 'profil' | 'gespraech' | 'fehler';
 }
@@ -205,9 +208,16 @@ export interface Profile {
 export type AnswerMode = 'mikro' | 'diktat' | 'selbst';
 
 export interface Settings {
+  /** Gewählte Sprache (Sprachpaket) */
+  language: 'es' | 'pt';
+  /** Variante der aktiven Sprache */
   region: Region;
+  /** Gemerkte Variante je Sprache */
+  regions?: Record<string, Region>;
   /** Sprechtempo 0.6 bis 1.2 (1 = normal) */
   rate: number;
+  /** Gewählte Stimme je Variante (z. B. { pt: 'Joana', br: 'Luciana' }) */
+  voices?: Record<string, string>;
   voiceEs?: string;
   voiceMx?: string;
   voiceDe?: string;

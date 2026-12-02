@@ -1,17 +1,18 @@
 /**
  * Freihand-Modus: Die App liest vor, du antwortest laut, die Lösung wird vorgelesen.
  * Ohne Tippen und ohne Hinschauen. Der Bildschirm bleibt an (sonst stoppt iOS die App),
- * wird aber fast schwarz. Sprachbefehle: „listo“ (fertig), „repite“ (nochmal), „no sé“ (Lösung), „para“ (Pause).
+ * wird aber fast schwarz. Sprachbefehle je Sprache, z. B. „listo“/„pronto“ (fertig), „repite“/„repete“ (nochmal).
  */
 import { useEffect, useRef, useState } from 'react';
 import { compareAnswer, detectCommand } from '../../core/match';
 import { gradeFromResult, isLearned } from '../../core/srs';
 import type { Sentence } from '../../core/types';
 import { shuffle } from '../../core/session';
-import { keepScreenOn, LANG, Listener, recognitionSupported, stopSpeaking, wait } from '../../services/speech';
+import { keepScreenOn, speechLangFor, Listener, recognitionSupported, stopSpeaking, wait } from '../../services/speech';
 import { Btn, Card, Header, sayDe, sayEs } from '../components';
 import { getState, recordPractice, setMicStatus, useApp, useContent } from '../store';
 import { dueCards } from '../../core/srs';
+import { pack } from '../../lang';
 
 type Status = 'bereit' | 'laeuft' | 'pause' | 'ende';
 
@@ -51,7 +52,7 @@ export function Freihand() {
         const d = detectCommand(t);
         resolve({ text: d.rest, cmd: d.command });
       };
-      const l = new Listener(LANG[getState().settings.region], {
+      const l = new Listener(speechLangFor(getState().settings.region), {
         onText: (t) => { setLine(t); const c = detectCommand(t).command; if (c) end(t); },
         onUnavailable: () => { micRef.current = false; setMicStatus('nein'); end(''); },
         silenceMs,
@@ -73,7 +74,7 @@ export function Freihand() {
     await keepScreenOn(true);
     const items = pickItems();
     const pause = getState().settings.freihandPause * 1000;
-    await sayDe(useMic ? 'Los geht\'s. Sag „listo“, wenn du fertig bist.' : 'Los geht\'s. Antworte laut in der Pause.');
+    await sayDe(useMic ? `Los geht's. Sag „${pack().ui.doneWord}“, wenn du fertig bist.` : 'Los geht\'s. Antworte laut in der Pause.');
     // Pimsleur-Prinzip: Neue oder falsche Sätze kommen nach 3 anderen Sätzen noch einmal (je Satz einmal)
     const requeued = new Set<string>();
     const again = (idx: number, sent: Sentence) => {
@@ -140,7 +141,7 @@ export function Freihand() {
         await wait(700);
       }
     }
-    if (running.current) { await sayDe('Fertig. ¡Muy bien!'); setStatus('ende'); }
+    if (running.current) { await sayDe('Fertig. Gut gemacht!'); setStatus('ende'); }
     running.current = false;
     keepScreenOn(false);
   };
@@ -158,7 +159,7 @@ export function Freihand() {
       <div className="freihand-dark" onClick={stop}>
         <div className="fh-line">{line}</div>
         <div className="fh-count">{count.done} geübt</div>
-        <div className="fh-hint">Irgendwo tippen = Pause{useMic ? ' · „listo“ = fertig · „repite“ = nochmal · „no sé“ = Lösung · „para“ = Pause' : ''}</div>
+        <div className="fh-hint">Irgendwo tippen = Pause{useMic ? ` · „${pack().ui.doneWord}“ = fertig · „${pack().ui.repeatWord}“ = nochmal · „${pack().ui.dunnoWord}“ = Lösung · „${pack().ui.stopWord}“ = Pause` : ''}</div>
       </div>
     );
   }
@@ -167,9 +168,9 @@ export function Freihand() {
     <div className="page">
       <Header title="Freihand-Modus" />
       <Card>
-        <p>Die App sagt dir einen Satz auf Deutsch, du antwortest laut auf Spanisch, dann hörst du die Lösung. Antworten von Einheimischen hörst du auf Spanisch und überlegst, was sie bedeuten.</p>
+        <p>Die App sagt dir einen Satz auf Deutsch, du antwortest laut auf {pack().ui.name}, dann hörst du die Lösung. Antworten von Einheimischen hörst du auf Spanisch und überlegst, was sie bedeuten.</p>
         <p className="muted">{useMic
-          ? 'Spracherkennung ist aktiv. Sag „listo“, wenn du fertig bist. Denkpausen sind kein Problem.'
+          ? `Spracherkennung ist aktiv. Sag „${pack().ui.doneWord}“, wenn du fertig bist. Denkpausen sind kein Problem.`
           : `Ohne Spracherkennung: Du hast nach jedem Satz eine Pause zum Antworten (${app.settings.freihandPause} Sekunden plus Satzlänge, einstellbar).`}</p>
         <p className="muted">Der Bildschirm bleibt an und wird dunkel. Handy einfach in die Tasche stecken. Kopfhörer empfohlen.</p>
         <label>Szenario

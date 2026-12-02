@@ -3,27 +3,29 @@
  * Alles bleibt auf dem Gerät.
  */
 import { useState } from 'react';
-import { PROFILE_QUESTIONS } from '../../core/content';
-import type { Profile, Region } from '../../core/types';
+import { answerKey, profileQuestions } from '../../core/content';
+import type { Profile } from '../../core/types';
 import { Btn, Card, go, sayEs } from '../components';
-import { saveProfile, saveSettings, useApp } from '../store';
+import { saveProfile, switchLanguage, useApp } from '../store';
+import { LANG_ORDER, pack, PACKS } from '../../lang';
 
 
 export function Onboarding() {
   const app = useApp();
   const [p, setP] = useState<Profile>(app.profile ?? { name: '', ciudad: '', edad: '', gender: 'm', answers: {}, extra: '' });
-  const [region, setRegion] = useState<Region>(app.settings.region);
+  const L = pack();
+  const region = app.settings.region;
   const [step, setStep] = useState(0);
-  const total = 2 + PROFILE_QUESTIONS.length + 1;
+  const total = 2 + profileQuestions().length + 1;
 
   const setAnswer = (qid: string, oid: string, multi: boolean) => {
-    const cur = p.answers[qid] ?? [];
+    const key = answerKey(qid);
+    const cur = p.answers[key] ?? [];
     const next = multi ? (cur.includes(oid) ? cur.filter((x) => x !== oid) : [...cur, oid]) : [oid];
-    setP({ ...p, answers: { ...p.answers, [qid]: next } });
+    setP({ ...p, answers: { ...p.answers, [key]: next } });
   };
 
   const finish = async () => {
-    await saveSettings({ region });
     await saveProfile(p);
     go('/');
   };
@@ -32,12 +34,19 @@ export function Onboarding() {
   if (step === 0) {
     body = (
       <>
-        <h1>¡Bienvenido a Charla!</h1>
+        <h1>Willkommen bei Charla!</h1>
         <p>Hier lernst du nur Sätze, die du im Urlaub und Alltag wirklich brauchst. Sprechen und Verstehen stehen im Mittelpunkt.</p>
-        <p>Welches Spanisch möchtest du lernen? (Später umstellbar.)</p>
+        <p>Welche Sprache möchtest du lernen? (Später jederzeit umstellbar.)</p>
         <div className="choices">
-          <button className={`chip big ${region === 'es' ? 'on' : ''}`} onClick={() => { setRegion('es'); sayEs('¡Hola! ¿Qué tal?'); }}>🇪🇸 Spanien</button>
-          <button className={`chip big ${region === 'mx' ? 'on' : ''}`} onClick={() => { setRegion('mx'); sayEs('¡Hola! ¿Qué tal?'); }}>🇲🇽 Mexiko</button>
+          {LANG_ORDER.map((id) => (
+            <button key={id} className={`chip big ${app.settings.language === id ? 'on' : ''}`} onClick={() => switchLanguage(id)}>{PACKS[id].flag} {PACKS[id].ui.name}</button>
+          ))}
+        </div>
+        <p>Welche Variante?</p>
+        <div className="choices">
+          {L.regions.map((r) => (
+            <button key={r.id} className={`chip big ${region === r.id ? 'on' : ''}`} onClick={async () => { await switchLanguage(L.id, r.id); sayEs(L.ui.sample); }}>{r.flag} {r.label}</button>
+          ))}
         </div>
         <p className="muted">Antippen spielt eine Hörprobe ab. Kein Ton? Stummschalter am iPhone prüfen.</p>
       </>
@@ -47,8 +56,8 @@ export function Onboarding() {
       <>
         <h1>Über dich</h1>
         <label>Vorname<input value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} placeholder="z. B. Tom" /></label>
-        <label>Wohnort<input value={p.ciudad} onChange={(e) => setP({ ...p, ciudad: e.target.value })} placeholder="z. B. Hamburgo" /></label>
-        <p className="muted small">Tipp: Viele deutsche Städte haben spanische Namen (Múnich, Colonia, Hamburgo). Sonst einfach den deutschen Namen.</p>
+        <label>Wohnort<input value={p.ciudad} onChange={(e) => setP({ ...p, ciudad: e.target.value })} placeholder="z. B. Hamburg" /></label>
+        <p className="muted small">Einfach den deutschen Namen eintragen. Manche Städte haben eigene Namen (Spanisch: Múnich, Colonia; Portugiesisch: Munique, Colónia).</p>
         <label>Alter (optional)<input inputMode="numeric" value={p.edad} onChange={(e) => setP({ ...p, edad: e.target.value.replace(/\D/g, '') })} /></label>
         <div className="field">
           <span>Deine Ich-Sätze in der Form für</span>
@@ -60,14 +69,14 @@ export function Onboarding() {
       </>
     );
   } else if (step < total - 1) {
-    const q = PROFILE_QUESTIONS[step - 2];
+    const q = profileQuestions()[step - 2];
     body = (
       <>
         <h1>{q.question}</h1>
         {q.multi && <p className="muted">Mehrere möglich.</p>}
         <div className="choices wrap">
           {q.options.map((o) => (
-            <button key={o.id} className={`chip ${(p.answers[q.id] ?? []).includes(o.id) ? 'on' : ''}`} onClick={() => setAnswer(q.id, o.id, q.multi)}>{o.label}</button>
+            <button key={o.id} className={`chip ${(p.answers[answerKey(q.id)] ?? []).includes(o.id) ? 'on' : ''}`} onClick={() => setAnswer(q.id, o.id, q.multi)}>{o.label}</button>
           ))}
         </div>
       </>
@@ -77,7 +86,7 @@ export function Onboarding() {
       <>
         <h1>Noch etwas?</h1>
         <p>Was sollte dein Gesprächspartner in der Claude-App noch über dich wissen? (optional, Deutsch reicht)</p>
-        <textarea rows={4} value={p.extra} onChange={(e) => setP({ ...p, extra: e.target.value })} placeholder="z. B. Ich fliege im Mai nach Mexiko-Stadt. Ich trainiere Kraftsport, mag Techno und Rooftop-Bars." />
+        <textarea rows={4} value={p.extra} onChange={(e) => setP({ ...p, extra: e.target.value })} placeholder="z. B. Im Mai fliege ich in den Urlaub. Ich mache Kraftsport und mag Rooftop-Bars." />
       </>
     );
   }
