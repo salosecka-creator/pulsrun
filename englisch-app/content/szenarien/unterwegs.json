@@ -1,0 +1,105 @@
+{
+  "id": "unterwegs",
+  "title": "Weg & Verkehr",
+  "icon": "🗺️",
+  "claude": {
+    "topic": "Nach dem Weg fragen, Wegbeschreibungen verstehen, Bus, U-Bahn und Taxi",
+    "roleplay": "Du bist ein hilfsbereiter New Yorker auf der Straße. Ich frage dich nach dem Weg zu verschiedenen Orten (U-Bahn, Apotheke, Museum). Beschreib den Weg so, wie Amerikaner es wirklich tun: mit blocks, go straight, take a left, it's on your right.",
+    "roleplayUk": "Du bist eine hilfsbereite Londonerin auf der Straße. Ich frage dich nach dem Weg zu verschiedenen Orten (Tube, Apotheke, Museum). Beschreib den Weg so, wie Briten es wirklich tun: mit go straight on, take the second left, it's just past the pub."
+  },
+  "mission": {
+    "situation": "Du bist in einer fremden Stadt und suchst die nächste U-Bahn-Station. Ich spiele eine Person auf der Straße.",
+    "goals": ["Nach dem Weg fragen", "Die Beschreibung verstehen", "Nachfragen, wenn es zu schnell geht", "Nach einer Fahrkarte fragen"],
+    "phrases": ["uw-01", "uw-09", "uw-12", "uw-17", "uw-22"]
+  },
+  "lessons": [
+    {
+      "id": "uw-l1",
+      "title": "Nach dem Weg fragen",
+      "tip": {
+        "example": "Excuse me, how do I get to the station?",
+        "de": "Entschuldigung, wie komme ich zum Bahnhof?",
+        "highlight": "how do I get to",
+        "text": "How do I get to …? = Wie komme ich zu …? Mit „Excuse me“ sprichst du Fremde höflich an.",
+        "bridge": "Ist es weit? = Is it far? Kann ich zu Fuß gehen? = Can I walk there?"
+      },
+      "sentences": ["uw-01", "uw-02", "uw-03", "uw-04", "uw-05", "uw-06", "uw-07"]
+    },
+    {
+      "id": "uw-l2",
+      "title": "Wegbeschreibungen verstehen",
+      "tip": {
+        "example": "Take the second left.",
+        "de": "Nimm die zweite Straße links.",
+        "highlight": "second left",
+        "text": "the second left = die zweite links. It's on your right = es ist auf deiner rechten Seite.",
+        "bridge": "In den USA zählt man in blocks: two blocks = zwei Straßenblöcke weiter."
+      },
+      "sentences": ["uw-08", "uw-09", "uw-10", "uw-11", "uw-12", "uw-13", "uw-14", "uw-15", "uw-16"]
+    },
+    {
+      "id": "uw-l3",
+      "title": "Bus, Bahn und Taxi",
+      "tip": {
+        "example": "Does this bus go downtown?",
+        "exampleUk": "Does this bus go to the city centre?",
+        "de": "Fährt dieser Bus in die Innenstadt?",
+        "highlight": "Does",
+        "text": "Fragen mit he/she/it: Does … go …? Nicht „Goes this bus …?“",
+        "bridge": "Wo muss ich aussteigen? = Where do I get off?"
+      },
+      "sentences": ["uw-17", "uw-18", "uw-19", "uw-20", "uw-21", "uw-22", "uw-23", "uw-24", "uw-25", "uw-26", "uw-27", "uw-28"]
+    }
+  ],
+  "sentences": [
+    { "id": "uw-01", "who": "ich", "prio": 1, "en": "Excuse me, how do I get to the subway?", "uk": "Excuse me, how do I get to the tube station?", "de": "Entschuldigung, wie komme ich zur U-Bahn?", "alt": ["Excuse me, how can I get to the subway?"], "parts": ["Excuse me,", "how do I get", "to the subway?"], "partsUk": ["Excuse me,", "how do I get", "to the tube station?"], "note": "U-Bahn: in den USA subway, in London the Tube oder the Underground.", "traps": ["do-does"] },
+    { "id": "uw-02", "who": "ich", "prio": 1, "en": "Is there a pharmacy near here?", "uk": "Is there a chemist near here?", "de": "Gibt es hier in der Nähe eine Apotheke?", "alt": ["Is there a pharmacy nearby?", "Is there a drugstore near here?"], "altUk": ["Is there a pharmacy near here?", "Is there a chemist nearby?"], "parts": ["Is there", "a pharmacy", "near here?"], "partsUk": ["Is there", "a chemist", "near here?"] },
+    { "id": "uw-03", "who": "ich", "prio": 1, "en": "Is it far?", "de": "Ist es weit?", "alt": ["Is it far from here?"] },
+    { "id": "uw-04", "who": "lokal", "prio": 1, "en": "No, it's like a five-minute walk.", "de": "Nein, das sind ungefähr fünf Minuten zu Fuß.", "note": "„like“ heißt in der gesprochenen Sprache oft „ungefähr“. A five-minute walk = fünf Minuten zu Fuß." },
+    { "id": "uw-05", "who": "lokal", "prio": 2, "en": "Sorry, I'm not from around here.", "de": "Sorry, ich bin nicht von hier." },
+    { "id": "uw-06", "who": "ich", "prio": 2, "en": "Can I walk there?", "de": "Kann ich zu Fuß dahin gehen?", "alt": ["Can I walk there from here?"] },
+    { "id": "uw-07", "who": "lokal", "prio": 2, "en": "You'd better take a cab.", "uk": "You'd better get a taxi.", "de": "Nimm lieber ein Taxi.", "note": "You'd better = du solltest lieber. cab = Taxi (USA)." },
+    { "id": "uw-08", "who": "lokal", "prio": 1, "en": "Go straight for two blocks.", "uk": "Go straight on for about two minutes.", "de": "Geh zwei Blocks geradeaus.", "deUk": "Geh etwa zwei Minuten geradeaus." },
+    { "id": "uw-09", "who": "lokal", "prio": 1, "en": "Then take a left at the lights.", "uk": "Then turn left at the traffic lights.", "de": "Dann bieg an der Ampel links ab." },
+    { "id": "uw-10", "who": "lokal", "prio": 1, "en": "It's on your right, across from the bank.", "uk": "It's on your right, opposite the bank.", "de": "Es ist auf der rechten Seite, gegenüber der Bank.", "note": "gegenüber: in den USA across from, in Großbritannien opposite." },
+    { "id": "uw-11", "who": "lokal", "prio": 2, "en": "You can't miss it.", "de": "Du kannst es nicht verfehlen." },
+    { "id": "uw-12", "who": "ich", "prio": 1, "en": "Sorry, could you say that a bit more slowly?", "de": "Entschuldigung, könnten Sie das etwas langsamer sagen?", "alt": ["Sorry, could you speak a bit more slowly?", "Sorry, can you say that a bit more slowly?"], "parts": ["Sorry,", "could you say that", "a bit more slowly?"], "traps": ["adjektiv-adverb"] },
+    { "id": "uw-13", "who": "ich", "prio": 1, "en": "So left at the lights, and then it's on the right?", "uk": "So left at the traffic lights, and then it's on the right?", "de": "Also an der Ampel links, und dann ist es rechts?", "parts": ["So left at the lights,", "and then", "it's on the right?"], "partsUk": ["So left at the traffic lights,", "and then", "it's on the right?"], "note": "Zum Absichern einfach die Beschreibung kurz wiederholen." },
+    { "id": "uw-14", "who": "lokal", "prio": 2, "en": "Yep, exactly. It's right next to the coffee shop.", "uk": "Yeah, exactly. It's right next to the café.", "de": "Jep, genau. Es ist direkt neben dem Café." },
+    { "id": "uw-15", "who": "lokal", "prio": 2, "en": "Keep going until you see the park.", "de": "Geh weiter, bis du den Park siehst." },
+    { "id": "uw-16", "who": "ich", "prio": 1, "en": "Thanks so much for your help!", "de": "Vielen Dank für deine Hilfe!", "alt": ["Thank you so much for your help!", "Thanks a lot for your help!"] },
+    { "id": "uw-17", "who": "ich", "prio": 1, "en": "Does this bus go downtown?", "uk": "Does this bus go to the city centre?", "de": "Fährt dieser Bus in die Innenstadt?", "parts": ["Does this bus", "go downtown?"], "partsUk": ["Does this bus", "go to the city centre?"], "traps": ["do-does"] },
+    { "id": "uw-18", "who": "lokal", "prio": 2, "en": "No, you need the number six. It stops right over there.", "de": "Nein, du brauchst die Nummer sechs. Die hält gleich da drüben." },
+    { "id": "uw-19", "who": "ich", "prio": 1, "en": "Where do I get off?", "de": "Wo muss ich aussteigen?", "alt": ["Where should I get off?"], "traps": ["do-does"] },
+    { "id": "uw-20", "who": "lokal", "prio": 2, "en": "Get off at the third stop.", "de": "Steig an der dritten Haltestelle aus." },
+    { "id": "uw-21", "who": "ich", "prio": 2, "en": "Where can I buy a ticket?", "de": "Wo kann ich eine Fahrkarte kaufen?", "parts": ["Where can I", "buy a ticket?"] },
+    { "id": "uw-22", "who": "ich", "prio": 1, "en": "A round-trip ticket to Boston, please.", "uk": "A return ticket to Oxford, please.", "de": "Eine Hin- und Rückfahrkarte nach Boston, bitte.", "deUk": "Eine Hin- und Rückfahrkarte nach Oxford, bitte.", "note": "Hin und zurück: in den USA round-trip, in Großbritannien return. Nur hin: one-way bzw. single." },
+    { "id": "uw-23", "who": "lokal", "prio": 2, "en": "The next train leaves from platform four.", "de": "Der nächste Zug fährt von Gleis vier ab." },
+    { "id": "uw-24", "who": "lokal", "prio": 2, "en": "This train is delayed by about twenty minutes.", "de": "Dieser Zug hat etwa zwanzig Minuten Verspätung." },
+    { "id": "uw-25", "who": "ich", "prio": 2, "en": "Can you take me to this address?", "de": "Können Sie mich zu dieser Adresse bringen?", "parts": ["Can you take me", "to this address?"] },
+    { "id": "uw-26", "who": "lokal", "reg": "locker", "prio": 2, "en": "Sure thing. Hop in.", "de": "Klar doch. Steig ein.", "note": "hop in = steig ein (locker)." },
+    { "id": "uw-27", "who": "ich", "prio": 2, "en": "How much is it to the airport?", "de": "Wie viel kostet es bis zum Flughafen?", "alt": ["How much does it cost to the airport?"] },
+    { "id": "uw-28", "who": "ich", "prio": 2, "en": "You can drop me off here.", "de": "Sie können mich hier rauslassen.", "note": "drop someone off = jemanden absetzen." }
+  ],
+  "dialogs": [
+    {
+      "id": "uw-d1",
+      "title": "Der Weg zur U-Bahn",
+      "lesson": "uw-l2",
+      "turns": [
+        { "ich": "uw-01", "wrong": ["uw-27", "uw-21"] },
+        { "lokal": "uw-08" },
+        { "lokal": "uw-09" },
+        { "ich": "uw-12", "wrong": ["uw-16", "uw-28"] },
+        { "lokal": "uw-08" },
+        { "lokal": "uw-09" },
+        { "lokal": "uw-10" },
+        { "ich": "uw-13", "wrong": ["uw-19", "uw-06"] },
+        { "lokal": "uw-14" },
+        { "ich": "uw-03", "wrong": ["uw-02", "uw-22"] },
+        { "lokal": "uw-04" },
+        { "ich": "uw-16", "wrong": ["uw-25", "uw-17"] }
+      ]
+    }
+  ]
+}

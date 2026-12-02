@@ -1,0 +1,20 @@
+{
+  "traps": [
+    { "id": "do-does", "title": "do, does, did", "text": "Fragen und Verneinung brauchen ein Hilfsverb: Do you like it? He doesn't work here. Did you see it? Danach steht das Verb in der Grundform: Does he work?, nicht Does he works?" },
+    { "id": "dritte-person", "title": "he, she, it: das -s", "text": "Bei he, she, it bekommt das Verb in der Gegenwart ein -s: she works, it hurts, he goes. Auch: he has, she is." },
+    { "id": "zeitform", "title": "Die richtige Zeitform", "text": "Mit Zeitpunkt in der Vergangenheit (yesterday, last week): I went. Seit wann / schon mal: I've been, I've had. Zukunft: I'll call you, I'm going to visit." },
+    { "id": "verlaufsform", "title": "Die -ing-Form", "text": "Was gerade passiert: I'm looking for … (ich suche gerade). Nach Präpositionen und manchen Verben auch -ing: thanks for inviting me, I like cooking." },
+    { "id": "unregelmaessig", "title": "Unregelmäßige Verben", "text": "Viele häufige Verben haben eigene Formen: go/went, buy/bought, get/got, see/saw, have/had. Nicht goed oder buyed." },
+    { "id": "artikel", "title": "a, an, the", "text": "Bei Berufen und Schmerzen steht a: I'm a nurse, I have a headache. an vor einem Vokal-Laut: an office, an hour." },
+    { "id": "praeposition", "title": "Präpositionen", "text": "Oft anders als im Deutschen: allergic to (gegen), by card (mit Karte), for a cough (gegen Husten), since Monday (seit), at eight (um), look forward to (freuen auf)." },
+    { "id": "pronomen", "title": "Pronomen", "text": "he/him/his = er/ihn/sein, she/her = sie/ihr/ihre, they/them/their = sie/ihnen/ihr. Call her back, nicht call she back." },
+    { "id": "modalverb", "title": "can, must, have to, should", "text": "must not = darf nicht! Nicht müssen heißt don't have to. Müssen im Alltag meist have to: I have to cancel." },
+    { "id": "mengen", "title": "much, many, some, any", "text": "many bei Zählbarem (many people), much bei Nicht-Zählbarem (much time). In Fragen und Verneinung oft any: I don't have any kids." },
+    { "id": "adjektiv-adverb", "title": "Adjektiv oder Adverb?", "text": "Wie man etwas tut, bekommt meist -ly: speak slowly, I see it differently. good (Adjektiv) wird zu well: You speak English well." },
+    { "id": "plural", "title": "Einzahl oder Mehrzahl", "text": "Manche Wörter haben keine Mehrzahl: luggage, information, advice. Mehrzahl mit -s: two apples. Unregelmäßig: children, people." },
+    { "id": "wortstellung", "title": "Wortstellung", "text": "Im Englischen fast immer: Wer – macht – was – wo – wann. Häufigkeitswörter vor das Verb: I usually get up at six." },
+    { "id": "falsche-freunde", "title": "Falsche Freunde", "text": "become = werden (bekommen = get), handy = praktisch (Handy = phone), gift = Geschenk, chef = Koch (Chef = boss), meaning = Bedeutung (Meinung = opinion), also = auch." },
+    { "id": "fehlendes-wort", "title": "Fehlendes Wort", "text": "Ein Wort hat gefehlt. Oft sind es kleine Wörter wie a, the, to, do oder is. Beim Hören gehen sie leicht unter." },
+    { "id": "wortschatz", "title": "Wortschatz", "text": "Ein anderes Wort war gemeint. Hör dir den Satz langsam an und sprich ihn nach." }
+  ]
+}

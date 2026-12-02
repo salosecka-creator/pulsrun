@@ -1,0 +1,103 @@
+{
+  "id": "reise",
+  "title": "Flughafen & Hotel",
+  "icon": "✈️",
+  "claude": {
+    "topic": "Reisen: Check-in am Flughafen, Sicherheitskontrolle, Durchsagen, Einreise, Hotel einchecken und Probleme im Zimmer",
+    "roleplay": "Du arbeitest an der Rezeption eines Hotels in Miami. Ich komme gerade an und will einchecken. Sprich wie echte amerikanische Hotelangestellte: freundlich, schnell, mit Fragen nach Reservierung, Ausweis, Kreditkarte, Frühstück und WLAN.",
+    "roleplayUk": "Du arbeitest an der Rezeption eines Hotels in Edinburgh. Ich komme gerade an und will einchecken. Sprich wie echte britische Hotelangestellte: höflich, mit Fragen nach Reservierung, Ausweis, Kreditkarte, Frühstück und WLAN."
+  },
+  "mission": {
+    "situation": "Du kommst abends müde im Hotel an. Ich spiele die Person an der Rezeption.",
+    "goals": ["Einchecken", "Nach Frühstück und WLAN fragen", "Ein Problem im Zimmer melden", "Nach dem Check-out fragen"],
+    "phrases": ["rs-12", "rs-15", "rs-17", "rs-20", "rs-22"]
+  },
+  "lessons": [
+    {
+      "id": "rs-l1",
+      "title": "Am Flughafen",
+      "tip": {
+        "example": "I'd like a window seat, please.",
+        "de": "Ich hätte gern einen Fensterplatz.",
+        "highlight": "window seat",
+        "text": "window seat = Fensterplatz, aisle seat = Gangplatz (aisle spricht man wie „ail“).",
+        "bridge": "Handgepäck = carry-on (USA) oder hand luggage (UK)."
+      },
+      "sentences": ["rs-01", "rs-02", "rs-03", "rs-04", "rs-05", "rs-06", "rs-07", "rs-08"]
+    },
+    {
+      "id": "rs-l2",
+      "title": "Durchsagen und Einreise",
+      "tip": {
+        "example": "I'm here on vacation.",
+        "exampleUk": "I'm here on holiday.",
+        "de": "Ich bin im Urlaub hier.",
+        "highlight": "on vacation",
+        "highlightUk": "on holiday",
+        "text": "Urlaub: in den USA vacation, in Großbritannien holiday. Dienstlich: on business.",
+        "textUk": "Urlaub = holiday. Dienstlich = on business.",
+        "bridge": "Bei Durchsagen auf diese Wörter achten: gate, boarding, delayed, cancelled."
+      },
+      "sentences": ["rs-09", "rs-10", "rs-11", "rs-23", "rs-24", "rs-25", "rs-26"]
+    },
+    {
+      "id": "rs-l3",
+      "title": "Im Hotel",
+      "tip": {
+        "example": "I have a reservation under the name Weber.",
+        "de": "Ich habe eine Reservierung auf den Namen Weber.",
+        "highlight": "under the name",
+        "text": "under the name … = auf den Namen … Danach einfach den Nachnamen sagen.",
+        "bridge": "Funktioniert nicht = doesn't work. The shower doesn't work."
+      },
+      "sentences": ["rs-12", "rs-13", "rs-14", "rs-15", "rs-16", "rs-17", "rs-18", "rs-19", "rs-20", "rs-21", "rs-22"]
+    }
+  ],
+  "sentences": [
+    { "id": "rs-01", "who": "lokal", "prio": 1, "en": "Can I see your passport, please?", "de": "Kann ich bitte Ihren Pass sehen?" },
+    { "id": "rs-02", "who": "lokal", "prio": 1, "en": "Are you checking any bags today?", "de": "Geben Sie heute Gepäck auf?", "note": "check a bag = einen Koffer aufgeben." },
+    { "id": "rs-03", "who": "ich", "prio": 1, "en": "Just one suitcase.", "de": "Nur einen Koffer.", "alt": ["Only one suitcase.", "Just one bag."] },
+    { "id": "rs-04", "who": "ich", "prio": 1, "en": "I'd like a window seat, please.", "de": "Ich hätte gern einen Fensterplatz.", "alt": ["Can I have a window seat, please?", "Could I get a window seat, please?"], "parts": ["I'd like", "a window seat,", "please."] },
+    { "id": "rs-05", "who": "lokal", "prio": 2, "en": "Did you pack your bags yourself?", "de": "Haben Sie Ihr Gepäck selbst gepackt?" },
+    { "id": "rs-06", "who": "lokal", "prio": 1, "en": "Please take your laptop out of your bag.", "de": "Bitte nehmen Sie Ihren Laptop aus der Tasche." },
+    { "id": "rs-07", "who": "ich", "prio": 1, "en": "Which gate is it?", "de": "Welches Gate ist es?", "alt": ["What gate is it?"] },
+    { "id": "rs-08", "who": "lokal", "prio": 2, "en": "Boarding starts at ten fifteen at gate B twelve.", "de": "Das Boarding beginnt um 10:15 Uhr an Gate B12." },
+    { "id": "rs-09", "who": "lokal", "prio": 1, "en": "Flight 402 to Chicago has been delayed.", "uk": "Flight 402 to Dublin has been delayed.", "de": "Flug 402 nach Chicago hat Verspätung.", "deUk": "Flug 402 nach Dublin hat Verspätung." },
+    { "id": "rs-10", "who": "lokal", "prio": 1, "en": "What's the purpose of your visit?", "de": "Was ist der Zweck Ihres Besuchs?", "note": "Typische Frage bei der Einreise. Kurze Antwort reicht." },
+    { "id": "rs-11", "who": "ich", "prio": 1, "en": "I'm here on vacation.", "uk": "I'm here on holiday.", "de": "Ich bin im Urlaub hier.", "alt": ["I'm on vacation.", "Vacation."], "altUk": ["I'm on holiday.", "Holiday."] },
+    { "id": "rs-12", "who": "ich", "prio": 1, "en": "Hi, I have a reservation under the name Weber.", "de": "Hallo, ich habe eine Reservierung auf den Namen Weber.", "alt": ["Hi, I have a booking under the name Weber."], "parts": ["Hi,", "I have a reservation", "under the name Weber."] },
+    { "id": "rs-13", "who": "lokal", "prio": 1, "en": "Could I get a credit card for incidentals?", "de": "Kann ich eine Kreditkarte für Nebenkosten haben?", "note": "incidentals = Nebenkosten (Minibar usw.). Hotels in den USA wollen fast immer eine Kreditkarte." },
+    { "id": "rs-14", "who": "lokal", "prio": 2, "en": "You're in room 314 on the third floor.", "uk": "You're in room 214 on the second floor.", "de": "Sie haben Zimmer 314 im zweiten Stock.", "deUk": "Sie haben Zimmer 214 im zweiten Stock.", "note": "Achtung: In den USA ist das Erdgeschoss der „first floor“. Third floor = zweiter Stock.", "noteUk": "In Großbritannien ist das Erdgeschoss der „ground floor“, wie bei uns." },
+    { "id": "rs-15", "who": "ich", "prio": 1, "en": "What time is breakfast?", "de": "Wann gibt es Frühstück?", "alt": ["When is breakfast?"] },
+    { "id": "rs-16", "who": "lokal", "prio": 2, "en": "Breakfast is served from seven to ten in the lobby.", "de": "Frühstück gibt es von sieben bis zehn in der Lobby." },
+    { "id": "rs-17", "who": "ich", "prio": 1, "en": "What's the Wi-Fi password?", "de": "Wie lautet das WLAN-Passwort?", "alt": ["What is the Wi-Fi password?"], "note": "WLAN heißt Wi-Fi (gesprochen „wai-fai“)." },
+    { "id": "rs-18", "who": "ich", "prio": 2, "en": "The air conditioning in my room doesn't work.", "de": "Die Klimaanlage in meinem Zimmer funktioniert nicht.", "parts": ["The air conditioning", "in my room", "doesn't work."], "traps": ["do-does"] },
+    { "id": "rs-19", "who": "lokal", "prio": 2, "en": "I'll send someone up right away.", "de": "Ich schicke sofort jemanden hoch." },
+    { "id": "rs-20", "who": "ich", "prio": 1, "en": "What time is check-out?", "de": "Wann ist der Check-out?", "alt": ["When is check-out?"] },
+    { "id": "rs-21", "who": "ich", "prio": 2, "en": "Could I leave my luggage here until this afternoon?", "de": "Könnte ich mein Gepäck bis heute Nachmittag hier lassen?", "parts": ["Could I leave my luggage here", "until this afternoon?"], "traps": ["plural"], "tip": "luggage hat keinen Plural" },
+    { "id": "rs-22", "who": "ich", "prio": 2, "en": "Could you call me a taxi, please?", "de": "Könnten Sie mir bitte ein Taxi rufen?" },
+    { "id": "rs-23", "who": "lokal", "prio": 2, "en": "This is the final boarding call for passengers on flight 218.", "de": "Dies ist der letzte Aufruf für Passagiere des Flugs 218." },
+    { "id": "rs-24", "who": "lokal", "prio": 2, "en": "How long are you staying?", "de": "Wie lange bleiben Sie?" },
+    { "id": "rs-25", "who": "ich", "prio": 1, "en": "Two weeks.", "de": "Zwei Wochen.", "alt": ["For two weeks."] },
+    { "id": "rs-26", "who": "ich", "prio": 2, "en": "My suitcase didn't arrive.", "de": "Mein Koffer ist nicht angekommen.", "alt": ["My suitcase has not arrived.", "My bag didn't arrive."], "tense": "past", "traps": ["do-does"] }
+  ],
+  "dialogs": [
+    {
+      "id": "rs-d1",
+      "title": "Einchecken im Hotel",
+      "lesson": "rs-l3",
+      "turns": [
+        { "ich": "rs-12", "wrong": ["rs-26", "rs-07"] },
+        { "lokal": "rs-01" },
+        { "lokal": "rs-13" },
+        { "lokal": "rs-14" },
+        { "ich": "rs-15", "wrong": ["rs-25", "rs-03"] },
+        { "lokal": "rs-16" },
+        { "ich": "rs-17", "wrong": ["rs-04", "rs-11"] },
+        { "info": "Später rufst du an der Rezeption an." },
+        { "ich": "rs-18", "wrong": ["rs-21", "rs-22"] },
+        { "lokal": "rs-19" }
+      ]
+    }
+  ]
+}

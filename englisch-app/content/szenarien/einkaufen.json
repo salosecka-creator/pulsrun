@@ -1,0 +1,105 @@
+{
+  "id": "einkaufen",
+  "title": "Einkaufen",
+  "icon": "🛍️",
+  "claude": {
+    "topic": "Einkaufen: im Supermarkt etwas suchen, Kleidung anprobieren, Größen, Preise, umtauschen und bezahlen",
+    "roleplay": "Du bist Verkäuferin in einem Klamottenladen in San Francisco. Ich suche etwas zum Anziehen. Sprich locker und schnell wie echte amerikanische Verkäufer und frag nach, was ich suche.",
+    "roleplayUk": "Du bist Verkäufer in einem Klamottenladen in Liverpool. Ich suche etwas zum Anziehen. Sprich locker und schnell wie echte britische Verkäufer und frag nach, was ich suche."
+  },
+  "mission": {
+    "situation": "Du suchst in einem Laden eine Jacke. Ich spiele die Verkäuferin.",
+    "goals": ["Sagen, was du suchst", "Nach einer anderen Größe fragen", "Den Preis klären", "Bezahlen und nach dem Umtausch fragen"],
+    "phrases": ["ek-01", "ek-09", "ek-11", "ek-18", "ek-23"]
+  },
+  "lessons": [
+    {
+      "id": "ek-l1",
+      "title": "Im Laden etwas suchen",
+      "tip": {
+        "example": "I'm looking for a jacket.",
+        "de": "Ich suche eine Jacke.",
+        "highlight": "looking for",
+        "text": "I'm looking for … = Ich suche … (gerade jetzt, deshalb die -ing-Form).",
+        "bridge": "Nur schauen? I'm just looking, thanks."
+      },
+      "sentences": ["ek-01", "ek-02", "ek-03", "ek-04", "ek-05", "ek-06", "ek-07", "ek-08"]
+    },
+    {
+      "id": "ek-l2",
+      "title": "Anprobieren und Größen",
+      "tip": {
+        "example": "Can I try this on?",
+        "de": "Kann ich das anprobieren?",
+        "highlight": "try this on",
+        "text": "try on = anprobieren. Das „on“ steht oft am Ende: try it on.",
+        "bridge": "Umkleide = fitting room (USA auch dressing room)."
+      },
+      "sentences": ["ek-09", "ek-10", "ek-11", "ek-12", "ek-13", "ek-14", "ek-15", "ek-16"]
+    },
+    {
+      "id": "ek-l3",
+      "title": "Bezahlen und Umtauschen",
+      "tip": {
+        "example": "How much is this?",
+        "de": "Wie viel kostet das?",
+        "highlight": "How much",
+        "text": "How much is …? für eine Sache, How much are …? für mehrere.",
+        "bridge": "In den USA steht auf dem Preisschild meist der Preis ohne Steuer. An der Kasse kommt die sales tax dazu."
+      },
+      "sentences": ["ek-17", "ek-18", "ek-19", "ek-20", "ek-21", "ek-22", "ek-23", "ek-24", "ek-25", "ek-26", "ek-27", "ek-28"]
+    }
+  ],
+  "sentences": [
+    { "id": "ek-01", "who": "ich", "prio": 1, "en": "I'm looking for a jacket.", "de": "Ich suche eine Jacke.", "alt": ["I am looking for a jacket."], "parts": ["I'm looking for", "a jacket."], "traps": ["verlaufsform"] },
+    { "id": "ek-02", "who": "lokal", "reg": "locker", "prio": 1, "en": "Hi, can I help you find anything?", "uk": "Hiya, are you alright there?", "de": "Hallo, kann ich dir helfen, etwas zu finden?", "deUk": "Hallo, kommst du zurecht?", "noteUk": "„Are you alright?“ heißt im Laden: Kann ich helfen? Nicht: Geht es dir gut?" },
+    { "id": "ek-03", "who": "ich", "prio": 1, "en": "I'm just looking, thanks.", "de": "Ich schaue mich nur um, danke.", "alt": ["Just looking, thanks.", "I'm just browsing, thanks."] },
+    { "id": "ek-04", "who": "lokal", "prio": 2, "en": "No problem. Let me know if you need anything.", "de": "Kein Problem. Sag Bescheid, wenn du etwas brauchst." },
+    { "id": "ek-05", "who": "ich", "prio": 1, "en": "Excuse me, where can I find the milk?", "de": "Entschuldigung, wo finde ich die Milch?", "parts": ["Excuse me,", "where can I find", "the milk?"] },
+    { "id": "ek-06", "who": "lokal", "prio": 1, "en": "It's in aisle five, at the back.", "de": "In Gang fünf, ganz hinten.", "note": "aisle (gesprochen wie „ail“) = Gang im Supermarkt." },
+    { "id": "ek-07", "who": "lokal", "prio": 2, "en": "Sorry, we're all out of that.", "de": "Tut mir leid, das ist ausverkauft.", "note": "be out of something = etwas nicht mehr haben." },
+    { "id": "ek-08", "who": "ich", "prio": 2, "en": "Do you have this in black?", "de": "Haben Sie das in Schwarz?", "traps": ["do-does"] },
+    { "id": "ek-09", "who": "ich", "prio": 1, "en": "Can I try this on?", "de": "Kann ich das anprobieren?", "alt": ["Could I try this on?", "Can I try it on?"] },
+    { "id": "ek-10", "who": "lokal", "prio": 1, "en": "Sure, the fitting rooms are over there.", "de": "Klar, die Umkleiden sind da drüben." },
+    { "id": "ek-11", "who": "ich", "prio": 1, "en": "Do you have this in a larger size?", "de": "Haben Sie das eine Nummer größer?", "alt": ["Do you have this in a bigger size?", "Do you have a bigger size?"], "parts": ["Do you have this", "in a larger size?"], "traps": ["do-does"] },
+    { "id": "ek-12", "who": "lokal", "prio": 2, "en": "What size are you?", "de": "Welche Größe hast du?" },
+    { "id": "ek-13", "who": "ich", "prio": 2, "en": "It's a bit too tight.", "de": "Es ist ein bisschen zu eng.", "alt": ["It's a little too tight."] },
+    { "id": "ek-14", "who": "lokal", "reg": "locker", "prio": 2, "en": "That looks great on you!", "de": "Das steht dir super!" },
+    { "id": "ek-15", "who": "ich", "prio": 2, "en": "I'll think about it.", "de": "Ich überlege es mir noch.", "alt": ["I will think about it."], "note": "Höfliche Art zu sagen: Ich kaufe es (jetzt) nicht." },
+    { "id": "ek-16", "who": "ich", "prio": 1, "en": "I'll take it.", "de": "Ich nehme es.", "alt": ["I will take it.", "I'll take this one."] },
+    { "id": "ek-17", "who": "ich", "prio": 1, "en": "How much is this?", "de": "Wie viel kostet das?", "alt": ["How much does this cost?", "How much is it?"] },
+    { "id": "ek-18", "who": "lokal", "prio": 1, "en": "That's forty-nine ninety-nine.", "uk": "That's forty-nine ninety-nine.", "de": "Das macht 49,99.", "note": "Preise werden oft ohne „dollars“ und „cents“ gesagt: forty-nine ninety-nine = 49,99." },
+    { "id": "ek-19", "who": "lokal", "prio": 1, "en": "Do you need a bag?", "de": "Brauchst du eine Tüte?" },
+    { "id": "ek-20", "who": "ich", "prio": 1, "en": "No, I'm fine, thanks.", "de": "Nein, passt schon, danke.", "alt": ["No, I'm good, thanks.", "No thanks, I'm fine."], "note": "I'm fine / I'm good heißt hier: Brauche ich nicht." },
+    { "id": "ek-21", "who": "lokal", "prio": 2, "en": "Would you like a receipt?", "de": "Möchtest du einen Kassenbon?" },
+    { "id": "ek-22", "who": "lokal", "prio": 2, "en": "Cash or card?", "de": "Bar oder mit Karte?" },
+    { "id": "ek-23", "who": "ich", "prio": 1, "en": "Can I return it if it doesn't fit?", "de": "Kann ich es zurückgeben, wenn es nicht passt?", "parts": ["Can I return it", "if it doesn't fit?"], "traps": ["do-does"] },
+    { "id": "ek-24", "who": "lokal", "prio": 2, "en": "Yes, you have thirty days with the receipt.", "de": "Ja, du hast mit Kassenbon dreißig Tage Zeit." },
+    { "id": "ek-25", "who": "ich", "prio": 2, "en": "I'd like to exchange this for a smaller size.", "de": "Ich möchte das gegen eine kleinere Größe umtauschen.", "parts": ["I'd like to exchange this", "for a smaller size."] },
+    { "id": "ek-26", "who": "ich", "prio": 2, "en": "Is this on sale?", "de": "Ist das reduziert?", "note": "on sale = im Angebot, reduziert. For sale = zu verkaufen." },
+    { "id": "ek-27", "who": "lokal", "prio": 2, "en": "Everything on this rack is thirty percent off.", "de": "Alles an dieser Stange ist dreißig Prozent reduziert." },
+    { "id": "ek-28", "who": "ich", "prio": 2, "en": "That's a bit too expensive for me.", "de": "Das ist mir ein bisschen zu teuer.", "alt": ["That's a little too expensive for me."] }
+  ],
+  "dialogs": [
+    {
+      "id": "ek-d1",
+      "title": "Eine Jacke kaufen",
+      "lesson": "ek-l3",
+      "turns": [
+        { "lokal": "ek-02" },
+        { "ich": "ek-01", "wrong": ["ek-20", "ek-26"] },
+        { "lokal": "ek-12" },
+        { "info": "Du probierst die Jacke an." },
+        { "ich": "ek-11", "wrong": ["ek-16", "ek-05"] },
+        { "lokal": "ek-14" },
+        { "ich": "ek-17", "wrong": ["ek-15", "ek-09"] },
+        { "lokal": "ek-18" },
+        { "ich": "ek-16", "wrong": ["ek-03", "ek-28"] },
+        { "lokal": "ek-19" },
+        { "ich": "ek-20", "wrong": ["ek-13", "ek-01"] },
+        { "ich": "ek-23", "wrong": ["ek-25", "ek-08"] },
+        { "lokal": "ek-24" }
+      ]
+    }
+  ]
+}

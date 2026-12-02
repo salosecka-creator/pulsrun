@@ -1,0 +1,122 @@
+{
+  "id": "smalltalk",
+  "title": "Kennenlernen & Small Talk",
+  "icon": "👋",
+  "claude": {
+    "topic": "Small Talk und Kennenlernen: sich vorstellen, über Arbeit, Hobbys, Familie und Reisen reden, Fragen zurückstellen",
+    "roleplay": "Wir lernen uns auf einer Party bei gemeinsamen Freunden in Chicago kennen. Du bist eine lockere Amerikanerin Anfang 30. Stell mir Fragen zu meinem Leben und erzähl auch etwas von dir, damit ich zurückfragen kann.",
+    "roleplayUk": "Wir lernen uns in einem Pub in Manchester kennen. Du bist ein lockerer Brite Anfang 30. Stell mir Fragen zu meinem Leben und erzähl auch etwas von dir, damit ich zurückfragen kann."
+  },
+  "mission": {
+    "situation": "Du bist auf einer Party und kommst mit jemandem ins Gespräch. Ich spiele die andere Person.",
+    "situationUk": "Du bist in einem Pub und kommst mit jemandem ins Gespräch. Ich spiele die andere Person.",
+    "goals": ["Dich vorstellen", "Von deiner Arbeit erzählen", "Über Hobbys reden", "Selbst Fragen zurückstellen", "Dich freundlich verabschieden"],
+    "phrases": ["sm-01", "sm-07", "sm-17", "sm-21", "sm-31"]
+  },
+  "lessons": [
+    {
+      "id": "sm-l1",
+      "title": "Sich vorstellen",
+      "tip": {
+        "example": "Hi, I'm Max. Nice to meet you.",
+        "de": "Hi, ich bin Max. Freut mich.",
+        "highlight": "Nice to meet you",
+        "text": "Nice to meet you = Freut mich (beim ersten Treffen). Die Antwort ist oft: Nice to meet you too.",
+        "bridge": "Beim Abschied nach dem ersten Treffen sagt man: Nice meeting you."
+      },
+      "sentences": ["sm-02", "sm-01", "sm-03", "sm-04", "sm-05", "sm-06", "sm-07", "sm-08", "sm-09", "sm-10", "sm-11"]
+    },
+    {
+      "id": "sm-l2",
+      "title": "Arbeit und Alltag",
+      "tip": {
+        "example": "What do you do for a living?",
+        "de": "Was machst du beruflich?",
+        "highlight": "for a living",
+        "text": "What do you do (for a living)? = Was machst du beruflich? Nicht verwechseln mit „What are you doing?“ = Was machst du gerade?",
+        "bridge": "Beim Beruf steht immer a oder an: I'm a teacher, I'm an engineer."
+      },
+      "sentences": ["sm-12", "@beruf", "sm-13", "sm-14", "sm-15", "@arbeitsort"]
+    },
+    {
+      "id": "sm-l3",
+      "title": "Freizeit und Hobbys",
+      "tip": {
+        "example": "What do you like to do in your free time?",
+        "de": "Was machst du gern in deiner Freizeit?",
+        "highlight": "like to do",
+        "text": "I like to … / I like …ing = Ich … gern. I like cooking = Ich koche gern.",
+        "bridge": "Ich auch = Me too. Ich auch nicht = Me neither."
+      },
+      "sentences": ["sm-16", "@hobbys", "sm-17", "sm-18", "sm-19", "sm-20", "sm-21", "sm-22"]
+    },
+    {
+      "id": "sm-l4",
+      "title": "Familie, Reisen und Verabschieden",
+      "tip": {
+        "example": "I've been to London twice.",
+        "de": "Ich war schon zweimal in London.",
+        "highlight": "I've been to",
+        "text": "I've been to … = Ich war schon in … (Erfahrung, ohne Zeitangabe). Mit Zeitangabe: I went to London last year.",
+        "bridge": "Bist du schon mal …? = Have you ever been to …?"
+      },
+      "sentences": ["sm-23", "@familie", "@kinder", "sm-24", "sm-25", "sm-26", "sm-27", "sm-28", "sm-29", "sm-30", "sm-31", "sm-32"]
+    }
+  ],
+  "sentences": [
+    { "id": "sm-01", "who": "ich", "prio": 1, "en": "Hi, I'm {nombre}.", "de": "Hi, ich bin {nombre}.", "alt": ["Hi, my name is {nombre}.", "Hello, I'm {nombre}."] },
+    { "id": "sm-02", "who": "lokal", "reg": "locker", "prio": 1, "en": "Hey, I don't think we've met. I'm Sarah.", "uk": "Hiya, I don't think we've met. I'm Sarah.", "de": "Hey, ich glaube, wir kennen uns noch nicht. Ich bin Sarah.", "note": "„We've met“ ist die Kurzform von „we have met“. Im Gespräch hört man fast nur Kurzformen." },
+    { "id": "sm-03", "who": "ich", "prio": 1, "en": "Nice to meet you.", "de": "Freut mich, dich kennenzulernen.", "alt": ["Nice to meet you too.", "Pleased to meet you."] },
+    { "id": "sm-04", "who": "lokal", "prio": 1, "en": "So, where are you from?", "de": "Und, wo kommst du her?" },
+    { "id": "sm-05", "who": "ich", "prio": 1, "en": "I'm from Germany.", "de": "Ich komme aus Deutschland.", "alt": ["I come from Germany."] },
+    { "id": "sm-06", "who": "ich", "prio": 1, "en": "I live in {ciudad}.", "de": "Ich wohne in {ciudad}." },
+    { "id": "sm-07", "who": "lokal", "prio": 1, "en": "How do you know Mike?", "uk": "How do you know Dave?", "de": "Woher kennst du Mike?", "deUk": "Woher kennst du Dave?", "note": "Eine typische Frage auf Partys: Woher kennst du den Gastgeber?" },
+    { "id": "sm-08", "who": "ich", "prio": 2, "en": "We work together.", "de": "Wir arbeiten zusammen.", "parts": ["We work", "together."] },
+    { "id": "sm-09", "who": "lokal", "prio": 2, "en": "Your English is really good!", "de": "Dein Englisch ist echt gut!" },
+    { "id": "sm-10", "who": "ich", "prio": 1, "en": "Thanks, but I'm still learning.", "de": "Danke, aber ich lerne noch.", "parts": ["Thanks,", "but I'm still learning."] },
+    { "id": "sm-11", "who": "ich", "prio": 1, "en": "Sorry, could you say that again?", "de": "Entschuldigung, kannst du das noch mal sagen?", "alt": ["Sorry, can you say that again?", "Sorry, could you repeat that?"], "parts": ["Sorry,", "could you say", "that again?"], "note": "Der wichtigste Satz überhaupt, wenn du etwas nicht verstanden hast. Langsamer bitte: Could you speak a bit more slowly?" },
+    { "id": "sm-12", "who": "lokal", "prio": 1, "en": "So what do you do?", "de": "Und was machst du so beruflich?", "note": "„What do you do?“ fragt fast immer nach dem Beruf." },
+    { "id": "sm-13", "who": "lokal", "prio": 2, "en": "Oh, cool. Do you like it?", "de": "Oh, cool. Gefällt es dir?" },
+    { "id": "sm-14", "who": "ich", "prio": 1, "en": "Yeah, it's pretty good.", "de": "Ja, es ist ziemlich gut.", "alt": ["Yes, it's pretty good.", "Yeah, it's quite good."], "note": "pretty = ziemlich (nicht nur „hübsch“). Sehr häufig im Alltag." },
+    { "id": "sm-15", "who": "ich", "prio": 2, "en": "It's okay, but it's a lot of work.", "de": "Es geht, aber es ist viel Arbeit.", "parts": ["It's okay,", "but it's a lot of work."] },
+    { "id": "sm-16", "who": "lokal", "prio": 1, "en": "What do you like to do in your free time?", "de": "Was machst du gern in deiner Freizeit?" },
+    { "id": "sm-17", "who": "ich", "prio": 1, "en": "What about you?", "de": "Und du?", "alt": ["How about you?", "And you?"], "note": "Damit stellst du die Frage einfach zurück. Hält jedes Gespräch am Laufen." },
+    { "id": "sm-18", "who": "lokal", "reg": "locker", "prio": 2, "en": "I'm really into hiking at the moment.", "de": "Ich wandere gerade total gern.", "note": "I'm into … = ich steh auf …, ich mag … sehr. Sehr häufig in lockeren Gesprächen." },
+    { "id": "sm-19", "who": "ich", "prio": 1, "en": "Me too!", "de": "Ich auch!" },
+    { "id": "sm-20", "who": "ich", "prio": 2, "en": "Me neither.", "de": "Ich auch nicht.", "alt": ["Neither do I."], "tip": "auch nicht = neither" },
+    { "id": "sm-21", "who": "ich", "prio": 1, "en": "That sounds like fun.", "de": "Das klingt nach Spaß.", "alt": ["That sounds fun.", "Sounds like fun."] },
+    { "id": "sm-22", "who": "lokal", "reg": "locker", "prio": 2, "en": "We should hang out sometime.", "de": "Wir sollten mal was zusammen machen.", "note": "hang out = Zeit miteinander verbringen, abhängen." },
+    { "id": "sm-23", "who": "lokal", "prio": 2, "en": "Do you have any kids?", "de": "Hast du Kinder?", "note": "kids = Kinder (locker). Förmlicher: children." },
+    { "id": "sm-24", "who": "lokal", "prio": 2, "en": "Have you ever been to the States?", "uk": "Have you ever been to the UK?", "de": "Warst du schon mal in den USA?", "deUk": "Warst du schon mal in Großbritannien?", "note": "the States = die USA (umgangssprachlich)." },
+    { "id": "sm-25", "who": "ich", "prio": 2, "en": "Last year I went to {zuletzt}.", "de": "Letztes Jahr war ich {zuletztIn}.", "tense": "past" },
+    { "id": "sm-26", "who": "ich", "prio": 2, "en": "Next year I want to go to {ziel}.", "de": "Nächstes Jahr will ich {zielNach} reisen.", "alt": ["Next year I'd like to go to {ziel}.", "I want to go to {ziel} next year."] },
+    { "id": "sm-27", "who": "ich", "prio": 2, "en": "How long have you lived here?", "de": "Wie lange wohnst du schon hier?", "tense": "perfect", "parts": ["How long", "have you lived", "here?"], "traps": ["zeitform"], "tip": "seit wann: How long have you …" },
+    { "id": "sm-28", "who": "lokal", "prio": 2, "en": "Oh, for about five years now.", "de": "Oh, jetzt schon seit etwa fünf Jahren." },
+    { "id": "sm-29", "who": "ich", "prio": 2, "en": "Are you on Instagram?", "de": "Bist du auf Instagram?" },
+    { "id": "sm-30", "who": "lokal", "reg": "locker", "prio": 1, "en": "Anyway, it was great talking to you.", "de": "Jedenfalls war es super, mit dir zu reden.", "note": "„Anyway“ zeigt oft an: Das Gespräch geht zu Ende." },
+    { "id": "sm-31", "who": "ich", "prio": 1, "en": "Nice meeting you. See you around!", "de": "Hat mich gefreut. Man sieht sich!", "alt": ["Nice meeting you. See you!", "Nice to meet you. See you around!"], "parts": ["Nice meeting you.", "See you around!"] },
+    { "id": "sm-32", "who": "lokal", "reg": "locker", "prio": 2, "en": "Take care!", "uk": "Cheers, take care!", "de": "Mach's gut!", "deUk": "Danke, mach's gut!", "note": "Typischer Abschied. In Großbritannien heißt „Cheers“ oft einfach „danke“ oder „tschüss“." }
+  ],
+  "dialogs": [
+    {
+      "id": "sm-d1",
+      "title": "Auf einer Party",
+      "titleUk": "Im Pub",
+      "lesson": "sm-l1",
+      "turns": [
+        { "lokal": "sm-02" },
+        { "ich": "sm-01", "wrong": ["sm-19", "sm-29"] },
+        { "ich": "sm-03", "wrong": ["sm-20", "sm-14"] },
+        { "lokal": "sm-04" },
+        { "ich": "sm-05", "wrong": ["sm-08", "sm-21"] },
+        { "lokal": "sm-07" },
+        { "ich": "sm-08", "wrong": ["sm-19", "sm-27"] },
+        { "lokal": "sm-09" },
+        { "ich": "sm-10", "wrong": ["sm-31", "sm-29"] },
+        { "lokal": "sm-30" },
+        { "ich": "sm-31", "wrong": ["sm-05", "sm-15"] },
+        { "lokal": "sm-32" }
+      ]
+    }
+  ]
+}

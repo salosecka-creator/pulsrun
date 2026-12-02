@@ -1,0 +1,102 @@
+{
+  "id": "freunde",
+  "title": "Pläne mit Freunden",
+  "icon": "🎉",
+  "claude": {
+    "topic": "Mit Freunden etwas planen: Vorschläge machen, zusagen und absagen, Treffpunkt und Uhrzeit ausmachen, über Filme und Serien reden, Gefühle und Meinung ausdrücken",
+    "roleplay": "Du bist ein guter amerikanischer Freund und schreibst mir per Sprachnachricht. Du willst am Wochenende etwas unternehmen. Sprich sehr locker und schnell mit Umgangssprache (gonna, wanna, kinda, What's up).",
+    "roleplayUk": "Du bist ein guter britischer Freund und schickst mir eine Sprachnachricht. Du willst am Wochenende etwas unternehmen. Sprich sehr locker mit britischer Umgangssprache (mate, fancy, reckon, cheers)."
+  },
+  "mission": {
+    "situation": "Ein Freund will am Wochenende etwas mit dir unternehmen. Ich spiele den Freund.",
+    "goals": ["Einen Vorschlag machen", "Uhrzeit und Treffpunkt ausmachen", "Höflich absagen oder verschieben", "Sagen, was du von einem Film hältst"],
+    "phrases": ["fr-03", "fr-08", "fr-11", "fr-15", "fr-20"]
+  },
+  "lessons": [
+    {
+      "id": "fr-l1",
+      "title": "Etwas vorschlagen",
+      "tip": {
+        "example": "Do you want to grab a coffee?",
+        "exampleUk": "Do you fancy grabbing a coffee?",
+        "de": "Hast du Lust, einen Kaffee trinken zu gehen?",
+        "highlight": "grab a coffee",
+        "highlightUk": "fancy",
+        "text": "grab a coffee / grab a bite = schnell einen Kaffee trinken / schnell was essen. Sehr locker und sehr häufig.",
+        "textUk": "Do you fancy …? = Hast du Lust auf …? Typisch britisch.",
+        "bridge": "Gesprochen klingt „want to“ oft wie „wanna“: Do you wanna …?"
+      },
+      "sentences": ["fr-01", "fr-02", "fr-03", "fr-04", "fr-05", "fr-06", "fr-07"]
+    },
+    {
+      "id": "fr-l2",
+      "title": "Zusagen, absagen, verabreden",
+      "tip": {
+        "example": "I can't make it tonight.",
+        "de": "Ich schaffe es heute Abend nicht.",
+        "highlight": "make it",
+        "text": "make it = es (zeitlich) schaffen, kommen können. Can you make it? = Schaffst du es?",
+        "bridge": "Lass uns verschieben = Can we do it another time?"
+      },
+      "sentences": ["fr-08", "fr-09", "fr-10", "fr-11", "fr-12", "fr-13", "fr-14"]
+    },
+    {
+      "id": "fr-l3",
+      "title": "Meinung und Gefühle",
+      "tip": {
+        "example": "I was so bored.",
+        "de": "Mir war so langweilig.",
+        "highlight": "bored",
+        "text": "-ed = wie ich mich fühle (I'm bored, I'm interested). -ing = wie etwas ist (the film is boring).",
+        "bridge": "„I'm boring“ heißt: Ich bin ein langweiliger Mensch."
+      },
+      "sentences": ["fr-15", "fr-16", "fr-17", "fr-18", "fr-19", "fr-20", "fr-21", "fr-22", "fr-23", "fr-24", "fr-25", "fr-26"]
+    }
+  ],
+  "sentences": [
+    { "id": "fr-01", "who": "lokal", "reg": "locker", "prio": 1, "en": "Hey, what are you up to this weekend?", "uk": "Alright mate, what are you up to this weekend?", "de": "Hey, was hast du am Wochenende vor?", "note": "What are you up to? = Was machst du / hast du vor? Sehr häufig." },
+    { "id": "fr-02", "who": "ich", "prio": 1, "en": "Nothing special. Why?", "de": "Nichts Besonderes. Warum?", "alt": ["Nothing much. Why?", "Not much. Why?"] },
+    { "id": "fr-03", "who": "ich", "prio": 1, "en": "Do you want to grab something to eat?", "uk": "Do you fancy grabbing something to eat?", "de": "Hast du Lust, was essen zu gehen?", "alt": ["Do you wanna grab something to eat?", "Do you want to get something to eat?"], "altUk": ["Do you want to grab something to eat?", "Fancy grabbing something to eat?"], "parts": ["Do you want to", "grab something", "to eat?"], "partsUk": ["Do you fancy", "grabbing something", "to eat?"] },
+    { "id": "fr-04", "who": "lokal", "reg": "locker", "prio": 1, "en": "I'm gonna watch the game at Jake's. Wanna come?", "uk": "I'm gonna watch the match at Jake's. Wanna come?", "de": "Ich schau mir das Spiel bei Jake an. Willst du mitkommen?", "note": "gonna = going to, wanna = want to. In Schrift selten, gesprochen ständig." },
+    { "id": "fr-05", "who": "ich", "prio": 1, "en": "Sure, sounds good!", "de": "Klar, klingt gut!", "alt": ["Sure, that sounds good!", "Sounds good!"] },
+    { "id": "fr-06", "who": "ich", "prio": 2, "en": "What time should I come over?", "de": "Wann soll ich vorbeikommen?", "parts": ["What time", "should I come over?"], "note": "come over = vorbeikommen (zu jemandem nach Hause)." },
+    { "id": "fr-07", "who": "lokal", "reg": "locker", "prio": 2, "en": "Like seven-ish? Just text me when you're on your way.", "de": "So gegen sieben? Schreib mir einfach, wenn du unterwegs bist.", "note": "-ish = ungefähr: seven-ish = so gegen sieben." },
+    { "id": "fr-08", "who": "ich", "prio": 1, "en": "Sorry, I can't make it tonight.", "de": "Sorry, ich schaffe es heute Abend nicht.", "alt": ["Sorry, I can't come tonight."], "parts": ["Sorry,", "I can't make it", "tonight."] },
+    { "id": "fr-09", "who": "lokal", "reg": "locker", "prio": 2, "en": "Oh, that's too bad. Maybe next time?", "uk": "Ah, shame. Maybe next time?", "de": "Oh, schade. Vielleicht nächstes Mal?" },
+    { "id": "fr-10", "who": "ich", "prio": 2, "en": "Can we do it another time?", "de": "Können wir das ein anderes Mal machen?", "parts": ["Can we do it", "another time?"] },
+    { "id": "fr-11", "who": "ich", "prio": 1, "en": "Let's meet in front of the cinema at eight.", "de": "Lass uns um acht vor dem Kino treffen.", "alt": ["Let's meet outside the cinema at eight.", "Let's meet in front of the movie theater at eight."], "parts": ["Let's meet", "in front of the cinema", "at eight."], "traps": ["praeposition"] },
+    { "id": "fr-12", "who": "lokal", "reg": "locker", "prio": 2, "en": "Running a bit late, be there in ten.", "uk": "Running a bit late, be there in ten, sorry!", "de": "Bin ein bisschen spät dran, bin in zehn Minuten da.", "note": "In Nachrichten und am Telefon fallen Wörter weg: (I'm) running late, (I'll) be there in ten (minutes)." },
+    { "id": "fr-13", "who": "ich", "prio": 2, "en": "No problem, take your time.", "de": "Kein Problem, lass dir Zeit.", "alt": ["No worries, take your time."] },
+    { "id": "fr-14", "who": "ich", "prio": 2, "en": "Thanks for inviting me!", "de": "Danke für die Einladung!", "alt": ["Thanks for having me!"], "traps": ["verlaufsform"], "tip": "nach for: -ing" },
+    { "id": "fr-15", "who": "ich", "prio": 1, "en": "Have you seen the new Batman movie?", "uk": "Have you seen the new Batman film?", "de": "Hast du den neuen Batman-Film gesehen?", "parts": ["Have you seen", "the new Batman movie?"], "partsUk": ["Have you seen", "the new Batman film?"], "tense": "perfect", "traps": ["zeitform"] },
+    { "id": "fr-16", "who": "lokal", "reg": "locker", "prio": 2, "en": "Honestly? It was kinda boring.", "de": "Ehrlich? Der war irgendwie langweilig.", "note": "kinda = kind of = irgendwie, ein bisschen." },
+    { "id": "fr-17", "who": "ich", "prio": 1, "en": "I was so bored.", "de": "Mir war so langweilig.", "traps": ["adjektiv-adverb"] },
+    { "id": "fr-18", "who": "ich", "prio": 1, "en": "I really liked it.", "de": "Mir hat er echt gut gefallen.", "alt": ["I really liked it!"], "tense": "past" },
+    { "id": "fr-19", "who": "lokal", "reg": "locker", "prio": 2, "en": "No way! I couldn't stop watching it.", "de": "Echt jetzt? Ich konnte gar nicht aufhören zu gucken.", "note": "No way! = Echt jetzt? / Niemals! (Überraschung)." },
+    { "id": "fr-20", "who": "ich", "prio": 1, "en": "I'm not sure. What do you think?", "de": "Ich bin mir nicht sicher. Was meinst du?", "alt": ["I'm not sure. What do you reckon?"] },
+    { "id": "fr-21", "who": "lokal", "reg": "locker", "prio": 2, "en": "I'm so excited about the trip!", "de": "Ich freu mich total auf den Trip!", "note": "excited = voller Vorfreude, gespannt. Nicht „erregt“." },
+    { "id": "fr-22", "who": "ich", "prio": 2, "en": "I'm a bit stressed at the moment.", "de": "Ich bin gerade ein bisschen gestresst." },
+    { "id": "fr-23", "who": "lokal", "prio": 2, "en": "Do you want to talk about it?", "de": "Willst du darüber reden?" },
+    { "id": "fr-24", "who": "ich", "prio": 2, "en": "Thanks, that means a lot to me.", "de": "Danke, das bedeutet mir viel." },
+    { "id": "fr-25", "who": "lokal", "reg": "locker", "prio": 2, "en": "Don't worry about it, it's not a big deal.", "de": "Mach dir keinen Kopf, ist keine große Sache." },
+    { "id": "fr-26", "who": "ich", "prio": 2, "en": "I'm looking forward to it.", "de": "Ich freue mich darauf.", "parts": ["I'm looking forward", "to it."], "traps": ["praeposition"] }
+  ],
+  "dialogs": [
+    {
+      "id": "fr-d1",
+      "title": "Pläne fürs Wochenende",
+      "lesson": "fr-l2",
+      "turns": [
+        { "lokal": "fr-01" },
+        { "ich": "fr-02", "wrong": ["fr-17", "fr-24"] },
+        { "lokal": "fr-04" },
+        { "ich": "fr-05", "wrong": ["fr-22", "fr-15"] },
+        { "ich": "fr-06", "wrong": ["fr-10", "fr-18"] },
+        { "lokal": "fr-07" },
+        { "info": "Am Samstag schreibt dir dein Freund." },
+        { "lokal": "fr-12" },
+        { "ich": "fr-13", "wrong": ["fr-08", "fr-20"] }
+      ]
+    }
+  ]
+}

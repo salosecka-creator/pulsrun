@@ -1,0 +1,134 @@
+{
+  "questions": [
+    {
+      "id": "beruf",
+      "question": "Was machst du beruflich?",
+      "multi": false,
+      "options": [
+        { "id": "buero", "label": "Büro / Verwaltung", "sentences": [
+          { "id": "pf-buero-1", "who": "ich", "prio": 1, "en": "I work in an office.", "de": "Ich arbeite in einem Büro.", "traps": ["artikel"] },
+          { "id": "pf-buero-2", "who": "ich", "prio": 2, "en": "I spend most of the day in front of a computer.", "de": "Ich verbringe den Großteil des Tages vor dem Computer.", "parts": ["I spend most of the day", "in front of a computer."] }
+        ] },
+        { "id": "handwerk", "label": "Handwerk / Technik", "sentences": [
+          { "id": "pf-hw-1", "who": "ich", "prio": 1, "en": "I work with my hands.", "de": "Ich arbeite mit den Händen." },
+          { "id": "pf-hw-2", "who": "ich", "prio": 2, "en": "I fix things for a living.", "de": "Ich repariere beruflich Dinge." }
+        ] },
+        { "id": "lager", "label": "Lager / Logistik", "sentences": [
+          { "id": "pf-lag-1", "who": "ich", "prio": 1, "en": "I work in a warehouse.", "de": "Ich arbeite in einem Lager.", "traps": ["artikel"] },
+          { "id": "pf-lag-2", "who": "ich", "prio": 2, "en": "I work shifts, so my hours change a lot.", "de": "Ich arbeite Schicht, deshalb ändern sich meine Arbeitszeiten oft.", "parts": ["I work shifts,", "so my hours", "change a lot."] }
+        ] },
+        { "id": "it", "label": "IT / Software", "sentences": [
+          { "id": "pf-it-1", "who": "ich", "prio": 1, "en": "I work in IT.", "de": "Ich arbeite in der IT." }
+        ] },
+        { "id": "gesundheit", "label": "Gesundheit / Pflege", "sentences": [
+          { "id": "pf-ges-1", "who": "ich", "prio": 1, "en": "I work in a hospital.", "de": "Ich arbeite in einem Krankenhaus.", "traps": ["artikel"] }
+        ] },
+        { "id": "verkauf", "label": "Verkauf / Handel", "sentences": [
+          { "id": "pf-ver-1", "who": "ich", "prio": 1, "en": "I work in a store.", "uk": "I work in a shop.", "de": "Ich arbeite in einem Geschäft.", "traps": ["artikel"] }
+        ] },
+        { "id": "gastro", "label": "Gastronomie", "sentences": [
+          { "id": "pf-gas-1", "who": "ich", "prio": 1, "en": "I work in a restaurant.", "de": "Ich arbeite in einem Restaurant.", "traps": ["artikel"] }
+        ] },
+        { "id": "selbststaendig", "label": "Selbstständig", "sentences": [
+          { "id": "pf-sel-1", "who": "ich", "prio": 1, "en": "I'm self-employed.", "de": "Ich bin selbstständig.", "alt": ["I am self-employed.", "I work for myself."] }
+        ] },
+        { "id": "ausbildung", "label": "Studium / Ausbildung", "sentences": [
+          { "id": "pf-stu-1", "who": "ich", "prio": 1, "en": "I'm still in training.", "de": "Ich bin noch in der Ausbildung.", "alt": ["I'm a student.", "I'm doing an apprenticeship."] }
+        ] },
+        { "id": "suche", "label": "Gerade auf Jobsuche / Pause", "sentences": [
+          { "id": "pf-such-1", "who": "ich", "prio": 1, "en": "I'm between jobs at the moment.", "de": "Ich bin gerade zwischen zwei Jobs.", "note": "Freundliche, übliche Art zu sagen, dass man gerade keinen Job hat." },
+          { "id": "pf-such-2", "who": "ich", "prio": 2, "en": "I'm taking a little break right now.", "de": "Ich mache gerade eine kleine Pause." }
+        ] }
+      ]
+    },
+    {
+      "id": "arbeitsort",
+      "question": "Wie sieht dein Alltag aus?",
+      "multi": false,
+      "options": [
+        { "id": "frueh", "label": "Ich stehe früh auf", "sentences": [ { "id": "pf-ort-1", "who": "ich", "prio": 2, "en": "I usually get up at six.", "de": "Ich stehe normalerweise um sechs auf.", "traps": ["wortstellung"] } ] },
+        { "id": "spaet", "label": "Ich bin eher ein Nachtmensch", "sentences": [ { "id": "pf-ort-2", "who": "ich", "prio": 2, "en": "I'm more of a night owl.", "de": "Ich bin eher ein Nachtmensch.", "note": "night owl = Nachteule, Nachtmensch. Gegenteil: early bird." } ] },
+        { "id": "home", "label": "Viel zu Hause", "sentences": [ { "id": "pf-ort-3", "who": "ich", "prio": 2, "en": "I spend a lot of time at home.", "de": "Ich verbringe viel Zeit zu Hause." } ] },
+        { "id": "unterwegs", "label": "Viel unterwegs", "sentences": [ { "id": "pf-ort-4", "who": "ich", "prio": 2, "en": "I'm always on the go.", "de": "Ich bin ständig unterwegs." } ] }
+      ]
+    },
+    {
+      "id": "hobbys",
+      "question": "Was machst du gern in deiner Freizeit?",
+      "multi": true,
+      "options": [
+        { "id": "gym", "label": "Fitnessstudio", "sentences": [
+          { "id": "pf-gym-1", "who": "ich", "prio": 1, "en": "I go to the gym three times a week.", "de": "Ich gehe dreimal pro Woche ins Fitnessstudio.", "parts": ["I go to the gym", "three times a week."] },
+          { "id": "pf-gym-2", "who": "ich", "prio": 2, "en": "I'm trying to get in shape.", "de": "Ich versuche, fit zu werden." }
+        ] },
+        { "id": "fussball", "label": "Fußball", "sentences": [
+          { "id": "pf-fus-1", "who": "ich", "prio": 1, "en": "I love watching soccer.", "uk": "I love watching football.", "de": "Ich schaue total gern Fußball.", "note": "Fußball heißt in den USA soccer. „Football“ ist dort American Football.", "noteUk": "In Großbritannien heißt Fußball football." },
+          { "id": "pf-fus-2", "who": "ich", "prio": 2, "en": "Which team do you support?", "de": "Für welches Team bist du?" }
+        ] },
+        { "id": "gaming", "label": "Gaming", "sentences": [
+          { "id": "pf-gam-1", "who": "ich", "prio": 1, "en": "I play video games to relax.", "de": "Ich zocke zum Entspannen.", "alt": ["I play video games to chill."] },
+          { "id": "pf-gam-2", "who": "ich", "prio": 2, "en": "I usually play online with friends.", "de": "Ich spiele meistens online mit Freunden.", "traps": ["wortstellung"] }
+        ] },
+        { "id": "serien", "label": "Serien und Filme", "sentences": [
+          { "id": "pf-ser-1", "who": "ich", "prio": 1, "en": "I watch a lot of TV shows.", "uk": "I watch a lot of TV series.", "de": "Ich schaue viele Serien." },
+          { "id": "pf-ser-2", "who": "ich", "prio": 2, "en": "I want to watch them without subtitles.", "de": "Ich will sie ohne Untertitel schauen." }
+        ] },
+        { "id": "musik", "label": "Musik", "sentences": [ { "id": "pf-mus-1", "who": "ich", "prio": 1, "en": "I listen to music all the time.", "de": "Ich höre ständig Musik.", "traps": ["praeposition"] } ] },
+        { "id": "kochen", "label": "Kochen", "sentences": [ { "id": "pf-koc-1", "who": "ich", "prio": 1, "en": "I like cooking for my friends.", "de": "Ich koche gern für meine Freunde." } ] },
+        { "id": "natur", "label": "Natur und Wandern", "sentences": [ { "id": "pf-nat-1", "who": "ich", "prio": 1, "en": "I like going for walks in nature.", "de": "Ich gehe gern in der Natur spazieren." } ] },
+        { "id": "lesen", "label": "Lesen", "sentences": [ { "id": "pf-les-1", "who": "ich", "prio": 1, "en": "I read a lot.", "de": "Ich lese viel." } ] },
+        { "id": "reisen", "label": "Reisen", "sentences": [ { "id": "pf-rei-1", "who": "ich", "prio": 1, "en": "I love traveling.", "uk": "I love travelling.", "de": "Ich reise total gern." } ] }
+      ]
+    },
+    {
+      "id": "familie",
+      "question": "Beziehung",
+      "multi": false,
+      "options": [
+        { "id": "single", "label": "Single", "sentences": [ { "id": "pf-fam-1", "who": "ich", "prio": 2, "en": "I'm single.", "de": "Ich bin Single." } ] },
+        { "id": "partner", "label": "In einer Beziehung", "sentences": [ { "id": "pf-fam-2", "who": "ich", "prio": 2, "en": "I have a partner.", "de": "Ich habe einen Partner / eine Partnerin.", "alt": ["I'm in a relationship."] } ] },
+        { "id": "verheiratet", "label": "Verheiratet", "sentences": [ { "id": "pf-fam-3", "who": "ich", "prio": 2, "en": "I'm married.", "de": "Ich bin verheiratet." } ] },
+        { "id": "keine-angabe", "label": "Möchte ich nicht üben", "sentences": [] }
+      ]
+    },
+    {
+      "id": "kinder",
+      "question": "Kinder",
+      "multi": false,
+      "options": [
+        { "id": "keine", "label": "Keine Kinder", "sentences": [ { "id": "pf-kid-0", "who": "ich", "prio": 2, "en": "No, I don't have any kids.", "de": "Nein, ich habe keine Kinder.", "alt": ["No, I don't have kids.", "No, I don't have any children."], "traps": ["mengen"] } ] },
+        { "id": "sohn", "label": "Einen Sohn", "sentences": [ { "id": "pf-kid-1", "who": "ich", "prio": 2, "en": "Yes, I have a son.", "de": "Ja, ich habe einen Sohn." } ] },
+        { "id": "tochter", "label": "Eine Tochter", "sentences": [ { "id": "pf-kid-2", "who": "ich", "prio": 2, "en": "Yes, I have a daughter.", "de": "Ja, ich habe eine Tochter." } ] },
+        { "id": "zwei", "label": "Zwei oder mehr", "sentences": [ { "id": "pf-kid-3", "who": "ich", "prio": 2, "en": "Yes, I have two kids.", "de": "Ja, ich habe zwei Kinder.", "alt": ["Yes, I have two children."] } ] },
+        { "id": "keine-angabe", "label": "Möchte ich nicht üben", "sentences": [] }
+      ]
+    },
+    {
+      "id": "ziel",
+      "question": "Wohin möchtest du gern mal reisen?",
+      "multi": false,
+      "options": [
+        { "id": "newyork", "label": "New York", "en": "New York", "deNach": "nach New York", "deIn": "in New York" },
+        { "id": "london", "label": "London", "en": "London", "deNach": "nach London", "deIn": "in London" },
+        { "id": "usa", "label": "USA allgemein", "en": "the States", "deNach": "in die USA", "deIn": "in den USA" },
+        { "id": "kalifornien", "label": "Kalifornien", "en": "California", "deNach": "nach Kalifornien", "deIn": "in Kalifornien" },
+        { "id": "florida", "label": "Florida", "en": "Florida", "deNach": "nach Florida", "deIn": "in Florida" },
+        { "id": "irland", "label": "Irland", "en": "Ireland", "deNach": "nach Irland", "deIn": "in Irland" },
+        { "id": "schottland", "label": "Schottland", "en": "Scotland", "deNach": "nach Schottland", "deIn": "in Schottland" },
+        { "id": "kanada", "label": "Kanada", "en": "Canada", "deNach": "nach Kanada", "deIn": "in Kanada" },
+        { "id": "australien", "label": "Australien", "en": "Australia", "deNach": "nach Australien", "deIn": "in Australien" },
+        { "id": "malta", "label": "Malta", "en": "Malta", "deNach": "nach Malta", "deIn": "auf Malta" },
+        { "id": "thailand", "label": "Thailand", "en": "Thailand", "deNach": "nach Thailand", "deIn": "in Thailand" },
+        { "id": "spanien", "label": "Spanien", "en": "Spain", "deNach": "nach Spanien", "deIn": "in Spanien" },
+        { "id": "italien", "label": "Italien", "en": "Italy", "deNach": "nach Italien", "deIn": "in Italien" },
+        { "id": "tuerkei", "label": "Türkei", "en": "Turkey", "deNach": "in die Türkei", "deIn": "in der Türkei" }
+      ]
+    },
+    {
+      "id": "zuletzt",
+      "question": "Wo warst du zuletzt im Urlaub?",
+      "multi": false,
+      "useOptionsOf": "ziel"
+    }
+  ]
+}

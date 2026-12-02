@@ -1,0 +1,102 @@
+{
+  "id": "gesundheit",
+  "title": "Arzt & Apotheke",
+  "icon": "💊",
+  "claude": {
+    "topic": "Beim Arzt und in der Apotheke: Beschwerden beschreiben, Fragen des Arztes verstehen, Medikamente und Einnahme",
+    "roleplay": "Du bist eine freundliche Ärztin in einer Praxis in Boston. Ich komme mit Beschwerden zu dir. Stell typische Fragen (seit wann, wo tut es weh, Allergien, Medikamente) und erklär kurz, was ich tun soll.",
+    "roleplayUk": "Du bist ein freundlicher Hausarzt (GP) in Bristol. Ich komme mit Beschwerden zu dir. Stell typische Fragen (seit wann, wo tut es weh, Allergien, Medikamente) und erklär kurz, was ich tun soll."
+  },
+  "mission": {
+    "situation": "Du fühlst dich seit ein paar Tagen krank und gehst zum Arzt. Ich spiele die Ärztin.",
+    "situationUk": "Du fühlst dich seit ein paar Tagen krank und gehst zum Hausarzt. Ich spiele den Arzt.",
+    "goals": ["Sagen, was dir fehlt", "Sagen, seit wann", "Fragen des Arztes beantworten", "Verstehen, wie du das Medikament nehmen sollst"],
+    "phrases": ["gs-01", "gs-03", "gs-05", "gs-12", "gs-19"]
+  },
+  "lessons": [
+    {
+      "id": "gs-l1",
+      "title": "Sagen, was dir fehlt",
+      "tip": {
+        "example": "I have a headache.",
+        "de": "Ich habe Kopfschmerzen.",
+        "highlight": "a headache",
+        "text": "Schmerzen mit „ache“: a headache, a stomachache, a toothache, a backache. Immer mit „a“.",
+        "bridge": "Sonst einfach: My back hurts = Mein Rücken tut weh."
+      },
+      "sentences": ["gs-01", "gs-02", "gs-03", "gs-04", "gs-05", "gs-06", "gs-07", "gs-08"]
+    },
+    {
+      "id": "gs-l2",
+      "title": "Beim Arzt",
+      "tip": {
+        "example": "I've had a fever since Monday.",
+        "de": "Ich habe seit Montag Fieber.",
+        "highlight": "since",
+        "text": "seit mit Zeitpunkt = since (since Monday), seit mit Zeitraum = for (for three days). Dazu die Perfektform: I've had.",
+        "bridge": "Deutsch „seit“ + Gegenwart wird im Englischen zu: have/has + Partizip."
+      },
+      "sentences": ["gs-09", "gs-10", "gs-11", "gs-12", "gs-13", "gs-14", "gs-15", "gs-16", "gs-17", "gs-18"]
+    },
+    {
+      "id": "gs-l3",
+      "title": "In der Apotheke",
+      "tip": {
+        "example": "Do I need a prescription for this?",
+        "de": "Brauche ich dafür ein Rezept?",
+        "highlight": "prescription",
+        "text": "prescription = Rezept (vom Arzt). Ein Kochrezept heißt dagegen recipe.",
+        "bridge": "Apotheke: pharmacy (USA, auch drugstore), chemist's (UK)."
+      },
+      "sentences": ["gs-19", "gs-20", "gs-21", "gs-22", "gs-23", "gs-24", "gs-25", "gs-26"]
+    }
+  ],
+  "sentences": [
+    { "id": "gs-01", "who": "ich", "prio": 1, "en": "I don't feel well.", "de": "Mir geht es nicht gut.", "alt": ["I'm not feeling well.", "I do not feel well."], "traps": ["do-does"] },
+    { "id": "gs-02", "who": "ich", "prio": 1, "en": "I have a headache.", "de": "Ich habe Kopfschmerzen.", "alt": ["I've got a headache."], "traps": ["artikel"] },
+    { "id": "gs-03", "who": "ich", "prio": 1, "en": "My throat hurts.", "de": "Mein Hals tut weh.", "alt": ["I have a sore throat.", "My throat is sore."], "traps": ["dritte-person"], "tip": "tut weh = hurts (mit -s)" },
+    { "id": "gs-04", "who": "ich", "prio": 1, "en": "I think I have a cold.", "de": "Ich glaube, ich habe eine Erkältung.", "alt": ["I think I've got a cold."] },
+    { "id": "gs-05", "who": "ich", "prio": 1, "en": "I need to see a doctor.", "de": "Ich muss zum Arzt.", "alt": ["I need a doctor."], "parts": ["I need to", "see a doctor."] },
+    { "id": "gs-06", "who": "ich", "prio": 2, "en": "I feel dizzy.", "de": "Mir ist schwindelig." },
+    { "id": "gs-07", "who": "ich", "prio": 2, "en": "I've hurt my ankle.", "de": "Ich habe mir den Knöchel verletzt.", "alt": ["I hurt my ankle."], "note": "Im Englischen sagt man „my ankle“, nicht „the ankle“: Körperteile bekommen my, your, his …" },
+    { "id": "gs-08", "who": "lokal", "prio": 2, "en": "You don't look so good. Are you okay?", "de": "Du siehst nicht so gut aus. Geht es dir gut?" },
+    { "id": "gs-09", "who": "lokal", "prio": 1, "en": "So what brings you in today?", "de": "Was führt Sie heute zu mir?", "note": "Typische Eröffnung beim Arzt. Gemeint ist: Was fehlt Ihnen?" },
+    { "id": "gs-10", "who": "lokal", "prio": 1, "en": "How long have you had these symptoms?", "de": "Seit wann haben Sie diese Beschwerden?" },
+    { "id": "gs-11", "who": "ich", "prio": 1, "en": "Since Monday.", "de": "Seit Montag.", "alt": ["Since Monday, I think."], "traps": ["praeposition"] },
+    { "id": "gs-12", "who": "ich", "prio": 1, "en": "I've had a fever for three days.", "de": "Ich habe seit drei Tagen Fieber.", "alt": ["I have had a fever for three days."], "parts": ["I've had a fever", "for three days."], "tense": "perfect", "traps": ["zeitform"] },
+    { "id": "gs-13", "who": "lokal", "prio": 1, "en": "Are you allergic to any medication?", "uk": "Are you allergic to any medicine?", "de": "Sind Sie gegen Medikamente allergisch?" },
+    { "id": "gs-14", "who": "ich", "prio": 1, "en": "No, not that I know of.", "de": "Nein, nicht dass ich wüsste." },
+    { "id": "gs-15", "who": "lokal", "prio": 2, "en": "Are you taking anything at the moment?", "de": "Nehmen Sie gerade etwas ein?" },
+    { "id": "gs-16", "who": "lokal", "prio": 2, "en": "Take a deep breath for me.", "de": "Atmen Sie bitte tief ein." },
+    { "id": "gs-17", "who": "lokal", "prio": 1, "en": "It's probably just a virus. Get plenty of rest.", "de": "Das ist wahrscheinlich nur ein Virus. Ruhen Sie sich viel aus." },
+    { "id": "gs-18", "who": "ich", "prio": 2, "en": "Can I still go to work?", "de": "Kann ich trotzdem arbeiten gehen?", "parts": ["Can I still", "go to work?"] },
+    { "id": "gs-19", "who": "ich", "prio": 1, "en": "Do I need a prescription for this?", "de": "Brauche ich dafür ein Rezept?", "parts": ["Do I need", "a prescription", "for this?"], "traps": ["do-does"] },
+    { "id": "gs-20", "who": "ich", "prio": 1, "en": "Do you have something for a cough?", "de": "Haben Sie etwas gegen Husten?", "alt": ["Have you got something for a cough?", "Do you have anything for a cough?"], "traps": ["praeposition"], "tip": "gegen Husten = for a cough" },
+    { "id": "gs-21", "who": "lokal", "prio": 1, "en": "Take two tablets twice a day after meals.", "de": "Nehmen Sie zweimal täglich zwei Tabletten nach dem Essen." },
+    { "id": "gs-22", "who": "lokal", "prio": 2, "en": "It might make you a little drowsy.", "de": "Es kann sein, dass Sie davon etwas müde werden.", "note": "drowsy = schläfrig. Steht oft auf Packungen." },
+    { "id": "gs-23", "who": "ich", "prio": 2, "en": "How often should I take it?", "de": "Wie oft soll ich es nehmen?" },
+    { "id": "gs-24", "who": "lokal", "prio": 2, "en": "Don't take more than eight in twenty-four hours.", "de": "Nehmen Sie nicht mehr als acht in vierundzwanzig Stunden." },
+    { "id": "gs-25", "who": "lokal", "prio": 2, "en": "If it doesn't get better, come back next week.", "de": "Wenn es nicht besser wird, kommen Sie nächste Woche wieder." },
+    { "id": "gs-26", "who": "ich", "prio": 2, "en": "I'm feeling much better, thanks.", "de": "Mir geht es viel besser, danke.", "alt": ["I feel much better, thanks."] }
+  ],
+  "dialogs": [
+    {
+      "id": "gs-d1",
+      "title": "In der Praxis",
+      "lesson": "gs-l2",
+      "turns": [
+        { "lokal": "gs-09" },
+        { "ich": "gs-01", "wrong": ["gs-26", "gs-18"] },
+        { "ich": "gs-03", "wrong": ["gs-07", "gs-14"] },
+        { "lokal": "gs-10" },
+        { "ich": "gs-12", "wrong": ["gs-11", "gs-23"] },
+        { "lokal": "gs-13" },
+        { "ich": "gs-14", "wrong": ["gs-05", "gs-02"] },
+        { "lokal": "gs-16" },
+        { "lokal": "gs-17" },
+        { "ich": "gs-18", "wrong": ["gs-19", "gs-06"] },
+        { "lokal": "gs-25" }
+      ]
+    }
+  ]
+}
