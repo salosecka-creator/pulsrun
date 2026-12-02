@@ -11,6 +11,7 @@
  */
 import type { Region } from '../core/types';
 import { pack } from '../lang';
+import { stopClip, unlockClips } from './clips';
 
 export const LANG = { de: 'de-DE' } as const;
 
@@ -94,6 +95,7 @@ export function keepAudioSessionAlive(): void {
 
 export function unlockAudio(): void {
   keepAudioSessionAlive();
+  unlockClips();
   if (unlocked || !ttsSupported()) return;
   unlocked = true;
   const u = new SpeechSynthesisUtterance(' ');
@@ -129,6 +131,7 @@ export function speak(text: string, opts: SpeakOptions): Promise<void> {
 }
 
 export function stopSpeaking(): void {
+  stopClip();
   speakToken++;
   if (ttsSupported()) speechSynthesis.cancel();
 }

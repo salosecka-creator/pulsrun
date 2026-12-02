@@ -216,6 +216,8 @@ export interface Settings {
   regions?: Record<string, Region>;
   /** Sprechtempo 0.6 bis 1.2 (1 = normal) */
   rate: number;
+  /** Natürliche Aufnahmen statt Handystimme (Standard: an) */
+  naturalVoice?: boolean;
   /** Gewählte Stimme je Variante (z. B. { pt: 'Joana', br: 'Luciana' }) */
   voices?: Record<string, string>;
   voiceEs?: string;

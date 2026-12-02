@@ -26,3 +26,12 @@ describe('Text normalisieren', () => {
     expect(phoneticKey('tienes')).not.toBe(phoneticKey('tiene'));
   });
 });
+
+import { clipKey } from '../src/services/clips';
+describe('Schlüssel der Sprachaufnahmen', () => {
+  it('ist stabil und ignoriert doppelte Leerzeichen', () => {
+    expect(clipKey('Una mesa para dos, por favor.')).toBe(clipKey(' Una mesa  para dos, por favor. '));
+    expect(clipKey('Una mesa para dos, por favor.')).not.toBe(clipKey('Una mesa para dos, por favor'));
+    expect(clipKey('Olá')).toMatch(/^[0-9a-f]{8}$/);
+  });
+});

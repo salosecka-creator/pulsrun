@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { lookupWord } from '../core/content';
 import type { Sentence } from '../core/types';
 import { LANG, speak, speechLangFor, stopSpeaking, unlockAudio } from '../services/speech';
+import { playClip } from '../services/clips';
 import { addReport, getState, markCoachSeen } from './store';
 import { Icon, type IconName } from './icons';
 
@@ -16,9 +17,18 @@ export function go(path: string) {
 
 /* ---------- Audio ---------- */
 
-export function sayEs(text: string, slow = false): Promise<void> {
+/**
+ * Vorlesen in der Lernsprache: zuerst die natürliche Aufnahme (falls vorhanden und eingeschaltet),
+ * sonst die Stimme des Handys.
+ */
+export async function sayEs(text: string, slow = false): Promise<void> {
   const { settings } = getState();
   unlockAudio();
+  stopSpeaking();
+  if (settings.naturalVoice !== false) {
+    const played = await playClip(`${settings.language}-${settings.region}`, text, slow);
+    if (played) return;
+  }
   const voiceName = settings.voices?.[settings.region] ?? (settings.region === 'mx' ? settings.voiceMx : settings.region === 'es' ? settings.voiceEs : undefined);
   return speak(text, { lang: speechLangFor(settings.region), rate: settings.rate * (slow ? 0.6 : 0.95), voiceName });
 }
