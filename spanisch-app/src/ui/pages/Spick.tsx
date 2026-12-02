@@ -7,6 +7,7 @@ import { isLearned } from '../../core/srs';
 import { normalize } from '../../core/text';
 import { AudioButtons, Card, Header, RegisterBadge } from '../components';
 import { useApp, useContent } from '../store';
+import { pack } from '../../lang';
 
 export function Spick({ scenarioId }: { scenarioId?: string }) {
   const app = useApp();
@@ -33,7 +34,7 @@ export function Spick({ scenarioId }: { scenarioId?: string }) {
         ))}
         {custom.length > 0 && <button className={sc === 'gespraech' ? 'on' : ''} onClick={() => setSc('gespraech')}>💬 Aus Gesprächen</button>}
       </div>
-      <input className="search" placeholder="Suchen (Deutsch oder Spanisch)" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="search" placeholder={`Suchen (Deutsch oder ${pack().ui.name})`} value={q} onChange={(e) => setQ(e.target.value)} />
       <label className="check inline"><input type="checkbox" checked={onlyLearned} onChange={() => setOnlyLearned(!onlyLearned)} /> nur gelernte Sätze</label>
 
       {sc === 'gespraech'

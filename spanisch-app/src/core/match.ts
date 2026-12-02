@@ -11,11 +11,12 @@
  * - Es werden höchstens die 2 wichtigsten Abweichungen gezeigt.
  */
 import type { ErrorType } from './types';
-import { levenshtein, phoneticKey, stripAccents, tokenize } from './text';
+import { levenshtein, numberAliasMatch, phoneticKey, stripAccents, tokenize } from './text';
+import { pack } from '../lang';
 import { classifyDiff, errorPriority } from './errors';
 
-/** Diese Füllwörter dürfen fehlen oder zusätzlich vorkommen, ohne dass es ein Fehler ist. */
-const OPTIONAL = new Set(['vale', 'pues', 'bueno', 'oye', 'eh', 'em', 'mm', 'mira', 'venga', 'por', 'favor', 'gracias', 'entonces', 'ah', 'ok', 'okay', 'listo', 'lista']);
+/** Füllwörter der aktiven Sprache: dürfen fehlen oder zusätzlich vorkommen, ohne dass es ein Fehler ist. */
+const OPTIONAL = { has: (w: string) => pack().optional.has(w) };
 
 export type OpKind = 'gleich' | 'klang' | 'nah' | 'ersetzt' | 'fehlt' | 'extra';
 
@@ -54,6 +55,7 @@ export interface MatchResult {
 /** Sind zwei Wörter für die Spracherkennung „dasselbe“? */
 export function soundsSame(a: string, b: string): boolean {
   if (a === b) return true;
+  if (numberAliasMatch(a, b)) return true;
   return phoneticKey(a) === phoneticKey(b);
 }
 
@@ -71,7 +73,8 @@ export function align(said: string[], target: string[]): { cost: number; ops: Al
   const n = said.length, m = target.length;
   const subCost = (a: string, b: string): number => {
     if (a === b || soundsSame(a, b)) return 0;
-    if (isNear(a, b)) return 0.6;
+    // Zwei ähnliche Füllwörter (obrigado/obrigada): als Ersetzung werten, damit z. B. die Endung erkannt wird
+    if (isNear(a, b)) return OPTIONAL.has(a) && OPTIONAL.has(b) ? 0.2 : 0.6;
     return 1;
   };
   const delCost = (w: string) => (OPTIONAL.has(w) ? 0.15 : 1); // Wort fehlt in Antwort
@@ -174,6 +177,11 @@ export function compareAnswer(answer: string, solutions: string[], vocab: Set<st
     diffs.push({ said: op.said, expected: op.expected, type: classifyDiff(op.said, op.expected, { target }) });
   }
 
+  // Rückfragen nur, wenn der Rest der Antwort überwiegend stimmt; sonst ist es kein Erkennungsfehler
+  const correctCore = ops.filter((o) => (o.kind === 'gleich' || o.kind === 'klang') && !OPTIONAL.has(o.expected!)).length;
+  if (doubts.length && correctCore < realTarget.length * 0.5) {
+    for (const d of doubts.splice(0)) diffs.push({ said: d.heard, expected: d.meant, type: 'wortschatz' });
+  }
   // "al" als "a el" erkannt usw. zusammenfassen: ein Fehler pro Typ und Position reicht
   const ranked = [...diffs].sort((a, b) => errorPriority(b.type) - errorPriority(a.type));
   const correct = ops.filter((o) => o.kind === 'gleich' || o.kind === 'klang').length;
@@ -183,7 +191,7 @@ export function compareAnswer(answer: string, solutions: string[], vocab: Set<st
   if (said.length === 0) verdict = 'falsch';
   else if (diffs.length === 0 && doubts.length === 0) verdict = 'richtig';
   else if (diffs.length === 0) verdict = 'unklar';
-  else if (diffs.length === 1 && target.length >= 3) verdict = 'fast';
+  else if (diffs.length === 1 && target.length >= 3 && correctCore > 0) verdict = 'fast';
   else verdict = 'falsch';
 
   // Ganz anderer Satz: Einzelabweichungen wären sinnlos -> ein einziger Wortschatz-Eintrag, keine Detailliste
@@ -212,16 +220,15 @@ export function resolveDoubts(result: MatchResult, confirmed: boolean): MatchRes
 
 /** Erkennt Sprachbefehle am Ende der Antwort („listo“, „repite“ …). */
 export function detectCommand(text: string): { command: 'listo' | 'repite' | 'nose' | 'para' | null; rest: string } {
-  const t = stripAccents(text.toLowerCase()).replace(/[.,!?¿¡]/g, ' ').replace(/\s+/g, ' ').trim();
-  const rules: [RegExp, 'listo' | 'repite' | 'nose' | 'para'][] = [
-    [/\b(listo|lista|fertig)$/, 'listo'],
-    [/\b(repite|repitelo|otra vez|nochmal)$/, 'repite'],
-    [/\b(no se|ni idea|keine ahnung|loesung|losung)$/, 'nose'],
-    [/\b(para|stop|stopp|basta)$/, 'para'],
-  ];
-  for (const [re, cmd] of rules) {
-    if (re.test(t)) {
-      const rest = text.replace(/[\s,.;!?¿¡]*(listo|lista|fertig|repite|repítelo|otra vez|nochmal|no sé|no se|ni idea|keine ahnung|lösung|para|stop|stopp|basta)[\s.!?]*$/i, '').trim();
+  const c = pack().commands;
+  const plain = (w: string) => stripAccents(w.toLowerCase());
+  const t = plain(text).replace(/[.,!?¿¡]/g, ' ').replace(/\s+/g, ' ').trim();
+  const groups: [string[], 'listo' | 'repite' | 'nose' | 'para'][] = [[c.done, 'listo'], [c.repeat, 'repite'], [c.dunno, 'nose'], [c.stop, 'para']];
+  for (const [words, cmd] of groups) {
+    const hit = words.find((w) => new RegExp(`(^|\\s)${plain(w)}$`).test(t));
+    if (hit) {
+      const all = Object.values(c).flat().map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+      const rest = text.replace(new RegExp(`[\\s,.;!?¿¡]*(${all})[\\s.!?]*$`, 'i'), '').trim();
       return { command: cmd, rest };
     }
   }

@@ -8,14 +8,16 @@ import { dueCards, isLearned } from '../../core/srs';
 import { computeStreak, dayKey } from '../../core/progress';
 import { go, ProgressBar } from '../components';
 import { Icon, type IconName } from '../icons';
+import { LANG_ORDER, pack, PACKS } from '../../lang';
 import { startCustom, startLesson } from '../Player';
-import { setLastScenario, useApp, useContent } from '../store';
+import { setLastScenario, switchLanguage, useApp, useContent } from '../store';
 
 export function Home() {
   const app = useApp();
   const content = useContent();
   const [scId, setScId] = useState(app.lastScenario);
-  const sc = content.scenarios.find((s) => s.id === scId) ?? content.scenarios[0];
+  const effectiveSc = content.scenarios.some((s) => s.id === scId) ? scId : app.lastScenario;
+  const sc = content.scenarios.find((s) => s.id === effectiveSc) ?? content.scenarios[0];
   const today = app.dayLog[dayKey()] ?? 0;
   const streak = computeStreak(app.dayLog);
   const due = dueCards([...app.cards.values()]).filter((c) => content.sentences.has(c.id));
@@ -30,8 +32,13 @@ export function Home() {
   return (
     <div className="page home">
       <div className="topbar">
-        <div className="hello-title">¡Hola{name ? `, ${name}` : ''}!</div>
+        <div className="hello-title">{pack().ui.hello}{name ? `, ${name}` : ''}!</div>
         <div className="stats">
+          <div className="lang-switch" role="group" aria-label="Sprache">
+            {LANG_ORDER.map((id) => (
+              <button key={id} className={app.settings.language === id ? 'on' : ''} title={PACKS[id].ui.name} onClick={() => { switchLanguage(id); setScId(PACKS[id].scenarios[0].id); }}>{PACKS[id].flag}</button>
+            ))}
+          </div>
           <span className="stat flame" title="Tage in Folge"><Icon name="flame" size={18} />{streak}</span>
           <span className="stat star" title="Punkte"><Icon name="star" size={18} />{app.xp}</span>
         </div>

@@ -18,7 +18,7 @@
  *
  * Fremdwörter, die nicht den Regeln folgen, stehen in EXCEPTIONS.
  */
-import type { Region } from './types';
+import type { Region } from '../../core/types';
 
 const EXCEPTIONS: Record<string, string> = {
   y: 'i',

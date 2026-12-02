@@ -1,41 +1,59 @@
 /**
- * Lädt die Lerninhalte aus /content und löst sie für Region, Geschlecht und Profil auf.
- * Die Inhalte sind reine JSON-Dateien: Neue Szenarien = neue Datei in content/szenarien
- * und Eintrag in SCENARIO_FILES.
+ * Löst die Lerninhalte des aktiven Sprachpakets für Region, Geschlecht und Profil auf.
+ * Die Inhalte sind reine JSON-Dateien in content/<sprache>/.
+ *
+ * Feldnamen: Der Haupttext steht unter dem Kürzel der Hauptvariante (z. B. "es" oder "pt"),
+ * die Zweitvariante unter ihrem Kürzel ("mx" bzw. "br"); weitere Felder der Zweitvariante
+ * enden auf "Mx" bzw. "Br" (deMx, partsBr …).
  */
-import restaurante from '../../content/szenarien/restaurante.json';
-import camino from '../../content/szenarien/camino.json';
-import smalltalk from '../../content/szenarien/smalltalk.json';
-import perfil from '../../content/perfil.json';
-import glosario from '../../content/glosario.json';
-import stolpersteine from '../../content/stolpersteine.json';
-import verbos from '../../content/verbos.json';
 import type {
   Dialog, DialogTurn, Gender, Lesson, Profile, ProfileQuestion, RawScenario, RawSentence, Region,
   Scenario, Sentence, Trap, VerbInfo,
 } from './types';
-import { toLautschrift } from './lautschrift';
 import { normalize, stripAccents } from './text';
-import { conjugationVocab } from './vocab';
+import { pack } from '../lang';
 
-/** Reihenfolge der Szenarien in der App */
-export const SCENARIO_FILES: RawScenario[] = [
-  restaurante as RawScenario,
-  camino as RawScenario,
-  smalltalk as RawScenario,
-];
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type AnyRec = Record<string, any>;
 
-export const PROFILE_QUESTIONS = (perfil.questions as (ProfileQuestion & { useOptionsOf?: string })[]).map((q) => {
-  if (q.useOptionsOf) {
-    const src = perfil.questions.find((x) => x.id === q.useOptionsOf)!;
-    return { ...q, options: src.options } as ProfileQuestion;
+/** Szenarien der aktiven Sprache in der Reihenfolge der App */
+export function scenarioFiles(): RawScenario[] { return pack().scenarios; }
+export function traps(): Trap[] { return pack().traps; }
+export function verbs(): VerbInfo[] { return pack().verbs; }
+export function glossary(): Record<string, string> { return pack().glossary; }
+
+const pqCache = new Map<string, ProfileQuestion[]>();
+export function profileQuestions(): ProfileQuestion[] {
+  const p = pack();
+  if (!pqCache.has(p.id)) {
+    pqCache.set(p.id, p.profileQuestions.map((q) => {
+      if (q.useOptionsOf) {
+        const src = p.profileQuestions.find((x) => x.id === q.useOptionsOf)!;
+        return { ...q, options: src.options } as ProfileQuestion;
+      }
+      return q as ProfileQuestion;
+    }));
   }
-  return q as ProfileQuestion;
-});
+  return pqCache.get(p.id)!;
+}
 
-export const TRAPS: Trap[] = stolpersteine.traps;
-export const VERBS: VerbInfo[] = verbos.verbs;
-export const GLOSSARY: Record<string, string> = glosario.words as Record<string, string>;
+/** Reiseziele sind je Sprache verschieden: eigene Antwort-Schlüssel (ziel:pt) außer bei Spanisch */
+export function answerKey(questionId: string): string {
+  const id = pack().id;
+  return (questionId === 'ziel' || questionId === 'zuletzt') && id !== 'es' ? `${questionId}:${id}` : questionId;
+}
+
+/** Ist die Region die Zweitvariante (Mexiko, Brasilien)? */
+export function isAltRegion(region: Region): boolean {
+  return region === pack().regions[1].id;
+}
+
+/** Feld in der passenden Variante lesen (z. B. note bzw. noteMx) */
+function variant<T>(obj: AnyRec, field: string, alt: boolean): T | undefined {
+  const k = pack().keys;
+  if (alt && obj[field + k.suffix] !== undefined) return obj[field + k.suffix] as T;
+  return obj[field] as T | undefined;
+}
 
 /** Ersetzt [[männlich|weiblich]] je nach Geschlecht. */
 export function applyGender(text: string, gender: Gender): string {
@@ -55,15 +73,16 @@ export function applySlots(text: string, slots: Record<string, string>): string 
 
 export function profileSlots(profile: Profile | null): Record<string, string> {
   if (!profile) return {};
-  const places = PROFILE_QUESTIONS.find((q) => q.id === 'ziel')!.options;
-  const ziel = places.find((o) => o.id === profile.answers.ziel?.[0]);
-  const zuletzt = places.find((o) => o.id === profile.answers.zuletzt?.[0]);
+  const places = profileQuestions().find((q) => q.id === 'ziel')?.options ?? [];
+  const main = pack().keys.main;
+  const ziel = places.find((o) => o.id === profile.answers[answerKey('ziel')]?.[0]);
+  const zuletzt = places.find((o) => o.id === profile.answers[answerKey('zuletzt')]?.[0]);
   const slots: Record<string, string> = {};
   if (profile.name.trim()) slots.nombre = profile.name.trim();
   if (profile.ciudad.trim()) slots.ciudad = profile.ciudad.trim();
   if (profile.edad.trim()) slots.edad = profile.edad.trim();
-  if (ziel) { slots.ziel = ziel.es!; slots.zielNach = ziel.deNach!; }
-  if (zuletzt) { slots.zuletzt = zuletzt.es!; slots.zuletztIn = zuletzt.deIn!; }
+  if (ziel) { slots.ziel = (ziel as AnyRec)[main]; slots.zielNach = ziel.deNach!; }
+  if (zuletzt) { slots.zuletzt = (zuletzt as AnyRec).em ?? (zuletzt as AnyRec)[main]; slots.zuletztIn = zuletzt.deIn!; }
   return slots;
 }
 
@@ -79,19 +98,23 @@ export function resolveSentence(
   raw: RawSentence, region: Region, gender: Gender, slots: Record<string, string>,
   scenario: string, lesson: string, source: Sentence['source'] = 'inhalt',
 ): Sentence | null {
-  const mx = region === 'mx';
-  const pick = <T,>(es: T | undefined, mxv: T | undefined): T | undefined => (mx && mxv !== undefined ? mxv : es);
+  const alt = isAltRegion(region);
+  const r = raw as unknown as AnyRec;
+  const k = pack().keys;
+  const v = <T,>(field: string) => variant<T>(r, field, alt);
   const fill = (t: string | undefined): string | null => (t === undefined ? '' : applySlots(applyGender(t, gender), slots));
 
-  const text = fill(pick(raw.es, raw.mx));
-  const de = fill(pick(raw.de, raw.deMx));
+  const text = fill(alt && r[k.alt] !== undefined ? r[k.alt] : r[k.main]);
+  const de = fill(v<string>('de'));
   if (!text || !de) return null;
-  const partsRaw = mx && raw.mx ? raw.partsMx : raw.parts;
-  const parts = (partsRaw ?? []).map((p) => fill(p)).filter((p): p is string => !!p);
-  const altRaw = pick(raw.alt, raw.altMx) ?? [];
-  const alt = altRaw.map((a) => fill(a)).filter((a): a is string => !!a);
-  const start = fill(pick(raw.start, raw.startMx)) || defaultStart(text);
-  const ausRaw = pick(raw.aus, raw.ausMx);
+  const partsRaw = alt && r[k.alt] !== undefined ? r['parts' + k.suffix] : r.parts;
+  const parts = ((partsRaw ?? []) as string[]).map((p) => fill(p)).filter((p): p is string => !!p);
+  const altRaw = v<string[]>('alt') ?? [];
+  const alts = altRaw.map((a) => fill(a)).filter((a): a is string => !!a);
+  const start = fill(v<string>('start')) || defaultStart(text);
+  const ausRaw = v<string>('aus');
+  const tip = v<string>('tip');
+  const note = v<string>('note');
   return {
     id: raw.id,
     scenario,
@@ -100,15 +123,15 @@ export function resolveSentence(
     de,
     who: raw.who,
     reg: raw.reg ?? 'neutral',
-    verbs: pick(raw.verbs, raw.verbsMx) ?? [],
-    tense: pick(raw.tense, raw.tenseMx) ?? 'presente',
+    verbs: v<string[]>('verbs') ?? [],
+    tense: v<Sentence['tense']>('tense') ?? 'presente',
     parts: parts.length > 1 ? parts : [],
     start,
-    alt,
-    tip: pick(raw.tip, raw.tipMx) ? fill(pick(raw.tip, raw.tipMx)) ?? undefined : undefined,
-    note: pick(raw.note, raw.noteMx) ? fill(pick(raw.note, raw.noteMx)) ?? undefined : undefined,
+    alt: alts,
+    tip: tip ? fill(tip) ?? undefined : undefined,
+    note: note ? fill(note) ?? undefined : undefined,
     traps: raw.traps ?? [],
-    aus: ausRaw ? ausRaw : toLautschrift(text, region),
+    aus: ausRaw ? fill(ausRaw) ?? '' : pack().pronounce(text, region),
     prio: raw.prio ?? 2,
     source,
   };
@@ -123,7 +146,7 @@ export interface Content {
 /** Sätze, die zu einer Profilfrage gehören (z. B. alle Sätze der gewählten Hobbys). */
 export function profileSentences(questionId: string, profile: Profile | null): RawSentence[] {
   if (!profile) return [];
-  const q = PROFILE_QUESTIONS.find((x) => x.id === questionId);
+  const q = profileQuestions().find((x) => x.id === questionId);
   if (!q) return [];
   const chosen = profile.answers[questionId] ?? [];
   return q.options.filter((o) => chosen.includes(o.id)).flatMap((o) => o.sentences ?? []);
@@ -136,7 +159,9 @@ export function buildContent(region: Region, profile: Profile | null, extra: Sen
   const sentences = new Map<string, Sentence>();
   const scenarios: Scenario[] = [];
 
-  for (const raw of SCENARIO_FILES) {
+  const alt = isAltRegion(region);
+  for (const raw of scenarioFiles()) {
+    const rr = raw as unknown as AnyRec;
     const byId = new Map(raw.sentences.map((s) => [s.id, s]));
     const lessons: Lesson[] = [];
     for (const l of raw.lessons) {
@@ -154,16 +179,16 @@ export function buildContent(region: Region, profile: Profile | null, extra: Sen
         scenario: raw.id,
         title: l.title,
         tip: (() => {
-          const mx = region === 'mx';
-          const t = l.tip;
-          const example = mx && t.exampleMx ? t.exampleMx : t.example;
+          const t = l.tip as unknown as AnyRec;
+          const example = variant<string>(t, 'example', alt)!;
+          const ausManual = variant<string>(t, 'aus', alt);
           return {
             example,
-            de: mx && t.deMx ? t.deMx : t.de,
-            highlight: mx && t.highlightMx ? t.highlightMx : t.highlight,
-            text: mx && t.textMx ? t.textMx : t.text,
-            bridge: mx && t.bridgeMx ? t.bridgeMx : t.bridge,
-            aus: toLautschrift(example, region),
+            de: variant<string>(t, 'de', alt)!,
+            highlight: variant<string>(t, 'highlight', alt)!,
+            text: variant<string>(t, 'text', alt)!,
+            bridge: variant<string>(t, 'bridge', alt),
+            aus: ausManual ?? pack().pronounce(example, region),
           };
         })(),
         sentenceIds: ids,
@@ -180,7 +205,7 @@ export function buildContent(region: Region, profile: Profile | null, extra: Sen
       id: d.id,
       scenario: raw.id,
       lesson: d.lesson,
-      title: region === 'mx' && d.titleMx ? d.titleMx : d.title,
+      title: variant<string>(d as unknown as AnyRec, 'title', alt)!,
       turns: d.turns
         .map((t): DialogTurn | null => {
           if (t.ich?.startsWith('@')) {
@@ -207,11 +232,11 @@ export function buildContent(region: Region, profile: Profile | null, extra: Sen
     }
     scenarios.push({
       id: raw.id,
-      title: region === 'mx' && raw.titleMx ? raw.titleMx : raw.title,
+      title: variant<string>(rr, 'title', alt)!,
       icon: raw.icon,
-      claude: { topic: raw.claude.topic, roleplay: region === 'mx' && raw.claude.roleplayMx ? raw.claude.roleplayMx : raw.claude.roleplay },
+      claude: { topic: raw.claude.topic, roleplay: variant<string>(rr.claude, 'roleplay', alt)! },
       mission: {
-        situation: region === 'mx' && raw.mission.situationMx ? raw.mission.situationMx : raw.mission.situation,
+        situation: variant<string>(rr.mission, 'situation', alt)!,
         goals: raw.mission.goals,
         phrases: raw.mission.phrases.filter((id) => sentences.has(id)),
       },
@@ -223,26 +248,33 @@ export function buildContent(region: Region, profile: Profile | null, extra: Sen
   return { scenarios, sentences, vocab: buildVocab() };
 }
 
-let vocabCache: Set<string> | null = null;
-/** Alle bekannten spanischen Wörter (ohne Akzente): aus Inhalten, Glossar und Verbformen. */
+const vocabCache = new Map<string, Set<string>>();
+/** Alle bekannten Wörter der aktiven Sprache (ohne Akzente): aus Inhalten, Glossar und Verbformen. */
 export function buildVocab(): Set<string> {
-  if (vocabCache) return vocabCache;
+  const p = pack();
+  if (vocabCache.has(p.id)) return vocabCache.get(p.id)!;
   const v = new Set<string>();
-  const add = (t: string) => normalize(applyGender(t, 'm') + ' ' + applyGender(t, 'f')).split(' ').forEach((w) => w && v.add(w));
-  const addRaw = (s: RawSentence) => { add(s.es); if (s.mx) add(s.mx); (s.alt ?? []).forEach(add); (s.altMx ?? []).forEach(add); };
-  for (const sc of SCENARIO_FILES) sc.sentences.forEach(addRaw);
-  for (const q of PROFILE_QUESTIONS) for (const o of q.options) { (o.sentences ?? []).forEach(addRaw); if (o.es) add(o.es); }
-  for (const k of Object.keys(GLOSSARY)) add(k);
-  for (const f of conjugationVocab()) v.add(stripAccents(f));
-  vocabCache = v;
+  const k = p.keys;
+  const add = (t: string | undefined) => { if (t) normalize(applyGender(t, 'm') + ' ' + applyGender(t, 'f')).split(' ').forEach((w) => w && v.add(w)); };
+  const addRaw = (s: RawSentence) => {
+    const r = s as unknown as AnyRec;
+    add(r[k.main]); add(r[k.alt]);
+    ((r.alt ?? []) as string[]).forEach(add); ((r['alt' + k.suffix] ?? []) as string[]).forEach(add);
+  };
+  for (const sc of p.scenarios) sc.sentences.forEach(addRaw);
+  for (const q of profileQuestions()) for (const o of q.options) { (o.sentences ?? []).forEach(addRaw); add((o as AnyRec)[k.main]); add((o as AnyRec).em); }
+  for (const w of Object.keys(p.glossary)) add(w);
+  for (const f of p.extraVocab()) v.add(stripAccents(f.toLowerCase()));
+  vocabCache.set(p.id, v);
   return v;
 }
 
 /** Wort nachschlagen: knappe deutsche Bedeutung oder null. */
 export function lookupWord(word: string): string | null {
+  const g = pack().glossary;
   const w = word.toLowerCase().replace(/[¿?¡!.,;:"“”„«»()…]/g, '');
-  if (GLOSSARY[w]) return GLOSSARY[w];
+  if (g[w]) return g[w];
   const s = stripAccents(w);
-  const hit = Object.keys(GLOSSARY).find((k) => stripAccents(k) === s);
-  return hit ? GLOSSARY[hit] : null;
+  const hit = Object.keys(g).find((k) => stripAccents(k) === s);
+  return hit ? g[hit] : null;
 }

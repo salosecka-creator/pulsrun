@@ -2,15 +2,16 @@
  * Antwort geben: Sprechen (Mikrofon in der App), Tippen/Diktieren (iPhone-Tastatur)
  * oder Selbstbewertung (laut sagen, Lösung anhören, selbst vergleichen).
  *
- * Die Aufnahme endet NIE durch eine Pause, nur durch Tippen auf „Fertig“ oder das Wort „listo“.
+ * Die Aufnahme endet NIE durch eine Pause, nur durch Tippen auf „Fertig“ oder das Fertig-Wort der Sprache („listo“, „pronto“).
  */
 import { useEffect, useRef, useState } from 'react';
 import type { AnswerMode } from '../core/types';
 import type { Verdict } from '../core/srs';
 import { detectCommand } from '../core/match';
-import { keepAudioSessionAlive, LANG, Listener, recognitionSupported, stopSpeaking } from '../services/speech';
+import { keepAudioSessionAlive, speechLangFor, Listener, recognitionSupported, stopSpeaking } from '../services/speech';
 import { sayEs } from './components';
 import { Icon } from './icons';
+import { pack } from '../lang';
 import { getState, saveSettings, setMicStatus, useApp } from './store';
 
 /** Leere Aufnahmen hintereinander (iPhone-Fehler). Ab 2 wird automatisch Tastatur-Diktat angeboten. */
@@ -80,7 +81,7 @@ function MicInput({ onAnswer, onFail, onDictate, label }: { onAnswer: (a: Answer
     setText('');
     setProblem('');
     setMicOn(false);
-    const l = new Listener(LANG[getState().settings.region], {
+    const l = new Listener(speechLangFor(getState().settings.region), {
       onText: (t) => {
         setText(t);
         if (detectCommand(t).command === 'listo') done();
@@ -112,7 +113,7 @@ function MicInput({ onAnswer, onFail, onDictate, label }: { onAnswer: (a: Answer
           </div>
         )}
         <button className="mic" onClick={start} aria-label={label}><Icon name="mic" size={44} /></button>
-        <div className="hint">Antippen, sprechen, dann „Fertig“ (oder „listo“ sagen).</div>
+        <div className="hint">Antippen, sprechen, dann „Fertig“ (oder „{pack().ui.doneWord}“ sagen).</div>
         {problem && <div className="warn">{problem}</div>}
       </div>
     );
@@ -159,7 +160,7 @@ function TypeInput({ onAnswer, autoFocus }: { onAnswer: (a: Answer) => void; aut
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (text.trim()) onAnswer({ text }); } }}
       />
       <button className="btn btn-primary btn-big" disabled={!text.trim()} onClick={() => onAnswer({ text })}>Prüfen</button>
-      <div className="hint">Damit das iPhone Spanisch versteht: einmalig die spanische Tastatur hinzufügen (Einstellungen › Allgemein › Tastatur › Tastaturen) und vor dem Diktieren mit der Weltkugel umschalten.</div>
+      <div className="hint">Damit das iPhone {pack().ui.name} versteht: einmalig die {pack().ui.adjective} Tastatur hinzufügen (Einstellungen › Allgemein › Tastatur › Tastaturen) und vor dem Diktieren mit der Weltkugel umschalten.</div>
     </div>
   );
 }

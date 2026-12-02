@@ -13,6 +13,7 @@ import { SpeakTask, SpellingHint, type SpeakOutcome } from './SpeakTask';
 import { AnswerInput } from './AnswerInput';
 import { recordPractice } from './store';
 import { Icon } from './icons';
+import { pack } from '../lang';
 
 export interface StepResult { sid: string; ok: boolean }
 export interface StepProps {
@@ -23,7 +24,10 @@ export interface StepProps {
 
 /* ---------- Aufträge und Einweisungen ---------- */
 
-export const TASKS: Record<string, TaskInfo> = {
+/** Aufträge und Einweisungen; Texte mit der aktiven Sprache (deshalb als Funktion) */
+export function tasks(): Record<string, TaskInfo> {
+  const L = pack().ui.name;
+  return {
   repeat: {
     icon: 'speaker', tone: 'coral', title: 'Hör zu und sprich nach',
     coach: { key: 'repeat', title: 'Hör zu und sprich nach', steps: [
@@ -44,10 +48,10 @@ export const TASKS: Record<string, TaskInfo> = {
     ] },
   },
   recall: {
-    icon: 'chat', tone: 'teal', title: 'Sag es auf Spanisch',
-    coach: { key: 'recall', title: 'Sag es auf Spanisch', steps: [
+    icon: 'chat', tone: 'teal', title: `Sag es auf ${L}`,
+    coach: { key: 'recall', title: `Sag es auf ${L}`, steps: [
       'Oben steht ein Satz auf Deutsch.',
-      'Sag ihn auf Spanisch: Mikrofon antippen, sprechen, „Fertig“.',
+      `Sag ihn auf ${L}: Mikrofon antippen, sprechen, „Fertig“.`,
       'Du hängst fest? „Hilfe“ zeigt erst einen Tipp, dann den Satzanfang, dann die Lösung.',
     ] },
   },
@@ -66,10 +70,11 @@ export const TASKS: Record<string, TaskInfo> = {
     coach: { key: 'dialog', title: 'Rollenspiel', steps: [
       'Dein Gegenüber spricht zuerst. Tipp auf eine Sprechblase, um sie nochmal zu hören.',
       'Bist du dran, steht unten auf Deutsch, was du sagen sollst.',
-      'Sag es auf Spanisch oder wähle aus 3 Antworten.',
+      `Sag es auf ${L} oder wähle aus 3 Antworten.`,
     ] },
   },
-};
+  };
+}
 
 /** Speichert ein Sprechergebnis (Plan, Fehler, Punkte). */
 function save(s: Sentence, kind: string, o: SpeakOutcome) {
@@ -121,7 +126,7 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
   if (s.who === 'lokal') {
     return (
       <div>
-        <TaskHead info={TASKS.hear} />
+        <TaskHead info={tasks().hear} />
         <Card><SentenceView s={s} autoPlay onLookup={onLookup} /></Card>
         <BottomBar><Btn big onClick={finish}>Weiter</Btn></BottomBar>
       </div>
@@ -129,7 +134,7 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
   }
   return (
     <div>
-      <TaskHead info={TASKS.repeat} />
+      <TaskHead info={tasks().repeat} />
       <Card><SentenceView s={s} autoPlay onLookup={onLookup} /></Card>
       {!heard && <AnswerInput key={attempt} solution={s.text} label="Nachsprechen" onAnswer={(a) => {
         if (a.self) { setHeard({ ok: a.self !== 'falsch' }); return; }
@@ -137,7 +142,7 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
         setHeard({ ok: r.verdict === 'richtig' || r.verdict === 'unklar' || r.verdict === 'fast', text: a.text });
       }} />}
       {heard && (
-        <Sheet ok={heard.ok} title={heard.ok ? '¡Bien! Gut nachgesprochen' : 'Hör nochmal genau hin'}>
+        <Sheet ok={heard.ok} title={heard.ok ? `${pack().ui.good} Gut nachgesprochen` : 'Hör nochmal genau hin'}>
           {heard.text && <div className="said">Verstanden: „{heard.text}“</div>}
           {heard.ok && heard.text && <SpellingHint said={heard.text} target={s.text} />}
           {!heard.ok && <><div className="es">{s.text}</div><AudioButtons text={s.text} /></>}
@@ -167,7 +172,7 @@ export function BuildStep({ sid, content, onComplete, onLookup }: StepProps & { 
   if (stage <= n) {
     return (
       <div>
-        <TaskHead info={{ ...TASKS.build, sub: `Stück ${stage} von ${n}` }} />
+        <TaskHead info={{ ...tasks().build, sub: `Stück ${stage} von ${n}` }} />
         <Card>
           <div className="badges"><RegisterBadge s={s} /></div>
           <div className="build">
@@ -180,7 +185,8 @@ export function BuildStep({ sid, content, onComplete, onLookup }: StepProps & { 
         </Card>
         <p className="center muted small">Sprich nach: <b>„{partial}“</b>{stage > 1 && <><br />Nur das neue Stück „{s.parts[stage - 1]}“ reicht auch.</>}</p>
         {!res && <AnswerInput key={`${stage}-${attempt}`} solution={partial} label="Nachsprechen" onAnswer={(a) => {
-          if (a.self) { setRes({ ok: a.self !== 'falsch' }); return; }
+          // Selbstvergleich: bei „Hatte ich“/„Fast“ automatisch weiter (sonst blieb die Übung hängen)
+          if (a.self) { const ok = a.self !== 'falsch'; setRes({ ok }); if (ok) setTimeout(next, 900); return; }
           // Richtig ist das ganze bisherige Stück oder nur das neue Teil (Groß-/Kleinschreibung,
           // Akzente und Satzzeichen zählen nie). Beim Nachsprechen reicht auch „fast“.
           const r = compareAnswer(a.text ?? '', [partial, s.parts[stage - 1]], content.vocab);
@@ -188,7 +194,7 @@ export function BuildStep({ sid, content, onComplete, onLookup }: StepProps & { 
           setRes({ ok, text: a.text });
           if (ok) setTimeout(next, 1600);
         }} />}
-        {res && res.ok && <Sheet ok title={stage < n ? '¡Bien! Nächstes Stück' : '¡Bien! Jetzt der ganze Satz'}>{res.text && <><div className="said">Verstanden: „{res.text}“</div><SpellingHint said={res.text} target={res.text.split(/\s+/).length <= s.parts[stage - 1].split(/\s+/).length ? s.parts[stage - 1] : partial} /></>}</Sheet>}
+        {res && res.ok && <Sheet ok title={stage < n ? `${pack().ui.good} Nächstes Stück` : `${pack().ui.good} Jetzt der ganze Satz`}>{res.text && <><div className="said">Verstanden: „{res.text}“</div><SpellingHint said={res.text} target={res.text.split(/\s+/).length <= s.parts[stage - 1].split(/\s+/).length ? s.parts[stage - 1] : partial} /></>}</Sheet>}
         {res && !res.ok && (
           <Sheet ok={false} title="Noch nicht ganz">
             {res.text && <div className="said">Verstanden: „{res.text}“</div>}
@@ -205,7 +211,7 @@ export function BuildStep({ sid, content, onComplete, onLookup }: StepProps & { 
   }
   return (
     <div>
-      <TaskHead info={{ ...TASKS.recall, title: 'Jetzt der ganze Satz', sub: 'Ohne Vorlage, auf Spanisch.' }} />
+      <TaskHead info={{ ...tasks().recall, title: 'Jetzt der ganze Satz', sub: `Ohne Vorlage, auf ${pack().ui.name}.` }} />
       <SpeakTask
         s={s}
         vocab={content.vocab}
@@ -217,14 +223,14 @@ export function BuildStep({ sid, content, onComplete, onLookup }: StepProps & { 
   );
 }
 
-/* ---------- Schnellabfrage: Deutsch -> Spanisch sprechen ---------- */
+/* ---------- Schnellabfrage: Deutsch -> Zielsprache sprechen ---------- */
 
 export function RecallStep({ sid, content, onComplete, onLookup }: StepProps & { sid: string }) {
   const s = content.sentences.get(sid)!;
   const fix = s.source === 'fehler';
   return (
     <div>
-      <TaskHead info={fix ? TASKS.fix : TASKS.recall} />
+      <TaskHead info={fix ? tasks().fix : tasks().recall} />
       <SpeakTask
         key={sid}
         s={s}
@@ -256,7 +262,7 @@ export function ListenStep({ step, content, onComplete, onLookup }: StepProps & 
   };
   return (
     <div>
-      <TaskHead info={TASKS.listen} />
+      <TaskHead info={tasks().listen} />
       <div className="listen-controls">
         <button className="big-play" onClick={() => sayEs(s.text)} aria-label="Nochmal anhören"><Icon name="speaker" size={48} /></button>
         <button className="pill" onClick={() => { setUsedSlow(true); sayEs(s.text, true); }}><Icon name="speaker" size={18} />Langsam</button>
@@ -270,7 +276,7 @@ export function ListenStep({ step, content, onComplete, onLookup }: StepProps & 
       </div>
       {!checked && <BottomBar><Btn big disabled={picked === null} onClick={check}>Prüfen</Btn></BottomBar>}
       {checked && (
-        <Sheet ok={ok} title={ok ? '¡Exacto!' : 'Gemeint war:'}>
+        <Sheet ok={ok} title={ok ? pack().ui.exact : 'Gemeint war:'}>
           <div className="es"><TappableText text={s.text} onLookup={onLookup} /></div>
           <div className="aus">{s.aus}</div>
           <div className="de">{s.de}</div>
@@ -298,7 +304,7 @@ export function AssembleStep({ step, content, onComplete, onLookup }: StepProps 
   };
   return (
     <div>
-      <TaskHead info={TASKS.assemble} />
+      <TaskHead info={tasks().assemble} />
       <div className="big-de">{s.de}</div>
       <div className="assembled">{picked.length ? picked.map((i, k) => (
         <button key={k} className="tile on" disabled={checked !== null} onClick={() => setPicked(picked.filter((x) => x !== i))}>{step.tiles[i]}</button>
@@ -310,7 +316,7 @@ export function AssembleStep({ step, content, onComplete, onLookup }: StepProps 
       </div>
       {checked === null && <BottomBar><Btn big disabled={!picked.length} onClick={check}>Prüfen</Btn></BottomBar>}
       {checked !== null && (
-        <Sheet ok={checked} title={checked ? '¡Perfecto!' : 'So ist es richtig:'}>
+        <Sheet ok={checked} title={checked ? pack().ui.perfect : 'So ist es richtig:'}>
           <div className="es"><TappableText text={s.text} onLookup={onLookup} /></div>
           <div className="de">{s.de}</div>
           <div className="aus">{s.aus}</div>
@@ -363,7 +369,7 @@ export function DialogStep({ dialogId, content, onComplete, onLookup }: StepProp
 
   return (
     <div className="dialog">
-      <TaskHead info={{ ...TASKS.dialog, sub: dialog.title }} />
+      <TaskHead info={{ ...tasks().dialog, sub: dialog.title }} />
       <div className="chat">
         {log.map((m, k) => (
           <div key={k} className={`bubble ${m.who}`} onClick={() => m.who === 'lokal' && sayEs(m.text)}>
@@ -375,7 +381,7 @@ export function DialogStep({ dialogId, content, onComplete, onLookup }: StepProp
       <button className="link small" onClick={() => setShowDe(!showDe)}>{showDe ? 'Übersetzung ausblenden' : 'Übersetzung einblenden'}</button>
       {!finished && me && (
         <Card className="your-turn">
-          <div className="muted small">Du bist dran. Sag auf Spanisch:</div>
+          <div className="muted small">Du bist dran. Sag auf {pack().ui.name}:</div>
           <div className="big-de">{me.de}</div>
           {answerMode === 'sprechen' ? (
             <SpeakTask key={i} s={me} vocab={content.vocab} prompt={null} onLookup={onLookup} onDone={(o) => answered(o.verdict === 'richtig', o)} />

@@ -119,3 +119,11 @@ describe('Schreib-Hinweise (Antwort bleibt richtig)', () => {
     expect(spellingHints('una mesa para 2', 'Una mesa para dos.')).toEqual([]);
   });
 });
+
+describe('Rückfragen nur bei sonst richtiger Antwort', () => {
+  it('ganz andere Wörter sind falsch, nicht „fast“', () => {
+    const r = compareAnswer('patata frita', ['Lá fora, se der.'], vocab);
+    expect(r.verdict).toBe('falsch');
+    expect(r.doubts).toEqual([]);
+  });
+});

@@ -9,12 +9,12 @@ import { stopSpeaking } from '../services/speech';
 import { BottomBar, Btn, go, ProgressBar } from './components';
 import { Icon } from './icons';
 import { getSession, setRecent, setSession } from './sessionHolder';
-import { getState, setLastScenario, setMerksaetze, useApp, useContent } from './store';
+import { customFor, getState, setLastScenario, setMerksaetze, useApp, useContent } from './store';
 import { AssembleStep, BuildStep, DialogStep, ListenStep, RecallStep, RepeatStep, ResultView, TipStep, type StepResult } from './steps';
 
 export function startLesson(scenarioId: string, lessonId?: string) {
   const st = getState();
-  const content = buildContent(st.settings.region, st.profile, st.custom);
+  const content = buildContent(st.settings.region, st.profile, customFor(st.custom));
   const session = buildSession({ content, cards: st.cards, errors: st.errors, merksaetze: st.merksaetze, scenarioId, lessonId });
   setLastScenario(scenarioId);
   setSession(session);

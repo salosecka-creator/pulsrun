@@ -4,7 +4,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { lookupWord } from '../core/content';
 import type { Sentence } from '../core/types';
-import { LANG, speak, stopSpeaking, unlockAudio } from '../services/speech';
+import { LANG, speak, speechLangFor, stopSpeaking, unlockAudio } from '../services/speech';
 import { addReport, getState, markCoachSeen } from './store';
 import { Icon, type IconName } from './icons';
 
@@ -19,8 +19,8 @@ export function go(path: string) {
 export function sayEs(text: string, slow = false): Promise<void> {
   const { settings } = getState();
   unlockAudio();
-  const voiceName = settings.region === 'mx' ? settings.voiceMx : settings.voiceEs;
-  return speak(text, { lang: LANG[settings.region], rate: settings.rate * (slow ? 0.6 : 0.95), voiceName });
+  const voiceName = settings.voices?.[settings.region] ?? (settings.region === 'mx' ? settings.voiceMx : settings.region === 'es' ? settings.voiceEs : undefined);
+  return speak(text, { lang: speechLangFor(settings.region), rate: settings.rate * (slow ? 0.6 : 0.95), voiceName });
 }
 
 export function sayDe(text: string): Promise<void> {

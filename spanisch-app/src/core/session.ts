@@ -149,7 +149,7 @@ export function buildSession(input: SessionInput): Session {
   }
 
   // Fällige Wiederholungen aus allen Szenarien
-  const due = dueCards([...cards.values()], now).filter((c) => !used.has(c.id)).slice(0, maxReviews);
+  const due = dueCards([...cards.values()], now).filter((c) => !used.has(c.id) && content.sentences.has(c.id)).slice(0, maxReviews);
   const dueS = due.map((c) => get(c.id)).filter((s): s is Sentence => !!s);
   if (dueS.length) {
     steps.push({ kind: 'section', phase: 'wiederholen', title: 'Wiederholen', text: 'Sätze aus früheren Einheiten, kurz bevor du sie vergessen würdest.' });

@@ -7,12 +7,13 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Sentence } from '../core/types';
 import { compareAnswer, isNear, resolveDoubts, spellingHints, type MatchResult } from '../core/match';
-import { ERROR_LABELS } from '../core/errors';
-import { TRAPS } from '../core/content';
+import { errorLabel } from '../core/errors';
+import { traps } from '../core/content';
 import type { Verdict } from '../core/srs';
 import { AnswerInput, type Answer } from './AnswerInput';
 import { AudioButtons, Btn, sayEs, Sheet, TappableText } from './components';
 import { Icon } from './icons';
+import { pack } from '../lang';
 
 export interface SpeakOutcome {
   verdict: Verdict;
@@ -25,7 +26,7 @@ export interface SpeakOutcome {
 export function hintText(s: Sentence, level: number): string | null {
   if (level === 1) {
     if (s.tip) return s.tip;
-    const trap = TRAPS.find((t) => t.id === s.traps[0]);
+    const trap = traps().find((t) => t.id === s.traps[0]);
     if (trap) return `${trap.title}: ${trap.text}`;
     return `Der Satz hat ${s.text.split(/\s+/).length} Wörter.`;
   }
@@ -97,7 +98,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
   const hintLine = hintText(s, Math.min(hint, 2));
   const isOk = result?.verdict === 'richtig' || secondOk;
   const firstDiff = firstTry?.diffs[0];
-  const firstTrap = firstDiff && firstDiff.type !== 'wortschatz' && firstDiff.type !== 'fehlendes-wort' ? TRAPS.find((t) => t.id === firstDiff.type) : undefined;
+  const firstTrap = firstDiff && firstDiff.type !== 'wortschatz' && firstDiff.type !== 'fehlendes-wort' ? traps().find((t) => t.id === firstDiff.type) : undefined;
 
   return (
     <div className="speak-task">
@@ -137,7 +138,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       {phase === 'retry' && firstTry && (
         <Sheet ok={false} title="Fast richtig!">
           <div className="said">Verstanden: „{said}“</div>
-          {firstDiff && <p>Ein Wort stimmt noch nicht: <b>{ERROR_LABELS[firstDiff.type]}</b>.</p>}
+          {firstDiff && <p>Ein Wort stimmt noch nicht: <b>{errorLabel(firstDiff.type)}</b>.</p>}
           {firstTrap && <div className="trap">{firstTrap.text}</div>}
           <Btn big onClick={() => { setAttempt((n) => n + 1); setPhase('ask'); }}>Nochmal versuchen</Btn>
           <button className="link muted" onClick={() => showFeedback({ ...firstTry, verdict: 'falsch' })}>Lösung zeigen</button>
@@ -145,19 +146,19 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       )}
 
       {phase === 'feedback' && result && (
-        <Sheet ok={isOk} title={isOk ? (secondOk ? '¡Eso es! Im zweiten Anlauf' : '¡Muy bien!') : praise(result)}>
+        <Sheet ok={isOk} title={isOk ? (secondOk ? `${pack().ui.thatsIt} Im zweiten Anlauf` : pack().ui.great) : praise(result)}>
           {said && !isOk && <div className="said">Verstanden: „{said}“</div>}
           {!isOk && result.diffs.length > 0 && (
             <ul className="diffs">
               {result.diffs.map((d, i) => {
-                const trap = TRAPS.find((t) => t.id === d.type);
+                const trap = traps().find((t) => t.id === d.type);
                 return (
                   <li key={i}>
                     {d.type === 'wortstellung' ? <>Gleiche Wörter, andere Reihenfolge</>
                       : d.said && d.expected ? <>Statt „<s>{d.said}</s>“ → „<b>{d.expected}</b>“</>
                       : !d.said && d.expected ? <>Es fehlt: „<b>{d.expected}</b>“</>
                       : <>„<s>{d.said}</s>“ gehört hier nicht hin</>}
-                    <span className="diff-type">{ERROR_LABELS[d.type]}</span>
+                    <span className="diff-type">{errorLabel(d.type)}</span>
                     {trap && d.type !== 'wortschatz' && d.type !== 'fehlendes-wort' && <div className="trap">{trap.text}</div>}
                   </li>
                 );
@@ -199,7 +200,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
         </>
       )}
       {phase === 'repeated' && (
-        <Sheet ok={!!repeatOk} title={repeatOk ? '¡Eso es! Genau so.' : 'Gut geübt'}>
+        <Sheet ok={!!repeatOk} title={repeatOk ? `${pack().ui.thatsIt} Genau so.` : 'Gut geübt'}>
           {!repeatOk && <p className="muted">Der Satz kommt bald wieder dran.</p>}
           <Btn big kind={repeatOk ? 'ok' : 'primary'} onClick={finish}>Weiter</Btn>
         </Sheet>

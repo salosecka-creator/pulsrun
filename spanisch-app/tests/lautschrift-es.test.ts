@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stressIndex, syllabify, toLautschrift, wordToLautschrift } from '../src/core/lautschrift';
+import { stressIndex, syllabify, toLautschrift, wordToLautschrift } from '../src/lang/es/lautschrift';
 
 describe('Silbentrennung und Betonung', () => {
   it('trennt Silben korrekt', () => {
