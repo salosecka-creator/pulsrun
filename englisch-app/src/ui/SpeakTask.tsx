@@ -1,0 +1,224 @@
+/**
+ * Kern jeder Sprechübung: Antwort geben, tolerant prüfen, bei Erkennungszweifeln nachfragen,
+ * bei „fast richtig“ eine zweite Chance, höchstens 2 Abweichungen zeigen,
+ * richtige Version vorsprechen und ganz nachsprechen lassen.
+ * Rückmeldung erscheint als Feld von unten (wie bei bekannten Lern-Apps).
+ */
+import { useMemo, useRef, useState, type ReactNode } from 'react';
+import type { Sentence } from '../core/types';
+import { compareAnswer, isNear, resolveDoubts, spellingHints, type MatchResult } from '../core/match';
+import { ERROR_LABELS } from '../core/errors';
+import { TRAPS } from '../core/content';
+import type { Verdict } from '../core/srs';
+import { AnswerInput, type Answer } from './AnswerInput';
+import { AudioButtons, Btn, sayEn, Sheet, TappableText } from './components';
+import { Icon } from './icons';
+
+export interface SpeakOutcome {
+  verdict: Verdict;
+  hintLevel: number;
+  result?: MatchResult;
+  said?: string;
+  self?: boolean;
+}
+
+export function hintText(s: Sentence, level: number): string | null {
+  if (level === 1) {
+    if (s.tip) return s.tip;
+    const trap = TRAPS.find((t) => t.id === s.traps[0]);
+    if (trap) return `${trap.title}: ${trap.text}`;
+    return `Der Satz hat ${s.text.split(/\s+/).length} Wörter.`;
+  }
+  if (level === 2) return `Fang an mit „${s.start}“`;
+  return null;
+}
+
+type Phase = 'ask' | 'doubt' | 'retry' | 'feedback' | 'repeat' | 'repeated';
+
+export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLookup }: {
+  s: Sentence;
+  vocab: Set<string>;
+  prompt: ReactNode;
+  onDone: (o: SpeakOutcome) => void;
+  allowHints?: boolean;
+  onLookup?: (w: string) => void;
+}) {
+  const [hint, setHint] = useState(0);
+  const [phase, setPhase] = useState<Phase>('ask');
+  const [result, setResult] = useState<MatchResult | null>(null);
+  const [said, setSaid] = useState('');
+  const [selfVerdict, setSelfVerdict] = useState<Verdict | null>(null);
+  const [repeatOk, setRepeatOk] = useState<boolean | null>(null);
+  const [firstTry, setFirstTry] = useState<MatchResult | null>(null);
+  const [secondOk, setSecondOk] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const played = useRef(false);
+  const solutions = useMemo(() => [s.text, ...s.alt], [s]);
+
+  /** Lösung pro Aufgabe nur einmal automatisch vorlesen */
+  const playOnce = (text: string) => { if (!played.current) { played.current = true; setTimeout(() => sayEn(text), 250); } };
+
+  const showFeedback = (r: MatchResult) => {
+    if (r.verdict === 'fast' && !firstTry) {
+      setFirstTry(r);
+      setResult(r);
+      setPhase('retry');
+      return;
+    }
+    if (firstTry && r.verdict === 'richtig') {
+      setSecondOk(true);
+      setResult({ ...r, verdict: 'fast', diffs: firstTry.diffs, allDiffs: firstTry.allDiffs });
+    } else setResult(r);
+    setPhase('feedback');
+    playOnce(r.verdict === 'richtig' ? r.target : s.text);
+  };
+
+  const onAnswer = (a: Answer) => {
+    if (a.self) {
+      setSelfVerdict(a.self);
+      if (a.self === 'richtig') { onDone({ verdict: 'richtig', hintLevel: hint, self: true }); return; }
+      setPhase('repeat');
+      return;
+    }
+    const text = a.text ?? '';
+    setSaid(text);
+    const r = compareAnswer(text, solutions, vocab);
+    // Kleine Tipp- oder Hörfehler (Wort sehr ähnlich): grün werten, nur Schreib-Hinweis zeigen
+    if (r.verdict === 'unklar' && r.doubts.every((d) => isNear(d.heard.toLowerCase(), d.meant.toLowerCase()))) { showFeedback(resolveDoubts(r, true)); return; }
+    if (r.verdict === 'unklar') { setResult(r); setPhase('doubt'); return; }
+    showFeedback(r);
+  };
+
+  const finish = () => {
+    if (selfVerdict) { onDone({ verdict: selfVerdict, hintLevel: hint, self: true }); return; }
+    if (result) onDone({ verdict: result.verdict, hintLevel: hint, result, said });
+  };
+
+  const hintLine = hintText(s, Math.min(hint, 2));
+  const isOk = result?.verdict === 'richtig' || secondOk;
+  const firstDiff = firstTry?.diffs[0];
+  const firstTrap = firstDiff && firstDiff.type !== 'wortschatz' && firstDiff.type !== 'fehlendes-wort' ? TRAPS.find((t) => t.id === firstDiff.type) : undefined;
+
+  return (
+    <div className="speak-task">
+      {prompt}
+
+      {(phase === 'ask' || phase === 'retry' || phase === 'doubt' || phase === 'feedback') && (
+        <>
+          {allowHints && hint > 0 && hint < 3 && hintLine && <div className="hint-box">{hintLine}</div>}
+          {allowHints && hint >= 3 && (
+            <div className="hint-box">
+              <div className="solution"><TappableText text={s.text} onLookup={onLookup} /></div>
+              <AudioButtons text={s.text} compact />
+              <div className="muted small">Jetzt selbst sagen.</div>
+            </div>
+          )}
+          {phase === 'ask' && <AnswerInput key={attempt} solution={s.text} onAnswer={onAnswer} />}
+          {phase === 'ask' && allowHints && hint < 3 && (
+            <button className="link hint-btn" onClick={() => { const n = hint + 1; setHint(n); if (n >= 3) playOnce(s.text); }}>
+              <Icon name="bulb" size={18} />{hint === 0 ? 'Hilfe: Tipp' : hint === 1 ? 'Hilfe: Satzanfang' : 'Lösung zeigen'}
+            </button>
+          )}
+        </>
+      )}
+
+      {phase === 'doubt' && result && (
+        <Sheet ok={false} title="Kurze Rückfrage">
+          {result.doubts.map((d, i) => (
+            <p key={i}>Ich habe „<b>{d.heard}</b>“ verstanden. Meintest du „<b>{d.meant}</b>“?</p>
+          ))}
+          <div className="row">
+            <Btn kind="ok" onClick={() => showFeedback(resolveDoubts(result, true))}>Ja, meinte ich</Btn>
+            <Btn kind="ghost" onClick={() => showFeedback(resolveDoubts(result, false))}>Nein</Btn>
+          </div>
+        </Sheet>
+      )}
+
+      {phase === 'retry' && firstTry && (
+        <Sheet ok={false} title="Fast richtig!">
+          <div className="said">Verstanden: „{said}“</div>
+          {firstDiff && <p>Ein Wort stimmt noch nicht: <b>{ERROR_LABELS[firstDiff.type]}</b>.</p>}
+          {firstTrap && <div className="trap">{firstTrap.text}</div>}
+          <Btn big onClick={() => { setAttempt((n) => n + 1); setPhase('ask'); }}>Nochmal versuchen</Btn>
+          <button className="link muted" onClick={() => showFeedback({ ...firstTry, verdict: 'falsch' })}>Lösung zeigen</button>
+        </Sheet>
+      )}
+
+      {phase === 'feedback' && result && (
+        <Sheet ok={isOk} title={isOk ? (secondOk ? 'There you go! Im zweiten Anlauf' : 'Well done!') : praise(result)}>
+          {said && !isOk && <div className="said">Verstanden: „{said}“</div>}
+          {!isOk && result.diffs.length > 0 && (
+            <ul className="diffs">
+              {result.diffs.map((d, i) => {
+                const trap = TRAPS.find((t) => t.id === d.type);
+                return (
+                  <li key={i}>
+                    {d.type === 'wortstellung' ? <>Gleiche Wörter, andere Reihenfolge</>
+                      : d.said && d.expected ? <>Statt „<s>{d.said}</s>“ → „<b>{d.expected}</b>“</>
+                      : !d.said && d.expected ? <>Es fehlt: „<b>{d.expected}</b>“</>
+                      : <>„<s>{d.said}</s>“ gehört hier nicht hin</>}
+                    <span className="diff-type">{ERROR_LABELS[d.type]}</span>
+                    {trap && d.type !== 'wortschatz' && d.type !== 'fehlendes-wort' && <div className="trap">{trap.text}</div>}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="es"><TappableText text={isOk ? result.target : s.text} onLookup={onLookup} /></div>
+          <div className="de">{s.de}</div>
+          {isOk && result.target !== s.text && <div className="muted small">Auch richtig. Üblicher: {s.text}</div>}
+          {isOk && said && <SpellingHint said={said} target={result.target} />}
+          <AudioButtons text={isOk ? result.target : s.text} />
+          {isOk && s.note && <div className="note"><Icon name="bulb" size={18} /><span>{s.note}</span></div>}
+          <Btn big kind={isOk ? 'ok' : 'primary'} onClick={() => (isOk ? finish() : setPhase('repeat'))}>{isOk ? 'Weiter' : 'Jetzt nachsprechen'}</Btn>
+        </Sheet>
+      )}
+
+      {(phase === 'repeat' || phase === 'repeated') && (
+        <div className="card">
+          <div className="muted small">Sprich den ganzen Satz nach:</div>
+          <div className="big-es"><TappableText text={s.text} onLookup={onLookup} /></div>
+          {s.aus && <div className="aus">{s.aus}</div>}
+          <div className="de">{s.de}</div>
+          <AudioButtons text={s.text} />
+        </div>
+      )}
+      {phase === 'repeat' && (
+        <>
+          <AnswerInput
+            solution={s.text}
+            label="Nachsprechen"
+            onAnswer={(a) => {
+              if (a.self) { setRepeatOk(a.self === 'richtig'); setPhase('repeated'); return; }
+              const r = compareAnswer(a.text ?? '', solutions, vocab);
+              setRepeatOk(r.verdict === 'richtig' || r.verdict === 'unklar');
+              setPhase('repeated');
+            }}
+          />
+          <button className="link muted hint-btn" onClick={finish}>Überspringen</button>
+        </>
+      )}
+      {phase === 'repeated' && (
+        <Sheet ok={!!repeatOk} title={repeatOk ? 'That’s it! Genau so.' : 'Gut geübt'}>
+          {!repeatOk && <p className="muted">Der Satz kommt bald wieder dran.</p>}
+          <Btn big kind={repeatOk ? 'ok' : 'primary'} onClick={finish}>Weiter</Btn>
+        </Sheet>
+      )}
+    </div>
+  );
+}
+
+function praise(r: MatchResult): string {
+  const ok = r.ops.filter((o) => o.kind === 'gleich' || o.kind === 'klang').length;
+  const total = r.ops.filter((o) => o.expected).length;
+  if (r.verdict === 'fast') return `Fast! ${ok} von ${total} Wörtern sitzen`;
+  if (ok >= total / 2 && ok > 0) return `Guter Anfang: ${ok} von ${total} Wörtern`;
+  return 'So heißt der Satz';
+}
+
+/** Grün gewertet, aber kurzer Hinweis zur Schreibweise (Akzent, klein/groß, Tippfehler). */
+export function SpellingHint({ said, target }: { said: string; target: string }) {
+  const hints = spellingHints(said, target);
+  if (!hints.length) return null;
+  return <div className="spell-hint">Achte auf die Schreibweise: {hints.join(', ')}</div>;
+}

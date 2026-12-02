@@ -1,0 +1,101 @@
+{
+  "id": "probleme",
+  "title": "Probleme lösen",
+  "icon": "🛠️",
+  "claude": {
+    "topic": "Probleme lösen und sich beschweren: Kundenservice, etwas ist kaputt, falsche Lieferung, Geld zurück, höflich aber bestimmt bleiben",
+    "roleplay": "Du arbeitest im Kundenservice eines Online-Shops und nimmst einen Anruf an. Ich habe ein Problem mit meiner Bestellung. Sprich wie ein echter amerikanischer Kundenservice: freundlich, mit Rückfragen nach Bestellnummer, Name und E-Mail.",
+    "roleplayUk": "Du arbeitest im Kundenservice eines Online-Shops und nimmst einen Anruf an. Ich habe ein Problem mit meiner Bestellung. Sprich wie ein echter britischer Kundenservice: höflich, mit Rückfragen nach Bestellnummer, Name und E-Mail."
+  },
+  "mission": {
+    "situation": "Deine Bestellung ist kaputt angekommen. Du rufst beim Kundenservice an. Ich spiele die Person am Telefon.",
+    "goals": ["Das Problem beschreiben", "Deine Bestellnummer nennen", "Eine Lösung verlangen", "Bestätigen, was jetzt passiert"],
+    "phrases": ["pr-01", "pr-04", "pr-07", "pr-10", "pr-14"]
+  },
+  "lessons": [
+    {
+      "id": "pr-l1",
+      "title": "Ein Problem beschreiben",
+      "tip": {
+        "example": "There's a problem with my order.",
+        "de": "Es gibt ein Problem mit meiner Bestellung.",
+        "highlight": "There's a problem with",
+        "text": "There's a problem with … = Es gibt ein Problem mit … So fängst du jede Beschwerde ruhig und klar an.",
+        "bridge": "kaputt = broken, funktioniert nicht = doesn't work."
+      },
+      "sentences": ["pr-01", "pr-02", "pr-03", "pr-04", "pr-05", "pr-06", "pr-07", "pr-08"]
+    },
+    {
+      "id": "pr-l2",
+      "title": "Eine Lösung verlangen",
+      "tip": {
+        "example": "I'd like a refund, please.",
+        "de": "Ich hätte gern mein Geld zurück.",
+        "highlight": "a refund",
+        "text": "refund = Geld zurück, replacement = Ersatz, exchange = Umtausch.",
+        "bridge": "Bestimmt, aber höflich: I'm afraid that's not acceptable."
+      },
+      "sentences": ["pr-09", "pr-10", "pr-11", "pr-12", "pr-13", "pr-14", "pr-15", "pr-16"]
+    },
+    {
+      "id": "pr-l3",
+      "title": "Missverständnisse klären",
+      "tip": {
+        "example": "That's not what I meant.",
+        "de": "So habe ich das nicht gemeint.",
+        "highlight": "what I meant",
+        "text": "mean = meinen, Vergangenheit meant. What do you mean? = Was meinst du?",
+        "bridge": "Meinung = opinion. „I mean“ am Satzanfang heißt oft nur: also, ich meine …"
+      },
+      "sentences": ["pr-17", "pr-18", "pr-19", "pr-20", "pr-21", "pr-22", "pr-23", "pr-24", "pr-25", "pr-26"]
+    }
+  ],
+  "sentences": [
+    { "id": "pr-01", "who": "ich", "prio": 1, "en": "Hi, there's a problem with my order.", "de": "Hallo, es gibt ein Problem mit meiner Bestellung.", "alt": ["Hi, I have a problem with my order."], "parts": ["Hi,", "there's a problem", "with my order."] },
+    { "id": "pr-02", "who": "lokal", "prio": 1, "en": "I'm sorry to hear that. What seems to be the problem?", "de": "Das tut mir leid. Worum geht es denn?" },
+    { "id": "pr-03", "who": "ich", "prio": 1, "en": "It arrived broken.", "de": "Es ist kaputt angekommen.", "alt": ["It was broken when it arrived."], "tense": "past" },
+    { "id": "pr-04", "who": "ich", "prio": 1, "en": "My order number is four seven two nine.", "de": "Meine Bestellnummer ist 4729." },
+    { "id": "pr-05", "who": "lokal", "prio": 1, "en": "Can I get your order number?", "de": "Kann ich Ihre Bestellnummer haben?" },
+    { "id": "pr-06", "who": "ich", "prio": 2, "en": "I ordered a blue one, but I got a red one.", "de": "Ich habe einen blauen bestellt, aber einen roten bekommen.", "parts": ["I ordered a blue one,", "but I got", "a red one."], "tense": "past", "traps": ["falsche-freunde"], "tip": "bekommen = get, Vergangenheit got" },
+    { "id": "pr-07", "who": "ich", "prio": 1, "en": "It doesn't work.", "de": "Es funktioniert nicht.", "alt": ["It does not work.", "It's not working."], "traps": ["do-does"] },
+    { "id": "pr-08", "who": "lokal", "prio": 2, "en": "Have you tried turning it off and on again?", "de": "Haben Sie versucht, es aus- und wieder einzuschalten?" },
+    { "id": "pr-09", "who": "lokal", "prio": 1, "en": "Would you like a replacement or a refund?", "de": "Möchten Sie Ersatz oder Ihr Geld zurück?" },
+    { "id": "pr-10", "who": "ich", "prio": 1, "en": "I'd like a refund, please.", "de": "Ich hätte gern mein Geld zurück.", "alt": ["I would like a refund, please.", "I'd like my money back, please."] },
+    { "id": "pr-11", "who": "lokal", "prio": 2, "en": "I'll need to speak to my manager.", "de": "Da muss ich mit meinem Vorgesetzten sprechen." },
+    { "id": "pr-12", "who": "ich", "prio": 2, "en": "I've been waiting for two weeks.", "de": "Ich warte seit zwei Wochen.", "alt": ["I have been waiting for two weeks."], "parts": ["I've been waiting", "for two weeks."], "tense": "perfect", "traps": ["zeitform"], "tip": "seit + Zeitraum: I've been …ing for" },
+    { "id": "pr-13", "who": "lokal", "prio": 2, "en": "I completely understand your frustration.", "de": "Ich verstehe Ihren Ärger vollkommen." },
+    { "id": "pr-14", "who": "ich", "prio": 1, "en": "When will I get my money back?", "de": "Wann bekomme ich mein Geld zurück?", "parts": ["When will I get", "my money back?"], "traps": ["falsche-freunde"] },
+    { "id": "pr-15", "who": "lokal", "prio": 1, "en": "It should be back in your account within five business days.", "uk": "It should be back in your account within five working days.", "de": "Es sollte innerhalb von fünf Werktagen wieder auf Ihrem Konto sein." },
+    { "id": "pr-16", "who": "ich", "prio": 2, "en": "Could you confirm that by email?", "de": "Könnten Sie das per E-Mail bestätigen?" },
+    { "id": "pr-17", "who": "ich", "prio": 1, "en": "Sorry, that's not what I meant.", "de": "Entschuldigung, so habe ich das nicht gemeint.", "parts": ["Sorry,", "that's not", "what I meant."] },
+    { "id": "pr-18", "who": "ich", "prio": 1, "en": "Let me explain.", "de": "Lass mich das erklären." },
+    { "id": "pr-19", "who": "ich", "prio": 1, "en": "I think there's been a misunderstanding.", "de": "Ich glaube, da gab es ein Missverständnis.", "parts": ["I think", "there's been", "a misunderstanding."] },
+    { "id": "pr-20", "who": "lokal", "prio": 2, "en": "Oh, my bad. I thought you said Tuesday.", "de": "Oh, mein Fehler. Ich dachte, du hast Dienstag gesagt.", "note": "My bad = mein Fehler (locker, USA)." },
+    { "id": "pr-21", "who": "ich", "prio": 2, "en": "No, I said Thursday, not Tuesday.", "de": "Nein, ich habe Donnerstag gesagt, nicht Dienstag.", "note": "Tuesday und Thursday klingen schnell gesprochen ähnlich. Lieber den Tag wiederholen." },
+    { "id": "pr-22", "who": "lokal", "prio": 2, "en": "I'm afraid there's nothing I can do about it.", "de": "Leider kann ich da nichts machen." },
+    { "id": "pr-23", "who": "ich", "prio": 2, "en": "Is there anyone else I can talk to?", "de": "Gibt es jemand anderen, mit dem ich sprechen kann?" },
+    { "id": "pr-24", "who": "lokal", "prio": 2, "en": "Let me see what I can do.", "de": "Mal sehen, was ich tun kann." },
+    { "id": "pr-25", "who": "ich", "prio": 1, "en": "Thanks, I really appreciate it.", "de": "Danke, das weiß ich echt zu schätzen.", "alt": ["Thank you, I really appreciate it."] },
+    { "id": "pr-26", "who": "lokal", "prio": 2, "en": "Is there anything else I can help you with today?", "de": "Kann ich Ihnen heute sonst noch mit etwas helfen?" }
+  ],
+  "dialogs": [
+    {
+      "id": "pr-d1",
+      "title": "Anruf beim Kundenservice",
+      "lesson": "pr-l2",
+      "turns": [
+        { "ich": "pr-01", "wrong": ["pr-18", "pr-25"] },
+        { "lokal": "pr-02" },
+        { "ich": "pr-03", "wrong": ["pr-17", "pr-10"] },
+        { "lokal": "pr-05" },
+        { "ich": "pr-04", "wrong": ["pr-12", "pr-07"] },
+        { "lokal": "pr-09" },
+        { "ich": "pr-10", "wrong": ["pr-23", "pr-19"] },
+        { "ich": "pr-14", "wrong": ["pr-16", "pr-06"] },
+        { "lokal": "pr-15" },
+        { "ich": "pr-25", "wrong": ["pr-21", "pr-03"] },
+        { "lokal": "pr-26" }
+      ]
+    }
+  ]
+}

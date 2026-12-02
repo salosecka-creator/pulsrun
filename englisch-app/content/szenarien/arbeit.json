@@ -1,0 +1,104 @@
+{
+  "id": "arbeit",
+  "title": "Job & Kollegen",
+  "icon": "💼",
+  "claude": {
+    "topic": "Englisch im Job: Kollegen begrüßen, in Besprechungen nachfragen und die eigene Meinung sagen, um Hilfe bitten, E-Mails und Termine absprechen",
+    "roleplay": "Du bist meine neue Kollegin aus dem US-Team. Wir haben gleich ein kurzes Meeting per Video. Sprich wie im echten Büroalltag: freundlich, mit typischen Floskeln (Let's touch base, Can you walk me through …).",
+    "roleplayUk": "Du bist mein neuer Kollege aus dem Londoner Team. Wir haben gleich ein kurzes Meeting per Video. Sprich wie im echten britischen Büroalltag: höflich, mit typischen Floskeln (Shall we crack on, I'm afraid …)."
+  },
+  "mission": {
+    "situation": "Du hast ein kurzes Video-Meeting mit einer englischsprachigen Kollegin. Ich spiele die Kollegin.",
+    "situationUk": "Du hast ein kurzes Video-Meeting mit einem englischsprachigen Kollegen. Ich spiele den Kollegen.",
+    "goals": ["Kurz Small Talk machen", "Nachfragen, wenn du etwas nicht verstehst", "Deine Meinung sagen", "Nächste Schritte absprechen"],
+    "phrases": ["ab-03", "ab-09", "ab-12", "ab-15", "ab-22"]
+  },
+  "lessons": [
+    {
+      "id": "ab-l1",
+      "title": "Im Büro und am Telefon",
+      "tip": {
+        "example": "How's it going?",
+        "de": "Wie läuft's?",
+        "highlight": "How's it going",
+        "text": "How's it going? / How are you doing? = Wie geht's? Kurz antworten: Good, thanks. You?",
+        "bridge": "Niemand erwartet eine echte Antwort auf „How are you?“. Ein kurzes „Good, thanks“ reicht."
+      },
+      "sentences": ["ab-01", "ab-02", "ab-03", "ab-04", "ab-05", "ab-06", "ab-07"]
+    },
+    {
+      "id": "ab-l2",
+      "title": "Im Meeting",
+      "tip": {
+        "example": "Could you explain that again?",
+        "de": "Könntest du das noch einmal erklären?",
+        "highlight": "explain that",
+        "text": "explain something (to someone) = jemandem etwas erklären. Nicht „explain me“: Could you explain it to me?",
+        "bridge": "Ich sehe das ähnlich = I agree. Ich sehe das anders = I see it a bit differently."
+      },
+      "sentences": ["ab-08", "ab-09", "ab-10", "ab-11", "ab-12", "ab-13", "ab-14", "ab-15", "ab-16"]
+    },
+    {
+      "id": "ab-l3",
+      "title": "Hilfe, Fristen und nächste Schritte",
+      "tip": {
+        "example": "I'll get back to you by Friday.",
+        "de": "Ich melde mich bis Freitag bei dir.",
+        "highlight": "get back to you",
+        "text": "I'll get back to you = Ich melde mich (wieder) bei dir. by Friday = bis spätestens Freitag.",
+        "bridge": "bis (spätestens) = by. bis (die ganze Zeit) = until: I work until five."
+      },
+      "sentences": ["ab-17", "ab-18", "ab-19", "ab-20", "ab-21", "ab-22", "ab-23", "ab-24", "ab-25", "ab-26"]
+    }
+  ],
+  "sentences": [
+    { "id": "ab-01", "who": "lokal", "reg": "locker", "prio": 1, "en": "Hey, how's it going?", "uk": "Morning! How are you?", "de": "Hey, wie läuft's?", "deUk": "Morgen! Wie geht's?" },
+    { "id": "ab-02", "who": "ich", "prio": 1, "en": "Good, thanks. How about you?", "de": "Gut, danke. Und dir?", "alt": ["Good, thanks. And you?", "Fine, thanks. How about you?", "Good, thanks. You?"] },
+    { "id": "ab-03", "who": "ich", "prio": 1, "en": "Did you have a good weekend?", "de": "Hattest du ein schönes Wochenende?", "parts": ["Did you have", "a good weekend?"], "tense": "past", "traps": ["do-does"] },
+    { "id": "ab-04", "who": "lokal", "reg": "locker", "prio": 2, "en": "Yeah, it was pretty chill. We just stayed home.", "de": "Ja, war ziemlich entspannt. Wir sind einfach zu Hause geblieben.", "note": "chill = entspannt, locker (umgangssprachlich)." },
+    { "id": "ab-05", "who": "ich", "prio": 2, "en": "I'm working from home today.", "de": "Ich arbeite heute von zu Hause.", "parts": ["I'm working", "from home today."], "traps": ["verlaufsform"] },
+    { "id": "ab-06", "who": "lokal", "prio": 2, "en": "Can you hear me okay? I think my mic is acting up.", "de": "Hörst du mich gut? Ich glaube, mein Mikro spinnt.", "note": "act up = Probleme machen, spinnen (Technik)." },
+    { "id": "ab-07", "who": "ich", "prio": 1, "en": "Sorry, you're on mute.", "de": "Sorry, du bist stummgeschaltet.", "note": "Der Satz, der in jedem Video-Call fällt." },
+    { "id": "ab-08", "who": "lokal", "prio": 1, "en": "Okay, let's get started.", "uk": "Right, shall we get started?", "de": "Okay, lass uns anfangen." },
+    { "id": "ab-09", "who": "ich", "prio": 1, "en": "Sorry, could you explain that again?", "de": "Entschuldigung, könntest du das noch mal erklären?", "alt": ["Sorry, can you explain that again?", "Could you explain that again?"], "parts": ["Sorry,", "could you explain", "that again?"] },
+    { "id": "ab-10", "who": "lokal", "prio": 2, "en": "Let me walk you through it.", "de": "Ich erklär's dir Schritt für Schritt.", "note": "walk someone through something = jemandem etwas Schritt für Schritt erklären." },
+    { "id": "ab-11", "who": "ich", "prio": 2, "en": "What do you mean by that?", "de": "Was meinst du damit?", "traps": ["do-does"] },
+    { "id": "ab-12", "who": "ich", "prio": 1, "en": "I agree with you.", "de": "Ich stimme dir zu.", "alt": ["I agree."], "traps": ["falsche-freunde"], "tip": "Nicht „I am agree“: agree ist ein Verb." },
+    { "id": "ab-13", "who": "ich", "prio": 1, "en": "I see it a bit differently.", "de": "Ich sehe das ein bisschen anders.", "alt": ["I see it a little differently."], "traps": ["adjektiv-adverb"] },
+    { "id": "ab-14", "who": "lokal", "prio": 2, "en": "That's a good point. Let's keep that in mind.", "de": "Guter Punkt. Das behalten wir im Hinterkopf." },
+    { "id": "ab-15", "who": "ich", "prio": 1, "en": "In my opinion, we need more time.", "de": "Meiner Meinung nach brauchen wir mehr Zeit.", "alt": ["I think we need more time."], "parts": ["In my opinion,", "we need", "more time."], "traps": ["falsche-freunde"], "tip": "Meinung = opinion (nicht meaning)" },
+    { "id": "ab-16", "who": "lokal", "prio": 2, "en": "We're running out of time, so let's wrap this up.", "de": "Uns läuft die Zeit davon, also lasst uns zum Ende kommen.", "note": "wrap up = abschließen, zum Ende kommen." },
+    { "id": "ab-17", "who": "ich", "prio": 1, "en": "Could you help me with something?", "de": "Könntest du mir bei etwas helfen?", "alt": ["Can you help me with something?"] },
+    { "id": "ab-18", "who": "lokal", "prio": 2, "en": "Sure, what do you need?", "de": "Klar, was brauchst du?" },
+    { "id": "ab-19", "who": "lokal", "prio": 1, "en": "When do you need this by?", "de": "Bis wann brauchst du das?" },
+    { "id": "ab-20", "who": "ich", "prio": 1, "en": "By Friday, if possible.", "de": "Bis Freitag, wenn möglich.", "alt": ["By Friday if possible."], "traps": ["praeposition"] },
+    { "id": "ab-21", "who": "lokal", "prio": 2, "en": "Can you send me an email with the details?", "de": "Kannst du mir eine E-Mail mit den Details schicken?" },
+    { "id": "ab-22", "who": "ich", "prio": 1, "en": "I'll get back to you tomorrow.", "de": "Ich melde mich morgen bei dir.", "alt": ["I will get back to you tomorrow."], "parts": ["I'll get back to you", "tomorrow."] },
+    { "id": "ab-23", "who": "ich", "prio": 2, "en": "I'm sorry, I haven't finished it yet.", "de": "Tut mir leid, ich bin noch nicht fertig damit.", "parts": ["I'm sorry,", "I haven't finished it", "yet."], "tense": "perfect", "traps": ["zeitform"] },
+    { "id": "ab-24", "who": "lokal", "reg": "locker", "prio": 2, "en": "No worries, just keep me posted.", "de": "Kein Stress, halt mich einfach auf dem Laufenden.", "note": "No worries = kein Problem. Keep me posted = halt mich auf dem Laufenden." },
+    { "id": "ab-25", "who": "lokal", "prio": 2, "en": "Let's touch base next week.", "uk": "Let's catch up next week.", "de": "Lass uns nächste Woche kurz abstimmen.", "note": "touch base / catch up = sich kurz austauschen." },
+    { "id": "ab-26", "who": "ich", "prio": 2, "en": "Thanks, have a good one!", "de": "Danke, mach's gut!", "note": "„Have a good one“ = schönen Tag noch (locker, USA)." }
+  ],
+  "dialogs": [
+    {
+      "id": "ab-d1",
+      "title": "Kurzes Video-Meeting",
+      "lesson": "ab-l2",
+      "turns": [
+        { "lokal": "ab-01" },
+        { "ich": "ab-02", "wrong": ["ab-12", "ab-20"] },
+        { "ich": "ab-03", "wrong": ["ab-11", "ab-05"] },
+        { "lokal": "ab-04" },
+        { "lokal": "ab-08" },
+        { "lokal": "ab-10" },
+        { "ich": "ab-09", "wrong": ["ab-22", "ab-26"] },
+        { "lokal": "ab-14" },
+        { "ich": "ab-15", "wrong": ["ab-07", "ab-17"] },
+        { "lokal": "ab-19" },
+        { "ich": "ab-20", "wrong": ["ab-13", "ab-02"] },
+        { "lokal": "ab-24" },
+        { "ich": "ab-26", "wrong": ["ab-23", "ab-11"] }
+      ]
+    }
+  ]
+}

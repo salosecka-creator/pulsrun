@@ -15,7 +15,7 @@ Bibliotheken lokal in `lib/`: three.js 0.160.0 (MIT), MediaPipe Tasks Vision 0.1
 ## Weitere Apps in diesem Repository
 
 - `wissen/`: **Schlaukopf**, Allgemeinwissens-Quiz mit über 1.600 Fragen in 15 Themen, drei Schwierigkeitsstufen, Karriere-Modus, Tagesquiz, Blitzrunde, Überleben, Fehler-Training und Abzeichen. Fragen liegen in `wissen/data/` (Format: `Frage|richtig|falsch|falsch|falsch|Info`).
-- `englisch/`: **Sprachpfad**, Englisch lernen im Stil eines Lernpfads mit 22 Einheiten (A1 bis B1), Übungen zum Auswählen, Zuordnen, Satzbauen, Tippen, Hören und Lückenfüllen. Inhalte in `englisch/data1.js` und `englisch/data2.js`.
+- `englisch/`: **Sprachpfad**, Englisch hören und sprechen für den Alltag (nach dem Vorbild der Spanisch-App): 10 Situationen von Small Talk bis Kundenservice, Sprechübungen mit Spracherkennung, Hördiktat und Hörtraining in normalem Tempo, Rollenspiele, Fehler-Tracker, Wiederholung nach FSRS, Einstufungstest und „Kann ich schon“ zum Überspringen, Freihand-Modus und Gesprächsbrücke zur Claude-App. Quellcode und Inhalte in `englisch-app/`, `englisch/` ist die gebaute App.
 
 - `spanisch/`: **Charla**, Spanisch sprechen und verstehen für Alltag und Urlaub (Spanien oder Mexiko): Szenarien statt Grammatik, Sprechübungen mit Spracherkennung, Hörverstehen, Rollenspiele, Fehler-Tracker, Wiederholung nach FSRS, Freihand-Modus, Urlaubs-Spickzettel und Gesprächsbrücke zur Claude-App. Quellcode und Inhalte in `spanisch-app/` (siehe dortige README), `spanisch/` ist die gebaute App.
 

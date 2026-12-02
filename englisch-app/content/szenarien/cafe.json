@@ -1,0 +1,127 @@
+{
+  "id": "cafe",
+  "title": "Café, Restaurant & Bar",
+  "icon": "🍔",
+  "claude": {
+    "topic": "Café, Restaurant und Bar: Tisch bekommen, bestellen, Sonderwünsche, Rechnung und Trinkgeld",
+    "roleplay": "Du bist Kellnerin in einem vollen Diner in New York. Sprich wie eine echte amerikanische Bedienung: schnell, freundlich, mit vielen Rückfragen (for here or to go, how would you like that, anything else).",
+    "roleplayUk": "Du bist Kellner in einem Restaurant in London. Sprich wie ein echter britischer Kellner: höflich, schnell, mit typischen Rückfragen."
+  },
+  "mission": {
+    "situation": "Du gehst mit einem Freund abends essen. Ich spiele die Bedienung.",
+    "goals": ["Einen Tisch bekommen", "Getränke und Essen bestellen", "Einen Sonderwunsch äußern", "Die Rechnung verlangen und mit Karte zahlen"],
+    "phrases": ["cf-02", "cf-11", "cf-16", "cf-21", "cf-27"]
+  },
+  "lessons": [
+    {
+      "id": "cf-l1",
+      "title": "Im Café bestellen",
+      "tip": {
+        "example": "Can I get a coffee, please?",
+        "de": "Kann ich einen Kaffee bekommen?",
+        "highlight": "Can I get",
+        "text": "Can I get … / Could I have … = Ich hätte gern … So bestellt man ganz normal und höflich.",
+        "bridge": "Nicht „I become a coffee“: become heißt „werden“!"
+      },
+      "sentences": ["cf-01", "cf-02", "cf-03", "cf-04", "cf-05", "cf-06", "cf-07", "cf-08"]
+    },
+    {
+      "id": "cf-l2",
+      "title": "Im Restaurant ankommen und bestellen",
+      "tip": {
+        "example": "I'd like the chicken, please.",
+        "de": "Ich hätte gern das Hähnchen.",
+        "highlight": "I'd like",
+        "text": "I'd like = I would like = ich hätte gern. Höflicher als I want.",
+        "bridge": "Für den Anfang reicht: I'll have … (Ich nehme …)."
+      },
+      "sentences": ["cf-09", "cf-10", "cf-11", "cf-12", "cf-13", "cf-14", "cf-15", "cf-16", "cf-17", "cf-18"]
+    },
+    {
+      "id": "cf-l3",
+      "title": "Sonderwünsche und Probleme",
+      "tip": {
+        "example": "Could I have it without onions?",
+        "de": "Könnte ich es ohne Zwiebeln haben?",
+        "highlight": "without",
+        "text": "without = ohne, with = mit. On the side = extra dazu, separat.",
+        "bridge": "Allergie: I'm allergic to nuts."
+      },
+      "sentences": ["cf-19", "cf-20", "cf-21", "cf-22", "cf-23", "cf-24"]
+    },
+    {
+      "id": "cf-l4",
+      "title": "Rechnung und Trinkgeld",
+      "tip": {
+        "example": "Could we get the check, please?",
+        "exampleUk": "Could we have the bill, please?",
+        "de": "Könnten wir die Rechnung bekommen?",
+        "highlight": "the check",
+        "highlightUk": "the bill",
+        "text": "Rechnung: in den USA the check, in Großbritannien the bill.",
+        "textUk": "Rechnung = the bill. Im Restaurant ist Trinkgeld oft schon als „service charge“ auf der Rechnung.",
+        "bridge": "In den USA sind 15 bis 20 Prozent Trinkgeld üblich. Es wird oft auf dem Beleg eingetragen."
+      },
+      "sentences": ["cf-25", "cf-26", "cf-27", "cf-28", "cf-29", "cf-30", "cf-31", "cf-32"]
+    }
+  ],
+  "sentences": [
+    { "id": "cf-01", "who": "lokal", "reg": "locker", "prio": 1, "en": "Hi there, what can I get you?", "de": "Hallo, was darf ich dir bringen?" },
+    { "id": "cf-02", "who": "ich", "prio": 1, "en": "Can I get a large coffee, please?", "de": "Kann ich einen großen Kaffee bekommen?", "alt": ["Could I get a large coffee, please?", "Can I have a large coffee, please?", "Could I have a large coffee, please?"], "parts": ["Can I get", "a large coffee,", "please?"], "traps": ["falsche-freunde"] },
+    { "id": "cf-03", "who": "lokal", "prio": 1, "en": "For here or to go?", "uk": "To have in or take away?", "de": "Zum Hier-Trinken oder zum Mitnehmen?", "note": "Eine der häufigsten Fragen in den USA. Antwort: For here oder To go.", "noteUk": "In Großbritannien heißt Mitnehmen „take away“." },
+    { "id": "cf-04", "who": "ich", "prio": 1, "en": "To go, please.", "uk": "Take away, please.", "de": "Zum Mitnehmen, bitte." },
+    { "id": "cf-05", "who": "lokal", "prio": 2, "en": "Do you want milk in that?", "de": "Möchtest du Milch dazu?" },
+    { "id": "cf-06", "who": "ich", "prio": 2, "en": "Just a little, thanks.", "de": "Nur ein bisschen, danke.", "alt": ["Just a bit, thanks."] },
+    { "id": "cf-07", "who": "lokal", "reg": "locker", "prio": 1, "en": "Anything else for you?", "de": "Darf's noch etwas sein?" },
+    { "id": "cf-08", "who": "ich", "prio": 1, "en": "No, that's all, thanks.", "de": "Nein, das ist alles, danke.", "alt": ["No, that's it, thanks.", "That's all, thanks."] },
+    { "id": "cf-09", "who": "lokal", "prio": 1, "en": "How many in your party?", "uk": "Table for how many?", "de": "Für wie viele Personen?", "note": "party = Gruppe (im Restaurant), nicht nur Feier." },
+    { "id": "cf-10", "who": "ich", "prio": 1, "en": "A table for two, please.", "de": "Einen Tisch für zwei, bitte.", "alt": ["Table for two, please."] },
+    { "id": "cf-11", "who": "ich", "prio": 1, "en": "Do you have a table outside?", "de": "Haben Sie einen Tisch draußen?", "parts": ["Do you have", "a table outside?"], "traps": ["do-does"] },
+    { "id": "cf-12", "who": "lokal", "prio": 1, "en": "Can I start you off with something to drink?", "uk": "Can I get you something to drink to start with?", "de": "Darf ich euch schon mal etwas zu trinken bringen?", "note": "Kellner reden schnell. Wenn du „drink“ hörst, geht es ums Getränk." },
+    { "id": "cf-13", "who": "ich", "prio": 1, "en": "Just water, please.", "de": "Nur Wasser, bitte.", "alt": ["Just some water, please.", "Only water, please."] },
+    { "id": "cf-14", "who": "lokal", "prio": 2, "en": "Are you guys ready to order?", "uk": "Are you ready to order?", "de": "Seid ihr bereit zu bestellen?", "note": "„you guys“ = ihr (auch für Frauen). In den USA sehr häufig." },
+    { "id": "cf-15", "who": "ich", "prio": 2, "en": "We need a few more minutes.", "de": "Wir brauchen noch ein paar Minuten.", "parts": ["We need", "a few more minutes."] },
+    { "id": "cf-16", "who": "ich", "prio": 1, "en": "I'd like the burger, please.", "de": "Ich hätte gern den Burger.", "alt": ["I'll have the burger, please.", "I would like the burger, please.", "Can I get the burger, please?"], "parts": ["I'd like", "the burger,", "please."] },
+    { "id": "cf-17", "who": "lokal", "prio": 1, "en": "How would you like it cooked?", "de": "Wie hättest du es gern gebraten?", "note": "Fleisch: rare (blutig), medium, well-done (durch)." },
+    { "id": "cf-18", "who": "ich", "prio": 2, "en": "Medium, please.", "de": "Medium, bitte.", "alt": ["Medium please."] },
+    { "id": "cf-19", "who": "ich", "prio": 1, "en": "Could I have it without onions?", "de": "Könnte ich es ohne Zwiebeln haben?", "alt": ["Can I have it without onions?", "Can I get it without onions?"], "parts": ["Could I have it", "without onions?"] },
+    { "id": "cf-20", "who": "ich", "prio": 1, "en": "I'm allergic to nuts.", "de": "Ich bin allergisch gegen Nüsse.", "traps": ["praeposition"], "tip": "allergisch gegen = allergic to" },
+    { "id": "cf-21", "who": "ich", "prio": 1, "en": "What do you recommend?", "de": "Was empfehlen Sie?", "traps": ["do-does"] },
+    { "id": "cf-22", "who": "lokal", "prio": 2, "en": "The fish tacos are really popular.", "de": "Die Fisch-Tacos sind sehr beliebt." },
+    { "id": "cf-23", "who": "ich", "prio": 2, "en": "Excuse me, I think this isn't what I ordered.", "de": "Entschuldigung, ich glaube, das habe ich nicht bestellt.", "parts": ["Excuse me,", "I think", "this isn't what I ordered."] },
+    { "id": "cf-24", "who": "lokal", "prio": 2, "en": "Oh, I'm so sorry about that. I'll fix it right away.", "de": "Oh, das tut mir sehr leid. Ich kümmere mich sofort darum." },
+    { "id": "cf-25", "who": "lokal", "reg": "locker", "prio": 1, "en": "How is everything?", "uk": "Is everything alright?", "de": "Ist alles in Ordnung?", "note": "Kurze Antwort reicht: Great, thanks!" },
+    { "id": "cf-26", "who": "ich", "prio": 1, "en": "Great, thanks!", "de": "Super, danke!", "alt": ["Great, thank you!", "Everything's great, thanks!"] },
+    { "id": "cf-27", "who": "ich", "prio": 1, "en": "Could we get the check, please?", "uk": "Could we have the bill, please?", "de": "Könnten wir die Rechnung bekommen?", "alt": ["Can we get the check, please?", "Can we have the check, please?", "Could we have the check, please?"], "altUk": ["Can we have the bill, please?", "Could we get the bill, please?", "Can we get the bill, please?"], "parts": ["Could we get", "the check,", "please?"], "partsUk": ["Could we have", "the bill,", "please?"] },
+    { "id": "cf-28", "who": "lokal", "prio": 1, "en": "Will that be together or separate?", "de": "Zusammen oder getrennt?" },
+    { "id": "cf-29", "who": "ich", "prio": 1, "en": "Separate, please.", "de": "Getrennt, bitte.", "alt": ["Separately, please."] },
+    { "id": "cf-30", "who": "ich", "prio": 1, "en": "Can I pay by card?", "de": "Kann ich mit Karte zahlen?", "alt": ["Can I pay with card?", "Can I pay by credit card?"], "traps": ["praeposition"], "tip": "mit Karte = by card" },
+    { "id": "cf-31", "who": "lokal", "prio": 2, "en": "Sure, just tap it right here.", "de": "Klar, halt sie einfach hier dran.", "note": "tap = kontaktlos an das Gerät halten." },
+    { "id": "cf-32", "who": "lokal", "reg": "locker", "prio": 2, "en": "Thanks, guys. Have a good night!", "uk": "Thanks very much. Have a lovely evening!", "de": "Danke euch. Schönen Abend noch!" }
+  ],
+  "dialogs": [
+    {
+      "id": "cf-d1",
+      "title": "Abendessen im Diner",
+      "titleUk": "Abendessen im Restaurant",
+      "lesson": "cf-l4",
+      "turns": [
+        { "lokal": "cf-09" },
+        { "ich": "cf-10", "wrong": ["cf-29", "cf-18"] },
+        { "lokal": "cf-12" },
+        { "ich": "cf-13", "wrong": ["cf-20", "cf-08"] },
+        { "lokal": "cf-14" },
+        { "ich": "cf-16", "wrong": ["cf-30", "cf-26"] },
+        { "lokal": "cf-17" },
+        { "ich": "cf-18", "wrong": ["cf-04", "cf-29"] },
+        { "lokal": "cf-25" },
+        { "ich": "cf-26", "wrong": ["cf-15", "cf-23"] },
+        { "ich": "cf-27", "wrong": ["cf-02", "cf-11"] },
+        { "lokal": "cf-28" },
+        { "ich": "cf-29", "wrong": ["cf-18", "cf-06"] },
+        { "ich": "cf-30", "wrong": ["cf-21", "cf-19"] },
+        { "lokal": "cf-31" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "telefon",
+  "title": "Telefon & Termine",
+  "icon": "📞",
+  "claude": {
+    "topic": "Telefonieren: Termin vereinbaren, verschieben oder absagen, buchstabieren, Rückruf, Nachrichten auf der Mailbox",
+    "roleplay": "Du arbeitest am Empfang einer Zahnarztpraxis in Denver und nimmst Anrufe entgegen. Ich rufe an, um einen Termin zu machen. Sprich schnell wie am echten Telefon, frag nach Name (buchstabieren lassen), Telefonnummer und Wunschtermin.",
+    "roleplayUk": "Du arbeitest am Empfang einer Zahnarztpraxis in Leeds und nimmst Anrufe entgegen. Ich rufe an, um einen Termin zu machen. Sprich schnell wie am echten Telefon, frag nach Name (buchstabieren lassen), Telefonnummer und Wunschtermin."
+  },
+  "mission": {
+    "situation": "Du rufst bei einer Praxis an und brauchst einen Termin. Ich spiele die Person am Empfang.",
+    "goals": ["Sagen, warum du anrufst", "Deinen Namen buchstabieren", "Einen Termin vereinbaren", "Nachfragen, wenn du etwas nicht verstehst"],
+    "phrases": ["tf-01", "tf-05", "tf-09", "tf-13", "tf-17"]
+  },
+  "lessons": [
+    {
+      "id": "tf-l1",
+      "title": "Anrufen und verstanden werden",
+      "tip": {
+        "example": "Hi, I'm calling about my appointment.",
+        "de": "Hallo, ich rufe wegen meines Termins an.",
+        "highlight": "I'm calling about",
+        "text": "I'm calling about … = Ich rufe wegen … an. So sagst du gleich am Anfang, worum es geht.",
+        "bridge": "Am Telefon nennt man sich mit „This is …“: Hi, this is Max."
+      },
+      "sentences": ["tf-01", "tf-02", "tf-03", "tf-04", "tf-05", "tf-06", "tf-07", "tf-08"]
+    },
+    {
+      "id": "tf-l2",
+      "title": "Termine machen und ändern",
+      "tip": {
+        "example": "Does Thursday work for you?",
+        "de": "Passt dir Donnerstag?",
+        "highlight": "work for you",
+        "text": "Does … work for you? = Passt dir …? Sehr häufig bei Terminen. Antwort: That works for me.",
+        "bridge": "Verschieben = reschedule, absagen = cancel."
+      },
+      "sentences": ["tf-09", "tf-10", "tf-11", "tf-12", "tf-13", "tf-14", "tf-15", "tf-16", "tf-17", "tf-18"]
+    },
+    {
+      "id": "tf-l3",
+      "title": "Mailbox und Rückruf",
+      "tip": {
+        "example": "Could you ask him to call me back?",
+        "de": "Könnten Sie ihn bitten, mich zurückzurufen?",
+        "highlight": "call me back",
+        "text": "call back = zurückrufen. Das Pronomen steht in der Mitte: call me back, call her back.",
+        "bridge": "Mailbox = voicemail. Nachricht hinterlassen = leave a message."
+      },
+      "sentences": ["tf-19", "tf-20", "tf-21", "tf-22", "tf-23", "tf-24", "tf-25", "tf-26"]
+    }
+  ],
+  "sentences": [
+    { "id": "tf-01", "who": "ich", "prio": 1, "en": "Hi, this is {nombre}.", "de": "Hallo, hier ist {nombre}.", "alt": ["Hi, it's {nombre}.", "Hello, this is {nombre}."], "note": "Am Telefon sagt man „This is …“ statt „I am …“." },
+    { "id": "tf-02", "who": "lokal", "prio": 1, "en": "Good morning, Dr. Miller's office. How can I help you?", "uk": "Good morning, Riverside Surgery. How can I help?", "de": "Guten Morgen, Praxis Dr. Miller. Wie kann ich Ihnen helfen?", "deUk": "Guten Morgen, Praxis Riverside. Wie kann ich helfen?" },
+    { "id": "tf-03", "who": "ich", "prio": 1, "en": "I'd like to make an appointment.", "de": "Ich möchte einen Termin vereinbaren.", "alt": ["I would like to make an appointment.", "I'd like to book an appointment."], "parts": ["I'd like to", "make an appointment."], "traps": ["falsche-freunde"], "tip": "Termin = appointment" },
+    { "id": "tf-04", "who": "lokal", "prio": 1, "en": "Can you spell your last name for me?", "uk": "Could you spell your surname for me?", "de": "Können Sie mir Ihren Nachnamen buchstabieren?" },
+    { "id": "tf-05", "who": "ich", "prio": 1, "en": "Sorry, the line is really bad.", "de": "Entschuldigung, die Verbindung ist echt schlecht.", "alt": ["Sorry, the connection is really bad."] },
+    { "id": "tf-06", "who": "ich", "prio": 1, "en": "Could you repeat the number, please?", "de": "Könnten Sie die Nummer bitte wiederholen?", "alt": ["Can you repeat the number, please?"], "parts": ["Could you repeat", "the number,", "please?"] },
+    { "id": "tf-07", "who": "lokal", "prio": 2, "en": "Sure, it's five five five, two oh three, eight one.", "de": "Klar, das ist 555 203 81.", "note": "Bei Telefonnummern sagt man die 0 oft als „oh“." },
+    { "id": "tf-08", "who": "lokal", "prio": 2, "en": "Could you hold for a moment, please?", "uk": "Could you hold on a moment, please?", "de": "Könnten Sie bitte einen Moment dranbleiben?" },
+    { "id": "tf-09", "who": "ich", "prio": 1, "en": "Do you have anything available this week?", "de": "Haben Sie diese Woche noch etwas frei?", "parts": ["Do you have anything available", "this week?"], "traps": ["do-does"] },
+    { "id": "tf-10", "who": "lokal", "prio": 1, "en": "Does Thursday at two thirty work for you?", "de": "Passt Ihnen Donnerstag um halb drei?", "note": "two thirty = 2:30 Uhr, also halb drei. Englisch zählt die Minuten nach der Stunde." },
+    { "id": "tf-11", "who": "ich", "prio": 1, "en": "Yes, that works for me.", "de": "Ja, das passt mir.", "alt": ["Yes, that works.", "That works for me."] },
+    { "id": "tf-12", "who": "ich", "prio": 2, "en": "Do you have anything later in the day?", "de": "Haben Sie etwas später am Tag?" },
+    { "id": "tf-13", "who": "ich", "prio": 1, "en": "I need to reschedule my appointment.", "de": "Ich muss meinen Termin verschieben.", "parts": ["I need to reschedule", "my appointment."] },
+    { "id": "tf-14", "who": "ich", "prio": 1, "en": "I have to cancel my appointment for tomorrow.", "de": "Ich muss meinen Termin für morgen absagen.", "parts": ["I have to cancel", "my appointment", "for tomorrow."], "traps": ["modalverb"] },
+    { "id": "tf-15", "who": "lokal", "prio": 2, "en": "We're fully booked until the twentieth.", "de": "Wir sind bis zum Zwanzigsten ausgebucht." },
+    { "id": "tf-16", "who": "lokal", "prio": 2, "en": "Please arrive ten minutes early to fill out some forms.", "de": "Bitte kommen Sie zehn Minuten früher, um ein paar Formulare auszufüllen." },
+    { "id": "tf-17", "who": "ich", "prio": 1, "en": "Sorry, I didn't catch that.", "de": "Entschuldigung, das habe ich nicht mitbekommen.", "alt": ["Sorry, I didn't get that."], "note": "catch = hier „akustisch verstehen“. Super Satz für jedes Telefonat." },
+    { "id": "tf-18", "who": "lokal", "prio": 2, "en": "You're all set. See you on Thursday.", "de": "Alles erledigt. Bis Donnerstag.", "note": "You're all set = alles fertig, alles geregelt. Sehr häufig in den USA." },
+    { "id": "tf-19", "who": "lokal", "prio": 1, "en": "Hi, you've reached Tom. Please leave a message after the beep.", "uk": "Hi, you've reached Tom. Please leave a message after the tone.", "de": "Hallo, hier ist die Mailbox von Tom. Bitte hinterlassen Sie eine Nachricht nach dem Piepton." },
+    { "id": "tf-20", "who": "ich", "prio": 2, "en": "Hi, it's me. Call me back when you get this.", "de": "Hi, ich bin's. Ruf mich zurück, wenn du das hörst.", "parts": ["Hi, it's me.", "Call me back", "when you get this."] },
+    { "id": "tf-21", "who": "lokal", "prio": 1, "en": "I'm afraid she's in a meeting right now.", "de": "Sie ist leider gerade in einer Besprechung.", "note": "I'm afraid … = leider … Klingt höflich, hat nichts mit Angst zu tun." },
+    { "id": "tf-22", "who": "lokal", "prio": 2, "en": "Can I take a message?", "de": "Kann ich etwas ausrichten?" },
+    { "id": "tf-23", "who": "ich", "prio": 1, "en": "Could you ask her to call me back?", "de": "Könnten Sie sie bitten, mich zurückzurufen?", "parts": ["Could you ask her", "to call me back?"], "traps": ["pronomen"] },
+    { "id": "tf-24", "who": "ich", "prio": 2, "en": "My number is zero one seven six, two three four five.", "de": "Meine Nummer ist 0176 2345." },
+    { "id": "tf-25", "who": "ich", "prio": 2, "en": "I'll text you the details.", "de": "Ich schicke dir die Details per Nachricht.", "note": "text = eine Handynachricht schicken (auch WhatsApp)." },
+    { "id": "tf-26", "who": "lokal", "reg": "locker", "prio": 2, "en": "Sorry, you're breaking up. I'll call you back.", "de": "Sorry, du bist ganz abgehackt. Ich ruf dich zurück." }
+  ],
+  "dialogs": [
+    {
+      "id": "tf-d1",
+      "title": "Einen Termin machen",
+      "lesson": "tf-l2",
+      "turns": [
+        { "lokal": "tf-02" },
+        { "ich": "tf-03", "wrong": ["tf-14", "tf-25"] },
+        { "lokal": "tf-04" },
+        { "info": "Du buchstabierst deinen Namen." },
+        { "ich": "tf-09", "wrong": ["tf-13", "tf-24"] },
+        { "lokal": "tf-10" },
+        { "ich": "tf-17", "wrong": ["tf-11", "tf-20"] },
+        { "lokal": "tf-10" },
+        { "ich": "tf-11", "wrong": ["tf-12", "tf-05"] },
+        { "lokal": "tf-16" },
+        { "lokal": "tf-18" }
+      ]
+    }
+  ]
+}
