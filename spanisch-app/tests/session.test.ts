@@ -15,7 +15,7 @@ describe('Einheit zusammenstellen', () => {
   it('erste Einheit: Thema, neue Sätze, Abfrage, Rollenspiel, Merksätze (ohne Aufwärmen)', () => {
     const s = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'restaurante', now: t0, rng });
     const kinds = s.steps.map((x) => x.kind);
-    expect(kinds[0]).toBe('section');
+    expect(kinds[0]).toBe('tip');
     expect(kinds).toContain('tip');
     expect(kinds.filter((k) => k === 'build' || k === 'repeat').length).toBe(6);
     expect(kinds).toContain('dialog');

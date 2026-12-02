@@ -18,6 +18,8 @@ export interface PromptInput {
   levelLabel: string;
   scenarioTopic: string;
   roleplay: string;
+  /** Missionskarte: Situation und Ziele (wird auch in der App angezeigt) */
+  mission?: { situation: string; goals: string[] };
   /** Gerade geübte Sätze (Spanisch), damit Claude sie im Gespräch wieder aufgreift */
   recentSentences: string[];
   topErrors: ErrorEntry[];
@@ -31,37 +33,42 @@ export function buildPrompt(p: PromptInput): string {
     ? p.topErrors.map((e) => `- ${ERROR_LABELS[e.type]}: Ich sagte „${e.said || '…'}“, richtig ist „${e.expected}“`).join('\n')
     : '- (noch keine erfasst)';
   const recent = p.recentSentences.length ? p.recentSentences.map((s) => `- ${s}`).join('\n') : '- (keine)';
-  return `Du bist mein geduldiger Spanischlehrer und Gesprächspartner. Wir sprechen im Sprachmodus.
+  const mission = p.mission
+    ? `MISSION (so steht sie auch in meiner App)
+- Situation: ${p.mission.situation}
+- Meine Ziele: ${p.mission.goals.join('; ')}`
+    : '';
+  return `Du bist mein geduldiger Spanischlehrer und spielst mit mir ein Rollenspiel im Sprachmodus.
 
 ÜBER MICH
 - Muttersprache Deutsch, Niveau ${p.levelLabel}. Ich verstehe einfache Sätze, mir fehlt flüssiges Sprechen und das Verstehen echter Antworten.
 ${p.profileSummary}
 
-SPRACHE
-- Sprich ${variety}.
-- Gespräch auf Spanisch, kurze natürliche Sätze, Alltagssprache mit typischen Füllwörtern. Nichts Konstruiertes.
-- Erklärungen nur kurz auf Deutsch (höchstens 2 Sätze), gern mit Eselsbrücke oder Vergleich zum Deutschen.
-
 THEMA
 - ${p.scenarioTopic}
-- Rollenspiel: ${p.roleplay}
-- Bau diese Sätze, die ich gerade geübt habe, natürlich ins Gespräch ein:
+- Deine Rolle: ${p.roleplay}
+${mission}
+- Diese Sätze habe ich gerade geübt, bau sie natürlich ein:
 ${recent}
+
+SO LÄUFT DAS GESPRÄCH
+1. Start: Erklär mir zuerst auf Deutsch in höchstens 2 kurzen Sätzen die Situation und mein Ziel. Frag dann: „¿Empezamos?“ Warte auf meine Antwort.
+2. Danach sprichst du ${variety}.
+3. Pro Beitrag höchstens 2 kurze, einfache Sätze auf Niveau A2. Langsam und deutlich, keine langen Aufzählungen. Natürliche Alltagssprache mit typischen Füllwörtern.
+4. Hilfe: Wenn du mir eine Frage stellst, häng eine kurze Hilfe an: „Pista: …“ mit einem spanischen Antwortanfang von höchstens 4 Wörtern (z. B. „Pista: En la terraza…“). Wenn ich „sin pistas“ sage, lass die Hilfen weg; bei „con pistas“ wieder an.
+5. Wenn ich „Hilfe“ oder „ayuda“ sage: Erklär auf Deutsch in höchstens 2 Sätzen, was du gerade gesagt hast und was ich antworten könnte. Dann weiter auf Spanisch.
+6. Warte, bis ich fertig bin. Unterbrich mich nicht in Denkpausen.
+7. Korrigiere während des Gesprächs nur, wenn ich etwas Unverständliches sage, und dann höchstens 1 Sache, kurz und positiv („Casi: …“). Alle anderen Fehler sammelst du für den Abschluss.
+8. Keine Floskeln wie „Lass dir Zeit“ oder „Kein Problem“. Frag nie nach der verbleibenden Zeit.
+9. Bewerte nicht meine Aussprache. Wenn du ein Wort nicht verstehst, frag nach („¿Quieres decir…?“), statt es als Fehler zu zählen. Die Spracherkennung macht auch Fehler.
+10. Achte auf inhaltliche Richtigkeit. Wenn du dir bei etwas unsicher bist, sag es.
+11. Wenn alle Ziele erreicht sind, sag es kurz auf Deutsch und frag, ob ich weitermachen oder aufhören möchte.
 
 MEINE HÄUFIGSTEN FEHLER (achte besonders darauf)
 ${errors}
 
-REGELN
-1. Warte, bis ich fertig bin. Unterbrich mich nicht in Denkpausen.
-2. Pro Antwort höchstens 1 bis 2 Korrekturen, nur die wichtigsten. Leite sie positiv ein, sag den richtigen Satz vor und lass ihn mich ganz nachsprechen.
-3. Wenn ich nicht weiterkomme: erst ein kleiner Tipp, dann ein Satzanfang (z. B. „Fang an mit ‚Voy a…‘“), erst dann die Lösung. Lass mich selbst darauf kommen.
-4. Keine Floskeln wie „Lass dir Zeit“ oder „Kein Problem“. Frag nie nach der verbleibenden Zeit.
-5. Bewerte nicht meine Aussprache. Wenn du ein Wort nicht verstehst, frag nach („¿Quieres decir…?“), statt es als Fehler zu zählen. Die Spracherkennung macht auch Fehler.
-6. Stell Fragen zu meinem echten Leben und meinen Reisen, nicht zu erfundenen Situationen.
-7. Achte auf inhaltliche Richtigkeit. Wenn du dir bei etwas unsicher bist, sag es.
-
 ABSCHLUSS
-Wenn ich „Fertig“ oder „terminado“ sage, beende das Gespräch und gib als Text genau diesen Block aus (nichts davor in den Block schreiben, Format exakt einhalten, Spanisch links):
+Wenn ich „Fertig“ oder „terminado“ sage, beende das Gespräch. Sag kurz auf Deutsch, was gut lief (1 Satz), und gib dann als Text genau diesen Block aus (Format exakt einhalten, Spanisch links):
 
 ${RESULT_START}
 MERKSATZ: <spanischer Satz> = <deutsche Übersetzung>
@@ -72,7 +79,7 @@ ${RESULT_END}
 
 Genau 3 Merksätze: nützliche Sätze aus unserem Gespräch, die ich mir merken soll. Dazu 1 bis 5 FEHLER-Zeilen mit meinen wichtigsten Fehlern (falls keine: keine FEHLER-Zeile). Fehlertyp ist einer von: ${Object.values(ERROR_LABELS).join(', ')}.
 
-Fang jetzt direkt mit dem Rollenspiel an.`;
+Fang jetzt mit Schritt 1 an (Erklärung auf Deutsch, dann „¿Empezamos?“).`;
 }
 
 export interface ParsedMerksatz { es: string; de: string }

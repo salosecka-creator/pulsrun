@@ -153,7 +153,19 @@ export function buildContent(region: Region, profile: Profile | null, extra: Sen
         id: l.id,
         scenario: raw.id,
         title: l.title,
-        tip: { text: region === 'mx' && l.tip.textMx ? l.tip.textMx : l.tip.text, bridge: l.tip.bridge },
+        tip: (() => {
+          const mx = region === 'mx';
+          const t = l.tip;
+          const example = mx && t.exampleMx ? t.exampleMx : t.example;
+          return {
+            example,
+            de: mx && t.deMx ? t.deMx : t.de,
+            highlight: mx && t.highlightMx ? t.highlightMx : t.highlight,
+            text: mx && t.textMx ? t.textMx : t.text,
+            bridge: mx && t.bridgeMx ? t.bridgeMx : t.bridge,
+            aus: toLautschrift(example, region),
+          };
+        })(),
         sentenceIds: ids,
       });
     }
@@ -198,6 +210,11 @@ export function buildContent(region: Region, profile: Profile | null, extra: Sen
       title: region === 'mx' && raw.titleMx ? raw.titleMx : raw.title,
       icon: raw.icon,
       claude: { topic: raw.claude.topic, roleplay: region === 'mx' && raw.claude.roleplayMx ? raw.claude.roleplayMx : raw.claude.roleplay },
+      mission: {
+        situation: region === 'mx' && raw.mission.situationMx ? raw.mission.situationMx : raw.mission.situation,
+        goals: raw.mission.goals,
+        phrases: raw.mission.phrases.filter((id) => sentences.has(id)),
+      },
       lessons,
       dialogs,
     });

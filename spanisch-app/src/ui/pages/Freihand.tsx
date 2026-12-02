@@ -74,8 +74,16 @@ export function Freihand() {
     const items = pickItems();
     const pause = getState().settings.freihandPause * 1000;
     await sayDe(useMic ? 'Los geht\'s. Sag „listo“, wenn du fertig bist.' : 'Los geht\'s. Antworte laut in der Pause.');
+    // Pimsleur-Prinzip: Neue oder falsche Sätze kommen nach 3 anderen Sätzen noch einmal (je Satz einmal)
+    const requeued = new Set<string>();
+    const again = (idx: number, sent: Sentence) => {
+      if (requeued.has(sent.id)) return;
+      requeued.add(sent.id);
+      items.splice(Math.min(items.length, idx + 4), 0, sent);
+    };
     for (let i = 0; i < items.length && running.current; i++) {
       const s = items[i];
+      const wasNew = !getState().cards.has(s.id);
       let repeat = true;
       while (repeat && running.current) {
         repeat = false;
@@ -89,6 +97,7 @@ export function Freihand() {
           await sayEs(s.text, true);
           await recordPractice({ sid: s.id, kind: 'freihand', verdict: 'richtig', hintLevel: 0, graded: false });
           setCount((c) => ({ ...c, done: c.done + 1 }));
+          if (wasNew) again(i, s);
           continue;
         }
         setLine(s.de);
@@ -116,6 +125,7 @@ export function Freihand() {
             diffs: r && !ok ? r.diffs : undefined, said: text, expected: s.text, grade: r ? undefined : gradeFromResult('falsch', 0),
           });
           setCount((c) => ({ done: c.done + 1, ok: c.ok + (ok ? 1 : 0) }));
+          if (!ok || wasNew) again(i, s);
         } else {
           // Ohne Spracherkennung: Pause zum Antworten, dann Lösung zweimal
           await wait(pause + s.text.length * 40);
@@ -125,6 +135,7 @@ export function Freihand() {
           await sayEs(s.text, true);
           await recordPractice({ sid: s.id, kind: 'freihand', verdict: 'richtig', hintLevel: 0, graded: false });
           setCount((c) => ({ ...c, done: c.done + 1 }));
+          if (wasNew) again(i, s);
         }
         await wait(700);
       }

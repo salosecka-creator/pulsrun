@@ -6,7 +6,8 @@ import { buildPrompt, parseResult, type ParsedResult } from '../../core/claudeBr
 import { PROFILE_QUESTIONS } from '../../core/content';
 import { estimateLevel } from '../../core/progress';
 import type { Profile } from '../../core/types';
-import { Btn, Card, go, Header } from '../components';
+import { Btn, Card, go, Header, sayEs } from '../components';
+import { Icon } from '../icons';
 import { getRecent } from '../sessionHolder';
 import { addConversationResult, useApp, useContent } from '../store';
 
@@ -28,11 +29,11 @@ export function profileSummary(p: Profile | null): string {
   return lines.join('\n');
 }
 
-export function Gespraech() {
+export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
   const app = useApp();
   const content = useContent();
   const recent = getRecent();
-  const [scenarioId, setScenarioId] = useState(recent.scenario || app.lastScenario);
+  const [scenarioId, setScenarioId] = useState(initial || recent.scenario || app.lastScenario);
   const [copied, setCopied] = useState<'nein' | 'ja' | 'fehler'>('nein');
   const [showPrompt, setShowPrompt] = useState(false);
   const [pasted, setPasted] = useState('');
@@ -48,7 +49,7 @@ export function Gespraech() {
     const sentences = recent.ids.map((id) => content.sentences.get(id)).filter((s) => s && s.scenario === sc.id).map((s) => s!.text).slice(0, 8);
     return buildPrompt({
       region: app.settings.region, profile: app.profile, profileSummary: profileSummary(app.profile), levelLabel: level.label === 'A1' ? 'A1 bis A2' : level.label,
-      scenarioTopic: sc.claude.topic, roleplay: sc.claude.roleplay, recentSentences: sentences, topErrors,
+      scenarioTopic: sc.claude.topic, roleplay: sc.claude.roleplay, mission: sc.mission, recentSentences: sentences, topErrors,
     });
   }, [sc.id, app.cards, app.errors, app.profile, app.settings.region]);
 
@@ -78,24 +79,57 @@ export function Gespraech() {
 
   return (
     <div className="page">
-      <Header title="Gespräch mit Claude" />
-      <Card>
-        <h2>1. Auftrag kopieren</h2>
-        <label>Thema
-          <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)}>
-            {content.scenarios.map((s) => <option key={s.id} value={s.id}>{s.icon} {s.title}</option>)}
-          </select>
-        </label>
-        <Btn big onClick={copyAndOpen}>📋 Kopieren und Claude öffnen</Btn>
-        {copied === 'ja' && <p className="ok-text">Kopiert. In Claude ins Textfeld tippen, „Einsetzen“ wählen, senden und dann den Sprachmodus starten.</p>}
-        {copied === 'fehler' && <p className="warn">Kopieren hat nicht geklappt. Text unten lange antippen, „Alles auswählen“ und „Kopieren“.</p>}
-        <button className="link" onClick={() => setShowPrompt(!showPrompt)}>{showPrompt ? 'Auftrag ausblenden' : 'Auftrag ansehen'}</button>
-        {showPrompt && <textarea className="prompt-view" readOnly rows={12} value={prompt} />}
-        <p className="muted small">Am Ende im Gespräch „Fertig“ sagen. Claude schreibt dann einen Block mit Merksätzen und Fehlern. Diesen Block kopieren (Nachricht lange antippen › Kopieren).</p>
+      <Header title="Mission: frei sprechen" />
+      <div className="sc-tabs">
+        {content.scenarios.map((x) => (
+          <button key={x.id} className={x.id === sc.id ? 'on' : ''} onClick={() => setScenarioId(x.id)}><span>{x.icon}</span>{x.title}</button>
+        ))}
+      </div>
+
+      <Card className="mission-card">
+        <div className="muted small">Deine Mission</div>
+        <h2>{sc.icon} {sc.title}</h2>
+        <p>{sc.mission.situation}</p>
+        <ul className="goals">
+          {sc.mission.goals.map((g, i) => <li key={i}><Icon name="check" size={18} />{g}</li>)}
+        </ul>
       </Card>
 
       <Card>
-        <h2>2. Ergebnis einfügen</h2>
+        <h3>Diese Sätze helfen dir</h3>
+        {sc.mission.phrases.map((id) => {
+          const ph = content.sentences.get(id);
+          if (!ph) return null;
+          return (
+            <div key={id} className="phrase" onClick={() => sayEs(ph.text)} style={{ cursor: 'pointer' }}>
+              <div className="es" style={{ fontSize: '1.1rem' }}>{ph.text}</div>
+              <div className="de">{ph.de}</div>
+            </div>
+          );
+        })}
+        <p className="small faint">Satz antippen zum Anhören.</p>
+      </Card>
+
+      <Card>
+        <h3>So geht's</h3>
+        <ol className="steps">
+          <li><span>Unten auf <b>„Mission kopieren und Claude öffnen“</b> tippen.</span></li>
+          <li><span>In Claude ins Textfeld tippen, <b>„Einsetzen“</b> wählen und senden.</span></li>
+          <li><span>Rechts unten den <b>Sprachmodus</b> starten (Symbol mit den Linien). Claude erklärt kurz auf Deutsch, worum es geht, und fragt „¿Empezamos?“. Sag „Sí“.</span></li>
+          <li><span>Jetzt auf Spanisch sprechen. Nach jeder Frage bekommst du einen Antwortanfang als Hilfe („Pista“).</span></li>
+          <li><span>Am Ende <b>„Fertig“</b> sagen. Claude schreibt dir Merksätze und Fehler. Diese Nachricht kopieren und unten einfügen.</span></li>
+        </ol>
+        <p className="small muted">Sprachbefehle im Gespräch: <span className="cmd">Hilfe</span> Erklärung auf Deutsch · <span className="cmd">sin pistas</span> ohne Hilfen · <span className="cmd">con pistas</span> mit Hilfen · <span className="cmd">Fertig</span> beenden</p>
+        <Btn big onClick={copyAndOpen}><Icon name="copy" />Mission kopieren und Claude öffnen</Btn>
+        {copied === 'ja' && <p className="ok-text">Kopiert. Jetzt in Claude einsetzen und senden.</p>}
+        {copied === 'fehler' && <p className="warn">Kopieren hat nicht geklappt. Text unten lange antippen, „Alles auswählen“ und „Kopieren“.</p>}
+        <button className="link small" onClick={() => setShowPrompt(!showPrompt)}>{showPrompt ? 'Auftrag ausblenden' : 'Auftrag an Claude ansehen'}</button>
+        {showPrompt && <textarea className="prompt-view" readOnly rows={12} value={prompt} />}
+      </Card>
+
+      <Card>
+        <h3>Nach dem Gespräch: Ergebnis einfügen</h3>
+        <p className="small muted">Merksätze kommen in deine Wiederholung, Fehler in den Fehler-Tracker.</p>
         <textarea rows={6} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="Hier Claudes Abschlussblock einfügen" />
         <div className="row">
           <Btn kind="secondary" onClick={pasteFromClipboard}>Aus Zwischenablage</Btn>

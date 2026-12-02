@@ -12,8 +12,11 @@
       "id": "cam-l1",
       "title": "Fragen, wo etwas ist",
       "tip": {
-        "text": "„¿Dónde está…?“ für etwas Bestimmtes (der Bahnhof). „¿Hay un/una … por aquí?“, wenn du nicht weißt, ob es so etwas gibt (eine Apotheke).",
-        "bridge": "Orte immer mit estar: está = es ist (irgendwo). Eselsbrücke: estar wie „Standort“."
+        "example": "¿Dónde está la estación?",
+        "de": "Wo ist der Bahnhof?",
+        "highlight": "Dónde está",
+        "text": "¿Dónde está …? = Wo ist …? Für einen bestimmten Ort.",
+        "bridge": "Gibt es hier eine Apotheke? = ¿Hay una farmacia por aquí?"
       },
       "sentences": [
         "cam-01",
@@ -30,9 +33,14 @@
       "id": "cam-l2",
       "title": "Wegbeschreibung verstehen",
       "tip": {
-        "text": "Wegbeschreibungen kommen meist in der Sie-Befehlsform: siga, gire, coja. Unter Jüngeren in der du-Form: sigue, gira, coge.",
-        "textMx": "Wegbeschreibungen kommen meist in der Sie-Befehlsform: siga, dé vuelta, tome. Achtung: „derecho“ heißt in Mexiko geradeaus, „a la derecha“ rechts.",
-        "bridge": "derecha = rechts (wie „direkt rechts“), izquierda = links. al = a + el, del = de + el."
+        "example": "Gire a la derecha.",
+        "exampleMx": "Dé vuelta a la derecha.",
+        "de": "Biegen Sie rechts ab.",
+        "highlight": "a la derecha",
+        "text": "a la derecha = rechts, a la izquierda = links, todo recto = geradeaus.",
+        "textMx": "a la derecha = rechts, a la izquierda = links. Achtung: todo derecho = geradeaus!",
+        "bridge": "Wegbeschreibungen kommen als Aufforderung: siga (gehen Sie weiter), gire (biegen Sie ab).",
+        "bridgeMx": "Wegbeschreibungen kommen als Aufforderung: siga (gehen Sie weiter), dé vuelta (biegen Sie ab), tome (nehmen Sie)."
       },
       "sentences": [
         "cam-07",
@@ -51,9 +59,12 @@
       "id": "cam-l3",
       "title": "Nachfragen und absichern",
       "tip": {
-        "text": "„¿Puede…?“ + Grundform = Können Sie …? Damit bittest du höflich um fast alles: más despacio, repetir, enseñar.",
-        "textMx": "„¿Puede…?“ + Grundform = Können Sie …? Damit bittest du höflich um fast alles: más despacio, repetir, mostrar.",
-        "bridge": "Nach „puede“ kommt immer die Grundform: ¿Puede repetir? (nicht „¿Puede repite?“). Wie im Deutschen: Können Sie wiederholen."
+        "example": "¿Puede repetirlo, por favor?",
+        "de": "Können Sie das bitte wiederholen?",
+        "highlight": "Puede",
+        "text": "¿Puede …? = Können Sie …? Danach die Grundform: repetir, hablar más despacio.",
+        "bridge": "Nicht verstanden? Perdone, no entiendo.",
+        "bridgeMx": "Nicht verstanden? Disculpe, no entendí."
       },
       "sentences": [
         "cam-17",
@@ -700,5 +711,22 @@
         }
       ]
     }
-  ]
+  ],
+  "mission": {
+    "situation": "Du bist in Sevilla und suchst den Bahnhof. Ich spiele eine Einheimische auf der Straße.",
+    "situationMx": "Du bist in Guadalajara und suchst den Bahnhof. Ich spiele eine Einheimische auf der Straße.",
+    "goals": [
+      "Nach dem Weg fragen",
+      "Die Beschreibung verstehen",
+      "Nachfragen, wenn es zu schnell geht",
+      "Den Weg zur Sicherheit wiederholen"
+    ],
+    "phrases": [
+      "cam-01",
+      "cam-03",
+      "cam-17",
+      "cam-21",
+      "cam-26"
+    ]
+  }
 }

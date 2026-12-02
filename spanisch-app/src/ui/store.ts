@@ -28,6 +28,10 @@ export interface AppState {
   reports: Report[];
   /** Ergebnis des letzten Mikrofon-Versuchs */
   micStatus: 'unbekannt' | 'ok' | 'nein';
+  /** Übungstypen, deren Einweisung schon gezeigt wurde */
+  coachSeen: string[];
+  /** Einführung „So lernst du mit Charla“ gesehen */
+  introSeen: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -36,13 +40,14 @@ export const DEFAULT_SETTINGS: Settings = {
   answerMode: 'mikro',
   freihand: true,
   freihandPause: 6,
-  theme: 'auto',
+  theme: 'dunkel',
   dailyGoal: 50,
 };
 
 let state: AppState = {
   loaded: false, profile: null, settings: DEFAULT_SETTINGS, cards: new Map(), errors: [], custom: [],
   merksaetze: [], dayLog: {}, xp: 0, lastScenario: 'restaurante', reports: [], micStatus: 'unbekannt',
+  coachSeen: [], introSeen: false,
 };
 const listeners = new Set<() => void>();
 
@@ -64,9 +69,10 @@ export function useContent(): Content {
 }
 
 export async function init(): Promise<void> {
-  const [profile, settings, merksaetze, dayLog, xp, lastScenario, micStatus] = await Promise.all([
+  const [profile, settings, merksaetze, dayLog, xp, lastScenario, micStatus, coachSeen, introSeen] = await Promise.all([
     db.getKV<Profile>('profile'), db.getKV<Settings>('settings'), db.getKV<string[]>('merksaetze'),
     db.getKV<DayLog>('dayLog'), db.getKV<number>('xp'), db.getKV<string>('lastScenario'), db.getKV<AppState['micStatus']>('micStatus'),
+    db.getKV<string[]>('coachSeen'), db.getKV<boolean>('introSeen'),
   ]);
   const cards = await db.getAll<CardState>('cards');
   const errors = await db.getAll<ErrorEntry>('errors');
@@ -83,6 +89,8 @@ export async function init(): Promise<void> {
     xp: xp ?? 0,
     lastScenario: lastScenario ?? 'restaurante',
     micStatus: micStatus ?? 'unbekannt',
+    coachSeen: coachSeen ?? [],
+    introSeen: introSeen ?? false,
   });
   db.requestPersistence();
 }
@@ -96,6 +104,18 @@ export async function saveSettings(patch: Partial<Settings>) {
   const settings = { ...state.settings, ...patch };
   set({ settings });
   await db.setKV('settings', settings);
+}
+
+export async function markCoachSeen(key: string) {
+  if (state.coachSeen.includes(key)) return;
+  const coachSeen = [...state.coachSeen, key];
+  set({ coachSeen });
+  await db.setKV('coachSeen', coachSeen);
+}
+
+export async function setIntroSeen(v: boolean) {
+  set({ introSeen: v });
+  await db.setKV('introSeen', v);
 }
 
 export async function setMicStatus(micStatus: AppState['micStatus']) {

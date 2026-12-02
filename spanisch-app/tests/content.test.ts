@@ -151,3 +151,16 @@ describe('Keine sinnlosen Aufgaben', () => {
     }
   });
 });
+
+describe('Erklärkarten und Missionen', () => {
+  it('Schlüsselwort steht im Beispielsatz, Mission verweist auf vorhandene Sätze', () => {
+    for (const region of ['es', 'mx'] as const) {
+      const c = buildContent(region, null);
+      for (const sc of c.scenarios) {
+        for (const l of sc.lessons) expect(l.tip.example, l.id).toContain(l.tip.highlight);
+        expect(sc.mission.goals.length, sc.id).toBeGreaterThanOrEqual(3);
+        expect(sc.mission.phrases.length, sc.id).toBeGreaterThanOrEqual(4);
+      }
+    }
+  });
+});
