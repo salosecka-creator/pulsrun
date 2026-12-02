@@ -99,3 +99,23 @@ describe('Ganz anderer Satz', () => {
     expect(r.allDiffs[0].type).toBe('wortschatz');
   });
 });
+
+describe('Groß- und Kleinschreibung', () => {
+  it('zählt nie als Fehler (z. B. „Para dos“ von der deutschen Tastatur)', () => {
+    expect(compareAnswer('Para dos', ['para dos,'], vocab).verdict).toBe('richtig');
+    expect(compareAnswer('Para Dos', ['Una mesa para dos,', 'para dos,'], vocab).verdict).toBe('richtig');
+    expect(compareAnswer('UNA MESA PARA DOS', ['Una mesa para dos, por favor.'], vocab).verdict).toBe('richtig');
+    expect(compareAnswer('Dónde Está El Baño', ['¿Dónde está el baño?'], vocab).verdict).toBe('richtig');
+  });
+});
+
+import { spellingHints } from '../src/core/match';
+describe('Schreib-Hinweise (Antwort bleibt richtig)', () => {
+  it('nennt Kleinschreibung, Akzente und kleine Tippfehler', () => {
+    expect(spellingHints('Una mesa Para dos', 'Una mesa para dos, por favor.')).toEqual(['„para“ klein']);
+    expect(spellingHints('donde esta el baño', '¿Dónde está el baño?')).toEqual(['„Dónde“ mit Akzent', '„está“ mit Akzent']);
+    expect(spellingHints('la cuenta por fabor', 'La cuenta, por favor.')).toEqual(['„favor“']);
+    expect(spellingHints('Para dos', 'para dos,')).toEqual([]);
+    expect(spellingHints('una mesa para 2', 'Una mesa para dos.')).toEqual([]);
+  });
+});

@@ -6,7 +6,7 @@
  */
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Sentence } from '../core/types';
-import { accentHints, compareAnswer, resolveDoubts, type MatchResult } from '../core/match';
+import { compareAnswer, isNear, resolveDoubts, spellingHints, type MatchResult } from '../core/match';
 import { ERROR_LABELS } from '../core/errors';
 import { TRAPS } from '../core/content';
 import type { Verdict } from '../core/srs';
@@ -83,6 +83,8 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
     const text = a.text ?? '';
     setSaid(text);
     const r = compareAnswer(text, solutions, vocab);
+    // Kleine Tipp- oder Hörfehler (Wort sehr ähnlich): grün werten, nur Schreib-Hinweis zeigen
+    if (r.verdict === 'unklar' && r.doubts.every((d) => isNear(d.heard.toLowerCase(), d.meant.toLowerCase()))) { showFeedback(resolveDoubts(r, true)); return; }
     if (r.verdict === 'unklar') { setResult(r); setPhase('doubt'); return; }
     showFeedback(r);
   };
@@ -165,9 +167,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
           <div className="es"><TappableText text={isOk ? result.target : s.text} onLookup={onLookup} /></div>
           <div className="de">{s.de}</div>
           {isOk && result.target !== s.text && <div className="muted small">Auch richtig. Üblicher: {s.text}</div>}
-          {isOk && said && accentHints(said, result.target).length > 0 && (
-            <div className="muted small">Mit Akzenten: {accentHints(said, result.target).join(', ')}</div>
-          )}
+          {isOk && said && <SpellingHint said={said} target={result.target} />}
           <AudioButtons text={isOk ? result.target : s.text} />
           {isOk && s.note && <div className="note"><Icon name="bulb" size={18} /><span>{s.note}</span></div>}
           <Btn big kind={isOk ? 'ok' : 'primary'} onClick={() => (isOk ? finish() : setPhase('repeat'))}>{isOk ? 'Weiter' : 'Jetzt nachsprechen'}</Btn>
@@ -214,4 +214,11 @@ function praise(r: MatchResult): string {
   if (r.verdict === 'fast') return `Fast! ${ok} von ${total} Wörtern sitzen`;
   if (ok >= total / 2 && ok > 0) return `Guter Anfang: ${ok} von ${total} Wörtern`;
   return 'So heißt der Satz';
+}
+
+/** Grün gewertet, aber kurzer Hinweis zur Schreibweise (Akzent, klein/groß, Tippfehler). */
+export function SpellingHint({ said, target }: { said: string; target: string }) {
+  const hints = spellingHints(said, target);
+  if (!hints.length) return null;
+  return <div className="spell-hint">Achte auf die Schreibweise: {hints.join(', ')}</div>;
 }
