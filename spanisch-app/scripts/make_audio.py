@@ -23,6 +23,8 @@ VOICES = {
     'es-mx': ('es-MX-DaliaNeural', 'es-MX-JorgeNeural'),
     'pt-pt': ('pt-PT-RaquelNeural', 'pt-PT-DuarteNeural'),
     'pt-br': ('pt-BR-FranciscaNeural', 'pt-BR-AntonioNeural'),
+    # Deutsche Übersetzungen und Ansagen (Freihand, „Deutsch vorlesen“)
+    'de-de': ('de-DE-KatjaNeural', 'de-DE-ConradNeural'),
 }
 RATE_NORMAL = '-5%'
 RATE_SLOW = '-35%'
@@ -66,7 +68,13 @@ async def main():
             if ok:
                 (slow if is_slow else normal).append(key)
         json.dump({'normal': sorted(set(normal)), 'slow': sorted(set(slow))}, open(os.path.join(folder, 'index.json'), 'w'))
-        print(variant, 'normal', len(set(normal)), 'langsam', len(set(slow)), 'von', len(items))
+        # Aufnahmen, die nicht mehr gebraucht werden (z. B. alte Satzstücke), löschen
+        keep = {k + '.mp3' for k in normal} | {k + '-s.mp3' for k in slow} | {'index.json'}
+        removed = 0
+        for f in os.listdir(folder):
+            if f not in keep:
+                os.remove(os.path.join(folder, f)); removed += 1
+        print(variant, 'normal', len(set(normal)), 'langsam', len(set(slow)), 'von', len(items), 'entfernt', removed)
 
 
 asyncio.run(main())

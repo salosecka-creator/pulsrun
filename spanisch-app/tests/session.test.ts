@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { buildContent } from '../src/core/content';
-import { buildSession, findSentenceWithWord, nextLesson, pickMerksaetze } from '../src/core/session';
+import { buildSession, findSentenceWithWord, isFresh, nextLesson, pickMerksaetze } from '../src/core/session';
 import { buildPlacement, knownLessons } from '../src/core/placement';
 import { markKnown, newCardState, Rating, reviewCard, type CardState } from '../src/core/srs';
-import { computeStreak, dayKey, estimateLevel } from '../src/core/progress';
+import { computeStreak, dayKey, estimateLevel, lastDays } from '../src/core/progress';
 import type { ErrorEntry } from '../src/core/types';
 
 const content = buildContent('es', null);
@@ -15,9 +15,13 @@ describe('Einheit zusammenstellen', () => {
   it('erste Einheit: Thema, neue Sätze, Abfrage, Rollenspiel, Merksätze (ohne Aufwärmen)', () => {
     const s = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'restaurante', now: t0, rng });
     const kinds = s.steps.map((x) => x.kind);
-    expect(kinds[0]).toBe('tip');
-    expect(kinds).toContain('tip');
-    expect(kinds.filter((k) => k === 'build' || k === 'repeat').length).toBe(6);
+    expect(s.steps[0]).toMatchObject({ kind: 'section', phase: 'thema' });
+    expect(kinds[1]).toBe('tip');
+    expect(kinds.filter((k) => k === 'repeat').length).toBe(6);
+    expect(kinds).not.toContain('build');
+    // Jeder neue Satz wird danach noch einmal ganz selbst gesagt (abgefragt)
+    const recalled = new Set(s.steps.filter((x) => x.kind === 'recall' || x.kind === 'assemble').map((x) => ('sid' in x ? x.sid : '')));
+    expect(s.newIds.filter((id) => recalled.has(id)).length).toBeGreaterThan(0);
     expect(kinds).toContain('dialog');
     expect(kinds[kinds.length - 1]).toBe('merksaetze');
     expect(s.steps.some((x) => x.kind === 'section' && x.phase === 'aufwaermen')).toBe(false);
@@ -33,10 +37,20 @@ describe('Einheit zusammenstellen', () => {
     expect(warm).toEqual(['cam-17', 'res-29']);
   });
 
-  it('nächste Lektion folgt nach der ersten', () => {
+  it('nächste Lektion folgt nach der ersten, aber erst wenn ihre Sätze selbst gesagt wurden', () => {
     const cards = new Map<string, CardState>();
     for (const id of content.scenarios[0].lessons[0].sentenceIds) cards.set(id, newCardState(id, t0));
+    // nur vorgestellt: Lektion 1 bleibt offen
+    expect(nextLesson(content, 'restaurante', cards)!.id).toBe('res-l1');
+    for (const id of content.scenarios[0].lessons[0].sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
     expect(nextLesson(content, 'restaurante', cards)!.id).toBe('res-l2');
+  });
+
+  it('isFresh: fehlende oder nur vorgestellte Karten gelten als neu', () => {
+    const cards = new Map<string, CardState>([['a', newCardState('a', t0)], ['b', reviewCard(newCardState('b', t0), Rating.Good, t0)]]);
+    expect(isFresh(cards, 'x')).toBe(true);
+    expect(isFresh(cards, 'a')).toBe(true);
+    expect(isFresh(cards, 'b')).toBe(false);
   });
 
   it('fällige Wiederholungen werden eingebaut', () => {
@@ -77,6 +91,11 @@ describe('Einstufungstest', () => {
     const results = items.map((it) => it.lessonId === 'cam-l1');
     expect(knownLessons(items, results)).toEqual(['cam-l1']);
   });
+  it('Kurztest für eine einzelne Lektion: 3 Fragen nur aus dieser Lektion', () => {
+    const items = buildPlacement(content, 'camino', rng, 'cam-l2');
+    expect(items.length).toBe(3);
+    expect(items.every((it) => it.lessonId === 'cam-l2')).toBe(true);
+  });
 });
 
 describe('Fortschritt', () => {
@@ -92,11 +111,35 @@ describe('Fortschritt', () => {
     [0, 3].forEach((d) => { log3[dayKey(t0 - d * day)] = 20; });
     expect(computeStreak(log3, t0)).toBe(1); // zwei Tage Pause brechen die Serie
   });
-  it('Niveau-Prognose', () => {
-    const cards = Array.from({ length: 60 }, (_, i) => markKnown(newCardState(`x${i}`, t0 - 14 * 86_400_000), t0 - 14 * 86_400_000));
+  it('Niveau-Prognose erst ab genug Daten', () => {
+    const day = 86_400_000;
+    const cards = Array.from({ length: 60 }, (_, i) => markKnown(newCardState(`x${i}`, t0 - 14 * day), t0 - 14 * day));
     const est = estimateLevel(cards, t0);
     expect(est.learned).toBe(60);
+    expect(est.enoughData).toBe(true);
     expect(est.weeksToA2).toBeGreaterThan(0);
     expect(est.perWeek).toBeGreaterThan(0);
+    // nach 3 Tagen: keine Prognose
+    const early = Array.from({ length: 60 }, (_, i) => markKnown(newCardState(`y${i}`, t0 - 3 * day), t0 - 3 * day));
+    const e2 = estimateLevel(early, t0);
+    expect(e2.enoughData).toBe(false);
+    expect(e2.weeksToA2).toBeNull();
+    expect(e2.daysActive).toBe(3);
+  });
+  it('nur vorgestellte oder zuletzt falsche Sätze zählen nicht als gelernt', () => {
+    const intro = newCardState('a', t0);
+    const wrong = reviewCard(newCardState('b', t0), Rating.Again, t0);
+    const right = reviewCard(newCardState('c', t0), Rating.Good, t0);
+    expect(estimateLevel([intro, wrong, right], t0).learned).toBe(1);
+  });
+  it('letzte 7 Tage für die Wochenübersicht', () => {
+    const day = 86_400_000;
+    const log: Record<string, number> = { [dayKey(t0)]: 30, [dayKey(t0 - 2 * day)]: 10 };
+    const w = lastDays(log, 7, t0);
+    expect(w).toHaveLength(7);
+    expect(w[6]).toMatchObject({ key: dayKey(t0), points: 30 });
+    expect(w[4].points).toBe(10);
+    expect(w[5].points).toBe(0);
+    expect(w.every((d) => d.weekday.length === 2)).toBe(true);
   });
 });

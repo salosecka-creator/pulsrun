@@ -49,9 +49,26 @@ export function markKnown(state: CardState, now = Date.now()): CardState {
   return s;
 }
 
+/** Nur vorgestellt (gehört und nachgesprochen), aber noch nie selbst gesagt */
+export function isIntroducedOnly(state: CardState): boolean {
+  return state.reviews === 0;
+}
+
 export function isDue(state: CardState, now = Date.now()): boolean {
-  if (state.card.state === State.New) return false;
+  // Vorgestellt, aber noch nie selbst abgerufen: sofort fällig
+  if (state.card.state === State.New) return isIntroducedOnly(state);
   return new Date(state.card.due).getTime() <= now;
+}
+
+/** Zeitpunkt der nächsten Wiederholung (ms) unter den gerade nicht fälligen Karten */
+export function nextDueAt(states: CardState[], now = Date.now()): number | null {
+  let min: number | null = null;
+  for (const s of states) {
+    if (s.card.state === State.New || isDue(s, now)) continue;
+    const t = new Date(s.card.due).getTime();
+    if (min === null || t < min) min = t;
+  }
+  return min;
 }
 
 /** „Gefestigt“: Satz sitzt voraussichtlich mindestens 3 Wochen. */
@@ -59,9 +76,12 @@ export function isStable(state: CardState): boolean {
   return state.card.state === State.Review && state.card.stability >= 21;
 }
 
-/** „Gelernt“: mindestens einmal erfolgreich geübt. */
+/**
+ * „Gelernt“: selbst gesagt (bzw. verstanden) und beim letzten Mal geschafft.
+ * Nur Hören und Nachsprechen zählt nicht, ein zuletzt falscher Versuch auch nicht.
+ */
 export function isLearned(state: CardState): boolean {
-  return state.reviews > 0 && state.card.state !== State.New;
+  return state.reviews > 0 && state.card.state !== State.New && state.lastGrade >= Rating.Hard;
 }
 
 /** Fällige Karten, die am längsten überfälligen zuerst. */

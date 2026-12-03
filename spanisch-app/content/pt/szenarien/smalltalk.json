@@ -8,8 +8,8 @@
     "roleplayBr": "Wir lernen uns abends an einer Strandbar in Florianópolis kennen. Du bist ein lockerer Brasilianer Anfang 30. Stell mir Fragen zu meinem Leben und erzähl auch etwas von dir, damit ich zurückfragen kann."
   },
   "mission": {
-    "situation": "Du lernst abends an einer Hostel-Bar in Lissabon jemanden kennen. Ich spiele einen lockeren Einheimischen.",
-    "situationBr": "Du lernst abends an einer Strandbar in Brasilien jemanden kennen. Ich spiele einen lockeren Einheimischen.",
+    "situation": "Du lernst abends an einer Hostel-Bar in Lissabon jemanden kennen. Claude spielt einen lockeren Einheimischen.",
+    "situationBr": "Du lernst abends an einer Strandbar in Brasilien jemanden kennen. Claude spielt einen lockeren Einheimischen.",
     "goals": ["Dich vorstellen", "Von deiner Arbeit erzählen", "Über Hobbys reden", "Selbst Fragen zurückstellen"],
     "phrases": ["p-sm-01", "p-sm-06", "p-sm-21", "p-sm-30", "p-sm-33"]
   },
@@ -23,9 +23,10 @@
         "de": "Ich heiße Ana.",
         "highlight": "Chamo-me",
         "highlightBr": "Me chamo",
-        "text": "Chamo-me = ich heiße (wörtlich: ich nenne mich). Die Frage dazu: Como te chamas?",
-        "textBr": "Me chamo = ich heiße. Genauso häufig: Meu nome é Ana. Die Frage dazu: Como você se chama?",
-        "bridge": "In Portugal hängt „me“ hinten am Verb: chamo-me. In Brasilien steht es davor: me chamo."
+        "text": "*Chamo-me* + Name heißt „ich heiße“, wörtlich „ich nenne mich“. Die Gegenfrage: Como te chamas? = Wie heißt du?",
+        "textBr": "*Me chamo* + Name heißt „ich heiße“, wörtlich „ich nenne mich“. Genauso üblich: Meu nome é Ana. Die Gegenfrage: Como você se chama? = Wie heißt du?",
+        "bridge": "In Portugal hängt das *me* (mich) mit Bindestrich hinten am Verb: chamo-me. In Brasilien steht es davor: me chamo. Beides heißt dasselbe.",
+        "bridgeBr": "In Brasilien steht das *me* (mich) vor dem Verb: me chamo. In Portugal hängt es hinten dran: chamo-me. Beides heißt dasselbe."
       },
       "sentences": ["p-sm-02", "p-sm-01", "p-sm-03", "p-sm-04", "p-sm-05", "p-sm-06", "p-sm-07", "p-sm-08", "p-sm-09", "p-sm-10", "p-sm-11", "p-sm-12", "p-sm-13"]
     },
@@ -38,9 +39,9 @@
         "de": "Was machst du beruflich?",
         "highlight": "fazes",
         "highlightBr": "trabalha com",
-        "text": "Endung -s = du: fazes, trabalhas. Antwort: Trabalho em … (Ich arbeite in …).",
-        "textBr": "So fragt man in Brasilien nach dem Beruf. Antwort: Trabalho com … (Ich arbeite im Bereich …).",
-        "bridge": "Beruf ohne „um“: Sou engenheiro, nicht sou um engenheiro."
+        "text": "So fragt man nach dem Beruf, wörtlich „Was machst du?“. Die Endung *-s* zeigt „du“: fazes, trabalhas. Du antwortest mit Trabalho em … (Ich arbeite bei …).",
+        "textBr": "So fragt man in Brasilien nach dem Beruf, wörtlich „Du arbeitest womit?“. Du antwortest mit *Trabalho com* … (Ich arbeite im Bereich …): Trabalho com finanças.",
+        "bridge": "Beim Beruf fällt das „ein“ weg: Sou engenheiro = Ich bin Ingenieur. Nicht: sou um engenheiro."
       },
       "sentences": ["p-sm-14", "@beruf", "p-sm-15", "p-sm-16", "p-sm-17", "p-sm-18", "@arbeitsort", "@aufstehen"]
     },
@@ -51,8 +52,8 @@
         "example": "Gosto de viajar.",
         "de": "Ich reise gern.",
         "highlight": "Gosto de",
-        "text": "Gosto de + Grundform = ich … gern. Das „de“ gehört immer dazu!",
-        "bridge": "Noch stärker: Adoro viajar (ich liebe es zu reisen). Ich auch = Eu também."
+        "text": "*Gosto de* + Verb in der Grundform heißt „ich mache etwas gern“: Gosto de viajar = Ich reise gern. Das *de* gehört immer dazu, auch vor Dingen: Gosto de café.",
+        "bridge": "Noch stärker: *Adoro* (ich liebe es): Adoro viajar. Magst du es auch, sag einfach: Eu também (ich auch)."
       },
       "sentences": ["p-sm-19", "@hobbys", "p-sm-20", "p-sm-21", "p-sm-22", "p-sm-23"]
     },
@@ -63,8 +64,8 @@
         "example": "Tenho dois filhos.",
         "de": "Ich habe zwei Kinder.",
         "highlight": "Tenho",
-        "text": "ter = haben. Damit sagst du Familie und Alter: Tenho 35 anos (ich bin 35).",
-        "bridge": "Zukunft ganz einfach: vou + Grundform. Vou conhecer = Ich werde kennenlernen."
+        "text": "*Tenho* heißt „ich habe“. Damit sagst du auch dein Alter, denn auf Portugiesisch „hat“ man Jahre: Tenho 35 anos = Ich bin 35.",
+        "bridge": "Für Pläne brauchst du keine neue Zeitform: *vou* + Grundform. Vou conhecer Lisboa = Ich werde Lissabon besuchen. Vou comer = Ich werde essen."
       },
       "sentences": ["p-sm-24", "@familie", "@kinder", "p-sm-25", "p-sm-26", "p-sm-27", "p-sm-28", "p-sm-29", "p-sm-30", "p-sm-31", "p-sm-32", "p-sm-33", "p-sm-34"]
     }
@@ -131,15 +132,15 @@
       "pt": "Falas muito bem português!", "br": "Você fala muito bem português!",
       "de": "Du sprichst sehr gut Portugiesisch!",
       "verbs": ["falar"],
-      "note": "Endung -s = du: falas. Ohne -s: fala = er/sie spricht oder Sie sprechen.",
+      "note": "„Falas“ mit -s heißt „du sprichst“. Ohne -s, „fala“, heißt es „Sie sprechen“ oder „er/sie spricht“. Das -s am Ende zeigt immer: du.",
       "traps": ["verbendung"] },
     { "id": "p-sm-13", "who": "ich", "reg": "neutral", "prio": 1,
       "pt": "Bem, um bocadinho. Estou a aprender.", "br": "Bom, um pouquinho. Estou aprendendo.",
       "de": "Na ja, ein bisschen. Ich lerne gerade.",
       "parts": ["Bem, um bocadinho.", "Estou a aprender."], "partsBr": ["Bom, um pouquinho.", "Estou aprendendo."],
       "verbs": ["estar", "aprender"],
-      "note": "Portugal: estar a + Grundform = gerade dabei sein (estou a aprender).",
-      "noteBr": "Brasilien: estar + -ndo = gerade dabei sein (estou aprendendo)." },
+      "note": "„Estou a aprender“ heißt „ich lerne gerade“. So sagst du in Portugal, was du gerade tust: estou a + Grundform.",
+      "noteBr": "„Estou aprendendo“ heißt „ich lerne gerade“. So sagst du in Brasilien, was du gerade tust: estou + Verb auf -ndo." },
     { "id": "p-sm-14", "who": "lokal", "reg": "locker", "prio": 1,
       "pt": "O que é que fazes?", "br": "Você trabalha com o quê?",
       "de": "Was machst du beruflich?",
@@ -201,7 +202,7 @@
       "de": "Ich bin {edad} Jahre alt.",
       "parts": ["Tenho", "{edad} anos."],
       "verbs": ["ter"],
-      "tip": "Alter mit ter: Ich habe … Jahre",
+      "tip": "Alter sagt man mit ter: Tenho … anos, wörtlich „ich habe … Jahre“",
       "traps": ["ser-estar"] },
     { "id": "p-sm-27", "who": "lokal", "reg": "locker", "prio": 2,
       "pt": "Viajas muito?", "br": "Você viaja muito?",
@@ -212,14 +213,14 @@
       "de": "Letztes Jahr war ich {zuletztIn}.",
       "parts": ["No ano passado", "estive {zuletzt}."], "partsBr": ["Ano passado", "eu estive {zuletzt}."],
       "verbs": ["estar"], "tense": "pasado",
-      "note": "„Estive“ = ich war (einfache Vergangenheit von estar).",
+      "note": "„Estive“ heißt „ich war“. Damit erzählst du von jeder Reise: Estive em Itália = Ich war in Italien.",
       "traps": ["a-en"] },
     { "id": "p-sm-29", "who": "ich", "reg": "neutral", "prio": 1,
       "pt": "Para o ano vou conhecer {ziel}.", "br": "Ano que vem vou conhecer {ziel}.",
       "de": "Nächstes Jahr fahre ich {zielNach}.",
       "parts": ["Para o ano", "vou conhecer", "{ziel}."], "partsBr": ["Ano que vem", "vou conhecer", "{ziel}."],
       "verbs": ["ir", "conhecer"], "tense": "futuro",
-      "tip": "Zukunft = vou + Grundform",
+      "tip": "Pläne: vou + Grundform. Einen Ort besuchen heißt conhecer",
       "note": "„Para o ano“ = nächstes Jahr. „Conhecer“ = kennenlernen, einen Ort besuchen.",
       "noteBr": "„Ano que vem“ = nächstes Jahr. „Conhecer“ = kennenlernen, einen Ort besuchen.",
       "traps": ["infinitiv"] },
@@ -234,8 +235,8 @@
       "pt": "Tens de ir ao centro histórico.", "br": "Você precisa conhecer o centro histórico.",
       "de": "Du musst in die Altstadt gehen.", "deBr": "Du musst dir die Altstadt anschauen.",
       "verbs": ["ter", "ir"], "verbsBr": ["precisar", "conhecer"],
-      "note": "ter de + Grundform = müssen. ao = a + o.",
-      "noteBr": "precisar = müssen, brauchen.",
+      "note": "„Tens de …“ heißt „du musst …“, danach die Grundform: tens de ir = du musst hingehen. „ao“ ist a + o (zu dem).",
+      "noteBr": "„Você precisa …“ heißt „du musst …“, danach die Grundform: precisa conhecer = du musst dir anschauen.",
       "traps": ["tener-que", "al-del"] },
     { "id": "p-sm-32", "who": "ich", "reg": "locker", "prio": 2,
       "pt": "Tens WhatsApp?", "br": "Você tem WhatsApp?",

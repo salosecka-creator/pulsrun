@@ -7,14 +7,14 @@
       "options": [
         { "id": "controller", "label": "Projektcontroller", "sentences": [
           { "id": "p-pf-ctrl-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Trabalho em controlo de projetos.", "br": "Trabalho com controle de projetos.", "de": "Ich arbeite im Projektcontrolling.", "parts": ["Trabalho", "em controlo de projetos."], "partsBr": ["Trabalho", "com controle de projetos."], "verbs": ["trabalhar"], "note": "Controlling heißt in Portugal „controlo“, in Brasilien „controle“." },
-          { "id": "p-pf-ctrl-2", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Controlo os custos e os prazos dos projetos.", "de": "Ich überwache Kosten und Termine der Projekte.", "parts": ["Controlo", "os custos", "e os prazos", "dos projetos."], "verbs": ["controlar"], "note": "Prazo = Frist, Termin. dos = de + os." },
-          { "id": "p-pf-ctrl-3", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Trabalho num escritório, com muitos números.", "br": "Trabalho em um escritório, com muitos números.", "de": "Ich arbeite in einem Büro, mit vielen Zahlen.", "parts": ["Trabalho num escritório,", "com muitos números."], "partsBr": ["Trabalho em um escritório,", "com muitos números."], "verbs": ["trabalhar"], "note": "num = em + um (typisch Portugal).", "noteBr": "In Brasilien sagt man meist „em um“ statt „num“." }
+          { "id": "p-pf-ctrl-2", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Controlo os custos e os prazos dos projetos.", "de": "Ich überwache Kosten und Termine der Projekte.", "parts": ["Controlo", "os custos", "e os prazos", "dos projetos."], "verbs": ["controlar"], "note": "„Prazo“ heißt Frist oder Termin. „dos“ ist de + os (der, Mehrzahl) in einem Wort." },
+          { "id": "p-pf-ctrl-3", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Trabalho num escritório, com muitos números.", "br": "Trabalho em um escritório, com muitos números.", "de": "Ich arbeite in einem Büro, mit vielen Zahlen.", "parts": ["Trabalho num escritório,", "com muitos números."], "partsBr": ["Trabalho em um escritório,", "com muitos números."], "verbs": ["trabalhar"], "note": "„num“ ist em + um (in einem) in einem Wort. Typisch Portugal.", "noteBr": "In Brasilien sagt man meist „em um“ statt „num“." }
         ] },
         { "id": "buero", "label": "Büro / Verwaltung", "sentences": [
           { "id": "p-pf-buero-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Trabalho num escritório.", "br": "Trabalho em um escritório.", "de": "Ich arbeite in einem Büro.", "verbs": ["trabalhar"] }
         ] },
         { "id": "ingenieur", "label": "Ingenieur/in", "sentences": [
-          { "id": "p-pf-ing-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Sou [[engenheiro|engenheira]].", "de": "Ich bin [[Ingenieur|Ingenieurin]].", "verbs": ["ser"], "note": "Beruf ohne Artikel: nicht „sou um engenheiro“.", "traps": ["artikel"] }
+          { "id": "p-pf-ing-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Sou [[engenheiro|engenheira]].", "de": "Ich bin [[Ingenieur|Ingenieurin]].", "verbs": ["ser"], "note": "Beim Beruf fällt das „ein“ weg: Sou engenheiro, nicht sou um engenheiro.", "traps": ["artikel"] }
         ] },
         { "id": "it", "label": "IT / Software", "sentences": [
           { "id": "p-pf-it-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Trabalho em informática.", "br": "Trabalho com TI.", "de": "Ich arbeite in der IT.", "verbs": ["trabalhar"], "noteBr": "TI (gesprochen „te-I“) = Tecnologia da Informação." }
@@ -45,7 +45,7 @@
       "multi": false,
       "options": [
         { "id": "buero", "label": "Im Büro", "sentences": [
-          { "id": "p-pf-ort-1", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Vou ao escritório todos os dias.", "br": "Vou ao escritório todo dia.", "de": "Ich gehe jeden Tag ins Büro.", "verbs": ["ir"], "note": "ao = a + o.", "traps": ["al-del"] }
+          { "id": "p-pf-ort-1", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Vou ao escritório todos os dias.", "br": "Vou ao escritório todo dia.", "de": "Ich gehe jeden Tag ins Büro.", "verbs": ["ir"], "note": "„ao escritório“ heißt „ins Büro“. „ao“ ist a + o in einem Wort.", "traps": ["al-del"] }
         ] },
         { "id": "mix", "label": "Teils Büro, teils Homeoffice", "sentences": [
           { "id": "p-pf-ort-2", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Trabalho a partir de casa dois dias por semana.", "br": "Trabalho de casa dois dias por semana.", "de": "Ich arbeite zwei Tage pro Woche von zu Hause.", "parts": ["Trabalho a partir de casa", "dois dias por semana."], "partsBr": ["Trabalho de casa", "dois dias por semana."], "verbs": ["trabalhar"], "note": "Homeoffice heißt in Portugal „teletrabalho“.", "noteBr": "In Brasilien sagt man auch einfach „faço home office“." }
@@ -63,7 +63,7 @@
       "question": "Wann stehst du an Arbeitstagen auf?",
       "multi": false,
       "options": [
-        { "id": "5", "label": "Um 5 Uhr", "sentences": [ { "id": "p-pf-auf-5", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Levanto-me às cinco.", "br": "Me levanto às cinco.", "de": "Ich stehe um fünf Uhr auf.", "parts": ["Levanto-me", "às cinco."], "partsBr": ["Me levanto", "às cinco."], "verbs": ["levantar-se"], "note": "às = a + as. Uhrzeiten mit „às“ (um).", "traps": ["reflexiv"] } ] },
+        { "id": "5", "label": "Um 5 Uhr", "sentences": [ { "id": "p-pf-auf-5", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Levanto-me às cinco.", "br": "Me levanto às cinco.", "de": "Ich stehe um fünf Uhr auf.", "parts": ["Levanto-me", "às cinco."], "partsBr": ["Me levanto", "às cinco."], "verbs": ["levantar-se"], "note": "Uhrzeiten sagt man mit „às“ (um): às cinco = um fünf. „às“ ist a + as in einem Wort.", "traps": ["reflexiv"] } ] },
         { "id": "6", "label": "Um 6 Uhr", "sentences": [ { "id": "p-pf-auf-6", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Levanto-me às seis.", "br": "Me levanto às seis.", "de": "Ich stehe um sechs Uhr auf.", "parts": ["Levanto-me", "às seis."], "partsBr": ["Me levanto", "às seis."], "verbs": ["levantar-se"], "traps": ["reflexiv"] } ] },
         { "id": "7", "label": "Um 7 Uhr", "sentences": [ { "id": "p-pf-auf-7", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Levanto-me às sete.", "br": "Me levanto às sete.", "de": "Ich stehe um sieben Uhr auf.", "parts": ["Levanto-me", "às sete."], "partsBr": ["Me levanto", "às sete."], "verbs": ["levantar-se"], "traps": ["reflexiv"] } ] },
         { "id": "8", "label": "Um 8 Uhr", "sentences": [ { "id": "p-pf-auf-8", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Levanto-me às oito.", "br": "Me levanto às oito.", "de": "Ich stehe um acht Uhr auf.", "parts": ["Levanto-me", "às oito."], "partsBr": ["Me levanto", "às oito."], "verbs": ["levantar-se"], "traps": ["reflexiv"] } ] },
@@ -76,11 +76,11 @@
       "multi": true,
       "options": [
         { "id": "gym", "label": "Fitnessstudio", "sentences": [
-          { "id": "p-pf-gym-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Vou ao ginásio quase todos os dias.", "br": "Vou à academia quase todo dia.", "de": "Ich gehe fast jeden Tag ins Fitnessstudio.", "parts": ["Vou ao ginásio", "quase todos os dias."], "partsBr": ["Vou à academia", "quase todo dia."], "verbs": ["ir"], "note": "Fitnessstudio heißt in Portugal „ginásio“. ao = a + o.", "noteBr": "Fitnessstudio heißt in Brasilien „academia“. à = a + a.", "traps": ["al-del"] },
+          { "id": "p-pf-gym-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Vou ao ginásio quase todos os dias.", "br": "Vou à academia quase todo dia.", "de": "Ich gehe fast jeden Tag ins Fitnessstudio.", "parts": ["Vou ao ginásio", "quase todos os dias."], "partsBr": ["Vou à academia", "quase todo dia."], "verbs": ["ir"], "note": "Fitnessstudio heißt in Portugal „ginásio“: vou ao ginásio. „ao“ ist a + o in einem Wort.", "noteBr": "Fitnessstudio heißt in Brasilien „academia“: vou à academia. „à“ ist a + a in einem Wort.", "traps": ["al-del"] },
           { "id": "p-pf-gym-2", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Depois do trabalho vou ao ginásio.", "br": "Depois do trabalho vou à academia.", "de": "Nach der Arbeit gehe ich ins Fitnessstudio.", "parts": ["Depois do trabalho", "vou ao ginásio."], "partsBr": ["Depois do trabalho", "vou à academia."], "verbs": ["ir"], "traps": ["al-del"] },
           { "id": "p-pf-gym-3", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Há um ginásio perto do hotel?", "br": "Tem alguma academia perto do hotel?", "de": "Gibt es ein Fitnessstudio in der Nähe des Hotels?", "parts": ["Há um ginásio", "perto do hotel?"], "partsBr": ["Tem alguma academia", "perto do hotel?"], "verbs": ["haver"], "verbsBr": ["ter"], "traps": ["al-del"] },
-          { "id": "p-pf-gym-4", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Ontem fui ao ginásio.", "br": "Ontem fui à academia.", "de": "Gestern war ich im Fitnessstudio.", "verbs": ["ir"], "tense": "pasado", "note": "„Fui“ = ich ging / ich war (gleiche Form für ir und ser)." },
-          { "id": "p-pf-gym-5", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Amanhã vou treinar.", "de": "Morgen gehe ich trainieren.", "verbs": ["ir", "treinar"], "tense": "futuro", "tip": "Zukunft = vou + Grundform", "traps": ["infinitiv"] }
+          { "id": "p-pf-gym-4", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Ontem fui ao ginásio.", "br": "Ontem fui à academia.", "de": "Gestern war ich im Fitnessstudio.", "verbs": ["ir"], "tense": "pasado", "note": "„Fui“ heißt „ich war“ oder „ich ging“. Damit erzählst du, was du gemacht hast: Ontem fui ao ginásio." },
+          { "id": "p-pf-gym-5", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Amanhã vou treinar.", "de": "Morgen gehe ich trainieren.", "verbs": ["ir", "treinar"], "tense": "futuro", "tip": "Pläne: vou + Grundform. „trainieren“ heißt treinar", "traps": ["infinitiv"] }
         ] },
         { "id": "reisen", "label": "Reisen", "sentences": [
           { "id": "p-pf-via-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Adoro viajar.", "de": "Ich reise total gern.", "verbs": ["adorar", "viajar"] },
@@ -89,9 +89,9 @@
         { "id": "feiern", "label": "Feiern gehen", "sentences": [
           { "id": "p-pf-fie-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Gosto de sair à noite.", "br": "Gosto de sair pra balada.", "de": "Ich gehe gern abends weg.", "deBr": "Ich gehe gern feiern.", "verbs": ["gostar", "sair"], "noteBr": "„Balada“ = Party, Club (typisch Brasilien).", "traps": ["gustar"] },
           { "id": "p-pf-fie-2", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Onde é que se sai à noite por aqui?", "br": "Onde tem balada por aqui?", "de": "Wo kann man hier abends weggehen?", "deBr": "Wo gibt es hier Partys?", "parts": ["Onde é que se sai", "à noite", "por aqui?"], "partsBr": ["Onde tem balada", "por aqui?"], "verbs": ["sair"], "verbsBr": ["ter"] },
-          { "id": "p-pf-fie-3", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Gosto muito de música techno.", "de": "Ich mag Techno sehr.", "verbs": ["gostar"], "note": "Wortstellung: „música techno“, nicht „techno música“. Und: gostar braucht immer „de“.", "traps": ["wortstellung", "gustar"] },
+          { "id": "p-pf-fie-3", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Gosto muito de música techno.", "de": "Ich mag Techno sehr.", "verbs": ["gostar"], "note": "Das Beschreibende steht hinten: música techno, nicht techno música. Und gostar braucht immer „de“.", "traps": ["wortstellung", "gustar"] },
           { "id": "p-pf-fie-4", "who": "ich", "reg": "neutral", "prio": 2, "pt": "A que horas abre a discoteca?", "br": "Que horas começa a balada?", "de": "Wann macht der Club auf?", "deBr": "Wann fängt die Party an?", "verbs": ["abrir"], "verbsBr": ["começar"], "note": "In Lissabon geht man selten vor Mitternacht in den Club." },
-          { "id": "p-pf-fie-5", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Ontem à noite saí até às cinco.", "br": "Ontem à noite saí até as cinco.", "de": "Gestern Nacht war ich bis fünf Uhr unterwegs.", "verbs": ["sair"], "tense": "pasado", "note": "„Saí“ = ich ging aus. Ich-Form der Vergangenheit bei -ir-Verben endet auf -i." }
+          { "id": "p-pf-fie-5", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Ontem à noite saí até às cinco.", "br": "Ontem à noite saí até as cinco.", "de": "Gestern Nacht war ich bis fünf Uhr unterwegs.", "verbs": ["sair"], "tense": "pasado", "note": "„Saí“ heißt „ich ging aus“. Verben auf -ir enden in der Vergangenheit bei „ich“ auf -i: saí, parti." }
         ] },
         { "id": "laufen", "label": "Joggen", "sentences": [
           { "id": "p-pf-run-1", "who": "ich", "reg": "neutral", "prio": 1, "pt": "Vou correr de manhã.", "de": "Ich gehe morgens joggen.", "verbs": ["ir", "correr"] }
@@ -129,7 +129,7 @@
       "question": "Kinder",
       "multi": false,
       "options": [
-        { "id": "keine", "label": "Keine Kinder", "sentences": [ { "id": "p-pf-kid-0", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Não, não tenho filhos.", "de": "Nein, ich habe keine Kinder.", "verbs": ["ter"], "note": "Doppeltes „não“ ist ganz normal: Não, não tenho…" } ] },
+        { "id": "keine", "label": "Keine Kinder", "sentences": [ { "id": "p-pf-kid-0", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Não, não tenho filhos.", "de": "Nein, ich habe keine Kinder.", "verbs": ["ter"], "note": "Zwei Mal „não“ ist normal: Das erste antwortet auf die Frage (nein), das zweite verneint den Satz (não tenho = ich habe nicht)." } ] },
         { "id": "sohn", "label": "Einen Sohn", "sentences": [ { "id": "p-pf-kid-1", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Sim, tenho um filho.", "de": "Ja, ich habe einen Sohn.", "verbs": ["ter"] } ] },
         { "id": "tochter", "label": "Eine Tochter", "sentences": [ { "id": "p-pf-kid-2", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Sim, tenho uma filha.", "de": "Ja, ich habe eine Tochter.", "verbs": ["ter"] } ] },
         { "id": "zwei", "label": "Zwei Kinder", "sentences": [ { "id": "p-pf-kid-3", "who": "ich", "reg": "neutral", "prio": 2, "pt": "Sim, tenho dois filhos.", "de": "Ja, ich habe zwei Kinder.", "verbs": ["ter"], "note": "„Filhos“ = Söhne oder Kinder allgemein." } ] },

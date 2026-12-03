@@ -15,6 +15,8 @@ import { Fortschritt } from './pages/Fortschritt';
 import { Einstellungen } from './pages/Einstellungen';
 import { Einstufung } from './pages/Einstufung';
 import { Einfuehrung } from './pages/Einfuehrung';
+import { Ueben } from './pages/Ueben';
+import { Ich } from './pages/Ich';
 import { Icon } from './icons';
 
 function useHash(): string {
@@ -35,14 +37,14 @@ export function App() {
     const root = document.documentElement;
     const dark = app.settings.theme === 'dunkel' || (app.settings.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     root.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1a1d2b' : '#f6f3ef');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1b1f2e' : '#f6f3ef');
   }, [app.settings.theme]);
 
   if (!app.loaded) return <div className="page center">Lädt …</div>;
   if (!app.profile && !path.startsWith('/profil')) return <Onboarding />;
   if (!app.introSeen && !path.startsWith('/profil')) return <Einfuehrung />;
 
-  const [, seg, arg] = path.split('/');
+  const [, seg, arg, arg2] = path.split('/');
   let page;
   switch (seg) {
     case '': page = <Home />; break;
@@ -54,21 +56,26 @@ export function App() {
     case 'spick': page = <Spick key={arg} scenarioId={arg} />; break;
     case 'fehler': page = <Fehler />; break;
     case 'fortschritt': page = <Fortschritt />; break;
+    case 'ueben': page = <Ueben />; break;
+    case 'ich': page = <Ich />; break;
     case 'einstellungen': page = <Einstellungen />; break;
-    case 'einstufung': page = <Einstufung key={arg} scenarioId={arg} />; break;
+    case 'einstufung': page = <Einstufung key={`${arg}-${arg2 ?? ''}`} scenarioId={arg} lessonId={arg2} />; break;
     default: page = <Home />;
   }
   const hideNav = seg === 'lernen' || seg === 'einstufung' || seg === 'einfuehrung';
+  const tab = seg === '' ? 'lernen'
+    : ['ueben', 'fehler', 'freihand', 'gespraech'].includes(seg) ? 'ueben'
+    : seg === 'spick' ? 'spick'
+    : ['ich', 'fortschritt', 'einstellungen', 'profil'].includes(seg) ? 'ich' : '';
   return (
     <>
       <main className={hideNav ? '' : 'with-nav'}>{page}</main>
       {!hideNav && (
         <nav className="bottom-nav">
-          <a href="#/" className={seg === '' ? 'on' : ''}><Icon name="path" size={24} />Lernen</a>
-          <a href="#/freihand" className={seg === 'freihand' ? 'on' : ''}><Icon name="headphones" size={24} />Freihand</a>
-          <a href="#/spick" className={seg === 'spick' ? 'on' : ''}><Icon name="book" size={24} />Spickzettel</a>
-          <a href="#/fehler" className={seg === 'fehler' ? 'on' : ''}><Icon name="target" size={24} />Fehler</a>
-          <a href="#/einstellungen" className={seg === 'einstellungen' || seg === 'fortschritt' ? 'on' : ''}><Icon name="settings" size={24} />Mehr</a>
+          <a href="#/" className={tab === 'lernen' ? 'on' : ''}><span className="nav-ic"><Icon name="path" size={24} /></span>Lernen</a>
+          <a href="#/ueben" className={tab === 'ueben' ? 'on' : ''}><span className="nav-ic"><Icon name="dumbbell" size={24} /></span>Üben</a>
+          <a href="#/spick" className={tab === 'spick' ? 'on' : ''}><span className="nav-ic"><Icon name="book" size={24} /></span>Spickzettel</a>
+          <a href="#/ich" className={tab === 'ich' ? 'on' : ''}><span className="nav-ic"><Icon name="user" size={24} /></span>Profil</a>
         </nav>
       )}
     </>

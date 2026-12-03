@@ -27,7 +27,7 @@ let ctx: AudioContext | null = null;
 let current: AudioBufferSourceNode | null = null;
 let currentDone: (() => void) | null = null;
 
-function audioCtx(): AudioContext | null {
+export function audioCtx(): AudioContext | null {
   if (ctx) return ctx;
   const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AC) return null;

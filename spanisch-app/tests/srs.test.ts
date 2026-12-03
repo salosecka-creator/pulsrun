@@ -1,12 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { dueCards, gradeFromResult, isDue, isStable, markKnown, newCardState, Rating, reviewCard, reviveCard } from '../src/core/srs';
+import { dueCards, gradeFromResult, isDue, isLearned, isStable, markKnown, newCardState, nextDueAt, Rating, reviewCard, reviveCard } from '../src/core/srs';
 
 const DAY = 86_400_000;
 const t0 = new Date('2026-01-01T10:00:00Z').getTime();
 
 describe('Wiederholungsplan (FSRS)', () => {
-  it('neue Karte ist nicht fällig, bis sie geübt wurde', () => {
-    expect(isDue(newCardState('a', t0), t0)).toBe(false);
+  it('nur vorgestellte Karte (gehört, nachgesprochen) ist sofort fällig', () => {
+    expect(isDue(newCardState('a', t0), t0)).toBe(true);
+  });
+  it('gelernt erst nach eigenem, zuletzt richtigem Abruf', () => {
+    expect(isLearned(newCardState('a', t0))).toBe(false);
+    expect(isLearned(reviewCard(newCardState('a', t0), Rating.Again, t0))).toBe(false);
+    expect(isLearned(reviewCard(newCardState('a', t0), Rating.Hard, t0))).toBe(true);
+    expect(isLearned(reviewCard(newCardState('a', t0), Rating.Good, t0))).toBe(true);
+  });
+  it('nächster Wiederholungstermin', () => {
+    const a = reviewCard(reviewCard(newCardState('a', t0), Rating.Good, t0), Rating.Good, t0 + 600_000);
+    const b = newCardState('b', t0);
+    const next = nextDueAt([a, b], t0 + 700_000);
+    expect(next).toBe(new Date(a.card.due).getTime());
+    expect(nextDueAt([b], t0)).toBeNull();
   });
   it('„gut“ verlängert den Abstand, „nochmal“ macht sie bald wieder fällig', () => {
     let s = reviewCard(newCardState('a', t0), Rating.Good, t0);

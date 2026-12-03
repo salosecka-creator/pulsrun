@@ -166,7 +166,7 @@ export function Freihand() {
 
   return (
     <div className="page">
-      <Header title="Freihand-Modus" />
+      <Header title="Freihand-Modus" back="#/ueben" />
       <Card>
         <p>Die App sagt dir einen Satz auf Deutsch, du antwortest laut auf {pack().ui.name}, dann hörst du die Lösung. Antworten von Einheimischen hörst du auf Spanisch und überlegst, was sie bedeuten.</p>
         <p className="muted">{useMic

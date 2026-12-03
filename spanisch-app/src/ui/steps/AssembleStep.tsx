@@ -1,0 +1,47 @@
+/**
+ * Satz aus Bausteinen zusammensetzen (ganzer Satz, Wörter in die richtige Reihenfolge).
+ */
+import { useState } from 'react';
+import type { Step } from '../../core/session';
+import { compareAnswer } from '../../core/match';
+import { Aus, BottomBar, Btn, sayEs, Sheet, TappableText, TaskHead } from '../components';
+import { recordPractice } from '../store';
+import { pack } from '../../lang';
+import { tasks, type StepProps } from './common';
+
+export function AssembleStep({ step, content, onComplete, onLookup }: StepProps & { step: Extract<Step, { kind: 'assemble' }> }) {
+  const s = content.sentences.get(step.sid)!;
+  const [picked, setPicked] = useState<number[]>([]);
+  const [checked, setChecked] = useState<null | boolean>(null);
+  const answer = picked.map((i) => step.tiles[i]).join(' ');
+  const check = async () => {
+    const r = compareAnswer(answer, [s.text, ...s.alt], content.vocab);
+    const ok = r.verdict === 'richtig';
+    setChecked(ok);
+    sayEs(s.text);
+    await recordPractice({ sid: s.id, kind: 'assemble', verdict: ok ? 'richtig' : 'falsch', hintLevel: 0, diffs: r.diffs, said: answer, expected: s.text });
+  };
+  return (
+    <div>
+      <TaskHead info={tasks().assemble} />
+      <div className="prompt-card"><div className="big-de">{s.de}</div></div>
+      <div className="assembled">{picked.length ? picked.map((i, k) => (
+        <button key={k} className="tile on" disabled={checked !== null} onClick={() => setPicked(picked.filter((x) => x !== i))}>{step.tiles[i]}</button>
+      )) : <span className="faint small">Tipp die Wörter unten an.</span>}</div>
+      <div className="tiles">
+        {step.tiles.map((t, i) => (
+          <button key={i} className="tile" disabled={picked.includes(i) || checked !== null} onClick={() => setPicked([...picked, i])}>{t}</button>
+        ))}
+      </div>
+      {checked === null && <BottomBar><Btn big disabled={!picked.length} onClick={check}>Prüfen</Btn></BottomBar>}
+      {checked !== null && (
+        <Sheet ok={checked} title={checked ? pack().ui.perfect : 'So ist es richtig:'}>
+          <div className="es"><TappableText text={s.text} onLookup={onLookup} /></div>
+          <Aus text={s.aus} />
+          <div className="de">{s.de}</div>
+          <Btn big kind={checked ? 'ok' : 'primary'} onClick={() => onComplete([{ sid: s.id, ok: checked }])}>Weiter</Btn>
+        </Sheet>
+      )}
+    </div>
+  );
+}

@@ -18,7 +18,15 @@ export interface LevelEstimate {
   perWeek: number;
   weeksToA2: number | null;
   weeksToB1: number | null;
+  /** Genug Daten für eine Prognose (mindestens 2 Wochen dabei und 15 gelernte Sätze) */
+  enoughData: boolean;
+  /** Tage seit dem ersten geübten Satz */
+  daysActive: number;
 }
+
+/** Ab so vielen Tagen und gelernten Sätzen ist eine Tempo-Prognose sinnvoll */
+export const PROGNOSIS_MIN_DAYS = 14;
+export const PROGNOSIS_MIN_LEARNED = 15;
 
 export function estimateLevel(cards: CardState[], now = Date.now(), startLevel = 'A1'): LevelEstimate {
   const stable = cards.filter(isStable).length;
@@ -29,16 +37,18 @@ export function estimateLevel(cards: CardState[], now = Date.now(), startLevel =
   const weeksActive = Math.max(1, Math.min(4, (now - firstIntro) / (7 * 86_400_000)));
   // Neue gelernte Sätze pro Woche; davon werden erfahrungsgemäß etwa 80 % gefestigt
   const perWeek = (recentLearned / weeksActive) * 0.8;
+  const daysActive = Math.floor((now - firstIntro) / 86_400_000);
+  const enoughData = daysActive >= PROGNOSIS_MIN_DAYS && learned >= PROGNOSIS_MIN_LEARNED;
   const weeks = (target: number) => {
     if (stable >= target) return 0;
-    if (perWeek < 1) return null;
+    if (!enoughData || perWeek < 1) return null;
     return Math.ceil((target - stable) / perWeek);
   };
   let label = startLevel;
   if (stable >= LEVEL_TARGETS.B1) label = 'B1';
   else if (stable >= LEVEL_TARGETS.A2) label = 'A2';
   else if (stable >= LEVEL_TARGETS.A2 / 2) label = 'A1 bis A2';
-  return { stable, learned, label, perWeek: Math.round(perWeek * 10) / 10, weeksToA2: weeks(LEVEL_TARGETS.A2), weeksToB1: weeks(LEVEL_TARGETS.B1) };
+  return { stable, learned, label, perWeek: Math.round(perWeek * 10) / 10, weeksToA2: weeks(LEVEL_TARGETS.A2), weeksToB1: weeks(LEVEL_TARGETS.B1), enoughData, daysActive };
 }
 
 export interface Bar { id: string; label: string; total: number; learned: number; stable: number }
@@ -116,6 +126,18 @@ export function computeStreak(log: DayLog, now = Date.now()): number {
 /** Punkte pro Übung: Sprechen zählt mehr als Auswählen, Hilfe reduziert leicht. */
 export function xpFor(kind: string, ok: boolean, hintLevel: number): number {
   if (!ok) return 2;
-  const base = kind === 'recall' || kind === 'build' || kind === 'dialog' ? 10 : 6;
+  const base = kind === 'recall' || kind === 'dialog' ? 10 : 6;
   return Math.max(3, base - hintLevel * 2);
+}
+
+/** Punkte der letzten n Tage (ältester zuerst) für das Wochendiagramm */
+export function lastDays(log: DayLog, n = 7, now = Date.now()): { key: string; points: number; weekday: string }[] {
+  const names = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const t = now - i * 86_400_000;
+    const key = dayKey(t);
+    out.push({ key, points: log[key] ?? 0, weekday: names[new Date(t).getDay()] });
+  }
+  return out;
 }

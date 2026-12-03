@@ -11,7 +11,7 @@ import { errorLabel } from '../core/errors';
 import { traps } from '../core/content';
 import type { Verdict } from '../core/srs';
 import { AnswerInput, type Answer } from './AnswerInput';
-import { AudioButtons, Btn, sayEs, Sheet, TappableText } from './components';
+import { AudioButtons, Aus, Btn, NoteToggle, Rich, sayEs, Sheet, TappableText } from './components';
 import { Icon } from './icons';
 import { pack } from '../lang';
 
@@ -27,10 +27,10 @@ export function hintText(s: Sentence, level: number): string | null {
   if (level === 1) {
     if (s.tip) return s.tip;
     const trap = traps().find((t) => t.id === s.traps[0]);
-    if (trap) return `${trap.title}: ${trap.text}`;
+    if (trap) return `*${trap.title}:* ${trap.text}`;
     return `Der Satz hat ${s.text.split(/\s+/).length} Wörter.`;
   }
-  if (level === 2) return `Fang an mit „${s.start}“`;
+  if (level === 2) return `So fängt der Satz an: *${s.start}*`;
   return null;
 }
 
@@ -106,7 +106,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
 
       {(phase === 'ask' || phase === 'retry' || phase === 'doubt' || phase === 'feedback') && (
         <>
-          {allowHints && hint > 0 && hint < 3 && hintLine && <div className="hint-box">{hintLine}</div>}
+          {allowHints && hint > 0 && hint < 3 && hintLine && <div className="hint-box"><span className="hint-label">{hint === 1 ? 'Tipp' : 'Satzanfang'}</span><Rich text={hintLine} /></div>}
           {allowHints && hint >= 3 && (
             <div className="hint-box">
               <div className="solution"><TappableText text={s.text} onLookup={onLookup} /></div>
@@ -117,14 +117,14 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
           {phase === 'ask' && <AnswerInput key={attempt} solution={s.text} onAnswer={onAnswer} />}
           {phase === 'ask' && allowHints && hint < 3 && (
             <button className="link hint-btn" onClick={() => { const n = hint + 1; setHint(n); if (n >= 3) playOnce(s.text); }}>
-              <Icon name="bulb" size={18} />{hint === 0 ? 'Hilfe: Tipp' : hint === 1 ? 'Hilfe: Satzanfang' : 'Lösung zeigen'}
+              <Icon name="bulb" size={18} />{hint === 0 ? 'Tipp zeigen' : hint === 1 ? 'Satzanfang zeigen' : 'Lösung zeigen'}
             </button>
           )}
         </>
       )}
 
       {phase === 'doubt' && result && (
-        <Sheet ok={false} title="Kurze Rückfrage">
+        <Sheet ok={false} title="Kurze Rückfrage" tone={null}>
           {result.doubts.map((d, i) => (
             <p key={i}>Ich habe „<b>{d.heard}</b>“ verstanden. Meintest du „<b>{d.meant}</b>“?</p>
           ))}
@@ -169,8 +169,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
           <div className="de">{s.de}</div>
           {isOk && result.target !== s.text && <div className="muted small">Auch richtig. Üblicher: {s.text}</div>}
           {isOk && said && <SpellingHint said={said} target={result.target} />}
-          <AudioButtons text={isOk ? result.target : s.text} />
-          {isOk && s.note && <div className="note"><Icon name="bulb" size={18} /><span>{s.note}</span></div>}
+          <AudioButtons text={isOk ? result.target : s.text}>{isOk && <NoteToggle note={s.note} />}</AudioButtons>
           <Btn big kind={isOk ? 'ok' : 'primary'} onClick={() => (isOk ? finish() : setPhase('repeat'))}>{isOk ? 'Weiter' : 'Jetzt nachsprechen'}</Btn>
         </Sheet>
       )}
@@ -179,7 +178,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
         <div className="card">
           <div className="muted small">Sprich den ganzen Satz nach:</div>
           <div className="big-es"><TappableText text={s.text} onLookup={onLookup} /></div>
-          <div className="aus">{s.aus}</div>
+          <Aus text={s.aus} />
           <div className="de">{s.de}</div>
           <AudioButtons text={s.text} />
         </div>
@@ -200,7 +199,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
         </>
       )}
       {phase === 'repeated' && (
-        <Sheet ok={!!repeatOk} title={repeatOk ? `${pack().ui.thatsIt} Genau so.` : 'Gut geübt'}>
+        <Sheet ok={!!repeatOk} tone={repeatOk ? 'richtig' : null} title={repeatOk ? `${pack().ui.thatsIt} Genau so.` : 'Gut geübt'}>
           {!repeatOk && <p className="muted">Der Satz kommt bald wieder dran.</p>}
           <Btn big kind={repeatOk ? 'ok' : 'primary'} onClick={finish}>Weiter</Btn>
         </Sheet>

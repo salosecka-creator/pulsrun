@@ -9,8 +9,18 @@ import { answerKey, buildContent, profileQuestions } from '../src/core/content';
 import type { Profile } from '../src/core/types';
 import { clipKey } from '../src/services/clips';
 
+/** Feste deutsche Ansagen (Freihand-Modus, Hörprobe in den Einstellungen) */
+function fixedGerman(): string[] {
+  const done = (Object.keys(PACKS) as LangId[]).map((l) => `Los geht's. Sag „${PACKS[l].ui.doneWord}“, wenn du fertig bist.`);
+  return [...done, "Los geht's. Antworte laut in der Pause.", 'Richtig.', 'Fast. Richtig ist:', 'Die Lösung:', 'Fertig. Gut gemacht!', 'Die Rechnung, bitte.'];
+}
+
 it('texte sammeln', () => {
   const out: Record<string, { text: string; role: 'a' | 'b'; slow: boolean; key: string }[]> = {};
+  /** Deutsche Übersetzungen aller Sprachen (eine gemeinsame Stimme, Ordner de-de) */
+  const german = new Map<string, { text: string; role: 'a' | 'b'; slow: boolean }>();
+  const addDe = (text: string) => { const t = text.trim(); if (t && !t.includes('{') && !german.has(t)) german.set(t, { text: t, role: 'a', slow: false }); };
+  fixedGerman().forEach(addDe);
   for (const lang of Object.keys(PACKS) as LangId[]) {
     setLanguage(lang);
     const qs = profileQuestions();
@@ -34,7 +44,7 @@ it('texte sammeln', () => {
             const role = s.who === 'lokal' ? 'b' : 'a';
             add(s.text, role, true);
             s.alt.forEach((a) => add(a, role, false));
-            for (let i = 1; i < s.parts.length; i++) add(s.parts.slice(0, i).join(' '), 'a', false);
+            addDe(s.de);
           }
           for (const sc of c.scenarios) for (const l of sc.lessons) add(l.tip.example, 'a', true);
         }
@@ -42,5 +52,6 @@ it('texte sammeln', () => {
       out[`${lang}-${region}`] = [...map.values()].map((x) => ({ ...x, key: clipKey(x.text) }));
     }
   }
+  out['de-de'] = [...german.values()].map((x) => ({ ...x, key: clipKey(x.text) }));
   writeFileSync(process.env.TEXTS_OUT ?? 'texts.json', JSON.stringify(out, null, 1));
 });

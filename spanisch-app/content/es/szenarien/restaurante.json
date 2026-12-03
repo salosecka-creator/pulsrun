@@ -16,8 +16,9 @@
         "example": "Una mesa para dos, por favor.",
         "de": "Einen Tisch für zwei, bitte.",
         "highlight": "para",
-        "text": "para = für. Danach einfach die Anzahl: para dos, para cuatro.",
-        "bridge": "Fragt der Kellner nach der Anzahl, antwortest du: Somos dos (wir sind zwei)."
+        "text": "*para* heißt hier „für“. Dahinter nennst du nur die Personenzahl: para dos (für zwei), para cuatro (für vier). Mehr brauchst du beim Ankommen nicht.",
+        "bridge": "Fragt der Kellner „¿Cuántos sois?“ (Wie viele seid ihr?), antwortest du mit *Somos* + Zahl: Somos dos = Wir sind zwei.",
+        "bridgeMx": "Fragt der Kellner „¿Cuántas personas?“ (Wie viele Personen?), antwortest du mit *Somos* + Zahl: Somos dos = Wir sind zwei."
       },
       "sentences": [
         "res-01",
@@ -42,9 +43,10 @@
         "deMx": "Geben Sie mir ein Bier?",
         "highlight": "Me pone",
         "highlightMx": "Me da",
-        "text": "So bestellt man in Spanien an der Bar. Wörtlich: „Stellen Sie mir hin?“ Klingt normal und höflich.",
-        "textMx": "So bestellt man in Mexiko. Wörtlich: „Geben Sie mir?“ Klingt normal und höflich.",
-        "bridge": "me = mir. Es steht vor dem Verb."
+        "text": "So bestellst du in Spanien an der Bar: *¿Me pone …?* heißt wörtlich „Stellen Sie mir … hin?“. Dahinter kommt einfach das Getränk. Für Spanier klingt das normal und höflich.",
+        "textMx": "So bestellst du in Mexiko: *¿Me da …?* heißt wörtlich „Geben Sie mir …?“. Dahinter kommt einfach das Getränk. Das klingt normal und höflich.",
+        "bridge": "*me* heißt „mir“ und steht im Spanischen vor dem Verb, nicht dahinter wie im Deutschen: me pone = (Sie) stellen mir hin. Genauso: ¿Me trae la cuenta? = Bringen Sie mir die Rechnung?",
+        "bridgeMx": "*me* heißt „mir“ und steht im Spanischen vor dem Verb, nicht dahinter wie im Deutschen: me da = (Sie) geben mir. Genauso: ¿Me trae la cuenta? = Bringen Sie mir die Rechnung?"
       },
       "sentences": [
         "res-11",
@@ -67,9 +69,9 @@
         "deMx": "Eine Portion Tacos, bitte.",
         "highlight": "Quería",
         "highlightMx": "Me da",
-        "text": "Quería = ich hätte gern. Höflicher als quiero (ich will).",
-        "textMx": "Me da … = Geben Sie mir … So bestellt man in Mexiko.",
-        "bridge": "Was ist da drin? = ¿Qué lleva?"
+        "text": "*Quería* heißt wörtlich „ich wollte“, gemeint ist „ich hätte gern“. Damit bestellst du höflich: Quería una ración de croquetas. *Quiero* (ich will) klingt dagegen fordernd.",
+        "textMx": "Essen bestellst du in Mexiko wie Getränke: *Me da …* (Geben Sie mir …) + Gericht. Eine Portion heißt *una orden*: Me da una orden de tacos.",
+        "bridge": "Du weißt nicht, was in einem Gericht steckt? Zeig auf die Karte und frag: ¿Qué lleva? = Was ist da drin?"
       },
       "sentences": [
         "res-19",
@@ -91,8 +93,8 @@
         "example": "¿Puedo pagar con tarjeta?",
         "de": "Kann ich mit Karte zahlen?",
         "highlight": "con tarjeta",
-        "text": "con tarjeta = mit Karte. Bar heißt en efectivo.",
-        "bridge": "Eselsbrücke: efectivo = „effektives“ Geld, also Bargeld."
+        "text": "*con tarjeta* heißt „mit Karte“. Willst du bar zahlen, sagst du *en efectivo*: Pago en efectivo = Ich zahle bar.",
+        "bridge": "Eselsbrücke: Bargeld ist „effektives“ Geld, also *efectivo*. Achtung: Es heißt *en* efectivo, nicht con efectivo."
       },
       "sentences": [
         "res-29",
@@ -133,7 +135,7 @@
         "para dos",
         "por favor."
       ],
-      "tip": "Tisch = mesa (weiblich)",
+      "tip": "„Tisch“ heißt mesa. Es ist weiblich, also „una mesa“.",
       "traps": [
         "artikel"
       ]
@@ -151,7 +153,7 @@
         "ser"
       ],
       "verbsMx": [],
-      "note": "„sois“ ist die ihr-Form von ser. Die gibt es nur in Spanien."
+      "note": "„sois“ heißt „ihr seid“. Diese ihr-Form hörst du nur in Spanien. Du antwortest: Somos dos (Wir sind zwei)."
     },
     {
       "id": "res-04",
@@ -163,7 +165,7 @@
       "verbs": [
         "ser"
       ],
-      "tip": "wir sind = somos"
+      "tip": "„wir sind“ heißt somos"
     },
     {
       "id": "res-05",
@@ -193,7 +195,7 @@
       "verbs": [
         "poder"
       ],
-      "tip": "Terrasse = terraza"
+      "tip": "„Terrasse“ heißt terraza, „wenn es geht“ heißt si puede ser"
     },
     {
       "id": "res-07",
@@ -225,7 +227,7 @@
       "verbs": [
         "haber"
       ],
-      "tip": "man muss = hay que"
+      "tip": "„Man muss“ heißt hay que, danach die Grundform: hay que esperar"
     },
     {
       "id": "res-09",
@@ -265,8 +267,8 @@
       "verbsMx": [
         "traer"
       ],
-      "note": "Wörtlich: „Was stelle ich euch hin?“ os = euch.",
-      "noteMx": "„les“ = euch/Ihnen (Mehrzahl). In Lateinamerika gibt es kein „vosotros“."
+      "note": "So fragt der Kellner nach eurer Bestellung, wörtlich „Was stelle ich euch hin?“. Das „os“ heißt „euch“.",
+      "noteMx": "„les“ heißt hier „Ihnen“ oder „euch“. In Mexiko gibt es keine eigene ihr-Form: Zu mehreren Leuten sagt man immer „ustedes“."
     },
     {
       "id": "res-12",
@@ -293,8 +295,8 @@
       "verbsMx": [
         "dar"
       ],
-      "tip": "kleines Fassbier = caña",
-      "tipMx": "Geben Sie mir…? = ¿Me da…?",
+      "tip": "Bestellen an der Bar: ¿Me pone …? Kleines Bier vom Fass heißt caña.",
+      "tipMx": "Bestellen in Mexiko: ¿Me da …? Bier heißt cerveza.",
       "note": "Eine „caña“ ist ein kleines gezapftes Bier, etwa 0,2 bis 0,25 l. Flasche mit 0,33 l: „un tercio“."
     },
     {
@@ -333,7 +335,7 @@
       "verbs": [
         "tener"
       ],
-      "note": "„Tienen“ mit -n: Du fragst das ganze Lokal, also Mehrzahl.",
+      "note": "„Tienen“ heißt „haben Sie“ in der Mehrzahl, weil du das ganze Lokal fragst, nicht nur den Kellner. Genauso: ¿Tienen mesa libre? (Haben Sie einen Tisch frei?)",
       "traps": [
         "verbendung"
       ]
@@ -451,8 +453,8 @@
       ],
       "tense": "pasado",
       "tenseMx": "presente",
-      "tip": "große Portion = ración",
-      "tipMx": "Portion = orden",
+      "tip": "Bestellen: Quería … (ich hätte gern). Große Portion heißt ración.",
+      "tipMx": "Bestellen: Me da … Portion heißt orden.",
       "note": "Tapa = kleines Tellerchen, media ración = halbe Portion, ración = große Portion zum Teilen. Patatas bravas = Kartoffeln mit scharfer Soße.",
       "noteMx": "Tacos al pastor: mariniertes Schweinefleisch vom Drehspieß, oft mit Ananas."
     },
@@ -488,7 +490,7 @@
       "prio": 1,
       "es": "Sin cebolla, por favor.",
       "de": "Ohne Zwiebeln, bitte.",
-      "note": "Auf Spanisch in der Einzahl: „sin cebolla“."
+      "note": "Im Deutschen „ohne Zwiebeln“, auf Spanisch in der Einzahl: sin cebolla. Genauso: sin ajo (ohne Knoblauch)."
     },
     {
       "id": "res-25",
@@ -509,11 +511,12 @@
       "verbs": [
         "ser"
       ],
-      "note": "„ser“ für dauerhafte Eigenschaften. „Frutos secos“ = Nüsse allgemein.",
+      "note": "Mit „soy“ (ich bin), weil eine Allergie dauerhaft ist. „Frutos secos“ heißt Nüsse. Genauso: Soy [[alérgico|alérgica]] al marisco (gegen Meeresfrüchte).",
       "traps": [
         "ser-estar",
         "genus-endung"
-      ]
+      ],
+      "noteMx": "Mit „soy“ (ich bin), weil eine Allergie dauerhaft ist. „Nueces“ heißt Nüsse. Genauso: Soy [[alérgico|alérgica]] a los mariscos (gegen Meeresfrüchte)."
     },
     {
       "id": "res-26",
@@ -584,7 +587,7 @@
         "poder",
         "pagar"
       ],
-      "tip": "Nach „puedo“ kommt die Grundform: pagar",
+      "tip": "„Kann ich“ heißt puedo, danach die Grundform: pagar (zahlen)",
       "traps": [
         "infinitiv"
       ]
@@ -643,7 +646,7 @@
       "prio": 2,
       "es": "En efectivo.",
       "de": "Bar.",
-      "note": "Bar zahlen = pagar en efectivo. Nicht „con efectivo“."
+      "note": "„bar“ heißt en efectivo, mit „en“. Nicht „con“ wie bei der Karte (con tarjeta)."
     },
     {
       "id": "res-36",
@@ -680,7 +683,7 @@
         "estar"
       ],
       "tense": "pasado",
-      "note": "„Estaba“ = es war (Vergangenheit von estar). „Rico“ heißt beim Essen „lecker“.",
+      "note": "„Estaba“ heißt „es war“, „rico“ beim Essen „lecker“. Damit bedankst du dich beim Gehen.",
       "traps": [
         "muy-mucho"
       ]
@@ -826,8 +829,8 @@
     }
   ],
   "mission": {
-    "situation": "Du kommst abends mit einem Freund in eine volle Tapas-Bar in Madrid. Ich spiele den Kellner.",
-    "situationMx": "Du kommst abends mit einem Freund in ein Restaurant in Ciudad de México. Ich spiele den Kellner.",
+    "situation": "Du kommst abends mit einem Freund in eine volle Tapas-Bar in Madrid. Claude spielt den Kellner.",
+    "situationMx": "Du kommst abends mit einem Freund in ein Restaurant in Ciudad de México. Claude spielt den Kellner.",
     "goals": [
       "Einen Tisch bekommen",
       "Zwei Getränke bestellen",

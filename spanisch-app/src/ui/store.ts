@@ -11,6 +11,13 @@ import { dayKey, xpFor, type DayLog } from '../core/progress';
 import type { Diff } from '../core/match';
 import type { ParsedResult } from '../core/claudeBridge';
 import { pack, PACKS, setLanguage, type LangId } from '../lang';
+import { clipIndex } from '../services/clips';
+
+/** Verzeichnis der Aufnahmen vorab laden, damit der erste Satz ohne Verzögerung klingt */
+function preloadIndex(settings: Settings) {
+  clipIndex(`${settings.language}-${settings.region}`);
+  clipIndex('de-de');
+}
 
 export interface Report { id: string; sentenceId: string; text: string; comment: string; at: number }
 
@@ -89,6 +96,7 @@ export async function switchLanguage(id: LangId, region?: string) {
   const settings = { ...state.settings, language: id, region: nextRegion, regions: { ...regions, [id]: nextRegion } };
   const [merksaetze, lastScenario] = await Promise.all([db.getKV<string[]>(langKey('merksaetze')), db.getKV<string>(langKey('lastScenario'))]);
   set({ settings, merksaetze: merksaetze ?? [], lastScenario: lastScenario ?? PACKS[id].scenarios[0].id });
+  preloadIndex(settings);
   await db.setKV('settings', settings);
 }
 
@@ -119,6 +127,7 @@ export async function init(): Promise<void> {
     introSeen: introSeen ?? false,
   });
   db.requestPersistence();
+  preloadIndex(settings);
 }
 
 export async function saveProfile(profile: Profile) {
@@ -190,7 +199,9 @@ export async function recordPractice(r: PracticeRecord): Promise<void> {
   // Wiederholungsplan
   const existing = state.cards.get(r.sid) ?? newCardState(r.sid, now);
   const grade = r.grade ?? gradeFromResult(r.verdict, r.hintLevel);
-  const card = r.graded === false && state.cards.has(r.sid) ? existing : reviewCard(existing, r.graded === false ? Rating.Good : grade, now);
+  // Nur vorgestellt (hören, nachsprechen): Karte anlegen, aber nicht bewerten.
+  // Als „gelernt“ zählt ein Satz erst, wenn du ihn selbst gesagt hast.
+  const card = r.graded === false ? existing : reviewCard(existing, grade, now);
   const cards = new Map(state.cards);
   cards.set(r.sid, card);
   set({ cards });
