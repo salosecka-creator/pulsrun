@@ -1,0 +1,846 @@
+{
+  "id": "planos",
+  "title": "Sich verabreden",
+  "icon": "📅",
+  "level": "A2",
+  "claude": {
+    "topic": "Sich verabreden: Vorschläge machen, Tag, Uhrzeit und Treffpunkt ausmachen, absagen und verschieben",
+    "roleplay": "Du bist eine neue Bekannte aus Lissabon. Wir schreiben uns und wollen am Wochenende etwas unternehmen. Schlag Aktivitäten vor, sag einmal ab (mit Grund) und verabrede dich dann mit mir. Sprich mich mit tu an und benutz Wörter wie combinado, dá-me jeito und apetece-te.",
+    "roleplayBr": "Du bist eine neue Bekannte aus Rio de Janeiro. Wir schreiben uns und wollen am Wochenende etwas unternehmen. Schlag Aktivitäten vor, sag einmal ab (mit Grund) und verabrede dich dann mit mir. Benutz Wörter wie a gente, não dá, fechado und está a fim de."
+  },
+  "lessons": [
+    {
+      "id": "p-pla-l1",
+      "title": "Vorschlagen und zusagen",
+      "tip": {
+        "example": "Encontramo-nos amanhã?",
+        "exampleBr": "A gente se vê amanhã?",
+        "de": "Treffen wir uns morgen?",
+        "highlight": "Encontramo-nos",
+        "highlightBr": "A gente",
+        "text": "Mit der *wir*-Form machst du einen Vorschlag: *Encontramo-nos* amanhã? (Treffen wir uns morgen?), *Vamos* ao cinema? (Gehen wir ins Kino?)",
+        "textBr": "Für „wir“ sagt man in Brasilien oft *a gente* mit der er-Form: *A gente* se vê amanhã? (Sehen wir uns morgen?), *a gente* vai ao cinema (wir gehen ins Kino).",
+        "bridge": "Wochentage werden gezählt: *segunda* (Montag), *terça*, *quarta*, *quinta*, *sexta* (Freitag). Nur sábado und domingo haben eigene Namen."
+      },
+      "sentences": [
+        "p-pla-02",
+        "p-pla-03",
+        "p-pla-01",
+        "p-pla-04",
+        "p-pla-05",
+        "p-pla-06",
+        "p-pla-07",
+        "p-pla-08",
+        "p-pla-09",
+        "p-pla-10"
+      ]
+    },
+    {
+      "id": "p-pla-l2",
+      "title": "Absagen und verschieben",
+      "tip": {
+        "example": "Desculpa, hoje não posso.",
+        "exampleBr": "Foi mal, hoje não dá.",
+        "de": "Tut mir leid, heute kann ich nicht.",
+        "deBr": "Sorry, heute geht’s nicht.",
+        "highlight": "não posso",
+        "highlightBr": "não dá",
+        "text": "Absagen geht kurz: *Desculpa* + *não posso*. Mit *É que …* lieferst du den Grund nach: É que tenho de trabalhar (Ich muss nämlich arbeiten).",
+        "textBr": "Absagen geht in Brasilien locker: *Foi mal*, hoje *não dá*. Mit *É que …* lieferst du den Grund nach: É que tenho que trabalhar (Ich muss nämlich arbeiten).",
+        "bridge": "*Combinado!* heißt „abgemacht“. *Fixe!* heißt in Portugal „cool“.",
+        "bridgeBr": "*Fechado!* oder *Beleza!* heißt in Brasilien „abgemacht, passt“."
+      },
+      "sentences": [
+        "p-pla-11",
+        "p-pla-12",
+        "p-pla-13",
+        "p-pla-14",
+        "p-pla-15",
+        "p-pla-16",
+        "p-pla-17",
+        "p-pla-18",
+        "p-pla-19",
+        "p-pla-20"
+      ]
+    },
+    {
+      "id": "p-pla-l3",
+      "title": "Was unternehmen wir?",
+      "tip": {
+        "example": "O que vais fazer no fim de semana?",
+        "exampleBr": "O que você vai fazer no fim de semana?",
+        "de": "Was machst du am Wochenende?",
+        "highlight": "vais fazer",
+        "highlightBr": "vai fazer",
+        "text": "*ir* + Grundform ist die einfachste Zukunft: *vou* sair (ich werde ausgehen), *vais fazer* (du wirst machen). Damit kommst du in fast jedem Gespräch über Pläne aus.",
+        "textBr": "*ir* + Grundform ist die einfachste Zukunft: *vou* sair (ich werde ausgehen), você *vai fazer* (du wirst machen). Damit kommst du in fast jedem Gespräch über Pläne aus.",
+        "bridge": "Lust ausdrücken: *adorava* (sehr gern), *prefiro* + Grundform (lieber): prefiro ir a um concerto.",
+        "bridgeBr": "Lust ausdrücken: *adoraria* (sehr gern), *prefiro* + Grundform (lieber): prefiro ir a um show."
+      },
+      "sentences": [
+        "p-pla-21",
+        "p-pla-22",
+        "p-pla-23",
+        "p-pla-24",
+        "p-pla-25",
+        "p-pla-26",
+        "p-pla-27",
+        "p-pla-28",
+        "p-pla-29",
+        "p-pla-30",
+        "p-pla-31",
+        "p-pla-32"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "p-pla-01",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Encontramo-nos amanhã?",
+      "br": "A gente se vê amanhã?",
+      "de": "Treffen wir uns morgen?",
+      "verbs": [
+        "encontrar-se"
+      ],
+      "verbsBr": [
+        "ver"
+      ],
+      "note": "encontrar-se heißt sich treffen. Das nos hängt in Portugal hinten, das s der Verbform fällt dabei weg: encontramo-nos.",
+      "noteBr": "a gente heißt „wir“ und steht mit der er-Form: a gente se vê (wir sehen uns).",
+      "traps": [
+        "reflexiv",
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-pla-02",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Apetece-te ir tomar um café?",
+      "br": "Você está a fim de tomar alguma coisa?",
+      "de": "Hast du Lust, einen Kaffee trinken zu gehen?",
+      "deBr": "Hast du Lust, etwas trinken zu gehen?",
+      "verbs": [
+        "apetecer",
+        "ir",
+        "tomar"
+      ],
+      "verbsBr": [
+        "estar",
+        "tomar"
+      ],
+      "tip": "„Hast du Lust …?“ heißt Apetece-te …?",
+      "tipBr": "„Hast du Lust …?“ heißt Você está a fim de …?",
+      "note": "apetecer funktioniert umgekehrt: apetece-te? (wörtlich: gelüstet es dich?) heißt „hast du Lust?“.",
+      "noteBr": "estar a fim de heißt in Brasilien „Lust haben auf“.",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "p-pla-03",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Boa, alinho!",
+      "br": "Bora!",
+      "de": "Super, ich bin dabei!",
+      "deBr": "Klar, los geht’s!",
+      "verbs": [
+        "alinhar"
+      ],
+      "note": "alinhar heißt in Portugal umgangssprachlich mitmachen: alinho (ich bin dabei).",
+      "noteBr": "Bora! kommt von vamos embora und heißt „Los geht’s“ oder „Klar, bin dabei“."
+    },
+    {
+      "id": "p-pla-04",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Que tal sábado à tarde?",
+      "de": "Wie wäre es mit Samstagnachmittag?",
+      "tip": "„am Nachmittag“ heißt à tarde",
+      "note": "Que tal …? heißt hier „Wie wäre es mit …?“. à tarde heißt am Nachmittag (à ist a + a).",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-pla-05",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Sábado não posso, tenho de trabalhar.",
+      "br": "Sábado não dá, tenho que trabalhar.",
+      "de": "Samstag kann ich nicht, ich muss arbeiten.",
+      "deBr": "Samstag geht nicht, ich muss arbeiten.",
+      "verbs": [
+        "poder",
+        "ter",
+        "trabalhar"
+      ],
+      "verbsBr": [
+        "dar",
+        "ter",
+        "trabalhar"
+      ],
+      "noteBr": "não dá heißt „geht nicht“ und ist in Brasilien sehr häufig.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "p-pla-06",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "E no domingo?",
+      "de": "Und am Sonntag?",
+      "note": "no ist em + o: no domingo (am Sonntag).",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-pla-07",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Perfeito, domingo dá-me jeito.",
+      "br": "Perfeito, domingo é bom pra mim.",
+      "de": "Perfekt, Sonntag passt mir gut.",
+      "verbs": [
+        "dar"
+      ],
+      "verbsBr": [
+        "ser"
+      ],
+      "note": "dar jeito heißt in Portugal „passen, gelegen kommen“: dá-me jeito (passt mir).",
+      "noteBr": "é bom pra mim heißt „ist gut für mich“, also passt mir."
+    },
+    {
+      "id": "p-pla-08",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "A que horas nos encontramos?",
+      "br": "Que horas a gente se encontra?",
+      "de": "Um wie viel Uhr treffen wir uns?",
+      "verbs": [
+        "encontrar-se"
+      ],
+      "note": "Nach einem Fragewort steht das nos auch in Portugal vorne: a que horas nos encontramos?",
+      "noteBr": "a gente + er-Form: a gente se encontra (wir treffen uns).",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-pla-09",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Às sete, na praça?",
+      "de": "Um sieben, auf dem Platz?",
+      "note": "Uhrzeiten stehen mit às: às sete (um sieben).",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-pla-10",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Combinado, até domingo!",
+      "br": "Fechado, até domingo!",
+      "de": "Abgemacht, bis Sonntag!",
+      "note": "Combinado! heißt „abgemacht“. até + Tag heißt „bis“: até amanhã.",
+      "noteBr": "Fechado! (wörtlich: geschlossen) heißt in Brasilien „abgemacht“."
+    },
+    {
+      "id": "p-pla-11",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Desculpa, hoje não posso.",
+      "br": "Foi mal, hoje não dá.",
+      "de": "Tut mir leid, heute kann ich nicht.",
+      "deBr": "Sorry, heute geht’s nicht.",
+      "verbs": [
+        "poder"
+      ],
+      "verbsBr": [
+        "ser",
+        "dar"
+      ],
+      "note": "Desculpa (ohne e) sagt man zu Freunden, Desculpe zu Fremden.",
+      "noteBr": "Foi mal (wörtlich: war schlecht) ist eine lockere Entschuldigung unter Freunden."
+    },
+    {
+      "id": "p-pla-12",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "É que estou muito [[cansado|cansada]].",
+      "de": "Ich bin nämlich sehr müde.",
+      "verbs": [
+        "ser",
+        "estar"
+      ],
+      "note": "É que … leitet eine Begründung ein: „Es ist so, dass …“. Müde mit estar, weil es ein Zustand ist.",
+      "traps": [
+        "ser-estar",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-pla-13",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Podemos deixar para outro dia?",
+      "br": "Vamos deixar pra outro dia?",
+      "de": "Können wir es auf einen anderen Tag verschieben?",
+      "deBr": "Verschieben wir es auf einen anderen Tag?",
+      "verbs": [
+        "poder",
+        "deixar"
+      ],
+      "verbsBr": [
+        "ir",
+        "deixar"
+      ],
+      "tip": "„verschieben“ heißt deixar para outro dia",
+      "note": "Wörtlich: Können wir es für einen anderen Tag lassen? outro dia steht ohne um.",
+      "traps": [
+        "artikel"
+      ]
+    },
+    {
+      "id": "p-pla-14",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Não faz mal. Quinta dá-te jeito?",
+      "br": "Sem problema. Quinta é bom pra você?",
+      "de": "Macht nichts. Passt dir Donnerstag?",
+      "deBr": "Kein Problem. Passt dir Donnerstag?",
+      "verbs": [
+        "fazer",
+        "dar"
+      ],
+      "verbsBr": [
+        "ser"
+      ],
+      "note": "Wochentage werden gezählt: segunda (Montag), terça, quarta, quinta (Donnerstag), sexta (Freitag)."
+    },
+    {
+      "id": "p-pla-15",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Prefiro sexta.",
+      "br": "Melhor sexta.",
+      "de": "Lieber am Freitag.",
+      "verbs": [
+        "preferir"
+      ],
+      "note": "prefiro heißt ich bevorzuge. sexta ist kurz für sexta-feira (Freitag).",
+      "noteBr": "melhor heißt hier „lieber, besser“. sexta ist kurz für sexta-feira (Freitag)."
+    },
+    {
+      "id": "p-pla-16",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Vou chegar um bocadinho [[atrasado|atrasada]].",
+      "br": "Vou chegar um pouco [[atrasado|atrasada]].",
+      "de": "Ich komme ein bisschen später.",
+      "verbs": [
+        "ir",
+        "chegar"
+      ],
+      "tense": "futuro",
+      "note": "um bocadinho heißt in Portugal ein bisschen. atrasado heißt verspätet.",
+      "noteBr": "um pouco heißt ein bisschen. atrasado heißt verspätet.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-pla-17",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Sem stress, eu espero por ti.",
+      "br": "Tranquilo, eu te espero.",
+      "de": "Keine Sorge, ich warte auf dich.",
+      "verbs": [
+        "esperar"
+      ],
+      "note": "auf dich warten heißt in Portugal esperar por ti.",
+      "noteBr": "auf dich warten heißt in Brasilien te esperar, ohne Präposition.",
+      "traps": [
+        "fehlendes-wort"
+      ]
+    },
+    {
+      "id": "p-pla-18",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Depois mando-te mensagem.",
+      "br": "Depois te mando mensagem.",
+      "de": "Ich schreibe dir später.",
+      "verbs": [
+        "mandar"
+      ],
+      "note": "Das te hängt in Portugal hinten: mando-te.",
+      "noteBr": "Das te steht in Brasilien vorne: te mando.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-pla-19",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Já cheguei. Onde estás?",
+      "br": "Já cheguei. Cadê você?",
+      "de": "Ich bin schon da. Wo bist du?",
+      "verbs": [
+        "chegar",
+        "estar"
+      ],
+      "verbsBr": [
+        "chegar"
+      ],
+      "tense": "pasado",
+      "note": "Já cheguei heißt wörtlich „Ich bin schon angekommen“. estás ist die du-Form von estar.",
+      "noteBr": "cadê heißt umgangssprachlich „wo ist …?“: Cadê você? (Wo bist du?)"
+    },
+    {
+      "id": "p-pla-20",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Estou à porta, ao lado do bar.",
+      "br": "Estou na porta, do lado do bar.",
+      "de": "Ich bin am Eingang, neben der Bar.",
+      "verbs": [
+        "estar"
+      ],
+      "note": "à porta heißt an der Tür (à ist a + a). ao lado de heißt neben.",
+      "noteBr": "na porta heißt an der Tür. do lado de heißt neben.",
+      "traps": [
+        "al-del",
+        "a-en"
+      ]
+    },
+    {
+      "id": "p-pla-21",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "O que vais fazer no fim de semana?",
+      "br": "O que você vai fazer no fim de semana?",
+      "de": "Was machst du am Wochenende?",
+      "verbs": [
+        "ir",
+        "fazer"
+      ],
+      "tense": "futuro",
+      "tip": "„Was wirst du machen?“ heißt O que vais fazer?",
+      "tipBr": "„Was wirst du machen?“ heißt O que você vai fazer?",
+      "note": "vais ist die du-Form von ir. vais fazer heißt du wirst machen.",
+      "noteBr": "você vai fazer heißt du wirst machen.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-pla-22",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Vou à praia com uns amigos.",
+      "br": "Vou pra praia com uns amigos.",
+      "de": "Ich fahre mit ein paar Freunden an den Strand.",
+      "verbs": [
+        "ir"
+      ],
+      "note": "à praia heißt an den Strand (a + a). uns amigos heißt ein paar Freunde.",
+      "noteBr": "pra ist gesprochen für para: vou pra praia.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-pla-23",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Queres vir?",
+      "br": "Quer vir junto?",
+      "de": "Willst du mitkommen?",
+      "verbs": [
+        "querer",
+        "vir"
+      ],
+      "note": "queres ist die du-Form von querer. vir heißt kommen.",
+      "noteBr": "junto heißt hier mit, zusammen.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-pla-24",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Adorava!",
+      "br": "Adoraria!",
+      "de": "Sehr gern!",
+      "verbs": [
+        "adorar"
+      ],
+      "note": "Wörtlich: Ich würde es lieben. In Portugal nimmt man für „würde“ oft die -ava-Form: adorava.",
+      "noteBr": "Wörtlich: Ich würde es lieben. adoraria ist die würde-Form von adorar."
+    },
+    {
+      "id": "p-pla-25",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Vamos ao cinema hoje à noite?",
+      "de": "Gehen wir heute Abend ins Kino?",
+      "verbs": [
+        "ir"
+      ],
+      "note": "hoje à noite heißt heute Abend. ao ist a + o.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-pla-26",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Prefiro ir a um concerto.",
+      "br": "Prefiro ir a um show.",
+      "de": "Ich gehe lieber auf ein Konzert.",
+      "verbs": [
+        "preferir",
+        "ir"
+      ],
+      "note": "prefiro + Grundform heißt „ich … lieber“.",
+      "noteBr": "Konzerte (Pop, Rock) heißen in Brasilien o show.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-pla-27",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Há um concerto grátis no parque.",
+      "br": "Tem um show de graça no parque.",
+      "de": "Im Park gibt es ein kostenloses Konzert.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "grátis heißt kostenlos.",
+      "noteBr": "de graça heißt kostenlos."
+    },
+    {
+      "id": "p-pla-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Quanto custam os bilhetes?",
+      "br": "Quanto custa o ingresso?",
+      "de": "Wie viel kosten die Eintrittskarten?",
+      "deBr": "Wie viel kostet der Eintritt?",
+      "verbs": [
+        "custar"
+      ],
+      "note": "Eintrittskarte heißt in Portugal o bilhete.",
+      "noteBr": "Eintrittskarte heißt in Brasilien o ingresso.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-pla-29",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Jantamos antes?",
+      "br": "Vamos jantar antes?",
+      "de": "Essen wir vorher zu Abend?",
+      "verbs": [
+        "jantar"
+      ],
+      "verbsBr": [
+        "ir",
+        "jantar"
+      ],
+      "note": "jantar heißt zu Abend essen, almoçar zu Mittag essen."
+    },
+    {
+      "id": "p-pla-30",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Boa ideia. Conheço um sítio ótimo.",
+      "br": "Boa ideia. Conheço um lugar ótimo.",
+      "de": "Gute Idee. Ich kenne ein tolles Lokal.",
+      "verbs": [
+        "conhecer"
+      ],
+      "note": "o sítio heißt in Portugal Ort oder Lokal.",
+      "noteBr": "Ort heißt in Brasilien o lugar. Ein sítio ist dort ein kleines Landgut."
+    },
+    {
+      "id": "p-pla-31",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Mandas-me a localização?",
+      "br": "Me manda a localização?",
+      "de": "Schickst du mir den Standort?",
+      "verbs": [
+        "mandar"
+      ],
+      "note": "Das me hängt in Portugal hinten: mandas-me.",
+      "noteBr": "Das me steht in Brasilien vorne, auch am Satzanfang: me manda.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-pla-32",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Já te mando.",
+      "de": "Ich schicke ihn dir gleich.",
+      "verbs": [
+        "mandar"
+      ],
+      "note": "Nach já steht das te auch in Portugal vorne: já te mando."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "p-pla-d1",
+      "title": "Eine Verabredung ausmachen",
+      "lesson": "p-pla-l1",
+      "turns": [
+        {
+          "ich": "p-pla-02",
+          "wrong": [
+            "p-pla-11",
+            "p-pla-28"
+          ]
+        },
+        {
+          "lokal": "p-pla-03"
+        },
+        {
+          "ich": "p-pla-04",
+          "wrong": [
+            "p-pla-19",
+            "p-pla-15"
+          ]
+        },
+        {
+          "lokal": "p-pla-05"
+        },
+        {
+          "lokal": "p-pla-06"
+        },
+        {
+          "ich": "p-pla-07",
+          "wrong": [
+            "p-pla-12",
+            "p-pla-31"
+          ]
+        },
+        {
+          "ich": "p-pla-08",
+          "wrong": [
+            "p-pla-28",
+            "p-pla-21"
+          ]
+        },
+        {
+          "lokal": "p-pla-09"
+        },
+        {
+          "ich": "p-pla-10",
+          "wrong": [
+            "p-pla-16",
+            "p-pla-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-pla-d2",
+      "title": "Absagen und verschieben",
+      "lesson": "p-pla-l2",
+      "turns": [
+        {
+          "info": "Am Samstag schreibst du deiner Bekannten."
+        },
+        {
+          "ich": "p-pla-11",
+          "wrong": [
+            "p-pla-24",
+            "p-pla-07"
+          ]
+        },
+        {
+          "ich": "p-pla-12",
+          "wrong": [
+            "p-pla-25",
+            "p-pla-02"
+          ]
+        },
+        {
+          "ich": "p-pla-13",
+          "wrong": [
+            "p-pla-10",
+            "p-pla-29"
+          ]
+        },
+        {
+          "lokal": "p-pla-14"
+        },
+        {
+          "ich": "p-pla-15",
+          "wrong": [
+            "p-pla-24",
+            "p-pla-19"
+          ]
+        },
+        {
+          "info": "Am Freitag. Du bist spät dran."
+        },
+        {
+          "ich": "p-pla-16",
+          "wrong": [
+            "p-pla-26",
+            "p-pla-01"
+          ]
+        },
+        {
+          "lokal": "p-pla-17"
+        },
+        {
+          "info": "Eine Viertelstunde später."
+        },
+        {
+          "ich": "p-pla-19",
+          "wrong": [
+            "p-pla-18",
+            "p-pla-08"
+          ]
+        },
+        {
+          "lokal": "p-pla-20"
+        }
+      ]
+    },
+    {
+      "id": "p-pla-d3",
+      "title": "Pläne fürs Wochenende",
+      "lesson": "p-pla-l3",
+      "turns": [
+        {
+          "ich": "p-pla-21",
+          "wrong": [
+            "p-pla-28",
+            "p-pla-19"
+          ]
+        },
+        {
+          "lokal": "p-pla-22"
+        },
+        {
+          "lokal": "p-pla-23"
+        },
+        {
+          "ich": "p-pla-24",
+          "wrong": [
+            "p-pla-11",
+            "p-pla-13"
+          ]
+        },
+        {
+          "info": "Am Abend schreibt ihr euch noch einmal."
+        },
+        {
+          "ich": "p-pla-25",
+          "wrong": [
+            "p-pla-16",
+            "p-pla-15"
+          ]
+        },
+        {
+          "lokal": "p-pla-27"
+        },
+        {
+          "ich": "p-pla-29",
+          "wrong": [
+            "p-pla-12",
+            "p-pla-07"
+          ]
+        },
+        {
+          "lokal": "p-pla-30"
+        },
+        {
+          "ich": "p-pla-31",
+          "wrong": [
+            "p-pla-11",
+            "p-pla-04"
+          ]
+        },
+        {
+          "lokal": "p-pla-32"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du lebst seit ein paar Wochen in Lissabon und willst mit einer neuen Bekannten am Wochenende etwas unternehmen. Claude spielt die Bekannte.",
+    "situationBr": "Du lebst seit ein paar Wochen in Rio de Janeiro und willst mit einer neuen Bekannten am Wochenende etwas unternehmen. Claude spielt die Bekannte.",
+    "goals": [
+      "Etwas vorschlagen",
+      "Tag und Uhrzeit ausmachen",
+      "Einen Treffpunkt vereinbaren",
+      "Einmal höflich absagen oder verschieben"
+    ],
+    "phrases": [
+      "p-pla-02",
+      "p-pla-04",
+      "p-pla-08",
+      "p-pla-11",
+      "p-pla-13",
+      "p-pla-21"
+    ]
+  }
+}

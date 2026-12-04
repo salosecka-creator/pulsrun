@@ -2,6 +2,7 @@
   "id": "smalltalk",
   "title": "Small Talk über mich",
   "icon": "💬",
+  "level": "A1",
   "claude": {
     "topic": "Small Talk und Kennenlernen: über mich erzählen (Name, Herkunft, Beruf, Hobbys, Familie, Reisen) und Fragen zurückstellen",
     "roleplay": "Wir lernen uns abends an der Bar eines Hostels in Valencia kennen. Du bist ein lockerer Spanier Anfang 30. Stell mir Fragen zu meinem Leben und erzähl auch etwas von dir, damit ich zurückfragen kann.",

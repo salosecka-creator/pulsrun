@@ -1,0 +1,413 @@
+{
+  "id": "salud",
+  "title": "Apotheke und Arzt",
+  "icon": "💊",
+  "level": "A2",
+  "claude": {
+    "topic": "Gesundheit: Beschwerden beschreiben, in der Apotheke um Rat fragen, beim Arzt",
+    "roleplay": "Du bist Apothekerin in Málaga. Ich komme mit Halsschmerzen und Fieber. Frag, seit wann ich die Beschwerden habe und ob ich Allergien habe, empfiehl ein Mittel und erklär, wie oft ich es nehmen soll.",
+    "roleplayMx": "Du bist Apothekerin in Guadalajara. Ich komme mit Halsschmerzen und Fieber. Frag, seit wann ich die Beschwerden habe und ob ich Allergien habe, empfiehl ein Mittel und erklär, wie oft ich es nehmen soll."
+  },
+  "lessons": [
+    {
+      "id": "sal-l1",
+      "title": "Sagen, was wehtut",
+      "tip": {
+        "example": "Me duele la cabeza.",
+        "de": "Ich habe Kopfschmerzen.",
+        "highlight": "duele",
+        "text": "*doler* funktioniert wie gustar: Was wehtut, bestimmt die Form. me *duele* la cabeza (ein Ding), me *duelen* los pies (mehrere).",
+        "bridge": "Körperteile bekommen el oder la, nicht mi: me duele *la* espalda (mein Rücken tut weh)."
+      },
+      "sentences": ["sal-33", "sal-06", "sal-01", "sal-02", "sal-03", "sal-04", "sal-05", "sal-09", "sal-10", "sal-07", "sal-08", "sal-34"]
+    },
+    {
+      "id": "sal-l2",
+      "title": "In der Apotheke",
+      "tip": {
+        "example": "¿Tiene algo para la tos?",
+        "de": "Haben Sie etwas gegen Husten?",
+        "highlight": "para",
+        "text": "„gegen“ heißt bei Beschwerden *para*: algo *para* la tos (gegen Husten), algo *para* el dolor de cabeza (gegen Kopfschmerzen).",
+        "bridge": "*cada* + Zeit heißt „alle“ oder „jeden“: cada ocho horas (alle acht Stunden), cada día (jeden Tag)."
+      },
+      "sentences": ["sal-11", "sal-12", "sal-35", "sal-14", "sal-15", "sal-13", "sal-16", "sal-17", "sal-18", "sal-19", "sal-20"]
+    },
+    {
+      "id": "sal-l3",
+      "title": "Beim Arzt",
+      "tip": {
+        "example": "Le voy a recetar un antibiótico.",
+        "de": "Ich werde Ihnen ein Antibiotikum verschreiben.",
+        "highlight": "voy a",
+        "text": "*voy a* + Grundform beschreibt, was gleich passiert: *voy a* recetar (ich werde verschreiben), *vamos a* ver (mal sehen).",
+        "bridge": "Notruf in Spanien: *112*. Im Gesundheitszentrum (*centro de salud*) wirst du mit der Europäischen Krankenversicherungskarte behandelt.",
+        "bridgeMx": "Notruf in Mexiko: *911*. Viele Apotheken haben eine kleine Arztpraxis nebenan (*consultorio*). Dort bekommst du schnell und günstig einen Termin."
+      },
+      "sentences": ["sal-21", "sal-22", "sal-23", "sal-24", "sal-25", "sal-26", "sal-27", "sal-28", "sal-36", "sal-29", "sal-30", "sal-31", "sal-32"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sal-01", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me duele la cabeza.",
+      "de": "Ich habe Kopfschmerzen.",
+      "verbs": ["doler"],
+      "tip": "„mir tut … weh“ heißt me duele …",
+      "note": "Wörtlich: Mir tut der Kopf weh. doler funktioniert wie gustar. Das o im Stamm wird zu ue: duele.",
+      "traps": ["gustar", "artikel"]
+    },
+    {
+      "id": "sal-02", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me duele la garganta.",
+      "de": "Ich habe Halsschmerzen.",
+      "verbs": ["doler"],
+      "note": "Hals (innen) heißt la garganta. Körperteile bekommen la oder el, nicht mi.",
+      "traps": ["artikel"]
+    },
+    {
+      "id": "sal-03", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Me duelen los pies.",
+      "de": "Mir tun die Füße weh.",
+      "verbs": ["doler"],
+      "note": "Bei mehreren Dingen heißt es duelen: me duelen los pies, me duelen las piernas.",
+      "traps": ["gustar"]
+    },
+    {
+      "id": "sal-04", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Tengo fiebre.",
+      "de": "Ich habe Fieber.",
+      "verbs": ["tener"],
+      "note": "Fieber steht ohne Artikel: tengo fiebre. Genauso: tengo tos (ich habe Husten)."
+    },
+    {
+      "id": "sal-05", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Estoy [[resfriado|resfriada]].",
+      "mx": "Tengo gripa.",
+      "de": "Ich bin erkältet.",
+      "deMx": "Ich habe eine Erkältung.",
+      "verbs": ["estar"],
+      "verbsMx": ["tener"],
+      "note": "Mit estar, weil es ein Zustand ist. Vorsicht: constipado heißt in Spanien auch erkältet, nicht verstopft.",
+      "noteMx": "la gripa sagt man in Mexiko für Erkältung und Grippe. In Spanien heißt es la gripe.",
+      "traps": ["ser-estar", "genus-endung"]
+    },
+    {
+      "id": "sal-06", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me siento mal.",
+      "de": "Ich fühle mich schlecht.",
+      "verbs": ["sentirse"],
+      "note": "sentirse heißt sich fühlen. Das e im Stamm wird zu ie: me siento.",
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "sal-07", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Me he cortado el dedo.",
+      "mx": "Me corté el dedo.",
+      "de": "Ich habe mich in den Finger geschnitten.",
+      "verbs": ["haber", "cortarse"],
+      "verbsMx": ["cortarse"],
+      "tense": "pasado",
+      "note": "Für etwas, das heute passiert ist, nimmt man in Spanien he + Partizip: me he cortado.",
+      "noteMx": "In Mexiko nimmt man auch für heute die einfache Vergangenheit: me corté.",
+      "traps": ["reflexiv", "artikel"]
+    },
+    {
+      "id": "sal-08", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Soy [[alérgico|alérgica]] a la penicilina.",
+      "de": "Ich bin allergisch gegen Penicillin.",
+      "verbs": ["ser"],
+      "note": "allergisch gegen heißt alérgico a. Mit soy, weil eine Allergie dauerhaft ist.",
+      "traps": ["ser-estar", "genus-endung"]
+    },
+    {
+      "id": "sal-09", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "¿Desde cuándo?",
+      "de": "Seit wann?"
+    },
+    {
+      "id": "sal-10", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Desde hace dos días.",
+      "de": "Seit zwei Tagen.",
+      "tip": "„seit zwei Tagen“ heißt desde hace dos días",
+      "note": "Zeitraum: desde hace + Dauer (seit zwei Tagen). Zeitpunkt: desde + Zeitpunkt (desde ayer, seit gestern).",
+      "traps": ["fehlendes-wort"]
+    },
+    {
+      "id": "sal-11", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Tiene algo para el dolor de cabeza?",
+      "de": "Haben Sie etwas gegen Kopfschmerzen?",
+      "verbs": ["tener"],
+      "note": "„gegen“ heißt hier para. Kopfschmerzen heißt el dolor de cabeza (Schmerz des Kopfes).",
+      "traps": ["por-para"]
+    },
+    {
+      "id": "sal-12", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "¿Es para usted?",
+      "de": "Ist es für Sie?",
+      "verbs": ["ser"]
+    },
+    {
+      "id": "sal-13", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "Tome una pastilla cada ocho horas.",
+      "mx": "Tómese una pastilla cada ocho horas.",
+      "de": "Nehmen Sie alle acht Stunden eine Tablette.",
+      "verbs": ["tomar"],
+      "note": "Tome ist die höfliche Aufforderung von tomar (nehmen). cada ocho horas heißt alle acht Stunden.",
+      "noteMx": "Tómese ist die höfliche Aufforderung von tomarse (einnehmen). cada ocho horas heißt alle acht Stunden."
+    },
+    {
+      "id": "sal-14", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Necesito receta?",
+      "de": "Brauche ich ein Rezept?",
+      "verbs": ["necesitar"],
+      "note": "Rezept (vom Arzt) heißt la receta. Das gleiche Wort heißt auch Kochrezept."
+    },
+    {
+      "id": "sal-15", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "No, este se vende sin receta.",
+      "de": "Nein, das gibt es ohne Rezept.",
+      "verbs": ["vender"],
+      "note": "se vende heißt wörtlich „wird verkauft“."
+    },
+    {
+      "id": "sal-16", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Tiene algo para la tos?",
+      "de": "Haben Sie etwas gegen Husten?",
+      "verbs": ["tener"],
+      "traps": ["por-para"]
+    },
+    {
+      "id": "sal-17", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Este jarabe va muy bien.",
+      "mx": "Este jarabe es muy bueno.",
+      "de": "Dieser Sirup hilft sehr gut.",
+      "deMx": "Dieser Sirup ist sehr gut.",
+      "verbs": ["ir"],
+      "verbsMx": ["ser"],
+      "note": "ir bien heißt in Spanien auch „gut helfen, gut tun“: el jarabe va muy bien."
+    },
+    {
+      "id": "sal-18", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Cuántas veces al día?",
+      "de": "Wie oft am Tag?",
+      "note": "Wörtlich: Wie viele Male am Tag? al ist a + el.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "sal-19", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Tres veces al día, después de comer.",
+      "de": "Dreimal am Tag, nach dem Essen.",
+      "verbs": ["comer"],
+      "note": "Nach después de folgt die Grundform: después de comer (nach dem Essen).",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "sal-20", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Dónde hay una farmacia de guardia?",
+      "mx": "¿Dónde hay una farmacia abierta las veinticuatro horas?",
+      "de": "Wo gibt es eine Notdienst-Apotheke?",
+      "deMx": "Wo gibt es eine Apotheke, die rund um die Uhr offen hat?",
+      "verbs": ["haber"],
+      "note": "Welche Apotheke Notdienst hat (de guardia), steht an jeder Apotheke angeschlagen.",
+      "noteMx": "Große Apothekenketten haben in Mexiko oft rund um die Uhr geöffnet."
+    },
+    {
+      "id": "sal-21", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Necesito ver a un médico.",
+      "mx": "Necesito ver a un doctor.",
+      "de": "Ich brauche einen Arzt.",
+      "verbs": ["necesitar", "ver"],
+      "note": "Wörtlich: Ich muss einen Arzt sehen. Vor Personen steht nach dem Verb ein a: ver a un médico.",
+      "noteMx": "Arzt heißt in Mexiko meist el doctor. Vor Personen steht nach dem Verb ein a: ver a un doctor.",
+      "traps": ["fehlendes-wort"]
+    },
+    {
+      "id": "sal-22", "who": "ich", "reg": "formell", "prio": 2,
+      "es": "Quería pedir cita.",
+      "mx": "Quisiera hacer una cita.",
+      "de": "Ich möchte einen Termin vereinbaren.",
+      "verbs": ["querer", "pedir"],
+      "verbsMx": ["querer", "hacer"],
+      "tense": "pasado",
+      "tenseMx": "presente",
+      "note": "Termin heißt la cita. In Spanien sagt man pedir cita, ohne Artikel. Quería klingt höflicher als quiero.",
+      "noteMx": "Termin heißt la cita. In Mexiko sagt man hacer una cita. Quisiera klingt höflicher als quiero."
+    },
+    {
+      "id": "sal-23", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "¿Qué le pasa?",
+      "de": "Was fehlt Ihnen?",
+      "verbs": ["pasar"],
+      "note": "Wörtlich: Was passiert Ihnen? So fragt dich der Arzt nach deinen Beschwerden."
+    },
+    {
+      "id": "sal-24", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "¿Tiene seguro médico?",
+      "de": "Haben Sie eine Krankenversicherung?",
+      "verbs": ["tener"]
+    },
+    {
+      "id": "sal-25", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Sí, tengo la tarjeta sanitaria europea.",
+      "mx": "Sí, tengo seguro de viaje.",
+      "de": "Ja, ich habe die Europäische Krankenversicherungskarte.",
+      "deMx": "Ja, ich habe eine Reiseversicherung.",
+      "verbs": ["tener"],
+      "note": "Die Europäische Krankenversicherungskarte ist die Rückseite deiner deutschen Krankenkassenkarte.",
+      "noteMx": "In Mexiko gilt die deutsche Krankenkassenkarte nicht. Du brauchst eine Auslandsreise-Krankenversicherung."
+    },
+    {
+      "id": "sal-26", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Abra la boca, por favor.",
+      "de": "Öffnen Sie bitte den Mund.",
+      "verbs": ["abrir"],
+      "note": "Abra ist die höfliche Aufforderung von abrir (öffnen). Bei -ir-Verben endet sie auf -a."
+    },
+    {
+      "id": "sal-27", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "No es nada grave.",
+      "de": "Es ist nichts Schlimmes.",
+      "verbs": ["ser"],
+      "note": "Im Spanischen ist doppelte Verneinung normal: no es nada (wörtlich: es ist nicht nichts)."
+    },
+    {
+      "id": "sal-28", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Le voy a recetar un antibiótico.",
+      "de": "Ich werde Ihnen ein Antibiotikum verschreiben.",
+      "verbs": ["ir", "recetar"],
+      "tense": "futuro",
+      "note": "voy a + Grundform: was gleich passiert. le heißt hier „Ihnen“."
+    },
+    {
+      "id": "sal-29", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Beba mucha agua y descanse.",
+      "mx": "Tome mucha agua y descanse.",
+      "de": "Trinken Sie viel Wasser und ruhen Sie sich aus.",
+      "verbs": ["beber", "descansar"],
+      "verbsMx": ["tomar", "descansar"],
+      "note": "agua ist weiblich (el agua, aber mucha agua). Vor einem Ding steht mucho/mucha, nicht muy.",
+      "noteMx": "Trinken heißt in Mexiko meist tomar. agua ist weiblich (el agua, aber mucha agua).",
+      "traps": ["muy-mucho", "genus-endung"]
+    },
+    {
+      "id": "sal-30", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Tengo que volver?",
+      "de": "Muss ich wiederkommen?",
+      "verbs": ["tener", "volver"],
+      "note": "volver heißt zurückkommen. Nach tengo que folgt die Grundform.",
+      "traps": ["tener-que"]
+    },
+    {
+      "id": "sal-31", "who": "lokal", "reg": "formell", "prio": 3,
+      "es": "Si no mejora en tres días, vuelva.",
+      "de": "Wenn es in drei Tagen nicht besser ist, kommen Sie wieder.",
+      "verbs": ["mejorar", "volver"],
+      "note": "vuelva ist die höfliche Aufforderung von volver. Das o im Stamm wird zu ue."
+    },
+    {
+      "id": "sal-32", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "Llame a una ambulancia, por favor.",
+      "de": "Rufen Sie bitte einen Krankenwagen.",
+      "verbs": ["llamar"],
+      "note": "Notruf in Spanien: 112. Llame ist die höfliche Aufforderung von llamar (rufen).",
+      "noteMx": "Notruf in Mexiko: 911. Llame ist die höfliche Aufforderung von llamar (rufen)."
+    },
+    {
+      "id": "sal-33", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Qué te pasa? Tienes mala cara.",
+      "de": "Was ist los? Du siehst schlecht aus.",
+      "verbs": ["pasar", "tener"],
+      "note": "tener mala cara heißt wörtlich „ein schlechtes Gesicht haben“, also krank aussehen."
+    },
+    {
+      "id": "sal-34", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "Deberías ir al médico.",
+      "mx": "Deberías ir al doctor.",
+      "de": "Du solltest zum Arzt gehen.",
+      "verbs": ["deber", "ir"],
+      "note": "Deberías heißt du solltest. Danach folgt die Grundform: deberías ir.",
+      "traps": ["al-del", "infinitiv"]
+    },
+    {
+      "id": "sal-35", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Sí, es para mí.",
+      "de": "Ja, das ist für mich.",
+      "verbs": ["ser"],
+      "note": "Nach para heißt „mich“ mí, mit Akzent: para mí, para ti.",
+      "traps": ["por-para"]
+    },
+    {
+      "id": "sal-36", "who": "lokal", "reg": "formell", "prio": 3,
+      "es": "Entonces le receto otro.",
+      "de": "Dann verschreibe ich Ihnen ein anderes.",
+      "verbs": ["recetar"],
+      "note": "otro heißt hier „ein anderes“, ohne un davor.",
+      "traps": ["artikel"]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "sal-d1",
+      "title": "Du fühlst dich nicht gut",
+      "lesson": "sal-l1",
+      "turns": [
+        { "lokal": "sal-33" },
+        { "ich": "sal-06", "wrong": ["sal-35", "sal-14"] },
+        { "ich": "sal-01", "wrong": ["sal-18", "sal-11"] },
+        { "lokal": "sal-09" },
+        { "ich": "sal-10", "wrong": ["sal-30", "sal-22"] },
+        { "ich": "sal-04", "wrong": ["sal-08", "sal-16"] },
+        { "lokal": "sal-34" }
+      ]
+    },
+    {
+      "id": "sal-d2",
+      "title": "In der Apotheke",
+      "lesson": "sal-l2",
+      "turns": [
+        { "ich": "sal-11", "wrong": ["sal-21", "sal-30"] },
+        { "lokal": "sal-12" },
+        { "ich": "sal-35", "wrong": ["sal-06", "sal-20"] },
+        { "ich": "sal-14", "wrong": ["sal-04", "sal-32"] },
+        { "lokal": "sal-15" },
+        { "lokal": "sal-13" },
+        { "ich": "sal-16", "wrong": ["sal-02", "sal-21"] },
+        { "lokal": "sal-17" },
+        { "ich": "sal-18", "wrong": ["sal-10", "sal-14"] },
+        { "lokal": "sal-19" }
+      ]
+    },
+    {
+      "id": "sal-d3",
+      "title": "Beim Arzt",
+      "lesson": "sal-l3",
+      "turns": [
+        { "lokal": "sal-23" },
+        { "ich": "sal-02", "wrong": ["sal-35", "sal-18"] },
+        { "ich": "sal-04", "wrong": ["sal-14", "sal-25"] },
+        { "lokal": "sal-24" },
+        { "ich": "sal-25", "wrong": ["sal-22", "sal-06"] },
+        { "lokal": "sal-26" },
+        { "lokal": "sal-27" },
+        { "lokal": "sal-28" },
+        { "ich": "sal-08", "wrong": ["sal-04", "sal-21"] },
+        { "lokal": "sal-36" },
+        { "lokal": "sal-29" },
+        { "ich": "sal-30", "wrong": ["sal-14", "sal-32"] },
+        { "lokal": "sal-31" }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist in Málaga und hast seit gestern Halsschmerzen und Fieber. Claude spielt die Apothekerin.",
+    "situationMx": "Du bist in Guadalajara und hast seit gestern Halsschmerzen und Fieber. Claude spielt die Apothekerin.",
+    "goals": [
+      "Sagen, was dir wehtut und seit wann",
+      "Nach einem Mittel fragen",
+      "Fragen, wie oft du es nehmen sollst",
+      "Fragen, ob du ein Rezept brauchst"
+    ],
+    "phrases": ["sal-02", "sal-04", "sal-10", "sal-11", "sal-18", "sal-14"]
+  }
+}

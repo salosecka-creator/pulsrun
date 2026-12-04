@@ -239,6 +239,261 @@
       "id": "leer",
       "de": "lesen",
       "core": false
+    },
+    {
+      "id": "costar",
+      "de": "kosten",
+      "core": false
+    },
+    {
+      "id": "probar",
+      "de": "probieren, anprobieren",
+      "core": false
+    },
+    {
+      "id": "mirar",
+      "de": "schauen, ansehen",
+      "core": false
+    },
+    {
+      "id": "quedar",
+      "de": "sich treffen; passen, sitzen",
+      "core": false
+    },
+    {
+      "id": "aceptar",
+      "de": "annehmen, akzeptieren",
+      "core": false
+    },
+    {
+      "id": "cambiar",
+      "de": "wechseln, umtauschen",
+      "core": false
+    },
+    {
+      "id": "pasar",
+      "de": "passieren; verbringen",
+      "core": false
+    },
+    {
+      "id": "decir",
+      "de": "sagen",
+      "core": false
+    },
+    {
+      "id": "parar",
+      "de": "halten, anhalten",
+      "core": false
+    },
+    {
+      "id": "bajarse",
+      "de": "aussteigen",
+      "core": false
+    },
+    {
+      "id": "avisar",
+      "de": "Bescheid sagen",
+      "core": false
+    },
+    {
+      "id": "llegar",
+      "de": "ankommen",
+      "core": false
+    },
+    {
+      "id": "comprar",
+      "de": "kaufen",
+      "core": false
+    },
+    {
+      "id": "recargar",
+      "de": "aufladen",
+      "core": false
+    },
+    {
+      "id": "pedir",
+      "de": "bestellen, bitten um",
+      "core": false
+    },
+    {
+      "id": "cobrar",
+      "de": "Geld verlangen, kassieren",
+      "core": false
+    },
+    {
+      "id": "deber",
+      "de": "schulden; sollen",
+      "core": false
+    },
+    {
+      "id": "venir",
+      "de": "kommen",
+      "core": false
+    },
+    {
+      "id": "sentarse",
+      "de": "sich setzen",
+      "core": false
+    },
+    {
+      "id": "dejar",
+      "de": "lassen",
+      "core": false
+    },
+    {
+      "id": "permitir",
+      "de": "erlauben",
+      "core": false
+    },
+    {
+      "id": "guardar",
+      "de": "aufbewahren",
+      "core": false
+    },
+    {
+      "id": "aparcar",
+      "de": "parken (Spanien)",
+      "core": false
+    },
+    {
+      "id": "estacionar",
+      "de": "parken (Mexiko)",
+      "core": false
+    },
+    {
+      "id": "cerrar",
+      "de": "schließen",
+      "core": false
+    },
+    {
+      "id": "funcionar",
+      "de": "funktionieren",
+      "core": false
+    },
+    {
+      "id": "mandar",
+      "de": "schicken",
+      "core": false
+    },
+    {
+      "id": "doler",
+      "de": "wehtun",
+      "core": false
+    },
+    {
+      "id": "sentirse",
+      "de": "sich fühlen",
+      "core": false
+    },
+    {
+      "id": "cortarse",
+      "de": "sich schneiden",
+      "core": false
+    },
+    {
+      "id": "vender",
+      "de": "verkaufen",
+      "core": false
+    },
+    {
+      "id": "comer",
+      "de": "essen",
+      "core": false
+    },
+    {
+      "id": "recetar",
+      "de": "verschreiben",
+      "core": false
+    },
+    {
+      "id": "beber",
+      "de": "trinken",
+      "core": false
+    },
+    {
+      "id": "descansar",
+      "de": "sich ausruhen",
+      "core": false
+    },
+    {
+      "id": "volver",
+      "de": "zurückkommen",
+      "core": false
+    },
+    {
+      "id": "mejorar",
+      "de": "besser werden",
+      "core": false
+    },
+    {
+      "id": "llamar",
+      "de": "rufen, anrufen",
+      "core": false
+    },
+    {
+      "id": "apetecer",
+      "de": "Lust haben auf (wie gustar)",
+      "core": false
+    },
+    {
+      "id": "antojarse",
+      "de": "Lust haben auf (Mexiko, wie gustar)",
+      "core": false
+    },
+    {
+      "id": "apuntarse",
+      "de": "mitmachen, sich anmelden",
+      "core": false
+    },
+    {
+      "id": "esperar",
+      "de": "warten; hoffen",
+      "core": false
+    },
+    {
+      "id": "escribir",
+      "de": "schreiben",
+      "core": false
+    },
+    {
+      "id": "preferir",
+      "de": "lieber mögen, bevorzugen",
+      "core": false
+    },
+    {
+      "id": "cenar",
+      "de": "zu Abend essen",
+      "core": false
+    },
+    {
+      "id": "conocer",
+      "de": "kennen",
+      "core": false
+    },
+    {
+      "id": "terminar",
+      "de": "beenden, fertig werden",
+      "core": false
+    },
+    {
+      "id": "jugar",
+      "de": "spielen",
+      "core": false
+    },
+    {
+      "id": "perder",
+      "de": "verlieren, verpassen",
+      "core": false
+    },
+    {
+      "id": "empezar",
+      "de": "anfangen",
+      "core": false
+    },
+    {
+      "id": "llover",
+      "de": "regnen",
+      "core": false
     }
   ]
 }

@@ -1,0 +1,780 @@
+{
+  "id": "transportes",
+  "title": "Unterwegs: Bus, Bahn und Taxi",
+  "icon": "🚌",
+  "level": "A1",
+  "claude": {
+    "topic": "Unterwegs mit Bus, Bahn und Taxi: Fahrkarten, Abfahrtszeiten, Haltestellen, Taxifahrten",
+    "roleplay": "Du arbeitest am Fahrkartenschalter im Bahnhof Santa Apolónia in Lissabon. Ich will nach Coimbra. Frag Só ida ou ida e volta?, nenn Abfahrtszeit, Fahrtdauer und Gleis (linha).",
+    "roleplayBr": "Du arbeitest am Schalter im Busbahnhof (rodoviária) in Rio de Janeiro. Ich will nach Paraty. Frag Só ida ou ida e volta?, nenn Abfahrtszeit, Fahrtdauer und Bussteig (plataforma)."
+  },
+  "lessons": [
+    {
+      "id": "p-tra-l1",
+      "title": "Fahrkarten kaufen",
+      "tip": {
+        "example": "Um bilhete para Coimbra.",
+        "exampleBr": "Uma passagem para Paraty.",
+        "de": "Eine Fahrkarte nach Coimbra.",
+        "deBr": "Eine Fahrkarte nach Paraty.",
+        "highlight": "para",
+        "text": "Das Ziel einer Fahrkarte steht mit *para*: um bilhete *para* Coimbra. Fährst du selbst hin, sagt man in Portugal vou *a* Coimbra (kurz) oder vou *para* Coimbra (um zu bleiben).",
+        "textBr": "Das Ziel einer Fahrkarte steht mit *para*: uma passagem *para* Paraty. Auch beim Fahren sagt man in Brasilien meist *para*, gesprochen pra: vou pra Paraty.",
+        "bridge": "Uhrzeiten: *às* dez (um zehn), às dez *e um quarto* (Viertel nach zehn), às dez *e meia* (halb elf, nicht halb zehn!).",
+        "bridgeBr": "Uhrzeiten: *às* dez (um zehn), às dez *e quinze* (10:15), às dez *e meia* (halb elf, nicht halb zehn!)."
+      },
+      "sentences": [
+        "p-tra-01",
+        "p-tra-02",
+        "p-tra-03",
+        "p-tra-04",
+        "p-tra-05",
+        "p-tra-06",
+        "p-tra-07",
+        "p-tra-08",
+        "p-tra-09",
+        "p-tra-31"
+      ]
+    },
+    {
+      "id": "p-tra-l2",
+      "title": "Bus und Metro in der Stadt",
+      "tip": {
+        "example": "Onde tenho de sair?",
+        "exampleBr": "Onde eu tenho que descer?",
+        "de": "Wo muss ich aussteigen?",
+        "highlight": "tenho de",
+        "highlightBr": "tenho que",
+        "text": "*ter de* + Grundform heißt „müssen“: *tenho de* sair (ich muss aussteigen), *tenho de* mudar (ich muss umsteigen).",
+        "textBr": "*ter que* + Grundform heißt „müssen“: *tenho que* descer (ich muss aussteigen), *tenho que* trocar de ônibus (ich muss umsteigen).",
+        "bridge": "Bus heißt in Portugal *o autocarro*, die Haltestelle *a paragem*.",
+        "bridgeBr": "Bus heißt in Brasilien *o ônibus*, die Haltestelle *o ponto*."
+      },
+      "sentences": [
+        "p-tra-10",
+        "p-tra-11",
+        "p-tra-12",
+        "p-tra-13",
+        "p-tra-14",
+        "p-tra-15",
+        "p-tra-16",
+        "p-tra-17",
+        "p-tra-18",
+        "p-tra-19",
+        "p-tra-20",
+        "p-tra-32"
+      ]
+    },
+    {
+      "id": "p-tra-l3",
+      "title": "Mit dem Taxi",
+      "tip": {
+        "example": "Pode parar aqui, por favor?",
+        "de": "Können Sie bitte hier halten?",
+        "highlight": "Pode",
+        "text": "Mit *Pode …?* + Grundform bittest du höflich um etwas: *Pode* parar aqui? (Können Sie hier halten?), *Pode* ir mais devagar? (Können Sie langsamer fahren?)",
+        "bridge": "Trinkgeld im Taxi ist in Portugal kein Muss, man rundet meist auf.",
+        "bridgeBr": "In brasilianischen Städten fährt man viel mit Apps wie Uber oder 99. Normale Taxis haben ein Taxameter (*taxímetro*)."
+      },
+      "sentences": [
+        "p-tra-22",
+        "p-tra-23",
+        "p-tra-24",
+        "p-tra-25",
+        "p-tra-21",
+        "p-tra-26",
+        "p-tra-28",
+        "p-tra-29",
+        "p-tra-30",
+        "p-tra-27"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "p-tra-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Um bilhete para Coimbra, se faz favor.",
+      "br": "Uma passagem para Paraty, por favor.",
+      "de": "Eine Fahrkarte nach Coimbra, bitte.",
+      "deBr": "Eine Fahrkarte nach Paraty, bitte.",
+      "note": "Fahrkarte heißt in Portugal o bilhete.",
+      "noteBr": "Für Fernbus und Flug heißt die Fahrkarte in Brasilien a passagem. Fernreisen macht man dort meist mit dem Bus.",
+      "traps": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "p-tra-02",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Só ida ou ida e volta?",
+      "de": "Nur hin oder hin und zurück?"
+    },
+    {
+      "id": "p-tra-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Ida e volta, se faz favor.",
+      "br": "Ida e volta, por favor.",
+      "de": "Hin und zurück, bitte."
+    },
+    {
+      "id": "p-tra-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "A que horas sai o próximo comboio?",
+      "br": "A que horas sai o próximo ônibus?",
+      "de": "Wann fährt der nächste Zug?",
+      "deBr": "Wann fährt der nächste Bus?",
+      "verbs": [
+        "sair"
+      ],
+      "tip": "„Wann fährt …?“ heißt A que horas sai …?",
+      "note": "Zug heißt in Portugal o comboio. sair heißt abfahren (wörtlich: hinausgehen), chegar ankommen.",
+      "noteBr": "Bus heißt in Brasilien o ônibus. sair heißt abfahren, chegar ankommen."
+    },
+    {
+      "id": "p-tra-05",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Sai às dez e um quarto.",
+      "br": "Sai às dez e quinze.",
+      "de": "Er fährt um Viertel nach zehn.",
+      "deBr": "Er fährt um zehn Uhr fünfzehn.",
+      "verbs": [
+        "sair"
+      ],
+      "note": "e um quarto heißt Viertel nach, e meia halb: às dez e meia = 10:30.",
+      "noteBr": "In Brasilien sagt man die Minuten meist als Zahl: dez e quinze (10:15)."
+    },
+    {
+      "id": "p-tra-06",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Quanto tempo demora a viagem?",
+      "de": "Wie lange dauert die Fahrt?",
+      "verbs": [
+        "demorar"
+      ],
+      "note": "demorar heißt dauern. Genauso: Quanto tempo demora o autocarro?",
+      "noteBr": "demorar heißt dauern. Genauso: Quanto tempo demora o ônibus?"
+    },
+    {
+      "id": "p-tra-07",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Cerca de duas horas.",
+      "br": "Umas duas horas.",
+      "de": "Ungefähr zwei Stunden.",
+      "note": "cerca de heißt ungefähr. Vor horas heißt zwei duas (weiblich).",
+      "noteBr": "umas vor einer Zahl heißt ungefähr. Vor horas heißt zwei duas (weiblich).",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-tra-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "De que linha sai?",
+      "br": "De que plataforma sai?",
+      "de": "Von welchem Gleis fährt er?",
+      "deBr": "Von welchem Bussteig fährt er?",
+      "verbs": [
+        "sair"
+      ],
+      "note": "Gleis heißt in Portugal a linha.",
+      "noteBr": "Im Busbahnhof (a rodoviária) heißt der Bussteig a plataforma."
+    },
+    {
+      "id": "p-tra-09",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Da linha quatro.",
+      "br": "Da plataforma quatro.",
+      "de": "Von Gleis vier.",
+      "deBr": "Vom Bussteig vier.",
+      "note": "da ist de + a.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-tra-10",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Que autocarro vai para o centro?",
+      "br": "Qual ônibus vai para o centro?",
+      "de": "Welcher Bus fährt ins Zentrum?",
+      "verbs": [
+        "ir"
+      ],
+      "note": "Bus heißt in Portugal o autocarro. Für fahren (mit einem Ziel) sagt man einfach ir.",
+      "noteBr": "Bus heißt in Brasilien o ônibus. Für fahren (mit einem Ziel) sagt man einfach ir."
+    },
+    {
+      "id": "p-tra-11",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "O vinte e sete.",
+      "de": "Der Siebenundzwanziger.",
+      "note": "Buslinien nennt man mit o und der Nummer: o vinte e sete."
+    },
+    {
+      "id": "p-tra-12",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Onde é a paragem?",
+      "br": "Onde fica o ponto de ônibus?",
+      "de": "Wo ist die Haltestelle?",
+      "verbs": [
+        "ser"
+      ],
+      "verbsBr": [
+        "ficar"
+      ],
+      "note": "Haltestelle heißt in Portugal a paragem.",
+      "noteBr": "Haltestelle heißt in Brasilien o ponto (de ônibus)."
+    },
+    {
+      "id": "p-tra-13",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "É em frente ao banco.",
+      "br": "Fica em frente ao banco.",
+      "de": "Sie ist gegenüber der Bank.",
+      "verbs": [
+        "ser"
+      ],
+      "verbsBr": [
+        "ficar"
+      ],
+      "note": "em frente a heißt gegenüber. a + o wird zu ao.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-tra-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Este autocarro passa pela estação?",
+      "br": "Esse ônibus passa na rodoviária?",
+      "de": "Fährt dieser Bus am Bahnhof vorbei?",
+      "deBr": "Hält dieser Bus am Busbahnhof?",
+      "verbs": [
+        "passar"
+      ],
+      "note": "pela ist por + a.",
+      "noteBr": "a rodoviária ist der Busbahnhof. na ist em + a.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-tra-15",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Onde tenho de sair?",
+      "br": "Onde eu tenho que descer?",
+      "de": "Wo muss ich aussteigen?",
+      "verbs": [
+        "ter",
+        "sair"
+      ],
+      "verbsBr": [
+        "ter",
+        "descer"
+      ],
+      "tip": "„aussteigen“ heißt sair",
+      "tipBr": "„aussteigen“ heißt descer",
+      "note": "ter de + Grundform heißt müssen. Aussteigen heißt in Portugal sair.",
+      "noteBr": "ter que + Grundform heißt müssen. Aussteigen heißt in Brasilien descer.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "p-tra-16",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Na terceira paragem.",
+      "br": "No terceiro ponto.",
+      "de": "An der dritten Haltestelle.",
+      "note": "na ist em + a. Ordnungszahlen: primeira, segunda, terceira.",
+      "noteBr": "no ist em + o. Ordnungszahlen: primeiro, segundo, terceiro.",
+      "traps": [
+        "al-del",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-tra-17",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 3,
+      "pt": "Pode avisar-me quando chegarmos?",
+      "br": "Pode me avisar quando a gente chegar?",
+      "de": "Sagen Sie mir Bescheid, wenn wir da sind?",
+      "verbs": [
+        "poder",
+        "avisar",
+        "chegar"
+      ],
+      "note": "chegarmos ist eine Sonderform nach quando, wenn es um etwas Kommendes geht. Lern den Satz als festen Ausdruck.",
+      "noteBr": "a gente heißt „wir“ und ist in Brasilien sehr häufig. Lern den Satz als festen Ausdruck."
+    },
+    {
+      "id": "p-tra-18",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Onde posso comprar um cartão para o metro?",
+      "br": "Onde posso recarregar o cartão do metrô?",
+      "de": "Wo kann ich eine Karte für die Metro kaufen?",
+      "deBr": "Wo kann ich die Metrokarte aufladen?",
+      "verbs": [
+        "poder",
+        "comprar"
+      ],
+      "verbsBr": [
+        "poder",
+        "recarregar"
+      ],
+      "note": "In Lissabon und Porto fährst du Metro und Bus mit einer aufladbaren Karte. Nach posso folgt die Grundform.",
+      "noteBr": "Metro heißt in Brasilien o metrô (mit Dach auf dem o). Aufladen heißt recarregar.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-tra-19",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Na máquina, ao lado da entrada.",
+      "br": "Na bilheteria, do lado da entrada.",
+      "de": "Am Automaten neben dem Eingang.",
+      "deBr": "Am Schalter neben dem Eingang.",
+      "note": "ao lado de heißt neben.",
+      "noteBr": "do lado de heißt in Brasilien neben. a bilheteria ist der Fahrkartenschalter.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-tra-20",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Este lugar está livre?",
+      "br": "Esse lugar está ocupado?",
+      "de": "Ist dieser Platz frei?",
+      "deBr": "Ist dieser Platz besetzt?",
+      "verbs": [
+        "estar"
+      ]
+    },
+    {
+      "id": "p-tra-21",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Pode chamar-me um táxi?",
+      "br": "Pode chamar um táxi pra mim?",
+      "de": "Können Sie mir ein Taxi rufen?",
+      "verbs": [
+        "poder",
+        "chamar"
+      ],
+      "note": "Das me hängt in Portugal hinten am Verb: chamar-me.",
+      "noteBr": "pra mim heißt für mich (pra ist gesprochen für para).",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-tra-22",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Para onde vai?",
+      "br": "Pra onde vamos?",
+      "de": "Wohin fahren Sie?",
+      "deBr": "Wohin fahren wir?",
+      "verbs": [
+        "ir"
+      ],
+      "note": "Wörtlich: Wohin gehen Sie? Für fahren und gehen nimmt man einfach ir."
+    },
+    {
+      "id": "p-tra-23",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Para esta morada, por favor.",
+      "br": "Para este endereço, por favor.",
+      "de": "Zu dieser Adresse, bitte.",
+      "note": "Adresse heißt in Portugal a morada. Dabei zeigst du sie auf dem Handy.",
+      "noteBr": "Adresse heißt in Brasilien o endereço. Dabei zeigst du sie auf dem Handy."
+    },
+    {
+      "id": "p-tra-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Quanto custa mais ou menos até ao aeroporto?",
+      "br": "Quanto fica mais ou menos até o aeroporto?",
+      "de": "Wie viel kostet es ungefähr bis zum Flughafen?",
+      "verbs": [
+        "custar"
+      ],
+      "verbsBr": [
+        "ficar"
+      ],
+      "note": "mais ou menos heißt ungefähr. In Portugal sagt man até ao (bis zum).",
+      "noteBr": "Quanto fica? heißt „Wie viel macht das?“. In Brasilien sagt man até o (bis zum).",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-tra-25",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Uns vinte euros.",
+      "br": "Uns oitenta reais.",
+      "de": "Ungefähr zwanzig Euro.",
+      "deBr": "Ungefähr achtzig Reais.",
+      "note": "uns vor einer Zahl heißt ungefähr."
+    },
+    {
+      "id": "p-tra-26",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Pode parar aqui, por favor?",
+      "de": "Können Sie bitte hier halten?",
+      "verbs": [
+        "poder",
+        "parar"
+      ],
+      "note": "Nach pode folgt die Grundform: pode parar.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-tra-27",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Pode dar-me um recibo?",
+      "br": "Pode me dar um recibo?",
+      "de": "Können Sie mir eine Quittung geben?",
+      "verbs": [
+        "poder",
+        "dar"
+      ],
+      "note": "Das me hängt in Portugal hinten: dar-me.",
+      "noteBr": "Das me steht in Brasilien vor dem Verb: me dar.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-tra-28",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Agora há muito trânsito.",
+      "br": "Agora tem muito trânsito.",
+      "de": "Gerade ist viel Verkehr.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "há heißt es gibt. muito passt sich an: muito trânsito, muita gente.",
+      "noteBr": "Für „es gibt“ sagt man in Brasilien tem. muito passt sich an: muito trânsito, muita gente.",
+      "traps": [
+        "muy-mucho"
+      ]
+    },
+    {
+      "id": "p-tra-29",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Quanto lhe devo?",
+      "br": "Quanto deu?",
+      "de": "Was schulde ich Ihnen?",
+      "deBr": "Wie viel macht das?",
+      "verbs": [
+        "dever"
+      ],
+      "verbsBr": [
+        "dar"
+      ],
+      "note": "lhe heißt hier „Ihnen“. So fragst du am Ende der Fahrt nach dem Preis.",
+      "noteBr": "Quanto deu? (wörtlich: Wie viel hat es ergeben?) fragst du in Brasilien am Ende der Fahrt."
+    },
+    {
+      "id": "p-tra-30",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "São dezoito euros.",
+      "br": "Deu setenta e cinco reais.",
+      "de": "Das macht achtzehn Euro.",
+      "deBr": "Das macht fünfundsiebzig Reais.",
+      "verbs": [
+        "ser"
+      ],
+      "verbsBr": [
+        "dar"
+      ],
+      "note": "Zahlen 16 bis 19 schreibt man in Portugal dezasseis, dezassete, dezoito, dezanove."
+    },
+    {
+      "id": "p-tra-31",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 3,
+      "pt": "O comboio está atrasado dez minutos.",
+      "br": "O ônibus está atrasado.",
+      "de": "Der Zug hat zehn Minuten Verspätung.",
+      "deBr": "Der Bus hat Verspätung.",
+      "verbs": [
+        "estar"
+      ],
+      "note": "atrasado heißt verspätet. Die Verspätung heißt o atraso."
+    },
+    {
+      "id": "p-tra-32",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Está livre, sente-se.",
+      "br": "Não, pode sentar.",
+      "de": "Er ist frei, setzen Sie sich.",
+      "deBr": "Nein, Sie können sich setzen.",
+      "verbs": [
+        "estar",
+        "sentar-se"
+      ],
+      "verbsBr": [
+        "poder",
+        "sentar-se"
+      ],
+      "note": "sente-se ist die höfliche Aufforderung von sentar-se (sich setzen).",
+      "noteBr": "pode sentar (Sie können sich setzen) ist in Brasilien die freundliche Antwort."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "p-tra-d1",
+      "title": "Am Fahrkartenschalter",
+      "lesson": "p-tra-l1",
+      "turns": [
+        {
+          "info": "Du stehst am Fahrkartenschalter."
+        },
+        {
+          "ich": "p-tra-01",
+          "wrong": [
+            "p-tra-23",
+            "p-tra-10"
+          ]
+        },
+        {
+          "lokal": "p-tra-02"
+        },
+        {
+          "ich": "p-tra-03",
+          "wrong": [
+            "p-tra-27",
+            "p-tra-12"
+          ]
+        },
+        {
+          "ich": "p-tra-04",
+          "wrong": [
+            "p-tra-29",
+            "p-tra-20"
+          ]
+        },
+        {
+          "lokal": "p-tra-05"
+        },
+        {
+          "ich": "p-tra-06",
+          "wrong": [
+            "p-tra-15",
+            "p-tra-26"
+          ]
+        },
+        {
+          "lokal": "p-tra-07"
+        },
+        {
+          "ich": "p-tra-08",
+          "wrong": [
+            "p-tra-24",
+            "p-tra-21"
+          ]
+        },
+        {
+          "lokal": "p-tra-09"
+        },
+        {
+          "lokal": "p-tra-31"
+        }
+      ]
+    },
+    {
+      "id": "p-tra-d2",
+      "title": "Mit dem Bus ins Zentrum",
+      "lesson": "p-tra-l2",
+      "turns": [
+        {
+          "ich": "p-tra-10",
+          "wrong": [
+            "p-tra-06",
+            "p-tra-29"
+          ]
+        },
+        {
+          "lokal": "p-tra-11"
+        },
+        {
+          "ich": "p-tra-12",
+          "wrong": [
+            "p-tra-03",
+            "p-tra-27"
+          ]
+        },
+        {
+          "lokal": "p-tra-13"
+        },
+        {
+          "info": "Du steigst in den Bus und siehst einen Platz."
+        },
+        {
+          "ich": "p-tra-20",
+          "wrong": [
+            "p-tra-04",
+            "p-tra-01"
+          ]
+        },
+        {
+          "lokal": "p-tra-32"
+        },
+        {
+          "ich": "p-tra-15",
+          "wrong": [
+            "p-tra-23",
+            "p-tra-03"
+          ]
+        },
+        {
+          "lokal": "p-tra-16"
+        }
+      ]
+    },
+    {
+      "id": "p-tra-d3",
+      "title": "Im Taxi",
+      "lesson": "p-tra-l3",
+      "turns": [
+        {
+          "lokal": "p-tra-22"
+        },
+        {
+          "ich": "p-tra-23",
+          "wrong": [
+            "p-tra-08",
+            "p-tra-15"
+          ]
+        },
+        {
+          "ich": "p-tra-24",
+          "wrong": [
+            "p-tra-20",
+            "p-tra-04"
+          ]
+        },
+        {
+          "lokal": "p-tra-25"
+        },
+        {
+          "lokal": "p-tra-28"
+        },
+        {
+          "info": "Ihr seid fast da."
+        },
+        {
+          "ich": "p-tra-26",
+          "wrong": [
+            "p-tra-12",
+            "p-tra-01"
+          ]
+        },
+        {
+          "ich": "p-tra-29",
+          "wrong": [
+            "p-tra-06",
+            "p-tra-10"
+          ]
+        },
+        {
+          "lokal": "p-tra-30"
+        },
+        {
+          "ich": "p-tra-27",
+          "wrong": [
+            "p-tra-03",
+            "p-tra-08"
+          ]
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist im Bahnhof Santa Apolónia in Lissabon und willst einen Tagesausflug nach Coimbra machen. Claude spielt den Mitarbeiter am Schalter.",
+    "situationBr": "Du bist im Busbahnhof (rodoviária) in Rio de Janeiro und willst nach Paraty fahren. Claude spielt den Mitarbeiter am Schalter.",
+    "goals": [
+      "Eine Fahrkarte hin und zurück kaufen",
+      "Nach der Abfahrtszeit fragen",
+      "Fragen, wie lange die Fahrt dauert",
+      "Nach dem Gleis oder Bussteig fragen"
+    ],
+    "phrases": [
+      "p-tra-01",
+      "p-tra-03",
+      "p-tra-04",
+      "p-tra-06",
+      "p-tra-08"
+    ]
+  }
+}

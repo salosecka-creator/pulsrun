@@ -1,0 +1,391 @@
+{
+  "id": "transporte",
+  "title": "Unterwegs: Bus, Bahn und Taxi",
+  "icon": "🚌",
+  "level": "A1",
+  "claude": {
+    "topic": "Unterwegs mit Bus, Bahn und Taxi: Fahrkarten, Abfahrtszeiten, Haltestellen, Taxifahrten",
+    "roleplay": "Du arbeitest am Fahrkartenschalter im Bahnhof Atocha in Madrid. Ich will nach Toledo. Frag ¿Solo ida o ida y vuelta?, nenn Abfahrtszeit, Fahrtdauer und Gleis (vía).",
+    "roleplayMx": "Du arbeitest am Schalter im Busbahnhof in Mexiko-Stadt. Ich will nach Puebla. Frag ¿Sencillo o redondo?, nenn Abfahrtszeit, Fahrtdauer und Bussteig (andén)."
+  },
+  "lessons": [
+    {
+      "id": "tra-l1",
+      "title": "Fahrkarten kaufen",
+      "tip": {
+        "example": "Un billete para Sevilla, por favor.",
+        "exampleMx": "Un boleto para Puebla, por favor.",
+        "de": "Eine Fahrkarte nach Sevilla, bitte.",
+        "deMx": "Eine Fahrkarte nach Puebla, bitte.",
+        "highlight": "para",
+        "text": "Das Ziel einer Fahrkarte steht mit *para*: un billete *para* Sevilla. Fährst du selbst irgendwohin, nimmst du *a*: voy *a* Sevilla.",
+        "textMx": "Das Ziel einer Fahrkarte steht mit *para*: un boleto *para* Puebla. Fährst du selbst irgendwohin, nimmst du *a*: voy *a* Puebla.",
+        "bridge": "Uhrzeiten stehen mit *a las*: a las diez (um zehn), a las diez *y cuarto* (Viertel nach zehn), a las diez *y media* (halb elf, nicht halb zehn!)."
+      },
+      "sentences": ["tra-01", "tra-02", "tra-03", "tra-04", "tra-05", "tra-06", "tra-07", "tra-08", "tra-09", "tra-31"]
+    },
+    {
+      "id": "tra-l2",
+      "title": "Bus und Metro in der Stadt",
+      "tip": {
+        "example": "¿Dónde tengo que bajarme?",
+        "de": "Wo muss ich aussteigen?",
+        "highlight": "tengo que",
+        "text": "*tengo que* + Grundform heißt „ich muss“: tengo que bajarme (ich muss aussteigen), tengo que cambiar (ich muss umsteigen).",
+        "bridge": "Aussteigen heißt *bajarse*, einsteigen *subirse*: me bajo aquí (ich steige hier aus).",
+        "bridgeMx": "Der Stadtbus heißt in Mexiko *camión*, nicht autobús. Aussteigen heißt *bajarse*: me bajo aquí (ich steige hier aus)."
+      },
+      "sentences": ["tra-10", "tra-11", "tra-12", "tra-13", "tra-14", "tra-15", "tra-16", "tra-17", "tra-18", "tra-19", "tra-20", "tra-32"]
+    },
+    {
+      "id": "tra-l3",
+      "title": "Mit dem Taxi",
+      "tip": {
+        "example": "¿Puede parar aquí, por favor?",
+        "de": "Können Sie bitte hier halten?",
+        "highlight": "Puede",
+        "text": "Mit *¿Puede …?* + Grundform bittest du höflich um etwas: ¿*Puede* parar aquí? (Können Sie hier halten?), ¿*Puede* ir más despacio? (Können Sie langsamer fahren?).",
+        "bridge": "Freie Taxis haben in Spanien ein grünes Licht auf dem Dach. Trinkgeld ist kein Muss, man rundet meist auf.",
+        "bridgeMx": "In Mexiko nimmt man am sichersten ein Taxi vom Taxistand (*taxi de sitio*) oder eine App. Ohne Taxameter fragst du vor der Fahrt nach dem Preis."
+      },
+      "sentences": ["tra-22", "tra-23", "tra-24", "tra-25", "tra-21", "tra-26", "tra-28", "tra-29", "tra-30", "tra-27"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "tra-01", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Un billete para Sevilla, por favor.",
+      "mx": "Un boleto para Puebla, por favor.",
+      "de": "Eine Fahrkarte nach Sevilla, bitte.",
+      "deMx": "Eine Fahrkarte nach Puebla, bitte.",
+      "note": "Fahrkarte heißt in Spanien el billete. Das gleiche Wort bedeutet auch Geldschein.",
+      "noteMx": "Fahrkarte heißt in Mexiko el boleto. Fernreisen macht man dort meist mit dem Bus, nicht mit dem Zug.",
+      "traps": ["por-para"]
+    },
+    {
+      "id": "tra-02", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "¿Solo ida o ida y vuelta?",
+      "mx": "¿Sencillo o redondo?",
+      "de": "Nur hin oder hin und zurück?",
+      "noteMx": "In Mexiko heißt die einfache Fahrt viaje sencillo, hin und zurück viaje redondo."
+    },
+    {
+      "id": "tra-03", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Ida y vuelta, por favor.",
+      "mx": "Redondo, por favor.",
+      "de": "Hin und zurück, bitte."
+    },
+    {
+      "id": "tra-04", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿A qué hora sale el próximo tren?",
+      "mx": "¿A qué hora sale el próximo autobús?",
+      "de": "Wann fährt der nächste Zug?",
+      "deMx": "Wann fährt der nächste Bus?",
+      "verbs": ["salir"],
+      "tip": "„Wann fährt …?“ heißt ¿A qué hora sale …?",
+      "note": "salir heißt abfahren (wörtlich: hinausgehen). Die Ankunft heißt llegar: ¿A qué hora llega?"
+    },
+    {
+      "id": "tra-05", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "Sale a las diez y cuarto.",
+      "de": "Er fährt um Viertel nach zehn.",
+      "verbs": ["salir"],
+      "note": "y cuarto heißt Viertel nach, menos cuarto Viertel vor: a las diez menos cuarto = 9:45."
+    },
+    {
+      "id": "tra-06", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Cuánto tarda el viaje?",
+      "de": "Wie lange dauert die Fahrt?",
+      "verbs": ["tardar"],
+      "note": "tardar heißt dauern, brauchen. Genauso: ¿Cuánto tarda el autobús? (Wie lange braucht der Bus?)"
+    },
+    {
+      "id": "tra-07", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "Unas dos horas.",
+      "de": "Ungefähr zwei Stunden.",
+      "note": "unos oder unas vor einer Zahl heißt ungefähr: unos diez minutos (ungefähr zehn Minuten)."
+    },
+    {
+      "id": "tra-08", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿De qué vía sale?",
+      "mx": "¿De qué andén sale?",
+      "de": "Von welchem Gleis fährt er?",
+      "deMx": "Von welchem Bussteig fährt er?",
+      "verbs": ["salir"],
+      "note": "Gleis heißt in Spanien la vía. Auf den Anzeigetafeln steht Vía 1, Vía 2 und so weiter.",
+      "noteMx": "Im Busbahnhof heißt der Bussteig el andén. Die Nummer steht auf deinem boleto."
+    },
+    {
+      "id": "tra-09", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "De la vía cuatro.",
+      "mx": "Del andén cuatro.",
+      "de": "Von Gleis vier.",
+      "deMx": "Vom Bussteig vier.",
+      "noteMx": "de + el wird zu del: del andén.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "tra-10", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Qué autobús va al centro?",
+      "mx": "¿Qué camión va al centro?",
+      "de": "Welcher Bus fährt ins Zentrum?",
+      "verbs": ["ir"],
+      "note": "a + el wird zu al: al centro. Für fahren (mit einem Ziel) sagt man einfach ir.",
+      "noteMx": "Der Stadtbus heißt in Mexiko el camión. a + el wird zu al: al centro.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "tra-11", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "El veintisiete.",
+      "mx": "El que dice Centro.",
+      "de": "Der Siebenundzwanziger.",
+      "deMx": "Der, auf dem Centro steht.",
+      "verbsMx": ["decir"],
+      "note": "Buslinien nennt man mit el und der Nummer: el veintisiete, el cinco.",
+      "noteMx": "Viele Stadtbusse in Mexiko haben ihre Ziele auf die Frontscheibe geschrieben. dice heißt hier „da steht“."
+    },
+    {
+      "id": "tra-12", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Dónde está la parada?",
+      "de": "Wo ist die Haltestelle?",
+      "verbs": ["estar"],
+      "note": "Für Orte nimmst du immer está: ¿Dónde está la parada?",
+      "traps": ["ser-estar"]
+    },
+    {
+      "id": "tra-13", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Está enfrente del banco.",
+      "de": "Sie ist gegenüber der Bank.",
+      "verbs": ["estar"],
+      "note": "enfrente de heißt gegenüber. de + el wird zu del: enfrente del banco.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "tra-14", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Este autobús para en la estación?",
+      "mx": "¿Este camión para en el mercado?",
+      "de": "Hält dieser Bus am Bahnhof?",
+      "deMx": "Hält dieser Bus am Markt?",
+      "verbs": ["parar"],
+      "note": "para kommt hier von parar (halten) und hat nichts mit para (für) zu tun."
+    },
+    {
+      "id": "tra-15", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Dónde tengo que bajarme?",
+      "de": "Wo muss ich aussteigen?",
+      "verbs": ["tener", "bajarse"],
+      "tip": "„aussteigen“ heißt bajarse",
+      "note": "tengo que + Grundform heißt „ich muss“. Das me hängt am Ende der Grundform: bajarme.",
+      "traps": ["tener-que", "reflexiv"]
+    },
+    {
+      "id": "tra-16", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "En la tercera parada.",
+      "de": "An der dritten Haltestelle.",
+      "note": "Ordnungszahlen: primera, segunda, tercera, cuarta. Bei la parada enden sie auf -a.",
+      "traps": ["genus-endung"]
+    },
+    {
+      "id": "tra-17", "who": "ich", "reg": "formell", "prio": 3,
+      "es": "¿Me avisa cuando lleguemos?",
+      "de": "Sagen Sie mir Bescheid, wenn wir da sind?",
+      "verbs": ["avisar", "llegar"],
+      "note": "lleguemos ist eine Sonderform nach cuando, wenn es um etwas Kommendes geht. Lern den Satz als festen Ausdruck."
+    },
+    {
+      "id": "tra-18", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Dónde puedo comprar una tarjeta para el metro?",
+      "mx": "¿Dónde puedo recargar la tarjeta del metro?",
+      "de": "Wo kann ich eine Karte für die Metro kaufen?",
+      "deMx": "Wo kann ich die Metrokarte aufladen?",
+      "verbs": ["poder", "comprar"],
+      "verbsMx": ["poder", "recargar"],
+      "note": "Nach puedo folgt die Grundform: puedo comprar. In vielen spanischen Städten zahlst du Bus und Metro auch direkt mit der Bankkarte.",
+      "noteMx": "In Mexiko-Stadt fährst du Metro und Metrobús mit einer aufladbaren Karte. Aufladen heißt recargar.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "tra-19", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "En la máquina, al lado de la entrada.",
+      "mx": "En la taquilla, al lado de la entrada.",
+      "de": "Am Automaten neben dem Eingang.",
+      "deMx": "Am Schalter neben dem Eingang.",
+      "note": "al lado de heißt neben. al ist hier a + el.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "tra-20", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Está libre este asiento?",
+      "mx": "¿Está ocupado este lugar?",
+      "de": "Ist dieser Platz frei?",
+      "deMx": "Ist dieser Platz besetzt?",
+      "verbs": ["estar"],
+      "noteMx": "In Mexiko fragt man meist, ob der Platz besetzt ist. Platz heißt dort oft el lugar."
+    },
+    {
+      "id": "tra-21", "who": "ich", "reg": "formell", "prio": 2,
+      "es": "¿Me puede pedir un taxi?",
+      "de": "Können Sie mir ein Taxi rufen?",
+      "verbs": ["poder", "pedir"],
+      "note": "pedir heißt bestellen. Das sagst du an der Rezeption oder im Restaurant.",
+      "noteMx": "pedir heißt bestellen. In Mexiko bestellt dir die Rezeption meist ein taxi de sitio (Taxi vom Taxistand)."
+    },
+    {
+      "id": "tra-22", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "¿Adónde va?",
+      "mx": "¿A dónde va?",
+      "de": "Wohin fahren Sie?",
+      "verbs": ["ir"],
+      "note": "Wörtlich: Wohin gehen Sie? Für fahren, gehen und fliegen nimmt man oft einfach ir."
+    },
+    {
+      "id": "tra-23", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "A esta dirección, por favor.",
+      "de": "Zu dieser Adresse, bitte.",
+      "note": "Dabei zeigst du die Adresse auf dem Handy. dirección heißt Adresse (und auch Richtung)."
+    },
+    {
+      "id": "tra-24", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Cuánto cuesta más o menos hasta el aeropuerto?",
+      "mx": "¿Cuánto me cobra al aeropuerto?",
+      "de": "Wie viel kostet es ungefähr bis zum Flughafen?",
+      "deMx": "Wie viel verlangen Sie bis zum Flughafen?",
+      "verbs": ["costar"],
+      "verbsMx": ["cobrar"],
+      "note": "más o menos heißt ungefähr. In Madrid gibt es für Fahrten zum Flughafen einen festen Preis.",
+      "noteMx": "cobrar heißt Geld verlangen. Frag vorher nach dem Preis, wenn das Taxi kein Taxameter hat.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "tra-25", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Unos treinta euros.",
+      "mx": "Doscientos pesos.",
+      "de": "Ungefähr dreißig Euro.",
+      "deMx": "Zweihundert Pesos."
+    },
+    {
+      "id": "tra-26", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "¿Puede parar aquí, por favor?",
+      "de": "Können Sie bitte hier halten?",
+      "verbs": ["poder", "parar"],
+      "note": "Nach puede folgt die Grundform: puede parar.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "tra-27", "who": "ich", "reg": "formell", "prio": 2,
+      "es": "Quédese con el cambio.",
+      "de": "Stimmt so.",
+      "verbs": ["quedarse"],
+      "note": "Wörtlich: Behalten Sie das Wechselgeld. Das se hängt bei der Aufforderung hinten am Verb: quédese.",
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "tra-28", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Ahora hay mucho tráfico.",
+      "de": "Gerade ist viel Verkehr.",
+      "verbs": ["haber"],
+      "note": "Vor einem Ding steht mucho, nicht muy: mucho tráfico, mucha gente.",
+      "traps": ["muy-mucho"]
+    },
+    {
+      "id": "tra-29", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "¿Cuánto le debo?",
+      "de": "Was schulde ich Ihnen?",
+      "verbs": ["deber"],
+      "note": "So fragst du am Ende der Fahrt nach dem Preis. le heißt hier „Ihnen“."
+    },
+    {
+      "id": "tra-30", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Son veinticinco euros.",
+      "mx": "Son ciento ochenta pesos.",
+      "de": "Das macht fünfundzwanzig Euro.",
+      "deMx": "Das macht hundertachtzig Pesos.",
+      "verbs": ["ser"],
+      "noteMx": "100 heißt cien, aber ab 101 ciento: ciento ochenta (180)."
+    },
+    {
+      "id": "tra-31", "who": "lokal", "reg": "neutral", "prio": 3,
+      "es": "El tren lleva diez minutos de retraso.",
+      "mx": "El autobús viene con retraso.",
+      "de": "Der Zug hat zehn Minuten Verspätung.",
+      "deMx": "Der Bus hat Verspätung.",
+      "verbs": ["llevar"],
+      "verbsMx": ["venir"],
+      "note": "Verspätung heißt el retraso. llevar retraso heißt Verspätung haben.",
+      "noteMx": "Verspätung heißt el retraso. venir con retraso heißt verspätet kommen."
+    },
+    {
+      "id": "tra-32", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Sí, siéntese.",
+      "mx": "No, adelante.",
+      "de": "Ja, setzen Sie sich.",
+      "deMx": "Nein, bitte schön.",
+      "verbs": ["sentarse"],
+      "noteMx": "adelante heißt hier „nur zu, bitte“. Du hörst es auch, wenn du an eine Tür klopfst."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "tra-d1",
+      "title": "Am Fahrkartenschalter",
+      "lesson": "tra-l1",
+      "turns": [
+        { "info": "Du stehst am Fahrkartenschalter." },
+        { "ich": "tra-01", "wrong": ["tra-23", "tra-10"] },
+        { "lokal": "tra-02" },
+        { "ich": "tra-03", "wrong": ["tra-27", "tra-12"] },
+        { "ich": "tra-04", "wrong": ["tra-29", "tra-20"] },
+        { "lokal": "tra-05" },
+        { "ich": "tra-06", "wrong": ["tra-15", "tra-26"] },
+        { "lokal": "tra-07" },
+        { "ich": "tra-08", "wrong": ["tra-24", "tra-21"] },
+        { "lokal": "tra-09" },
+        { "lokal": "tra-31" }
+      ]
+    },
+    {
+      "id": "tra-d2",
+      "title": "Mit dem Bus ins Zentrum",
+      "lesson": "tra-l2",
+      "turns": [
+        { "ich": "tra-10", "wrong": ["tra-06", "tra-29"] },
+        { "lokal": "tra-11" },
+        { "ich": "tra-12", "wrong": ["tra-03", "tra-27"] },
+        { "lokal": "tra-13" },
+        { "info": "Du steigst in den Bus und siehst einen Platz." },
+        { "ich": "tra-20", "wrong": ["tra-04", "tra-01"] },
+        { "lokal": "tra-32" },
+        { "ich": "tra-15", "wrong": ["tra-23", "tra-03"] },
+        { "lokal": "tra-16" }
+      ]
+    },
+    {
+      "id": "tra-d3",
+      "title": "Im Taxi",
+      "lesson": "tra-l3",
+      "turns": [
+        { "lokal": "tra-22" },
+        { "ich": "tra-23", "wrong": ["tra-08", "tra-15"] },
+        { "ich": "tra-24", "wrong": ["tra-20", "tra-04"] },
+        { "lokal": "tra-25" },
+        { "lokal": "tra-28" },
+        { "info": "Ihr seid fast da." },
+        { "ich": "tra-26", "wrong": ["tra-12", "tra-01"] },
+        { "ich": "tra-29", "wrong": ["tra-06", "tra-10"] },
+        { "lokal": "tra-30" },
+        { "ich": "tra-27", "wrong": ["tra-03", "tra-08"] }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist im Bahnhof Atocha in Madrid und willst einen Tagesausflug nach Toledo machen. Claude spielt den Mitarbeiter am Schalter.",
+    "situationMx": "Du bist im Busbahnhof in Mexiko-Stadt und willst nach Puebla fahren. Claude spielt den Mitarbeiter am Schalter.",
+    "goals": [
+      "Eine Fahrkarte hin und zurück kaufen",
+      "Nach der Abfahrtszeit fragen",
+      "Fragen, wie lange die Fahrt dauert",
+      "Nach dem Gleis oder Bussteig fragen"
+    ],
+    "phrases": ["tra-01", "tra-03", "tra-04", "tra-06", "tra-08"]
+  }
+}

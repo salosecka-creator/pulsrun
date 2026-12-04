@@ -48,6 +48,22 @@ export async function sayDe(text: string): Promise<void> {
 }
 
 /** Ton abspielen, wenn in den Einstellungen erlaubt */
+/**
+ * Hält in einer waagerecht scrollbaren Leiste den aktiven Knopf (Klasse "on") mittig sichtbar.
+ * Nötig, weil die Themenleiste breiter als der Bildschirm ist.
+ */
+export function useCenterActive<T extends HTMLElement>(key: unknown) {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const box = ref.current;
+    const btn = box?.querySelector<HTMLElement>('button.on');
+    if (!box || !btn) return;
+    const b = btn.getBoundingClientRect(), r = box.getBoundingClientRect();
+    box.scrollLeft += b.left - r.left - (r.width - b.width) / 2;
+  }, [key]);
+  return ref;
+}
+
 export function sound(name: SoundName) {
   setSoundsEnabled(getState().settings.sounds !== false);
   playSound(name);

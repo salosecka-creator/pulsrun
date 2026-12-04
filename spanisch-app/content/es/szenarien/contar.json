@@ -1,0 +1,431 @@
+{
+  "id": "contar",
+  "title": "Erzählen, was war",
+  "icon": "📖",
+  "level": "A2",
+  "claude": {
+    "topic": "Von Erlebnissen erzählen: Wochenende, Tagesablauf, Urlaub, Vergangenheitsformen",
+    "roleplay": "Du bist eine Freundin aus Valencia. Frag mich, was ich am Wochenende und im letzten Urlaub gemacht habe, und reagier mit ¡Qué bien!, ¡Qué pena! oder ¿En serio?. Benutz für heute he/has + Partizip, für gestern und letztes Jahr die einfache Vergangenheit.",
+    "roleplayMx": "Du bist eine Freundin aus Monterrey. Frag mich, was ich am Wochenende und im letzten Urlaub gemacht habe, und reagier mit ¡Qué bien!, ¡Qué lástima! oder ¿En serio?. Benutz wie in Mexiko üblich fast immer die einfache Vergangenheit."
+  },
+  "lessons": [
+    {
+      "id": "con-l1",
+      "title": "Gestern und am Wochenende",
+      "tip": {
+        "example": "El domingo fui a la playa.",
+        "de": "Am Sonntag war ich am Strand.",
+        "highlight": "fui",
+        "text": "Für Abgeschlossenes mit Zeitangabe (ayer, el sábado, el año pasado) nimmst du die einfache Vergangenheit. Endung für „ich“: *-é* bei -ar (cené), *-í* bei -er und -ir (comí, viví).",
+        "bridge": "*fui* ist die Vergangenheit von ir *und* von ser: *fui* a la playa (ich bin an den Strand gefahren), *fue* un día largo (es war ein langer Tag)."
+      },
+      "sentences": ["con-01", "con-08", "con-04", "con-02", "con-10", "con-33", "con-03", "con-09", "con-05", "con-06", "con-07"]
+    },
+    {
+      "id": "con-l2",
+      "title": "Heute und diese Woche",
+      "tip": {
+        "example": "Hoy he trabajado mucho.",
+        "exampleMx": "Hoy trabajé mucho.",
+        "de": "Heute habe ich viel gearbeitet.",
+        "highlight": "he trabajado",
+        "highlightMx": "trabajé",
+        "text": "In Spanien sprichst du über heute, diese Woche oder „schon mal“ mit *he/has/ha* + Partizip: *he trabajado*, *has comido*, *ha ido*. Partizip: -ado bei -ar, -ido bei -er und -ir.",
+        "textMx": "In Mexiko nimmt man auch für heute die einfache Vergangenheit: hoy *trabajé*, hoy *comí*. Nur bei „schon mal“ und „noch nicht“ hörst du he/has: ¿Has estado en Oaxaca?",
+        "bridge": "Unregelmäßige Partizipien: *hecho* (gemacht), *visto* (gesehen), *dicho* (gesagt), *escrito* (geschrieben)."
+      },
+      "sentences": ["con-11", "con-12", "con-13", "con-14", "con-18", "con-19", "con-20", "con-15", "con-16", "con-17", "con-34"]
+    },
+    {
+      "id": "con-l3",
+      "title": "Wie es war",
+      "tip": {
+        "example": "Hacía mucho calor.",
+        "de": "Es war sehr heiß.",
+        "highlight": "Hacía",
+        "text": "Beschreibungen in der Vergangenheit (Wetter, Stimmung, wie etwas war) stehen in der *-aba/-ía*-Form: *hacía* calor, *había* mucha gente, *era* bonito.",
+        "bridge": "Faustregel: die Kulisse mit -aba/-ía (*esperaba*, ich wartete), das plötzliche Ereignis mit der einfachen Vergangenheit (*empezó* a llover, es fing an zu regnen)."
+      },
+      "sentences": ["con-21", "con-22", "con-23", "con-24", "con-31", "con-29", "con-28", "con-32", "con-25", "con-26", "con-27", "con-30"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "con-01", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Qué hiciste el fin de semana?",
+      "de": "Was hast du am Wochenende gemacht?",
+      "verbs": ["hacer"],
+      "tense": "pasado",
+      "note": "hiciste ist die Vergangenheit von hacer (du machtest). hacer ist unregelmäßig: hice, hiciste, hizo."
+    },
+    {
+      "id": "con-02", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "El domingo fui a la playa.",
+      "de": "Am Sonntag war ich am Strand.",
+      "verbs": ["ir"],
+      "tense": "pasado",
+      "tip": "„ich ging/fuhr“ heißt fui",
+      "note": "Wörtlich: Am Sonntag ging ich an den Strand. Bei einer Richtung nimmt man fui a, nicht estuve.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "con-03", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Ayer cené en un restaurante muy bueno.",
+      "de": "Gestern habe ich in einem sehr guten Restaurant zu Abend gegessen.",
+      "verbs": ["cenar"],
+      "tense": "pasado",
+      "note": "Bei -ar-Verben endet „ich“ in der Vergangenheit auf -é mit Akzent: cené, trabajé, hablé. Ohne Akzent (ceno) wäre es Gegenwart.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "con-04", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "El sábado vi una película.",
+      "de": "Am Samstag habe ich einen Film gesehen.",
+      "verbs": ["ver"],
+      "tense": "pasado",
+      "note": "vi ist die Vergangenheit von ver (ich sah). Kurz und ohne Akzent.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "con-05", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Y qué tal estuvo?",
+      "de": "Und wie war es?",
+      "verbs": ["estar"],
+      "tense": "pasado",
+      "note": "Für ein Erlebnis fragt man mit estuvo: ¿Qué tal estuvo la fiesta? (Wie war die Party?)"
+    },
+    {
+      "id": "con-06", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "Estuvo genial.",
+      "mx": "Estuvo padrísimo.",
+      "de": "Es war super.",
+      "verbs": ["estar"],
+      "tense": "pasado",
+      "noteMx": "padre oder padrísimo heißt in Mexiko „toll, super“."
+    },
+    {
+      "id": "con-07", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Fue un poco aburrido.",
+      "de": "Es war ein bisschen langweilig.",
+      "verbs": ["ser"],
+      "tense": "pasado",
+      "note": "fue ist die Vergangenheit von ser (es war). aburrido heißt langweilig.",
+      "traps": ["ser-estar"]
+    },
+    {
+      "id": "con-08", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me levanté muy tarde.",
+      "de": "Ich bin sehr spät aufgestanden.",
+      "verbs": ["levantarse"],
+      "tense": "pasado",
+      "note": "Das me bleibt auch in der Vergangenheit vorne: me levanté (ich stand auf).",
+      "traps": ["reflexiv", "verbendung"]
+    },
+    {
+      "id": "con-09", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Comí paella con mi familia.",
+      "mx": "Comí tacos con mi familia.",
+      "de": "Ich habe mit meiner Familie Paella gegessen.",
+      "deMx": "Ich habe mit meiner Familie Tacos gegessen.",
+      "verbs": ["comer"],
+      "tense": "pasado",
+      "note": "Bei -er-Verben endet „ich“ in der Vergangenheit auf -í: comí, bebí, aprendí.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "con-10", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Con quién fuiste?",
+      "de": "Mit wem warst du da?",
+      "verbs": ["ir"],
+      "tense": "pasado",
+      "note": "fuiste ist die Vergangenheit von ir (du gingst). Die Präposition steht vorne: con quién (mit wem)."
+    },
+    {
+      "id": "con-11", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Qué has hecho hoy?",
+      "mx": "¿Qué hiciste hoy?",
+      "de": "Was hast du heute gemacht?",
+      "verbs": ["haber", "hacer"],
+      "verbsMx": ["hacer"],
+      "tense": "pasado",
+      "note": "hecho ist das unregelmäßige Partizip von hacer. Für heute nimmt man in Spanien has + Partizip.",
+      "noteMx": "In Mexiko nimmt man auch für heute die einfache Vergangenheit: ¿Qué hiciste hoy?"
+    },
+    {
+      "id": "con-12", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Hoy he trabajado mucho.",
+      "mx": "Hoy trabajé mucho.",
+      "de": "Heute habe ich viel gearbeitet.",
+      "verbs": ["haber", "trabajar"],
+      "verbsMx": ["trabajar"],
+      "tense": "pasado",
+      "tip": "„heute habe ich gearbeitet“ heißt hoy he trabajado",
+      "tipMx": "„heute habe ich gearbeitet“ heißt hoy trabajé",
+      "note": "he + Partizip: he trabajado (ich habe gearbeitet). mucho steht hier nach dem Verb und heißt viel.",
+      "traps": ["verbendung", "muy-mucho"]
+    },
+    {
+      "id": "con-13", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Esta mañana he ido al mercado.",
+      "mx": "Hoy en la mañana fui al mercado.",
+      "de": "Heute Morgen war ich auf dem Markt.",
+      "verbs": ["haber", "ir"],
+      "verbsMx": ["ir"],
+      "tense": "pasado",
+      "note": "esta mañana heißt heute Morgen. Partizip von ir: ido.",
+      "noteMx": "Heute Morgen heißt in Mexiko hoy en la mañana.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "con-14", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Todavía no he comido.",
+      "de": "Ich habe noch nichts gegessen.",
+      "verbs": ["haber", "comer"],
+      "tense": "pasado",
+      "note": "todavía no heißt noch nicht. Das no steht vor he.",
+      "noteMx": "Bei „noch nicht“ nimmt man auch in Mexiko he + Partizip: todavía no he comido.",
+      "traps": ["wortstellung"]
+    },
+    {
+      "id": "con-15", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Has estado alguna vez en Granada?",
+      "mx": "¿Has estado alguna vez en Oaxaca?",
+      "de": "Warst du schon mal in Granada?",
+      "deMx": "Warst du schon mal in Oaxaca?",
+      "verbs": ["haber", "estar"],
+      "tense": "pasado",
+      "note": "alguna vez heißt „schon mal“. Für Erfahrungen nimmt man has + Partizip.",
+      "noteMx": "alguna vez heißt „schon mal“. Für Erfahrungen nimmt man auch in Mexiko has + Partizip."
+    },
+    {
+      "id": "con-16", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "No, nunca he estado allí.",
+      "mx": "No, nunca he estado allá.",
+      "de": "Nein, da war ich noch nie.",
+      "verbs": ["haber", "estar"],
+      "tense": "pasado",
+      "note": "nunca heißt nie. Es steht vor he: nunca he estado.",
+      "noteMx": "allá heißt dort und ist in Mexiko häufiger als allí.",
+      "traps": ["wortstellung"]
+    },
+    {
+      "id": "con-17", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Sí, estuve allí el año pasado.",
+      "mx": "Sí, estuve allá el año pasado.",
+      "de": "Ja, ich war letztes Jahr dort.",
+      "verbs": ["estar"],
+      "tense": "pasado",
+      "note": "Mit fester Zeitangabe (el año pasado) nimmt man die einfache Vergangenheit: estuve, nicht he estado."
+    },
+    {
+      "id": "con-18", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Ya has terminado?",
+      "mx": "¿Ya terminaste?",
+      "de": "Bist du schon fertig?",
+      "verbs": ["haber", "terminar"],
+      "verbsMx": ["terminar"],
+      "tense": "pasado",
+      "note": "Wörtlich: Hast du schon beendet? ya heißt schon."
+    },
+    {
+      "id": "con-19", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Sí, ya he terminado.",
+      "mx": "Sí, ya terminé.",
+      "de": "Ja, ich bin schon fertig.",
+      "verbs": ["haber", "terminar"],
+      "verbsMx": ["terminar"],
+      "tense": "pasado"
+    },
+    {
+      "id": "con-20", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Esta semana he aprendido muchas palabras nuevas.",
+      "mx": "Esta semana aprendí muchas palabras nuevas.",
+      "de": "Diese Woche habe ich viele neue Wörter gelernt.",
+      "verbs": ["haber", "aprender"],
+      "verbsMx": ["aprender"],
+      "tense": "pasado",
+      "note": "Partizip bei -er-Verben: -ido (aprendido). muchas passt sich an las palabras an.",
+      "traps": ["muy-mucho", "genus-endung"]
+    },
+    {
+      "id": "con-21", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Hacía mucho calor.",
+      "de": "Es war sehr heiß.",
+      "verbs": ["hacer"],
+      "tense": "pasado",
+      "note": "Wetter beschreibt man mit hacía: hacía frío, hacía sol. Wörtlich: Es machte viel Hitze, deshalb mucho, nicht muy.",
+      "traps": ["ser-estar", "muy-mucho"]
+    },
+    {
+      "id": "con-22", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Había mucha gente.",
+      "de": "Es waren viele Leute da.",
+      "verbs": ["haber"],
+      "tense": "pasado",
+      "note": "había heißt es gab. la gente ist Einzahl: mucha gente (viele Leute).",
+      "traps": ["muy-mucho", "genus-endung"]
+    },
+    {
+      "id": "con-23", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "El hotel era muy bonito.",
+      "de": "Das Hotel war sehr schön.",
+      "verbs": ["ser"],
+      "tense": "pasado",
+      "note": "era ist die Beschreibungsform von ser: era bonito (es war schön), era grande.",
+      "traps": ["ser-estar"]
+    },
+    {
+      "id": "con-24", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Cuando era [[niño|niña]], jugaba mucho al fútbol.",
+      "mx": "Cuando era [[niño|niña]], jugaba mucho fútbol.",
+      "de": "Als Kind habe ich viel Fußball gespielt.",
+      "verbs": ["ser", "jugar"],
+      "tense": "pasado",
+      "note": "Was früher regelmäßig war, steht in der -aba/-ía-Form: jugaba, vivía. In Spanien sagt man jugar al fútbol.",
+      "noteMx": "Was früher regelmäßig war, steht in der -aba/-ía-Form: jugaba, vivía. In Mexiko sagt man jugar fútbol, ohne al.",
+      "traps": ["genus-endung", "al-del"]
+    },
+    {
+      "id": "con-25", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¡Qué bien!",
+      "de": "Wie schön!"
+    },
+    {
+      "id": "con-26", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¡Qué pena!",
+      "mx": "¡Qué lástima!",
+      "de": "Wie schade!",
+      "noteMx": "¡Qué lástima! ist in Mexiko häufiger. ¡Qué pena! heißt dort eher „Wie peinlich!“."
+    },
+    {
+      "id": "con-27", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿En serio?",
+      "de": "Im Ernst?"
+    },
+    {
+      "id": "con-28", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Al final perdí el tren.",
+      "mx": "Al final perdí el autobús.",
+      "de": "Am Ende habe ich den Zug verpasst.",
+      "deMx": "Am Ende habe ich den Bus verpasst.",
+      "verbs": ["perder"],
+      "tense": "pasado",
+      "note": "perder heißt verlieren und verpassen: perdí el tren (ich habe den Zug verpasst).",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "con-29", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Mientras esperaba, empezó a llover.",
+      "de": "Während ich wartete, fing es an zu regnen.",
+      "verbs": ["esperar", "empezar", "llover"],
+      "tense": "pasado",
+      "note": "Kulisse mit -aba (esperaba), plötzliches Ereignis mit der einfachen Vergangenheit (empezó). Nach empezar folgt a + Grundform.",
+      "traps": ["verbendung", "fehlendes-wort"]
+    },
+    {
+      "id": "con-30", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "Me lo pasé muy bien.",
+      "mx": "Me la pasé muy bien.",
+      "de": "Ich hatte viel Spaß.",
+      "verbs": ["pasar"],
+      "tense": "pasado",
+      "note": "Wörtlich: Ich habe es mir sehr gut verbracht. In Spanien sagt man me lo pasé bien.",
+      "noteMx": "Wörtlich: Ich habe es mir sehr gut verbracht. In Mexiko sagt man me la pasé bien.",
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "con-31", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Y qué pasó después?",
+      "de": "Und was ist dann passiert?",
+      "verbs": ["pasar"],
+      "tense": "pasado",
+      "note": "pasó ist die Vergangenheit von pasar (es passierte). Der Akzent ist wichtig: paso ohne Akzent heißt „ich verbringe“."
+    },
+    {
+      "id": "con-32", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Llegué a casa a las tres de la mañana.",
+      "de": "Ich bin um drei Uhr morgens nach Hause gekommen.",
+      "verbs": ["llegar"],
+      "tense": "pasado",
+      "note": "nach Hause heißt a casa, ohne Artikel. llegar schreibt man in der ich-Form mit u: llegué.",
+      "traps": ["a-en", "verbendung"]
+    },
+    {
+      "id": "con-33", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Con unos amigos del trabajo.",
+      "de": "Mit ein paar Freunden von der Arbeit.",
+      "note": "de + el wird zu del: del trabajo.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "con-34", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¡Tienes que ir!",
+      "de": "Da musst du hin!",
+      "verbs": ["tener", "ir"],
+      "traps": ["tener-que"]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "con-d1",
+      "title": "Wie war dein Wochenende?",
+      "lesson": "con-l1",
+      "turns": [
+        { "lokal": "con-01" },
+        { "ich": "con-08", "wrong": ["con-14", "con-23"] },
+        { "ich": "con-04", "wrong": ["con-22", "con-19"] },
+        { "lokal": "con-05" },
+        { "ich": "con-07", "wrong": ["con-33", "con-16"] },
+        { "ich": "con-02", "wrong": ["con-17", "con-20"] },
+        { "lokal": "con-10" },
+        { "ich": "con-33", "wrong": ["con-07", "con-21"] },
+        { "lokal": "con-25" },
+        { "ich": "con-30", "wrong": ["con-28", "con-14"] }
+      ]
+    },
+    {
+      "id": "con-d2",
+      "title": "Wie war dein Tag?",
+      "lesson": "con-l2",
+      "turns": [
+        { "lokal": "con-11" },
+        { "ich": "con-12", "wrong": ["con-24", "con-33"] },
+        { "ich": "con-13", "wrong": ["con-23", "con-29"] },
+        { "ich": "con-14", "wrong": ["con-06", "con-22"] },
+        { "info": "Später sprecht ihr über Reisen." },
+        { "lokal": "con-15" },
+        { "ich": "con-16", "wrong": ["con-12", "con-08"] },
+        { "lokal": "con-34" }
+      ]
+    },
+    {
+      "id": "con-d3",
+      "title": "Ein verrückter Ausflug",
+      "lesson": "con-l3",
+      "turns": [
+        { "lokal": "con-05" },
+        { "ich": "con-23", "wrong": ["con-14", "con-19"] },
+        { "ich": "con-21", "wrong": ["con-33", "con-16"] },
+        { "ich": "con-22", "wrong": ["con-19", "con-12"] },
+        { "lokal": "con-31" },
+        { "ich": "con-29", "wrong": ["con-16", "con-33"] },
+        { "ich": "con-28", "wrong": ["con-13", "con-02"] },
+        { "lokal": "con-26" },
+        { "ich": "con-32", "wrong": ["con-17", "con-20"] },
+        { "lokal": "con-27" },
+        { "ich": "con-30", "wrong": ["con-07", "con-14"] }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Eine Freundin aus Valencia fragt dich, wie dein letzter Urlaub war. Erzähl ihr davon. Claude spielt die Freundin.",
+    "situationMx": "Eine Freundin aus Monterrey fragt dich, wie dein letzter Urlaub war. Erzähl ihr davon. Claude spielt die Freundin.",
+    "goals": [
+      "Erzählen, wohin du gefahren bist und mit wem",
+      "Beschreiben, wie es war (Wetter, Hotel, Leute)",
+      "Etwas erzählen, das schiefgegangen ist",
+      "Sagen, ob es dir gefallen hat"
+    ],
+    "phrases": ["con-02", "con-21", "con-22", "con-23", "con-28", "con-30"]
+  }
+}

@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { isLearned } from '../../core/srs';
 import { normalize } from '../../core/text';
-import { Aus, Header, PlayButton } from '../components';
+import { Aus, Header, PlayButton, useCenterActive } from '../components';
 import { useApp, useContent } from '../store';
 import { pack } from '../../lang';
 import { sayEs } from '../components';
@@ -25,13 +25,14 @@ export function Spick({ scenarioId }: { scenarioId?: string }) {
     return !nq || normalize(s.text).includes(nq) || normalize(s.de).includes(nq);
   };
   const custom = [...content.sentences.values()].filter((s) => s.scenario === 'gespraech');
+  const tabsRef = useCenterActive<HTMLDivElement>(sc);
 
   return (
     <div className="page spick">
       <Header title="Spickzettel" back={null} />
       <div className="sticky-tools">
         <input className="search" type="search" placeholder={`Suchen (Deutsch oder ${pack().ui.name})`} value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="sc-tabs">
+        <div className="sc-tabs" ref={tabsRef}>
           {content.scenarios.map((s) => (
             <button key={s.id} className={s.id === scenario.id && sc !== 'gespraech' ? 'on' : ''} onClick={() => setSc(s.id)}><span>{s.icon}</span>{s.title}</button>
           ))}

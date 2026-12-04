@@ -6,7 +6,7 @@ import { buildPrompt, parseResult, type ParsedResult } from '../../core/claudeBr
 import { answerKey, profileQuestions } from '../../core/content';
 import { estimateLevel } from '../../core/progress';
 import type { Profile } from '../../core/types';
-import { Btn, Card, go, Header, sayEs } from '../components';
+import { Btn, Card, go, Header, sayEs, useCenterActive } from '../components';
 import { Icon } from '../icons';
 import { pack } from '../../lang';
 import { getRecent } from '../sessionHolder';
@@ -78,10 +78,12 @@ export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
     setSaved(null);
   };
 
+  const tabsRef = useCenterActive<HTMLDivElement>(sc.id);
+
   return (
     <div className="page">
       <Header title="Mission: frei sprechen" />
-      <div className="sc-tabs">
+      <div className="sc-tabs" ref={tabsRef}>
         {content.scenarios.map((x) => (
           <button key={x.id} className={x.id === sc.id ? 'on' : ''} onClick={() => setScenarioId(x.id)}><span>{x.icon}</span>{x.title}</button>
         ))}

@@ -7,8 +7,8 @@ import { useState } from 'react';
 import { buildReviewSession, isFresh, nextLesson } from '../../core/session';
 import { dueCards, isLearned } from '../../core/srs';
 import { computeStreak, dayKey } from '../../core/progress';
-import type { Lesson } from '../../core/types';
-import { Btn, go, ProgressBar, Ring } from '../components';
+import type { Lesson, Level } from '../../core/types';
+import { Btn, go, ProgressBar, Ring, useCenterActive } from '../components';
 import { Icon } from '../icons';
 import { LANG_ORDER, pack, PACKS } from '../../lang';
 import { startCustom, startLesson } from '../Player';
@@ -17,6 +17,8 @@ import { setLastScenario, switchLanguage, useApp, useContent } from '../store';
 /** Seitlicher Versatz der Stationen (Zickzack) */
 const OFFSETS = [0, 44, 68, 44, 0, -44, -68, -44];
 const TONES = ['coral', 'teal', 'violet', 'sun'] as const;
+/** Kurzbeschreibung der Niveaus nach dem Europäischen Referenzrahmen */
+const LEVEL_NAME: Record<Level, string> = { A1: 'Einstieg', A2: 'Aufbau' };
 
 export function Home() {
   const app = useApp();
@@ -36,6 +38,9 @@ export function Home() {
   const total = sc.lessons.reduce((n, l) => n + l.sentenceIds.length, 0);
   const learnedTotal = learnedIn(sc.lessons.flatMap((l) => l.sentenceIds));
   const selLesson = sc.lessons.find((l) => l.id === sel);
+  const nextSc = content.scenarios[scIndex + 1];
+  const tabsRef = useCenterActive<HTMLDivElement>(sc.id);
+  const pick = (id: string) => { setScId(id); setLastScenario(id); setSel(null); };
 
   return (
     <div className="page home">
@@ -55,17 +60,20 @@ export function Home() {
         </div>
       </div>
 
-      <div className="sc-tabs" role="tablist">
-        {content.scenarios.map((s) => (
-          <button key={s.id} className={s.id === sc.id ? 'on' : ''} onClick={() => { setScId(s.id); setLastScenario(s.id); setSel(null); }}>
-            <span>{s.icon}</span>{s.title}
-          </button>
+      <div className="sc-tabs" role="tablist" ref={tabsRef}>
+        {content.scenarios.map((s, i) => (
+          <span key={s.id} className="sc-group">
+            {(i === 0 || content.scenarios[i - 1].level !== s.level) && <span className="sc-level" title={LEVEL_NAME[s.level]}>{s.level}</span>}
+            <button className={s.id === sc.id ? 'on' : ''} onClick={() => pick(s.id)}>
+              <span>{s.icon}</span>{s.title}
+            </button>
+          </span>
         ))}
       </div>
 
       <div className={`unit-banner tone-${tone}`}>
         <div className="ub-text">
-          <div className="ub-kicker">{pack().ui.hello}{name ? `, ${name}` : ''}!</div>
+          <div className="ub-kicker">{pack().ui.hello}{name ? `, ${name}` : ''}!<span className="ub-level">{sc.level} · {LEVEL_NAME[sc.level]}</span></div>
           <div className="ub-title">{sc.title}</div>
           <div className="ub-sub">{learnedTotal} von {total} Sätzen gelernt</div>
           <ProgressBar value={learnedTotal} max={total} tone="white" />
@@ -105,6 +113,14 @@ export function Home() {
           <div className="node-label">Mission: frei sprechen</div>
         </div>
       </div>
+
+      {nextSc && (
+        <button className="next-topic" onClick={() => { pick(nextSc.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          <span className="nt-icon">{nextSc.icon}</span>
+          <span className="nt-text"><small>Nächstes Thema · {nextSc.level}</small><b>{nextSc.title}</b></span>
+          <Icon name="chevron" />
+        </button>
+      )}
 
       {selLesson && <LessonPanel lesson={selLesson} index={sc.lessons.indexOf(selLesson)} scenarioId={sc.id} learned={learnedIn(selLesson.sentenceIds)} onClose={() => setSel(null)} />}
     </div>
