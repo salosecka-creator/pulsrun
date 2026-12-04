@@ -173,5 +173,6 @@ export const pt: LanguagePack = {
     doYouMean: 'Queres dizer…? (Brasilien: Você quer dizer…?)',
     almost: 'Quase',
     doneWord: 'terminado',
+    yes: 'Sim',
   },
 };

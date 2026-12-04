@@ -1,11 +1,12 @@
 /**
  * Ein Sprachpaket enthält alles, was an einer Sprache hängt: Inhalte, Zahlwörter,
  * Klangregeln für den Antwortabgleich, Fehlertypen, Aussprachehilfe und Texte der Oberfläche.
- * Neue Sprache = neuer Ordner in src/lang und content, Eintrag in src/lang/index.ts.
+ * Neue Sprache = neuer Ordner in src/lang und content, Eintrag in src/lang/index.ts,
+ * Stimmen in scripts/make_audio.py.
  */
 import type { ErrorType, ProfileQuestion, RawScenario, Trap, VerbInfo } from '../core/types';
 
-export type LangId = 'es' | 'pt';
+export type LangId = 'es' | 'pt' | 'it';
 
 export interface RegionInfo {
   /** Kurzzeichen, z. B. 'es', 'mx', 'pt', 'br' */
@@ -80,13 +81,16 @@ export interface ClaudeStrings {
   doYouMean: string;
   almost: string;
   doneWord: string;
+  /** „Ja“, um Claudes Startfrage zu beantworten */
+  yes: string;
 }
 
 export interface LanguagePack {
   id: LangId;
   ui: UiStrings;
   flag: string;
-  regions: [RegionInfo, RegionInfo];
+  /** Hauptvariante und, falls vorhanden, Zweitvariante (Italienisch hat nur eine) */
+  regions: [RegionInfo] | [RegionInfo, RegionInfo];
   /** Feldnamen in den JSON-Dateien: Hauptvariante, Zweitvariante und Endung der Zweitvarianten-Felder */
   keys: { main: string; alt: string; suffix: string };
   /** Präfix für IDs eigener Sätze (aus Claude-Gesprächen), damit sich Sprachen nicht vermischen */

@@ -1,0 +1,699 @@
+{
+  "id": "strada",
+  "title": "Nach dem Weg fragen",
+  "icon": "🧭",
+  "level": "A1",
+  "claude": {
+    "topic": "Nach dem Weg fragen: Orte suchen, Wegbeschreibungen verstehen, nachfragen, Entfernungen",
+    "roleplay": "Ich bin in Florenz und suche den Bahnhof Santa Maria Novella. Du bist eine freundliche Einheimische auf der Straße. Beschreib mir den Weg mit rechts, links, geradeaus und einem Orientierungspunkt. Sprich anfangs eher schnell, damit ich nachfragen muss."
+  },
+  "lessons": [
+    {
+      "id": "i-str-l1",
+      "title": "Fragen, wo etwas ist",
+      "tip": {
+        "example": "Scusi, dov'è la stazione?",
+        "de": "Entschuldigung, wo ist der Bahnhof?",
+        "highlight": "dov'è",
+        "text": "*Dov'è* … ? heißt „Wo ist …?“. Mit *Scusi* davor sprichst du Fremde höflich an. Für „Gibt es hier …?“ sagst du *C'è* … qui vicino?",
+        "bridge": "*Scusi* ist höflich (Sie). Unter Freunden sagt man *scusa*."
+      },
+      "sentences": [
+        "i-str-01",
+        "i-str-31",
+        "i-str-02",
+        "i-str-03",
+        "i-str-04",
+        "i-str-05",
+        "i-str-06",
+        "i-str-07",
+        "i-str-08"
+      ]
+    },
+    {
+      "id": "i-str-l2",
+      "title": "Wegbeschreibung verstehen",
+      "tip": {
+        "example": "Giri a destra.",
+        "de": "Biegen Sie rechts ab.",
+        "highlight": "a destra",
+        "text": "Die wichtigsten Richtungen: *a destra* (rechts), *a sinistra* (links), *sempre dritto* (immer geradeaus). Dazu kommt die Befehlsform für Sie: *giri* (biegen Sie ab), *vada* (gehen Sie), *prenda* (nehmen Sie).",
+        "bridge": "Orte: *accanto a* (neben), *di fronte a* (gegenüber), *in fondo a* (am Ende von)."
+      },
+      "sentences": [
+        "i-str-09",
+        "i-str-10",
+        "i-str-11",
+        "i-str-12",
+        "i-str-13",
+        "i-str-14",
+        "i-str-15",
+        "i-str-16",
+        "i-str-17",
+        "i-str-18"
+      ]
+    },
+    {
+      "id": "i-str-l3",
+      "title": "Entfernung und Nachfragen",
+      "tip": {
+        "example": "È lontano?",
+        "de": "Ist es weit?",
+        "highlight": "lontano",
+        "text": "*È lontano?* fragt nach der Entfernung. Die Antwort kommt meist in Minuten: *cinque minuti a piedi* (fünf Minuten zu Fuß).",
+        "bridge": "Zu schnell? *Può ripetere?* (Können Sie das wiederholen?) und *Più piano* (langsamer) helfen in jedem Gespräch."
+      },
+      "sentences": [
+        "i-str-19",
+        "i-str-20",
+        "i-str-21",
+        "i-str-32",
+        "i-str-22",
+        "i-str-23",
+        "i-str-24",
+        "i-str-25",
+        "i-str-26",
+        "i-str-27",
+        "i-str-28",
+        "i-str-29",
+        "i-str-30"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "i-str-01",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Scusi, posso chiederle un'informazione?",
+      "de": "Entschuldigung, darf ich Sie etwas fragen?",
+      "verbs": [
+        "potere",
+        "chiedere"
+      ],
+      "note": "le heißt „Ihnen“ (höflich) und hängt hinten an der Grundform: chiederle. un'informazione heißt wörtlich „eine Auskunft“.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-str-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Scusi, dov'è la stazione?",
+      "de": "Entschuldigung, wo ist der Bahnhof?",
+      "verbs": [
+        "essere"
+      ],
+      "tip": "„wo ist“ heißt dov'è",
+      "note": "dov'è ist dove + è (wo ist)."
+    },
+    {
+      "id": "i-str-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "C'è una farmacia qui vicino?",
+      "de": "Gibt es hier in der Nähe eine Apotheke?",
+      "verbs": [
+        "esserci"
+      ],
+      "tip": "„gibt es“ heißt c'è",
+      "note": "c'è heißt „es gibt“. qui vicino heißt „hier in der Nähe“."
+    },
+    {
+      "id": "i-str-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Dove si trova il Duomo?",
+      "de": "Wo ist der Dom?",
+      "verbs": [
+        "trovarsi"
+      ],
+      "note": "si trova heißt „befindet sich“. Il Duomo ist die Hauptkirche einer Stadt."
+    },
+    {
+      "id": "i-str-05",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Come arrivo alla stazione?",
+      "de": "Wie komme ich zum Bahnhof?",
+      "verbs": [
+        "arrivare"
+      ],
+      "note": "alla ist a + la. Genauso: al centro (zum Zentrum), all'albergo (zum Hotel).",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-str-06",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Sto cercando questo indirizzo.",
+      "de": "Ich suche diese Adresse.",
+      "verbs": [
+        "stare",
+        "cercare"
+      ],
+      "note": "sto cercando heißt „ich suche gerade“: stare + Verb auf -ando. Dabei zeigst du die Adresse auf dem Handy."
+    },
+    {
+      "id": "i-str-07",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Sì, certo. È qui vicino.",
+      "de": "Ja, klar. Das ist hier in der Nähe.",
+      "verbs": [
+        "essere"
+      ]
+    },
+    {
+      "id": "i-str-08",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Mi dispiace, non sono di qui.",
+      "de": "Tut mir leid, ich bin nicht von hier.",
+      "verbs": [
+        "dispiacere",
+        "essere"
+      ],
+      "note": "di qui heißt „von hier“. Mi dispiace heißt wörtlich „es missfällt mir“.",
+      "traps": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "i-str-09",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Vada sempre dritto.",
+      "de": "Gehen Sie immer geradeaus.",
+      "verbs": [
+        "andare"
+      ],
+      "note": "vada heißt „gehen Sie“ (höflich). Unter Freunden: vai sempre dritto."
+    },
+    {
+      "id": "i-str-10",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Giri a destra.",
+      "de": "Biegen Sie rechts ab.",
+      "verbs": [
+        "girare"
+      ],
+      "tip": "„rechts“ heißt a destra, „links“ a sinistra",
+      "note": "giri heißt „biegen Sie ab“. Zu Freunden: gira a destra."
+    },
+    {
+      "id": "i-str-11",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Prenda la seconda a sinistra.",
+      "de": "Nehmen Sie die zweite Straße links.",
+      "verbs": [
+        "prendere"
+      ],
+      "note": "la seconda heißt „die zweite“ (Straße). Die erste: la prima."
+    },
+    {
+      "id": "i-str-12",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Al semaforo giri a sinistra.",
+      "de": "An der Ampel biegen Sie links ab.",
+      "verbs": [
+        "girare"
+      ],
+      "note": "il semaforo ist die Ampel. al ist a + il.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-str-13",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Attraversi la piazza.",
+      "de": "Überqueren Sie den Platz.",
+      "verbs": [
+        "attraversare"
+      ]
+    },
+    {
+      "id": "i-str-14",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "È in fondo alla strada, sulla destra.",
+      "de": "Es ist am Ende der Straße, auf der rechten Seite.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "in fondo a heißt „am Ende von“. sulla ist su + la.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-str-15",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "È di fronte alla chiesa.",
+      "de": "Es ist gegenüber der Kirche.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "di fronte a heißt „gegenüber“.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-str-16",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "È accanto alla banca.",
+      "de": "Es ist neben der Bank.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "accanto a heißt „neben“.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-str-17",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Allora, dritto e poi a destra?",
+      "de": "Also geradeaus und dann rechts?",
+      "note": "Wiederhol den Weg mit eigenen Worten. So merkst du sofort, ob du richtig verstanden hast."
+    },
+    {
+      "id": "i-str-18",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Esatto.",
+      "de": "Genau."
+    },
+    {
+      "id": "i-str-19",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "È lontano?",
+      "de": "Ist es weit?",
+      "verbs": [
+        "essere"
+      ],
+      "tip": "„weit“ heißt lontano",
+      "note": "Das Gegenteil: vicino (nah)."
+    },
+    {
+      "id": "i-str-20",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "No, sono cinque minuti a piedi.",
+      "de": "Nein, das sind fünf Minuten zu Fuß.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "a piedi heißt „zu Fuß“."
+    },
+    {
+      "id": "i-str-21",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "È un po' lontano, meglio prendere l'autobus.",
+      "de": "Es ist etwas weit, nehmen Sie lieber den Bus.",
+      "verbs": [
+        "essere",
+        "prendere"
+      ],
+      "note": "un po' ist un poco (ein bisschen), gekürzt mit Apostroph. meglio heißt „besser“."
+    },
+    {
+      "id": "i-str-22",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Si può andare a piedi?",
+      "de": "Kann man zu Fuß gehen?",
+      "verbs": [
+        "potere",
+        "andare"
+      ],
+      "note": "si può heißt „man kann“. Danach folgt die Grundform: andare.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-str-23",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Può ripetere, per favore?",
+      "de": "Können Sie das bitte wiederholen?",
+      "verbs": [
+        "potere",
+        "ripetere"
+      ],
+      "tip": "„wiederholen“ heißt ripetere",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-str-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Più piano, per favore.",
+      "de": "Langsamer, bitte.",
+      "note": "piano heißt langsam (und leise). più piano heißt langsamer."
+    },
+    {
+      "id": "i-str-25",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
+      "it": "Mi può mostrare sulla mappa?",
+      "de": "Können Sie es mir auf der Karte zeigen?",
+      "verbs": [
+        "potere",
+        "mostrare"
+      ],
+      "note": "mi heißt „mir“ und steht vor può. sulla ist su + la.",
+      "traps": [
+        "reflexiv",
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-str-26",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Non ho capito.",
+      "de": "Ich habe nicht verstanden.",
+      "verbs": [
+        "avere",
+        "capire"
+      ],
+      "tense": "pasado",
+      "note": "capito ist die Vergangenheit von capire (verstehen)."
+    },
+    {
+      "id": "i-str-27",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Grazie mille, molto gentile!",
+      "de": "Vielen Dank, sehr freundlich!",
+      "note": "gentile heißt freundlich, nett. Grazie mille heißt wörtlich „tausend Dank“."
+    },
+    {
+      "id": "i-str-28",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Di niente!",
+      "de": "Gern geschehen!",
+      "note": "Genauso üblich: Prego!"
+    },
+    {
+      "id": "i-str-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Mi sono [[perso|persa]].",
+      "de": "Ich habe mich verlaufen.",
+      "verbs": [
+        "perdersi"
+      ],
+      "tense": "pasado",
+      "note": "Wörtlich: Ich habe mich verloren. Als Frau: mi sono persa. Mit essere passt sich die Endung an.",
+      "traps": [
+        "genus-endung",
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "i-str-30",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Dov'è la fermata dell'autobus più vicina?",
+      "de": "Wo ist die nächste Bushaltestelle?",
+      "verbs": [
+        "essere"
+      ],
+      "note": "più vicina (am nächsten) steht hinter dem Wort. dell' ist di + l'.",
+      "traps": [
+        "wortstellung",
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-str-31",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Sì, mi dica.",
+      "de": "Ja, bitte?",
+      "verbs": [
+        "dire"
+      ],
+      "note": "Wörtlich: Sagen Sie mir. So reagiert man, wenn man angesprochen wird."
+    },
+    {
+      "id": "i-str-32",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Sì, ma ci vogliono venti minuti.",
+      "de": "Ja, aber man braucht zwanzig Minuten.",
+      "verbs": [
+        "volerci"
+      ],
+      "note": "ci vogliono heißt „man braucht“ (Zeit). Bei einer Minute oder Stunde: ci vuole un'ora."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "i-str-d1",
+      "title": "Der Weg zum Bahnhof",
+      "lesson": "i-str-l2",
+      "turns": [
+        {
+          "ich": "i-str-01",
+          "wrong": [
+            "i-str-27",
+            "i-str-19"
+          ]
+        },
+        {
+          "lokal": "i-str-31"
+        },
+        {
+          "ich": "i-str-02",
+          "wrong": [
+            "i-str-24",
+            "i-str-26"
+          ]
+        },
+        {
+          "lokal": "i-str-09"
+        },
+        {
+          "lokal": "i-str-11"
+        },
+        {
+          "ich": "i-str-17",
+          "wrong": [
+            "i-str-29",
+            "i-str-03"
+          ]
+        },
+        {
+          "lokal": "i-str-18"
+        },
+        {
+          "ich": "i-str-19",
+          "wrong": [
+            "i-str-06",
+            "i-str-24"
+          ]
+        },
+        {
+          "lokal": "i-str-20"
+        },
+        {
+          "ich": "i-str-27",
+          "wrong": [
+            "i-str-26",
+            "i-str-22"
+          ]
+        },
+        {
+          "lokal": "i-str-28"
+        }
+      ]
+    },
+    {
+      "id": "i-str-d2",
+      "title": "Apotheke gesucht",
+      "lesson": "i-str-l1",
+      "turns": [
+        {
+          "ich": "i-str-03",
+          "wrong": [
+            "i-str-17",
+            "i-str-27"
+          ]
+        },
+        {
+          "lokal": "i-str-08"
+        },
+        {
+          "info": "Du fragst eine andere Person."
+        },
+        {
+          "ich": "i-str-01",
+          "wrong": [
+            "i-str-29",
+            "i-str-19"
+          ]
+        },
+        {
+          "lokal": "i-str-31"
+        },
+        {
+          "ich": "i-str-05",
+          "wrong": [
+            "i-str-24",
+            "i-str-26"
+          ]
+        },
+        {
+          "lokal": "i-str-07"
+        },
+        {
+          "lokal": "i-str-16"
+        },
+        {
+          "ich": "i-str-27",
+          "wrong": [
+            "i-str-02",
+            "i-str-22"
+          ]
+        },
+        {
+          "lokal": "i-str-28"
+        }
+      ]
+    },
+    {
+      "id": "i-str-d3",
+      "title": "Zu Fuß oder mit dem Bus?",
+      "lesson": "i-str-l3",
+      "turns": [
+        {
+          "ich": "i-str-04",
+          "wrong": [
+            "i-str-26",
+            "i-str-17"
+          ]
+        },
+        {
+          "lokal": "i-str-21"
+        },
+        {
+          "ich": "i-str-22",
+          "wrong": [
+            "i-str-27",
+            "i-str-03"
+          ]
+        },
+        {
+          "lokal": "i-str-32"
+        },
+        {
+          "ich": "i-str-24",
+          "wrong": [
+            "i-str-05",
+            "i-str-19"
+          ]
+        },
+        {
+          "info": "Sie spricht jetzt langsamer."
+        },
+        {
+          "lokal": "i-str-13"
+        },
+        {
+          "lokal": "i-str-15"
+        },
+        {
+          "ich": "i-str-25",
+          "wrong": [
+            "i-str-29",
+            "i-str-02"
+          ]
+        },
+        {
+          "info": "Sie zeigt dir den Weg auf deinem Handy."
+        },
+        {
+          "ich": "i-str-27",
+          "wrong": [
+            "i-str-26",
+            "i-str-06"
+          ]
+        },
+        {
+          "lokal": "i-str-28"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist in Florenz und suchst den Bahnhof Santa Maria Novella. Claude spielt eine Einheimische auf der Straße.",
+    "goals": [
+      "Jemanden höflich ansprechen",
+      "Nach dem Weg fragen",
+      "Die Beschreibung verstehen und nachfragen",
+      "Fragen, wie weit es ist"
+    ],
+    "phrases": [
+      "i-str-01",
+      "i-str-02",
+      "i-str-17",
+      "i-str-19",
+      "i-str-23",
+      "i-str-27"
+    ]
+  }
+}

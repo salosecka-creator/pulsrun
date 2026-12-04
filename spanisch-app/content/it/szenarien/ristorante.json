@@ -1,0 +1,770 @@
+{
+  "id": "ristorante",
+  "title": "Restaurant & Bar",
+  "icon": "🍝",
+  "level": "A1",
+  "claude": {
+    "topic": "Restaurant und Bar: Tisch bekommen, Getränke und Essen bestellen, Sonderwünsche, bezahlen",
+    "roleplay": "Ich komme abends in eine Trattoria in Bologna. Du bist der Kellner, freundlich und etwas in Eile. Frag nach Reservierung, Getränken und Essen, empfiehl ein Gericht und bring am Ende die Rechnung."
+  },
+  "lessons": [
+    {
+      "id": "i-ris-l1",
+      "title": "Ankommen und Platz finden",
+      "tip": {
+        "example": "Un tavolo per due, per favore.",
+        "de": "Einen Tisch für zwei, bitte.",
+        "highlight": "per due",
+        "text": "*per* + Zahl heißt „für“: un tavolo per due (für zwei), per quattro (für vier). *Per favore* (bitte) hängst du einfach hinten an.",
+        "bridge": "Grüßen nach Tageszeit: *Buongiorno* bis zum Nachmittag, ab etwa 16 Uhr *Buonasera*."
+      },
+      "sentences": [
+        "i-ris-01",
+        "i-ris-02",
+        "i-ris-03",
+        "i-ris-04",
+        "i-ris-05",
+        "i-ris-06",
+        "i-ris-07",
+        "i-ris-08",
+        "i-ris-09",
+        "i-ris-10",
+        "i-ris-11"
+      ]
+    },
+    {
+      "id": "i-ris-l2",
+      "title": "Getränke und Bar",
+      "tip": {
+        "example": "Vorrei una birra media.",
+        "de": "Ich hätte gern ein mittleres Bier.",
+        "highlight": "Vorrei",
+        "text": "*Vorrei* heißt „ich hätte gern“ und ist die höfliche Art zu bestellen: Vorrei un caffè. Noch kürzer geht *Per me* … (für mich …).",
+        "bridge": "Un caffè ist in Italien immer ein Espresso. Wer Filterkaffee will, bestellt un caffè americano."
+      },
+      "sentences": [
+        "i-ris-12",
+        "i-ris-13",
+        "i-ris-14",
+        "i-ris-15",
+        "i-ris-16",
+        "i-ris-17",
+        "i-ris-18",
+        "i-ris-19",
+        "i-ris-20"
+      ]
+    },
+    {
+      "id": "i-ris-l3",
+      "title": "Essen bestellen und Sonderwünsche",
+      "tip": {
+        "example": "Come primo prendo gli spaghetti.",
+        "de": "Als ersten Gang nehme ich Spaghetti.",
+        "highlight": "prendo",
+        "text": "*Prendo* heißt „ich nehme“. Damit bestellst du alles: Prendo la pizza. Die Karte hat Gänge: *antipasto* (Vorspeise), *primo* (Nudeln, Risotto), *secondo* (Fleisch, Fisch), *contorno* (Beilage).",
+        "bridge": "Du musst nicht jeden Gang bestellen. Ein primo allein ist ganz normal."
+      },
+      "sentences": [
+        "i-ris-21",
+        "i-ris-22",
+        "i-ris-23",
+        "i-ris-24",
+        "i-ris-25",
+        "i-ris-26",
+        "i-ris-27",
+        "i-ris-28",
+        "i-ris-29",
+        "i-ris-30",
+        "i-ris-31"
+      ]
+    },
+    {
+      "id": "i-ris-l4",
+      "title": "Rechnung und Bezahlen",
+      "tip": {
+        "example": "Il conto, per favore.",
+        "de": "Die Rechnung, bitte.",
+        "highlight": "Il conto",
+        "text": "*Il conto* ist die Rechnung. Der Kellner bringt sie erst, wenn du danach fragst. Auf der Rechnung steht oft *coperto*: ein fester Betrag pro Person für Brot und Gedeck.",
+        "bridge": "Trinkgeld ist kein Muss. Wer zufrieden war, rundet auf: *Tenga pure il resto* (Stimmt so)."
+      },
+      "sentences": [
+        "i-ris-32",
+        "i-ris-33",
+        "i-ris-34",
+        "i-ris-35",
+        "i-ris-36",
+        "i-ris-37",
+        "i-ris-38",
+        "i-ris-39"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "i-ris-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Buonasera! Un tavolo per due, per favore.",
+      "de": "Guten Abend! Einen Tisch für zwei, bitte.",
+      "alt": [
+        "Buongiorno! Un tavolo per due, per favore."
+      ],
+      "tip": "„Tisch“ heißt il tavolo, „für zwei“ per due",
+      "note": "Buonasera sagt man ab etwa 16 Uhr, vorher Buongiorno."
+    },
+    {
+      "id": "i-ris-02",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Avete prenotato?",
+      "de": "Haben Sie reserviert?",
+      "verbs": [
+        "avere",
+        "prenotare"
+      ],
+      "tense": "pasado",
+      "note": "Avete heißt „ihr habt“. So spricht der Kellner eine Gruppe an."
+    },
+    {
+      "id": "i-ris-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "No, non abbiamo prenotato.",
+      "de": "Nein, wir haben nicht reserviert.",
+      "verbs": [
+        "avere",
+        "prenotare"
+      ],
+      "tense": "pasado",
+      "note": "Die Verneinung non steht direkt vor dem Verb.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "i-ris-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Sì, ho prenotato a nome di {nombre}.",
+      "de": "Ja, ich habe auf den Namen {nombre} reserviert.",
+      "verbs": [
+        "avere",
+        "prenotare"
+      ],
+      "tense": "pasado",
+      "note": "„a nome di“ heißt „auf den Namen“. Ho prenotato ist die Vergangenheit mit avere: ich habe reserviert."
+    },
+    {
+      "id": "i-ris-05",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Prego, accomodatevi.",
+      "de": "Bitte, nehmen Sie Platz.",
+      "verbs": [
+        "accomodarsi"
+      ],
+      "note": "Prego heißt hier „bitte schön“. Zu einer Person allein sagt man: Prego, si accomodi."
+    },
+    {
+      "id": "i-ris-06",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Dentro o fuori?",
+      "de": "Drinnen oder draußen?",
+      "note": "Im Sommer sitzt man gern fuori, auf der Terrasse."
+    },
+    {
+      "id": "i-ris-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Fuori, se possibile.",
+      "de": "Draußen, wenn möglich."
+    },
+    {
+      "id": "i-ris-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Possiamo sederci qui?",
+      "de": "Können wir uns hierhin setzen?",
+      "verbs": [
+        "potere",
+        "sedersi"
+      ],
+      "note": "ci (uns) hängt hinten an der Grundform: sederci. Nach possiamo bleibt das Verb in der Grundform.",
+      "traps": [
+        "infinitiv",
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "i-ris-09",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Scusi, dov'è il bagno?",
+      "de": "Entschuldigung, wo ist die Toilette?",
+      "verbs": [
+        "essere"
+      ],
+      "note": "dov'è ist dove + è (wo ist). Scusi ist die höfliche Form, unter Freunden: scusa."
+    },
+    {
+      "id": "i-ris-10",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "In fondo a destra.",
+      "de": "Hinten rechts."
+    },
+    {
+      "id": "i-ris-11",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Ci può portare il menù, per favore?",
+      "de": "Können Sie uns bitte die Speisekarte bringen?",
+      "verbs": [
+        "potere",
+        "portare"
+      ],
+      "note": "ci heißt „uns“ und steht vor dem Verb. può ist die höfliche Form (Sie können).",
+      "traps": [
+        "reflexiv",
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-ris-12",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Cosa vi porto da bere?",
+      "de": "Was darf ich Ihnen zu trinken bringen?",
+      "verbs": [
+        "portare",
+        "bere"
+      ],
+      "note": "da bere heißt „zu trinken“. vi heißt „euch“ oder „Ihnen“ (mehrere)."
+    },
+    {
+      "id": "i-ris-13",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Per me un'acqua frizzante.",
+      "de": "Für mich ein Sprudelwasser.",
+      "tip": "„mit Kohlensäure“ heißt frizzante, „still“ naturale",
+      "note": "Wasser mit Kohlensäure heißt acqua frizzante, ohne acqua naturale. un' steht vor weiblichen Wörtern mit Vokal am Anfang.",
+      "traps": [
+        "artikel"
+      ]
+    },
+    {
+      "id": "i-ris-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Mezzo litro di vino rosso della casa.",
+      "de": "Einen halben Liter roten Hauswein.",
+      "note": "Hauswein gibt es offen: un quarto (0,25 l), mezzo litro, un litro. della ist di + la.",
+      "traps": [
+        "wortstellung",
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-ris-15",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Vorrei una birra media.",
+      "de": "Ich hätte gern ein mittleres Bier.",
+      "verbs": [
+        "volere"
+      ],
+      "tip": "„Ich hätte gern“ heißt vorrei",
+      "note": "Bier gibt es piccola (0,2 l) oder media (0,4 l). Vorrei ist die höfliche Form von voglio (ich will)."
+    },
+    {
+      "id": "i-ris-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Un caffè, per favore.",
+      "de": "Einen Espresso, bitte.",
+      "note": "Un caffè ist in Italien immer ein Espresso. Filterkaffee heißt caffè americano."
+    },
+    {
+      "id": "i-ris-17",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Un cappuccino e un cornetto, per favore.",
+      "de": "Einen Cappuccino und ein Hörnchen, bitte.",
+      "note": "Il cornetto ist das italienische Croissant. Cappuccino trinkt man in Italien nur zum Frühstück."
+    },
+    {
+      "id": "i-ris-18",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Al banco o al tavolo?",
+      "de": "An der Theke oder am Tisch?",
+      "note": "Am Tresen (al banco) ist der Kaffee billiger als am Tisch. al ist a + il.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-ris-19",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Al banco, grazie.",
+      "de": "An der Theke, danke.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-ris-20",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Prima si paga alla cassa.",
+      "de": "Zuerst bezahlt man an der Kasse.",
+      "verbs": [
+        "pagare"
+      ],
+      "note": "In vielen Bars zahlst du zuerst an der Kasse und gibst den Bon (lo scontrino) dann an der Theke ab. alla ist a + la.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-ris-21",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Avete già deciso?",
+      "de": "Haben Sie schon gewählt?",
+      "verbs": [
+        "avere",
+        "decidere"
+      ],
+      "tense": "pasado",
+      "note": "Wörtlich: Habt ihr schon entschieden?"
+    },
+    {
+      "id": "i-ris-22",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Che cosa ci consiglia?",
+      "de": "Was empfehlen Sie uns?",
+      "verbs": [
+        "consigliare"
+      ],
+      "tip": "„empfehlen“ heißt consigliare",
+      "note": "ci heißt „uns“, consiglia ist die höfliche Form (Sie empfehlen).",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "i-ris-23",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Oggi abbiamo le tagliatelle al ragù.",
+      "de": "Heute haben wir Tagliatelle mit Ragù.",
+      "verbs": [
+        "avere"
+      ],
+      "note": "Ragù ist die Fleischsoße aus Bologna. Spaghetti Bolognese gibt es dort nicht, man isst Tagliatelle dazu.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-ris-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Per me una pizza margherita.",
+      "de": "Für mich eine Pizza Margherita."
+    },
+    {
+      "id": "i-ris-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Come primo prendo gli spaghetti alle vongole.",
+      "de": "Als ersten Gang nehme ich Spaghetti mit Venusmuscheln.",
+      "verbs": [
+        "prendere"
+      ],
+      "tip": "„ich nehme“ heißt prendo",
+      "note": "primo ist der Nudel- oder Risottogang. gli steht vor Wörtern mit s + Konsonant: gli spaghetti.",
+      "traps": [
+        "artikel",
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-ris-26",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "E come secondo?",
+      "de": "Und als Hauptgang?",
+      "note": "secondo ist Fleisch oder Fisch. Du musst ihn nicht bestellen."
+    },
+    {
+      "id": "i-ris-27",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Sono [[vegetariano|vegetariana]].",
+      "de": "Ich bin [[Vegetarier|Vegetarierin]].",
+      "verbs": [
+        "essere"
+      ],
+      "note": "Als Mann vegetariano, als Frau vegetariana.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "i-ris-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "C'è qualcosa senza carne?",
+      "de": "Gibt es etwas ohne Fleisch?",
+      "verbs": [
+        "esserci"
+      ],
+      "note": "c'è heißt „es gibt“ (eine Sache). Bei mehreren: ci sono."
+    },
+    {
+      "id": "i-ris-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Sono [[allergico|allergica]] alle noci.",
+      "de": "Ich bin allergisch gegen Nüsse.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "alle ist a + le. Als Frau: allergica.",
+      "traps": [
+        "genus-endung",
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-ris-30",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Tutto bene?",
+      "de": "Ist alles in Ordnung?"
+    },
+    {
+      "id": "i-ris-31",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Sì, era tutto buonissimo!",
+      "de": "Ja, es war alles sehr lecker!",
+      "verbs": [
+        "essere"
+      ],
+      "tense": "pasado",
+      "note": "-issimo verstärkt: buono (gut), buonissimo (sehr gut, sehr lecker)."
+    },
+    {
+      "id": "i-ris-32",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Il conto, per favore.",
+      "de": "Die Rechnung, bitte.",
+      "tip": "„Rechnung“ heißt il conto",
+      "note": "Der Kellner bringt die Rechnung erst, wenn du danach fragst."
+    },
+    {
+      "id": "i-ris-33",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Possiamo pagare separatamente?",
+      "de": "Können wir getrennt zahlen?",
+      "verbs": [
+        "potere",
+        "pagare"
+      ],
+      "note": "Getrennt zahlen ist in Italien unüblich. Meist teilt man durch alle: facciamo alla romana.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-ris-34",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Pagate con la carta o in contanti?",
+      "de": "Zahlen Sie mit Karte oder bar?",
+      "verbs": [
+        "pagare"
+      ],
+      "note": "in contanti heißt bar."
+    },
+    {
+      "id": "i-ris-35",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Con la carta, grazie.",
+      "de": "Mit Karte, danke."
+    },
+    {
+      "id": "i-ris-36",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Cos'è il coperto?",
+      "de": "Was ist das „Coperto“?",
+      "verbs": [
+        "essere"
+      ],
+      "note": "Il coperto ist ein fester Betrag pro Person für Brot und Gedeck, meist 1 bis 3 Euro. Das ist normal und kein Trinkgeld."
+    },
+    {
+      "id": "i-ris-37",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Il servizio è incluso.",
+      "de": "Die Bedienung ist inklusive.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "Trinkgeld ist in Italien kein Muss. Man rundet auf oder lässt ein, zwei Euro liegen."
+    },
+    {
+      "id": "i-ris-38",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Tenga pure il resto.",
+      "de": "Stimmt so.",
+      "verbs": [
+        "tenere"
+      ],
+      "note": "Wörtlich: Behalten Sie ruhig den Rest. pure macht die Bitte freundlich."
+    },
+    {
+      "id": "i-ris-39",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Grazie, arrivederci!",
+      "de": "Danke, auf Wiedersehen!"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "i-ris-d1",
+      "title": "Abends in der Trattoria",
+      "lesson": "i-ris-l1",
+      "turns": [
+        {
+          "ich": "i-ris-01",
+          "wrong": [
+            "i-ris-16",
+            "i-ris-35"
+          ]
+        },
+        {
+          "lokal": "i-ris-02"
+        },
+        {
+          "ich": "i-ris-03",
+          "wrong": [
+            "i-ris-31",
+            "i-ris-19"
+          ]
+        },
+        {
+          "lokal": "i-ris-05"
+        },
+        {
+          "lokal": "i-ris-06"
+        },
+        {
+          "ich": "i-ris-07",
+          "wrong": [
+            "i-ris-32",
+            "i-ris-24"
+          ]
+        },
+        {
+          "info": "Ihr sitzt draußen. Der Kellner kommt mit der Karte."
+        },
+        {
+          "lokal": "i-ris-12"
+        },
+        {
+          "ich": "i-ris-15",
+          "wrong": [
+            "i-ris-09",
+            "i-ris-38"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-ris-d2",
+      "title": "Frühstück an der Bar",
+      "lesson": "i-ris-l2",
+      "turns": [
+        {
+          "info": "Morgens in einer Bar in Rom."
+        },
+        {
+          "ich": "i-ris-17",
+          "wrong": [
+            "i-ris-32",
+            "i-ris-27"
+          ]
+        },
+        {
+          "lokal": "i-ris-18"
+        },
+        {
+          "ich": "i-ris-19",
+          "wrong": [
+            "i-ris-07",
+            "i-ris-33"
+          ]
+        },
+        {
+          "lokal": "i-ris-20"
+        },
+        {
+          "ich": "i-ris-16",
+          "wrong": [
+            "i-ris-28",
+            "i-ris-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-ris-d3",
+      "title": "Bestellen und zahlen",
+      "lesson": "i-ris-l4",
+      "turns": [
+        {
+          "lokal": "i-ris-21"
+        },
+        {
+          "ich": "i-ris-22",
+          "wrong": [
+            "i-ris-35",
+            "i-ris-09"
+          ]
+        },
+        {
+          "lokal": "i-ris-23"
+        },
+        {
+          "ich": "i-ris-25",
+          "wrong": [
+            "i-ris-19",
+            "i-ris-38"
+          ]
+        },
+        {
+          "lokal": "i-ris-26"
+        },
+        {
+          "ich": "i-ris-28",
+          "wrong": [
+            "i-ris-07",
+            "i-ris-31"
+          ]
+        },
+        {
+          "info": "Nach dem Essen."
+        },
+        {
+          "lokal": "i-ris-30"
+        },
+        {
+          "ich": "i-ris-31",
+          "wrong": [
+            "i-ris-27",
+            "i-ris-03"
+          ]
+        },
+        {
+          "ich": "i-ris-32",
+          "wrong": [
+            "i-ris-16",
+            "i-ris-01"
+          ]
+        },
+        {
+          "lokal": "i-ris-34"
+        },
+        {
+          "ich": "i-ris-35",
+          "wrong": [
+            "i-ris-19",
+            "i-ris-24"
+          ]
+        },
+        {
+          "ich": "i-ris-38",
+          "wrong": [
+            "i-ris-09",
+            "i-ris-22"
+          ]
+        },
+        {
+          "lokal": "i-ris-39"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist abends in einer Trattoria in Bologna und hast Hunger. Claude spielt den Kellner.",
+    "goals": [
+      "Einen Tisch bekommen",
+      "Getränke und Essen bestellen",
+      "Nach einer Empfehlung fragen",
+      "Die Rechnung verlangen und bezahlen"
+    ],
+    "phrases": [
+      "i-ris-01",
+      "i-ris-15",
+      "i-ris-22",
+      "i-ris-25",
+      "i-ris-32",
+      "i-ris-35"
+    ]
+  }
+}

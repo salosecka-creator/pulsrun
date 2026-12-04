@@ -1,0 +1,677 @@
+{
+  "id": "alloggio",
+  "title": "Hotel und Unterkunft",
+  "icon": "🏨",
+  "level": "A1",
+  "claude": {
+    "topic": "Im Hotel: einchecken, Frühstück und WLAN, Probleme im Zimmer melden, auschecken, Gepäck abgeben",
+    "roleplay": "Ich komme abends in meinem Hotel in Neapel an. Du bist der Rezeptionist, freundlich und hilfsbereit. Nach dem Einchecken rufe ich an, weil die Klimaanlage nicht funktioniert. Am Ende will ich auschecken und mein Gepäck dalassen."
+  },
+  "lessons": [
+    {
+      "id": "i-all-l1",
+      "title": "Einchecken",
+      "tip": {
+        "example": "Ho una prenotazione.",
+        "de": "Ich habe eine Reservierung.",
+        "highlight": "Ho una prenotazione",
+        "text": "*Ho una prenotazione* heißt „ich habe eine Reservierung“. Das h in *ho* ist stumm. Danach zeigst du den Ausweis: *Ecco il passaporto* (Hier ist der Pass).",
+        "bridge": "Zimmer heißt *la camera*, nicht Kamera. *Camera doppia* ist das Doppelzimmer."
+      },
+      "sentences": [
+        "i-all-01",
+        "i-all-02",
+        "i-all-03",
+        "i-all-04",
+        "i-all-05",
+        "i-all-06",
+        "i-all-07",
+        "i-all-08",
+        "i-all-09",
+        "i-all-10",
+        "i-all-11",
+        "i-all-12"
+      ]
+    },
+    {
+      "id": "i-all-l2",
+      "title": "Probleme im Zimmer",
+      "tip": {
+        "example": "L'aria condizionata non funziona.",
+        "de": "Die Klimaanlage funktioniert nicht.",
+        "highlight": "non funziona",
+        "text": "*Non funziona* (funktioniert nicht) passt für alles: la doccia (Dusche), il riscaldamento (Heizung), la chiave (Schlüssel). *Non* steht immer direkt vor dem Verb.",
+        "bridge": "Vorsicht, falscher Freund: *caldo* heißt warm. Am Wasserhahn steht C für calda (warm) und F für fredda (kalt)."
+      },
+      "sentences": [
+        "i-all-33",
+        "i-all-13",
+        "i-all-14",
+        "i-all-15",
+        "i-all-16",
+        "i-all-17",
+        "i-all-18",
+        "i-all-19",
+        "i-all-20",
+        "i-all-21",
+        "i-all-22"
+      ]
+    },
+    {
+      "id": "i-all-l3",
+      "title": "Auschecken und Gepäck",
+      "tip": {
+        "example": "Posso lasciare i bagagli qui?",
+        "de": "Kann ich das Gepäck hier lassen?",
+        "highlight": "lasciare",
+        "text": "*Lasciare* heißt „lassen“ oder „verlassen“: lasciare i bagagli (Gepäck dalassen), lasciare la camera (das Zimmer räumen). Nach *posso* und *devo* bleibt es in der Grundform.",
+        "bridge": "Die Kurtaxe (*tassa di soggiorno*) zahlst du oft erst beim Auschecken, meist bar."
+      },
+      "sentences": [
+        "i-all-23",
+        "i-all-24",
+        "i-all-27",
+        "i-all-28",
+        "i-all-29",
+        "i-all-25",
+        "i-all-26",
+        "i-all-30",
+        "i-all-31",
+        "i-all-32"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "i-all-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Buonasera, ho una prenotazione.",
+      "de": "Guten Abend, ich habe eine Reservierung.",
+      "verbs": [
+        "avere"
+      ],
+      "tip": "„Reservierung“ heißt la prenotazione",
+      "note": "Das h in ho ist stumm."
+    },
+    {
+      "id": "i-all-02",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "A che nome?",
+      "de": "Auf welchen Namen?"
+    },
+    {
+      "id": "i-all-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "A nome di {nombre}.",
+      "de": "Auf den Namen {nombre}."
+    },
+    {
+      "id": "i-all-04",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Mi serve un documento, per favore.",
+      "de": "Ich brauche bitte einen Ausweis.",
+      "verbs": [
+        "servire"
+      ],
+      "note": "mi serve heißt „ich brauche“. Hotels müssen in Italien deinen Ausweis registrieren."
+    },
+    {
+      "id": "i-all-05",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Ecco il passaporto.",
+      "de": "Hier ist der Reisepass.",
+      "note": "ecco heißt „hier ist, da ist“. Den Personalausweis nennt man la carta d'identità."
+    },
+    {
+      "id": "i-all-06",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Ha una camera doppia per tre notti.",
+      "de": "Sie haben ein Doppelzimmer für drei Nächte.",
+      "verbs": [
+        "avere"
+      ],
+      "note": "camera heißt Zimmer, nicht Kamera. camera singola ist das Einzelzimmer.",
+      "traps": [
+        "falsche-freunde"
+      ]
+    },
+    {
+      "id": "i-all-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "A che ora è la colazione?",
+      "de": "Um wie viel Uhr gibt es Frühstück?",
+      "verbs": [
+        "essere"
+      ],
+      "tip": "„Frühstück“ heißt la colazione"
+    },
+    {
+      "id": "i-all-08",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Dalle sette alle dieci.",
+      "de": "Von sieben bis zehn.",
+      "note": "dalle … alle heißt bei Uhrzeiten „von … bis“.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-all-09",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Qual è la password del Wi-Fi?",
+      "de": "Wie lautet das WLAN-Passwort?",
+      "verbs": [
+        "essere"
+      ],
+      "note": "WLAN heißt in Italien Wi-Fi, gesprochen wai-fai.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-all-10",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "C'è da pagare la tassa di soggiorno.",
+      "de": "Die Kurtaxe ist noch zu zahlen.",
+      "verbs": [
+        "esserci",
+        "pagare"
+      ],
+      "note": "Die tassa di soggiorno zahlt man pro Person und Nacht, oft bar vor Ort. c'è da heißt „es ist zu …“."
+    },
+    {
+      "id": "i-all-11",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "La camera è al secondo piano.",
+      "de": "Das Zimmer ist im zweiten Stock.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "al ist a + il. Das Erdgeschoss heißt il piano terra.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-all-12",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "C'è l'ascensore?",
+      "de": "Gibt es einen Aufzug?",
+      "verbs": [
+        "esserci"
+      ]
+    },
+    {
+      "id": "i-all-13",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Scusi, l'aria condizionata non funziona.",
+      "de": "Entschuldigung, die Klimaanlage funktioniert nicht.",
+      "verbs": [
+        "funzionare"
+      ],
+      "tip": "„funktioniert nicht“ heißt non funziona",
+      "note": "non steht direkt vor dem Verb.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "i-all-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Non c'è acqua calda.",
+      "de": "Es gibt kein warmes Wasser.",
+      "verbs": [
+        "esserci"
+      ],
+      "note": "Vorsicht: caldo heißt warm! Kalt heißt freddo. Am Wasserhahn steht C für calda und F für fredda.",
+      "traps": [
+        "falsche-freunde"
+      ]
+    },
+    {
+      "id": "i-all-15",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "La camera è troppo rumorosa.",
+      "de": "Das Zimmer ist zu laut.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "rumorosa (laut) endet auf -a, weil camera weiblich ist.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "i-all-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Posso cambiare camera?",
+      "de": "Kann ich das Zimmer wechseln?",
+      "verbs": [
+        "potere",
+        "cambiare"
+      ],
+      "note": "cambiare camera steht ohne Artikel.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-all-17",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Mi può portare un altro asciugamano?",
+      "de": "Können Sie mir noch ein Handtuch bringen?",
+      "verbs": [
+        "potere",
+        "portare"
+      ],
+      "note": "un altro heißt „noch ein, ein weiteres“."
+    },
+    {
+      "id": "i-all-18",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Manca la carta igienica.",
+      "de": "Es fehlt Toilettenpapier.",
+      "verbs": [
+        "mancare"
+      ],
+      "note": "manca heißt „es fehlt“. Bei mehreren Dingen: mancano."
+    },
+    {
+      "id": "i-all-19",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Mandiamo subito qualcuno.",
+      "de": "Wir schicken sofort jemanden.",
+      "verbs": [
+        "mandare"
+      ]
+    },
+    {
+      "id": "i-all-20",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "it": "Mi dispiace per l'inconveniente.",
+      "de": "Entschuldigen Sie die Unannehmlichkeiten.",
+      "verbs": [
+        "dispiacere"
+      ]
+    },
+    {
+      "id": "i-all-21",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Ho perso la chiave della camera.",
+      "de": "Ich habe den Zimmerschlüssel verloren.",
+      "verbs": [
+        "avere",
+        "perdere"
+      ],
+      "tense": "pasado",
+      "note": "della ist di + la.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-all-22",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Il riscaldamento non funziona.",
+      "de": "Die Heizung funktioniert nicht.",
+      "verbs": [
+        "funzionare"
+      ]
+    },
+    {
+      "id": "i-all-23",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "A che ora devo lasciare la camera?",
+      "de": "Bis wann muss ich das Zimmer räumen?",
+      "verbs": [
+        "dovere",
+        "lasciare"
+      ],
+      "note": "lasciare la camera heißt „das Zimmer verlassen“.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "i-all-24",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Entro le undici.",
+      "de": "Bis elf Uhr.",
+      "note": "entro heißt „bis spätestens“."
+    },
+    {
+      "id": "i-all-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Posso lasciare i bagagli qui?",
+      "de": "Kann ich das Gepäck hier lassen?",
+      "verbs": [
+        "potere",
+        "lasciare"
+      ],
+      "note": "i bagagli ist das Gepäck (Mehrzahl).",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-all-26",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Certo, nessun problema.",
+      "de": "Natürlich, kein Problem."
+    },
+    {
+      "id": "i-all-27",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Vorrei fare il check-out.",
+      "de": "Ich möchte auschecken.",
+      "verbs": [
+        "volere",
+        "fare"
+      ],
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-all-28",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Com'è andato il soggiorno?",
+      "de": "Wie war Ihr Aufenthalt?",
+      "verbs": [
+        "andare"
+      ],
+      "tense": "pasado",
+      "note": "Wörtlich: Wie ist der Aufenthalt gegangen?"
+    },
+    {
+      "id": "i-all-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Benissimo, grazie.",
+      "de": "Sehr gut, danke."
+    },
+    {
+      "id": "i-all-30",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
+      "it": "Mi può chiamare un taxi per le sei?",
+      "de": "Können Sie mir ein Taxi für sechs Uhr rufen?",
+      "verbs": [
+        "potere",
+        "chiamare"
+      ],
+      "note": "per le sei heißt „für sechs Uhr“."
+    },
+    {
+      "id": "i-all-31",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Posso avere la ricevuta?",
+      "de": "Kann ich eine Quittung bekommen?",
+      "verbs": [
+        "potere",
+        "avere"
+      ],
+      "note": "la ricevuta ist die Quittung."
+    },
+    {
+      "id": "i-all-32",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Buon viaggio!",
+      "de": "Gute Reise!"
+    },
+    {
+      "id": "i-all-33",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Reception, buonasera.",
+      "de": "Rezeption, guten Abend."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "i-all-d1",
+      "title": "Ankommen im Hotel",
+      "lesson": "i-all-l1",
+      "turns": [
+        {
+          "ich": "i-all-01",
+          "wrong": [
+            "i-all-29",
+            "i-all-25"
+          ]
+        },
+        {
+          "lokal": "i-all-02"
+        },
+        {
+          "ich": "i-all-03",
+          "wrong": [
+            "i-all-05",
+            "i-all-12"
+          ]
+        },
+        {
+          "lokal": "i-all-04"
+        },
+        {
+          "ich": "i-all-05",
+          "wrong": [
+            "i-all-16",
+            "i-all-29"
+          ]
+        },
+        {
+          "lokal": "i-all-06"
+        },
+        {
+          "ich": "i-all-07",
+          "wrong": [
+            "i-all-23",
+            "i-all-13"
+          ]
+        },
+        {
+          "lokal": "i-all-08"
+        },
+        {
+          "ich": "i-all-09",
+          "wrong": [
+            "i-all-31",
+            "i-all-17"
+          ]
+        },
+        {
+          "lokal": "i-all-11"
+        },
+        {
+          "ich": "i-all-12",
+          "wrong": [
+            "i-all-14",
+            "i-all-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-all-d2",
+      "title": "Ein Problem im Zimmer",
+      "lesson": "i-all-l2",
+      "turns": [
+        {
+          "info": "Du rufst von deinem Zimmer die Rezeption an."
+        },
+        {
+          "lokal": "i-all-33"
+        },
+        {
+          "ich": "i-all-13",
+          "wrong": [
+            "i-all-07",
+            "i-all-27"
+          ]
+        },
+        {
+          "lokal": "i-all-19"
+        },
+        {
+          "info": "Eine Stunde später."
+        },
+        {
+          "ich": "i-all-14",
+          "wrong": [
+            "i-all-12",
+            "i-all-29"
+          ]
+        },
+        {
+          "lokal": "i-all-20"
+        },
+        {
+          "ich": "i-all-16",
+          "wrong": [
+            "i-all-25",
+            "i-all-01"
+          ]
+        },
+        {
+          "ich": "i-all-17",
+          "wrong": [
+            "i-all-09",
+            "i-all-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-all-d3",
+      "title": "Auschecken",
+      "lesson": "i-all-l3",
+      "turns": [
+        {
+          "ich": "i-all-27",
+          "wrong": [
+            "i-all-13",
+            "i-all-07"
+          ]
+        },
+        {
+          "lokal": "i-all-28"
+        },
+        {
+          "ich": "i-all-29",
+          "wrong": [
+            "i-all-14",
+            "i-all-16"
+          ]
+        },
+        {
+          "ich": "i-all-31",
+          "wrong": [
+            "i-all-12",
+            "i-all-03"
+          ]
+        },
+        {
+          "ich": "i-all-25",
+          "wrong": [
+            "i-all-09",
+            "i-all-18"
+          ]
+        },
+        {
+          "lokal": "i-all-26"
+        },
+        {
+          "ich": "i-all-30",
+          "wrong": [
+            "i-all-01",
+            "i-all-15"
+          ]
+        },
+        {
+          "lokal": "i-all-32"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du kommst abends in deinem Hotel in Neapel an. Im Zimmer ist es heiß, die Klimaanlage geht nicht. Claude spielt den Rezeptionisten.",
+    "goals": [
+      "Einchecken",
+      "Nach Frühstück und WLAN fragen",
+      "Ein Problem im Zimmer melden",
+      "Nach dem Auschecken das Gepäck abgeben"
+    ],
+    "phrases": [
+      "i-all-01",
+      "i-all-07",
+      "i-all-09",
+      "i-all-13",
+      "i-all-16",
+      "i-all-25"
+    ]
+  }
+}

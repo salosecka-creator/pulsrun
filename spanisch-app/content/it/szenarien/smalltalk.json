@@ -1,0 +1,738 @@
+{
+  "id": "smalltalk",
+  "title": "Small Talk über mich",
+  "icon": "💬",
+  "level": "A1",
+  "claude": {
+    "topic": "Small Talk und Kennenlernen: über mich erzählen (Name, Herkunft, Beruf, Hobbys, Familie, Reisen) und Fragen zurückstellen",
+    "roleplay": "Wir lernen uns abends beim Aperitivo in einer Bar in Bologna kennen. Du bist eine lockere Italienerin Anfang 30. Stell mir Fragen zu meinem Leben und erzähl auch etwas von dir, damit ich zurückfragen kann. Wir duzen uns."
+  },
+  "lessons": [
+    {
+      "id": "i-sm-l1",
+      "title": "Sich vorstellen",
+      "tip": {
+        "example": "Mi chiamo Anna.",
+        "de": "Ich heiße Anna.",
+        "highlight": "Mi chiamo",
+        "text": "*Mi chiamo* + Name heißt „ich heiße“, wörtlich „ich nenne mich“. Die Gegenfrage: *Come ti chiami?* (Wie heißt du?). Danach sagt man *Piacere!* (Freut mich!).",
+        "bridge": "Zu Älteren und Fremden sagt man Lei (Sie): Come si chiama? Unter Gleichaltrigen duzt man sich schnell."
+      },
+      "sentences": [
+        "i-sm-02",
+        "i-sm-01",
+        "i-sm-03",
+        "i-sm-04",
+        "i-sm-05",
+        "i-sm-06",
+        "i-sm-07",
+        "i-sm-08",
+        "i-sm-09",
+        "i-sm-10",
+        "i-sm-11",
+        "i-sm-12",
+        "i-sm-13"
+      ]
+    },
+    {
+      "id": "i-sm-l2",
+      "title": "Arbeit und Alltag",
+      "tip": {
+        "example": "Che lavoro fai?",
+        "de": "Was arbeitest du?",
+        "highlight": "fai",
+        "text": "So fragt man nach dem Beruf, wörtlich „Welche Arbeit machst du?“. Die Endung *-i* zeigt „du“: fai, lavori, abiti. Du antwortest mit *Lavoro in* … (Ich arbeite in …) oder *Sono* … (Ich bin …).",
+        "bridge": "Beim Beruf fällt das „ein“ weg: Sono ingegnere = Ich bin Ingenieur."
+      },
+      "sentences": [
+        "i-sm-14",
+        "@beruf",
+        "i-sm-15",
+        "i-sm-16",
+        "i-sm-17",
+        "i-sm-18",
+        "@arbeitsort",
+        "@aufstehen"
+      ]
+    },
+    {
+      "id": "i-sm-l3",
+      "title": "Freizeit und Hobbys",
+      "tip": {
+        "example": "Mi piace viaggiare.",
+        "de": "Ich reise gern.",
+        "highlight": "Mi piace",
+        "text": "*Mi piace* + Grundform heißt „ich mache etwas gern“, wörtlich „mir gefällt“. Das geht auch mit Dingen: Mi piace il calcio. Bei mehreren Dingen: *Mi piacciono* i gatti.",
+        "bridge": "Magst du es auch? Dann sag *Anche a me!* (mir auch), nicht anch'io."
+      },
+      "sentences": [
+        "i-sm-19",
+        "@hobbys",
+        "i-sm-20",
+        "i-sm-21",
+        "i-sm-22",
+        "i-sm-23"
+      ]
+    },
+    {
+      "id": "i-sm-l4",
+      "title": "Familie, Reisen und Verabschieden",
+      "tip": {
+        "example": "Ho due figli.",
+        "de": "Ich habe zwei Kinder.",
+        "highlight": "Ho",
+        "text": "*Ho* heißt „ich habe“, das h ist stumm. Damit sagst du auch dein Alter, denn auf Italienisch „hat“ man Jahre: *Ho 35 anni* = Ich bin 35.",
+        "bridge": "Von Reisen erzählst du mit *sono stato* (ich war), als Frau *sono stata*: Sono stato a Roma."
+      },
+      "sentences": [
+        "i-sm-24",
+        "@familie",
+        "@kinder",
+        "i-sm-25",
+        "i-sm-26",
+        "i-sm-27",
+        "i-sm-28",
+        "i-sm-29",
+        "i-sm-30",
+        "i-sm-31",
+        "i-sm-32",
+        "i-sm-33",
+        "i-sm-34"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "i-sm-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Mi chiamo {nombre}.",
+      "de": "Ich heiße {nombre}.",
+      "alt": [
+        "Sono {nombre}."
+      ],
+      "verbs": [
+        "chiamarsi"
+      ],
+      "traps": [
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "i-sm-02",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Come ti chiami?",
+      "de": "Wie heißt du?",
+      "verbs": [
+        "chiamarsi"
+      ],
+      "traps": [
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "i-sm-03",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "it": "E tu?",
+      "de": "Und du?"
+    },
+    {
+      "id": "i-sm-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Piacere!",
+      "de": "Freut mich!",
+      "note": "Wörtlich „Vergnügen“. Für Männer und Frauen gleich."
+    },
+    {
+      "id": "i-sm-05",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Di dove sei?",
+      "de": "Woher kommst du?",
+      "verbs": [
+        "essere"
+      ],
+      "note": "di dove heißt „woher“, wörtlich „von wo“.",
+      "traps": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "i-sm-06",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Sono [[tedesco|tedesca]].",
+      "de": "Ich bin [[Deutscher|Deutsche]].",
+      "alt": [
+        "Vengo dalla Germania."
+      ],
+      "verbs": [
+        "essere"
+      ],
+      "note": "Als Frau tedesca. Oder: Vengo dalla Germania (Ich komme aus Deutschland).",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "i-sm-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Abito a {ciudad}.",
+      "de": "Ich wohne in {ciudad}.",
+      "verbs": [
+        "abitare"
+      ],
+      "tip": "„wohnen“ heißt abitare",
+      "note": "Vor Städten steht a: abito a Berlino, vor Ländern in: in Germania.",
+      "traps": [
+        "a-en"
+      ]
+    },
+    {
+      "id": "i-sm-08",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "it": "È la prima volta in Italia?",
+      "de": "Bist du zum ersten Mal in Italien?",
+      "verbs": [
+        "essere"
+      ]
+    },
+    {
+      "id": "i-sm-09",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Sì, è la prima volta.",
+      "de": "Ja, das ist das erste Mal.",
+      "verbs": [
+        "essere"
+      ]
+    },
+    {
+      "id": "i-sm-10",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Quanto tempo rimani?",
+      "de": "Wie lange bleibst du?",
+      "verbs": [
+        "rimanere"
+      ]
+    },
+    {
+      "id": "i-sm-11",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Rimango due settimane.",
+      "de": "Ich bleibe zwei Wochen.",
+      "verbs": [
+        "rimanere"
+      ],
+      "note": "rimango heißt „ich bleibe“. Eine Woche: una settimana."
+    },
+    {
+      "id": "i-sm-12",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "it": "Parli molto bene l'italiano!",
+      "de": "Du sprichst sehr gut Italienisch!",
+      "verbs": [
+        "parlare"
+      ],
+      "note": "parli mit -i heißt „du sprichst“. parla heißt „Sie sprechen“ oder „er/sie spricht“. Sprachen haben einen Artikel: l'italiano.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "i-sm-13",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Grazie, ma sto ancora imparando.",
+      "de": "Danke, aber ich lerne noch.",
+      "verbs": [
+        "stare",
+        "imparare"
+      ],
+      "note": "sto imparando heißt „ich lerne gerade“: stare + Verb auf -ando."
+    },
+    {
+      "id": "i-sm-14",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Che lavoro fai?",
+      "de": "Was arbeitest du?",
+      "verbs": [
+        "fare"
+      ]
+    },
+    {
+      "id": "i-sm-15",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "E ti piace?",
+      "de": "Und gefällt es dir?",
+      "verbs": [
+        "piacere"
+      ],
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "i-sm-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Sì, mi piace abbastanza.",
+      "de": "Ja, es gefällt mir ziemlich gut.",
+      "verbs": [
+        "piacere"
+      ],
+      "note": "abbastanza heißt „ziemlich“ oder „genug“.",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "i-sm-17",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "it": "Lavori tanto?",
+      "de": "Arbeitest du viel?",
+      "verbs": [
+        "lavorare"
+      ],
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "i-sm-18",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Sì, anche troppo.",
+      "de": "Ja, sogar zu viel."
+    },
+    {
+      "id": "i-sm-19",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Cosa fai nel tempo libero?",
+      "de": "Was machst du in deiner Freizeit?",
+      "verbs": [
+        "fare"
+      ],
+      "note": "nel ist in + il.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-sm-20",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "it": "Che bello!",
+      "de": "Wie schön!"
+    },
+    {
+      "id": "i-sm-21",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "it": "E tu? Cosa ti piace fare?",
+      "de": "Und du? Was machst du gern?",
+      "verbs": [
+        "piacere",
+        "fare"
+      ],
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "i-sm-22",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "it": "Mi piace molto ballare.",
+      "de": "Ich tanze sehr gern.",
+      "verbs": [
+        "piacere",
+        "ballare"
+      ],
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "i-sm-23",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Anche a me!",
+      "de": "Mir auch!",
+      "note": "Bei mi piace sagt man anche a me (mir auch), nicht anch'io (ich auch).",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "i-sm-24",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Hai figli?",
+      "de": "Hast du Kinder?",
+      "verbs": [
+        "avere"
+      ],
+      "note": "Das h in hai ist stumm.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "i-sm-25",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Quanti anni hai?",
+      "de": "Wie alt bist du?",
+      "verbs": [
+        "avere"
+      ]
+    },
+    {
+      "id": "i-sm-26",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Ho {edad} anni.",
+      "de": "Ich bin {edad} Jahre alt.",
+      "verbs": [
+        "avere"
+      ],
+      "tip": "Alter sagt man mit avere: Ho … anni, wörtlich „ich habe … Jahre“",
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "i-sm-27",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "it": "Viaggi molto?",
+      "de": "Reist du viel?",
+      "verbs": [
+        "viaggiare"
+      ]
+    },
+    {
+      "id": "i-sm-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "L'anno scorso sono [[stato|stata]] {zuletzt}.",
+      "de": "Letztes Jahr war ich {zuletztIn}.",
+      "verbs": [
+        "essere"
+      ],
+      "tense": "pasado",
+      "note": "sono stato heißt „ich war“, als Frau sono stata. Damit erzählst du von jeder Reise.",
+      "traps": [
+        "genus-endung",
+        "a-en"
+      ]
+    },
+    {
+      "id": "i-sm-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "L'anno prossimo voglio visitare {ziel}.",
+      "de": "Nächstes Jahr will ich {zielNach}.",
+      "verbs": [
+        "volere",
+        "visitare"
+      ],
+      "tense": "futuro",
+      "tip": "Pläne: voglio + Grundform",
+      "note": "voglio visitare heißt „ich will besuchen“. Nach voglio bleibt das Verb in der Grundform.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-sm-30",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Cosa mi consigli di vedere qui?",
+      "de": "Was sollte ich mir hier anschauen?",
+      "verbs": [
+        "consigliare",
+        "vedere"
+      ],
+      "note": "Wörtlich: Was rätst du mir hier zu sehen? consigli mit -i heißt „du rätst“.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "i-sm-31",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "it": "Devi assolutamente vedere il centro storico.",
+      "de": "Du musst dir unbedingt die Altstadt anschauen.",
+      "verbs": [
+        "dovere",
+        "vedere"
+      ],
+      "note": "devi heißt „du musst“, danach die Grundform. il centro storico ist die Altstadt.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "i-sm-32",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "it": "Hai WhatsApp?",
+      "de": "Hast du WhatsApp?",
+      "verbs": [
+        "avere"
+      ]
+    },
+    {
+      "id": "i-sm-33",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Beh, devo andare. Ci vediamo!",
+      "de": "So, ich muss los. Bis dann!",
+      "verbs": [
+        "dovere",
+        "andare",
+        "vedersi"
+      ],
+      "note": "Ci vediamo heißt wörtlich „wir sehen uns“.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "i-sm-34",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "it": "Ciao, a presto!",
+      "de": "Tschüss, bis bald!",
+      "note": "Ciao heißt Hallo und Tschüss, aber nur unter Freunden. Höflich: Arrivederci."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "i-sm-d1",
+      "title": "Kennenlernen beim Aperitivo",
+      "lesson": "i-sm-l1",
+      "turns": [
+        {
+          "lokal": "i-sm-02"
+        },
+        {
+          "ich": "i-sm-01",
+          "wrong": [
+            "i-sm-23",
+            "i-sm-18"
+          ]
+        },
+        {
+          "ich": "i-sm-03",
+          "wrong": [
+            "i-sm-33",
+            "i-sm-09"
+          ]
+        },
+        {
+          "info": "Sie stellt sich vor."
+        },
+        {
+          "ich": "i-sm-04",
+          "wrong": [
+            "i-sm-18",
+            "i-sm-16"
+          ]
+        },
+        {
+          "lokal": "i-sm-05"
+        },
+        {
+          "ich": "i-sm-06",
+          "wrong": [
+            "i-sm-11",
+            "i-sm-23"
+          ]
+        },
+        {
+          "lokal": "i-sm-08"
+        },
+        {
+          "ich": "i-sm-09",
+          "wrong": [
+            "i-sm-04",
+            "i-sm-18"
+          ]
+        },
+        {
+          "lokal": "i-sm-10"
+        },
+        {
+          "ich": "i-sm-11",
+          "wrong": [
+            "i-sm-06",
+            "i-sm-16"
+          ]
+        },
+        {
+          "lokal": "i-sm-12"
+        },
+        {
+          "ich": "i-sm-13",
+          "wrong": [
+            "i-sm-23",
+            "i-sm-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-sm-d2",
+      "title": "Was machst du so?",
+      "lesson": "i-sm-l4",
+      "turns": [
+        {
+          "lokal": "i-sm-14"
+        },
+        {
+          "ich": "@beruf",
+          "wrong": [
+            "i-sm-11",
+            "i-sm-23"
+          ]
+        },
+        {
+          "lokal": "i-sm-15"
+        },
+        {
+          "ich": "i-sm-16",
+          "wrong": [
+            "i-sm-06",
+            "i-sm-03"
+          ]
+        },
+        {
+          "lokal": "i-sm-19"
+        },
+        {
+          "ich": "@hobbys",
+          "wrong": [
+            "i-sm-13",
+            "i-sm-09"
+          ]
+        },
+        {
+          "lokal": "i-sm-20"
+        },
+        {
+          "ich": "i-sm-21",
+          "wrong": [
+            "i-sm-03",
+            "i-sm-04"
+          ]
+        },
+        {
+          "lokal": "i-sm-22"
+        },
+        {
+          "ich": "i-sm-23",
+          "wrong": [
+            "i-sm-18",
+            "i-sm-01"
+          ]
+        },
+        {
+          "lokal": "i-sm-27"
+        },
+        {
+          "ich": "i-sm-28",
+          "wrong": [
+            "i-sm-11",
+            "i-sm-26"
+          ]
+        },
+        {
+          "ich": "i-sm-30",
+          "wrong": [
+            "i-sm-03",
+            "i-sm-21"
+          ]
+        },
+        {
+          "lokal": "i-sm-31"
+        },
+        {
+          "ich": "i-sm-33",
+          "wrong": [
+            "i-sm-04",
+            "i-sm-09"
+          ]
+        },
+        {
+          "lokal": "i-sm-34"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du lernst abends beim Aperitivo in einer Bar in Bologna jemanden kennen. Claude spielt eine lockere Einheimische.",
+    "goals": [
+      "Dich vorstellen",
+      "Von deiner Arbeit erzählen",
+      "Über Hobbys reden",
+      "Selbst Fragen zurückstellen"
+    ],
+    "phrases": [
+      "i-sm-01",
+      "i-sm-06",
+      "i-sm-21",
+      "i-sm-30",
+      "i-sm-33"
+    ]
+  }
+}

@@ -39,7 +39,8 @@ export function normalize(s: string): string {
   t = t.replace(/\d+/g, (m) => ` ${numberWord(parseInt(m, 10))} `);
   t = stripAccents(t);
   t = t.replace(/[¿?¡!.,;:"“”„«»()\-–—…]/g, ' ');
-  t = t.replace(/'/g, '');
+  // Apostroph trennt Wörter (italienisch l'acqua, c'è)
+  t = t.replace(/['’]/g, ' ');
   t = t.replace(/\s+/g, ' ').trim();
   return t;
 }

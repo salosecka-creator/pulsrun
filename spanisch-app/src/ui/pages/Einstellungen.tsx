@@ -88,14 +88,19 @@ export function Einstellungen() {
             </button>
           ))}
         </div>
-        <div className="choices wrap">
-          {L.regions.map((r) => (
-            <button key={r.id} className={`chip ${s.region === r.id ? 'on' : ''}`} onClick={() => switchLanguage(L.id, r.id)}>
-              {r.flag} {r.label}
-            </button>
-          ))}
-        </div>
-        <p className="muted small">Die Variante steuert Stimme, Wortschatz, Anrede und Lautschrift ({region.note}). Jede Sprache hat ihren eigenen Lernstand. Profil, Punkte und Tagesserie gelten für alle.</p>
+        {L.regions.length > 1 && (
+          <div className="choices wrap">
+            {L.regions.map((r) => (
+              <button key={r.id} className={`chip ${s.region === r.id ? 'on' : ''}`} onClick={() => switchLanguage(L.id, r.id)}>
+                {r.flag} {r.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <p className="muted small">
+          {L.regions.length > 1 ? `Die Variante steuert Stimme, Wortschatz, Anrede und Lautschrift (${region.note}).` : `${L.ui.name}: ${region.note}.`}
+          {' '}Jede Sprache hat ihren eigenen Lernstand. Profil, Punkte und Tagesserie gelten für alle.
+        </p>
       </Card>
 
       <h3 className="group-h">Ton und Stimme</h3>

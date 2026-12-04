@@ -4,8 +4,9 @@
  * Rohdaten (Raw*) kommen 1:1 aus den JSON-Dateien in /content.
  * "Aufgelöste" Typen (Resolved*) sind fertig für Region, Geschlecht und Profil.
  */
+import type { LangId } from '../lang/types';
 
-/** Sprachvariante, z. B. 'es', 'mx', 'pt', 'br' (siehe Sprachpaket) */
+/** Sprachvariante, z. B. 'es', 'mx', 'pt', 'br', 'it' (siehe Sprachpaket) */
 export type Region = string;
 export type Gender = 'm' | 'f';
 export type Speaker = 'ich' | 'lokal';
@@ -214,7 +215,7 @@ export type AnswerMode = 'mikro' | 'diktat' | 'selbst';
 
 export interface Settings {
   /** Gewählte Sprache (Sprachpaket) */
-  language: 'es' | 'pt';
+  language: LangId;
   /** Variante der aktiven Sprache */
   region: Region;
   /** Gemerkte Variante je Sprache */

@@ -1,0 +1,692 @@
+{
+  "id": "spesa",
+  "title": "Einkaufen: Markt und Laden",
+  "icon": "🛍️",
+  "level": "A1",
+  "claude": {
+    "topic": "Einkaufen auf dem Markt und im Laden: Preise, Mengen, Kleidung anprobieren, bezahlen",
+    "roleplay": "Ich kaufe auf dem Markt in Palermo Obst und Schinken, danach suche ich in einem kleinen Laden ein T-Shirt. Du spielst zuerst den Markthändler, dann die Verkäuferin. Nenn Preise in Euro und frag nach Menge, Größe und Bezahlung."
+  },
+  "lessons": [
+    {
+      "id": "i-spe-l1",
+      "title": "Auf dem Markt",
+      "tip": {
+        "example": "Quanto costa?",
+        "de": "Wie viel kostet das?",
+        "highlight": "Quanto costa",
+        "text": "*Quanto costa?* fragt nach dem Preis. Für mehrere Dinge: *Quanto costano?* Auf dem Markt hörst du auch *Quanto vengono* …? (Was kosten …?).",
+        "bridge": "Mengen: *un chilo*, *mezzo chilo* (ein halbes Kilo) und *un etto* (100 Gramm) für Wurst und Käse."
+      },
+      "sentences": [
+        "i-spe-12",
+        "i-spe-01",
+        "i-spe-02",
+        "i-spe-03",
+        "i-spe-04",
+        "i-spe-05",
+        "i-spe-06",
+        "i-spe-07",
+        "i-spe-08",
+        "i-spe-09",
+        "i-spe-10",
+        "i-spe-11"
+      ]
+    },
+    {
+      "id": "i-spe-l2",
+      "title": "Kleidung kaufen",
+      "tip": {
+        "example": "Posso provarla?",
+        "de": "Kann ich es anprobieren?",
+        "highlight": "provarla",
+        "text": "*Provare* heißt anprobieren. Das Ding hängt als *-la* (weiblich) oder *-lo* (männlich) hinten dran: provarla (la maglietta), provarlo (il vestito).",
+        "bridge": "Passt nicht? *Mi sta piccola* (zu klein) oder *grande* (zu groß). Passt: *La prendo!* (Ich nehme es!)"
+      },
+      "sentences": [
+        "i-spe-13",
+        "i-spe-14",
+        "i-spe-15",
+        "i-spe-16",
+        "i-spe-17",
+        "i-spe-18",
+        "i-spe-19",
+        "i-spe-20",
+        "i-spe-21",
+        "i-spe-22",
+        "i-spe-23"
+      ]
+    },
+    {
+      "id": "i-spe-l3",
+      "title": "Bezahlen",
+      "tip": {
+        "example": "Posso pagare con la carta?",
+        "de": "Kann ich mit Karte zahlen?",
+        "highlight": "con la carta",
+        "text": "*Posso* + Grundform heißt „kann ich …?“: Posso pagare? Bezahlen geht *con la carta* (mit Karte) oder *in contanti* (bar).",
+        "bridge": "Geldautomat heißt *bancomat*. Den Kassenbon (*lo scontrino*) nimmst du in Italien immer mit."
+      },
+      "sentences": [
+        "i-spe-24",
+        "i-spe-25",
+        "i-spe-26",
+        "i-spe-27",
+        "i-spe-28",
+        "i-spe-29",
+        "i-spe-30",
+        "i-spe-31",
+        "i-spe-32"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "i-spe-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Quanto costa?",
+      "de": "Wie viel kostet das?",
+      "verbs": [
+        "costare"
+      ],
+      "tip": "„kosten“ heißt costare",
+      "note": "Für mehrere Dinge: Quanto costano? (Wie viel kosten sie?)",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "i-spe-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Quanto vengono i pomodori?",
+      "de": "Was kosten die Tomaten?",
+      "verbs": [
+        "venire"
+      ],
+      "tip": "Auf dem Markt fragt man Quanto vengono …?",
+      "note": "Wörtlich: Wie viel kommen die Tomaten? Auf dem Markt und beim Händler ganz üblich."
+    },
+    {
+      "id": "i-spe-03",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Due euro al chilo.",
+      "de": "Zwei Euro das Kilo.",
+      "note": "al chilo heißt „pro Kilo“. al ist a + il.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-spe-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Ne vorrei un chilo, per favore.",
+      "de": "Ich hätte gern ein Kilo davon, bitte.",
+      "verbs": [
+        "volere"
+      ],
+      "note": "ne heißt „davon“. Im Deutschen fällt es weg, im Italienischen gehört es zur Menge dazu."
+    },
+    {
+      "id": "i-spe-05",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "E due etti di prosciutto crudo.",
+      "de": "Und zweihundert Gramm rohen Schinken.",
+      "note": "un etto sind 100 Gramm. Wurst und Käse kauft man in etti.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "i-spe-06",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Altro?",
+      "de": "Noch etwas?",
+      "note": "Ausführlich: Desidera altro? (Wünschen Sie noch etwas?)"
+    },
+    {
+      "id": "i-spe-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "No, basta così, grazie.",
+      "de": "Nein, das ist alles, danke.",
+      "note": "basta così heißt wörtlich „genug so“."
+    },
+    {
+      "id": "i-spe-08",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Sono sei euro e cinquanta.",
+      "de": "Das macht sechs Euro fünfzig.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "Cent kommen nach e: sei euro e cinquanta = 6,50 €. Euro bleibt in der Mehrzahl gleich."
+    },
+    {
+      "id": "i-spe-09",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Posso assaggiare?",
+      "de": "Darf ich probieren?",
+      "verbs": [
+        "potere",
+        "assaggiare"
+      ],
+      "note": "assaggiare heißt probieren (Essen). Nach posso folgt die Grundform.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-spe-10",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "it": "Certo, assaggi pure.",
+      "de": "Klar, probieren Sie ruhig.",
+      "verbs": [
+        "assaggiare"
+      ],
+      "note": "pure heißt hier „ruhig, gern“."
+    },
+    {
+      "id": "i-spe-11",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Sono maturi?",
+      "de": "Sind sie reif?",
+      "verbs": [
+        "essere"
+      ],
+      "note": "Obst auf dem Markt nicht selbst anfassen, der Händler wählt für dich aus."
+    },
+    {
+      "id": "i-spe-12",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Prego, desidera?",
+      "de": "Bitte, was darf es sein?",
+      "verbs": [
+        "desiderare"
+      ],
+      "note": "desidera heißt „Sie wünschen“. Das hörst du in jedem Geschäft."
+    },
+    {
+      "id": "i-spe-13",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Posso aiutarla?",
+      "de": "Kann ich Ihnen helfen?",
+      "verbs": [
+        "potere",
+        "aiutare"
+      ],
+      "note": "la heißt hier „Sie“ (höflich) und hängt hinten am Verb."
+    },
+    {
+      "id": "i-spe-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "No, grazie, sto solo guardando.",
+      "de": "Nein danke, ich schaue nur.",
+      "verbs": [
+        "stare",
+        "guardare"
+      ],
+      "tip": "„ich schaue nur“ heißt sto solo guardando",
+      "note": "sto guardando heißt „ich schaue gerade“: stare + Verb auf -ando."
+    },
+    {
+      "id": "i-spe-15",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Avete questa maglietta in un altro colore?",
+      "de": "Haben Sie dieses T-Shirt in einer anderen Farbe?",
+      "verbs": [
+        "avere"
+      ],
+      "note": "avete (habt ihr) spricht das ganze Geschäft an. la maglietta ist das T-Shirt."
+    },
+    {
+      "id": "i-spe-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "C'è una taglia più grande?",
+      "de": "Gibt es eine Größe größer?",
+      "verbs": [
+        "esserci"
+      ],
+      "tip": "„Größe“ heißt la taglia",
+      "note": "Bei Schuhen heißt die Größe il numero."
+    },
+    {
+      "id": "i-spe-17",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Posso provarla?",
+      "de": "Kann ich es anprobieren?",
+      "verbs": [
+        "potere",
+        "provare"
+      ],
+      "note": "provare heißt anprobieren. la steht für la maglietta. Bei einem männlichen Wort (il vestito): posso provarlo?",
+      "traps": [
+        "infinitiv",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "i-spe-18",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "I camerini sono in fondo.",
+      "de": "Die Umkleiden sind hinten.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "il camerino ist die Umkleidekabine."
+    },
+    {
+      "id": "i-spe-19",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Mi sta piccola.",
+      "de": "Sie ist mir zu klein.",
+      "verbs": [
+        "stare"
+      ],
+      "note": "Wörtlich: Sie steht mir klein. Bei einem männlichen Ding: mi sta piccolo. Passt gut: mi sta bene.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "i-spe-20",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "La prendo.",
+      "de": "Ich nehme es.",
+      "verbs": [
+        "prendere"
+      ],
+      "note": "la steht für das Ding (la maglietta). Männlich: lo prendo.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "i-spe-21",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Questa è in saldo.",
+      "de": "Das hier ist reduziert.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "i saldi ist der Schlussverkauf, im Januar und im Juli."
+    },
+    {
+      "id": "i-spe-22",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Che taglia porta?",
+      "de": "Welche Größe haben Sie?",
+      "verbs": [
+        "portare"
+      ],
+      "note": "Wörtlich: Welche Größe tragen Sie?"
+    },
+    {
+      "id": "i-spe-23",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Porto la M.",
+      "de": "Ich habe M.",
+      "verbs": [
+        "portare"
+      ],
+      "note": "Italienische Zahlengrößen sind anders: Damengröße 42 entspricht etwa deutscher 36. S, M, L sind einfacher."
+    },
+    {
+      "id": "i-spe-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Posso pagare con la carta?",
+      "de": "Kann ich mit Karte zahlen?",
+      "verbs": [
+        "potere",
+        "pagare"
+      ],
+      "tip": "„mit Karte“ heißt con la carta",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-spe-25",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Mi dispiace, solo contanti.",
+      "de": "Tut mir leid, nur bar.",
+      "verbs": [
+        "dispiacere"
+      ],
+      "note": "i contanti heißt Bargeld."
+    },
+    {
+      "id": "i-spe-26",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "C'è un bancomat qui vicino?",
+      "de": "Gibt es hier in der Nähe einen Geldautomaten?",
+      "verbs": [
+        "esserci"
+      ],
+      "note": "Geldautomaten heißen in Italien bancomat."
+    },
+    {
+      "id": "i-spe-27",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Vuole lo scontrino?",
+      "de": "Möchten Sie den Kassenbon?",
+      "verbs": [
+        "volere"
+      ],
+      "note": "Nimm den Bon (lo scontrino) mit, das ist in Italien üblich. lo steht vor Wörtern mit s + Konsonant.",
+      "traps": [
+        "artikel"
+      ]
+    },
+    {
+      "id": "i-spe-28",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Le serve una busta?",
+      "de": "Brauchen Sie eine Tüte?",
+      "verbs": [
+        "servire"
+      ],
+      "note": "Le serve? heißt wörtlich „Dient es Ihnen?“. Tüten kosten ein paar Cent."
+    },
+    {
+      "id": "i-spe-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "No, grazie, ho la mia borsa.",
+      "de": "Nein danke, ich habe meine Tasche dabei.",
+      "verbs": [
+        "avere"
+      ],
+      "note": "Vor mio und mia steht ein Artikel: la mia borsa.",
+      "traps": [
+        "artikel"
+      ]
+    },
+    {
+      "id": "i-spe-30",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "it": "Ha spiccioli?",
+      "de": "Haben Sie Kleingeld?",
+      "verbs": [
+        "avere"
+      ],
+      "note": "gli spiccioli heißt Kleingeld. Die Frage kommt, wenn du mit einem großen Schein zahlst."
+    },
+    {
+      "id": "i-spe-31",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Mi dispiace, ho solo questa banconota.",
+      "de": "Tut mir leid, ich habe nur diesen Schein.",
+      "verbs": [
+        "dispiacere",
+        "avere"
+      ],
+      "note": "la banconota ist der Geldschein, la moneta die Münze."
+    },
+    {
+      "id": "i-spe-32",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 3,
+      "it": "Vorrei cambiare questa maglietta.",
+      "de": "Ich möchte dieses T-Shirt umtauschen.",
+      "verbs": [
+        "volere",
+        "cambiare"
+      ],
+      "note": "cambiare heißt tauschen, umtauschen und wechseln.",
+      "traps": [
+        "infinitiv"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "i-spe-d1",
+      "title": "Auf dem Markt",
+      "lesson": "i-spe-l1",
+      "turns": [
+        {
+          "lokal": "i-spe-12"
+        },
+        {
+          "ich": "i-spe-02",
+          "wrong": [
+            "i-spe-20",
+            "i-spe-14"
+          ]
+        },
+        {
+          "lokal": "i-spe-03"
+        },
+        {
+          "ich": "i-spe-04",
+          "wrong": [
+            "i-spe-19",
+            "i-spe-26"
+          ]
+        },
+        {
+          "ich": "i-spe-05",
+          "wrong": [
+            "i-spe-23",
+            "i-spe-31"
+          ]
+        },
+        {
+          "lokal": "i-spe-06"
+        },
+        {
+          "ich": "i-spe-07",
+          "wrong": [
+            "i-spe-17",
+            "i-spe-15"
+          ]
+        },
+        {
+          "lokal": "i-spe-08"
+        }
+      ]
+    },
+    {
+      "id": "i-spe-d2",
+      "title": "Im Kleidergeschäft",
+      "lesson": "i-spe-l2",
+      "turns": [
+        {
+          "lokal": "i-spe-13"
+        },
+        {
+          "ich": "i-spe-14",
+          "wrong": [
+            "i-spe-07",
+            "i-spe-04"
+          ]
+        },
+        {
+          "info": "Du findest ein T-Shirt, aber die Farbe gefällt dir nicht."
+        },
+        {
+          "ich": "i-spe-15",
+          "wrong": [
+            "i-spe-02",
+            "i-spe-29"
+          ]
+        },
+        {
+          "lokal": "i-spe-22"
+        },
+        {
+          "ich": "i-spe-23",
+          "wrong": [
+            "i-spe-09",
+            "i-spe-01"
+          ]
+        },
+        {
+          "ich": "i-spe-17",
+          "wrong": [
+            "i-spe-26",
+            "i-spe-05"
+          ]
+        },
+        {
+          "lokal": "i-spe-18"
+        },
+        {
+          "info": "In der Umkleide."
+        },
+        {
+          "ich": "i-spe-19",
+          "wrong": [
+            "i-spe-07",
+            "i-spe-11"
+          ]
+        },
+        {
+          "ich": "i-spe-16",
+          "wrong": [
+            "i-spe-24",
+            "i-spe-02"
+          ]
+        },
+        {
+          "info": "Die größere passt."
+        },
+        {
+          "ich": "i-spe-20",
+          "wrong": [
+            "i-spe-14",
+            "i-spe-31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-spe-d3",
+      "title": "An der Kasse",
+      "lesson": "i-spe-l3",
+      "turns": [
+        {
+          "ich": "i-spe-24",
+          "wrong": [
+            "i-spe-17",
+            "i-spe-07"
+          ]
+        },
+        {
+          "lokal": "i-spe-25"
+        },
+        {
+          "ich": "i-spe-26",
+          "wrong": [
+            "i-spe-20",
+            "i-spe-09"
+          ]
+        },
+        {
+          "info": "Du kommst mit Bargeld zurück."
+        },
+        {
+          "lokal": "i-spe-30"
+        },
+        {
+          "ich": "i-spe-31",
+          "wrong": [
+            "i-spe-19",
+            "i-spe-14"
+          ]
+        },
+        {
+          "lokal": "i-spe-28"
+        },
+        {
+          "ich": "i-spe-29",
+          "wrong": [
+            "i-spe-01",
+            "i-spe-16"
+          ]
+        },
+        {
+          "lokal": "i-spe-27"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du kaufst auf dem Markt in Palermo ein und suchst danach ein T-Shirt. Claude spielt den Händler und die Verkäuferin.",
+    "goals": [
+      "Nach dem Preis fragen",
+      "Eine Menge bestellen",
+      "Etwas anprobieren und eine andere Größe verlangen",
+      "Bezahlen"
+    ],
+    "phrases": [
+      "i-spe-01",
+      "i-spe-04",
+      "i-spe-07",
+      "i-spe-17",
+      "i-spe-16",
+      "i-spe-24"
+    ]
+  }
+}

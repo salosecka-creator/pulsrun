@@ -1,0 +1,679 @@
+{
+  "id": "trasporti",
+  "title": "Unterwegs: Bus, Bahn und Taxi",
+  "icon": "🚌",
+  "level": "A1",
+  "claude": {
+    "topic": "Unterwegs mit Zug, Bus, Metro und Taxi: Fahrkarten, Abfahrt, Gleis, Umsteigen, Verspätung",
+    "roleplay": "Ich bin am Bahnhof Roma Termini und will nach Florenz. Du arbeitest am Fahrkartenschalter. Frag nach einfacher Fahrt oder Rückfahrt, nenn Abfahrtszeit, Gleis und Preis. Erwähne, dass der Zug etwas Verspätung hat."
+  },
+  "lessons": [
+    {
+      "id": "i-tra-l1",
+      "title": "Mit dem Zug",
+      "tip": {
+        "example": "Un biglietto per Firenze.",
+        "de": "Eine Fahrkarte nach Florenz.",
+        "highlight": "per Firenze",
+        "text": "*per* + Ort heißt bei Fahrkarten „nach“: un biglietto per Firenze. Dazu *solo andata* (einfach) oder *andata e ritorno* (hin und zurück).",
+        "bridge": "Regionalzug-Tickets entwertest du vor der Fahrt am Automaten auf dem Bahnsteig: *convalidare il biglietto*."
+      },
+      "sentences": [
+        "i-tra-01",
+        "i-tra-02",
+        "i-tra-03",
+        "i-tra-04",
+        "i-tra-05",
+        "i-tra-06",
+        "i-tra-07",
+        "i-tra-08",
+        "i-tra-09",
+        "i-tra-10",
+        "i-tra-11",
+        "i-tra-12",
+        "i-tra-13"
+      ]
+    },
+    {
+      "id": "i-tra-l2",
+      "title": "Bus und Metro",
+      "tip": {
+        "example": "Scendo alla prossima.",
+        "de": "Ich steige an der nächsten aus.",
+        "highlight": "Scendo",
+        "text": "*Scendo* heißt „ich steige aus“, *salgo* „ich steige ein“. *Alla prossima* (an der nächsten) meint die nächste Haltestelle, *la fermata*.",
+        "bridge": "Bus- und Metrotickets kaufst du im Tabakladen (*tabaccaio*, Schild mit großem T) oder am Kiosk."
+      },
+      "sentences": [
+        "i-tra-14",
+        "i-tra-15",
+        "i-tra-16",
+        "i-tra-17",
+        "i-tra-18",
+        "i-tra-19",
+        "i-tra-20",
+        "i-tra-21",
+        "i-tra-22"
+      ]
+    },
+    {
+      "id": "i-tra-l3",
+      "title": "Taxi und Pannen",
+      "tip": {
+        "example": "All'aeroporto, per favore.",
+        "de": "Zum Flughafen, bitte.",
+        "highlight": "All'aeroporto",
+        "text": "Im Taxi reicht das Ziel mit *a* und Artikel: *all'aeroporto* (zum Flughafen), *alla stazione* (zum Bahnhof). Ins Zentrum heißt *in centro*.",
+        "bridge": "*Sciopero* heißt Streik. Er wird vorher angekündigt, schau also vor der Fahrt nach."
+      },
+      "sentences": [
+        "i-tra-23",
+        "i-tra-24",
+        "i-tra-25",
+        "i-tra-26",
+        "i-tra-27",
+        "i-tra-28",
+        "i-tra-29",
+        "i-tra-30",
+        "i-tra-31",
+        "i-tra-32"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "i-tra-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Un biglietto per Firenze, per favore.",
+      "de": "Eine Fahrkarte nach Florenz, bitte.",
+      "tip": "„Fahrkarte“ heißt il biglietto",
+      "note": "per + Ziel heißt bei Fahrkarten „nach“."
+    },
+    {
+      "id": "i-tra-02",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Solo andata o andata e ritorno?",
+      "de": "Einfach oder hin und zurück?",
+      "note": "andata heißt Hinfahrt, ritorno Rückfahrt."
+    },
+    {
+      "id": "i-tra-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Andata e ritorno, per favore.",
+      "de": "Hin und zurück, bitte."
+    },
+    {
+      "id": "i-tra-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "A che ora parte il prossimo treno?",
+      "de": "Wann fährt der nächste Zug?",
+      "verbs": [
+        "partire"
+      ],
+      "tip": "„Um wie viel Uhr?“ heißt A che ora?",
+      "note": "partire heißt abfahren, arrivare ankommen."
+    },
+    {
+      "id": "i-tra-05",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Alle dieci e un quarto.",
+      "de": "Um Viertel nach zehn.",
+      "note": "e un quarto heißt Viertel nach, e mezza halb: alle dieci e mezza = um halb elf.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-tra-06",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Da quale binario parte?",
+      "de": "Von welchem Gleis fährt er?",
+      "verbs": [
+        "partire"
+      ],
+      "note": "il binario ist das Gleis.",
+      "traps": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "i-tra-07",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Dal binario tre.",
+      "de": "Von Gleis drei.",
+      "note": "dal ist da + il.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-tra-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Devo cambiare?",
+      "de": "Muss ich umsteigen?",
+      "verbs": [
+        "dovere",
+        "cambiare"
+      ],
+      "note": "devo heißt „ich muss“. cambiare heißt hier umsteigen.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "i-tra-09",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Sì, deve cambiare a Bologna.",
+      "de": "Ja, Sie müssen in Bologna umsteigen.",
+      "verbs": [
+        "dovere",
+        "cambiare"
+      ],
+      "note": "Vor Städten steht a: a Bologna.",
+      "traps": [
+        "a-en"
+      ]
+    },
+    {
+      "id": "i-tra-10",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Il treno è in ritardo di venti minuti.",
+      "de": "Der Zug hat zwanzig Minuten Verspätung.",
+      "verbs": [
+        "essere"
+      ],
+      "note": "in ritardo heißt verspätet, in orario pünktlich."
+    },
+    {
+      "id": "i-tra-11",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "it": "Si ricordi di convalidare il biglietto.",
+      "de": "Denken Sie daran, die Fahrkarte zu entwerten.",
+      "verbs": [
+        "ricordarsi",
+        "convalidare"
+      ],
+      "note": "Regionalzug-Tickets ohne festen Zug musst du vor der Fahrt am Automaten auf dem Bahnsteig entwerten. Sonst droht eine Strafe.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-tra-12",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "È questo il treno per Roma?",
+      "de": "Ist das der Zug nach Rom?",
+      "verbs": [
+        "essere"
+      ]
+    },
+    {
+      "id": "i-tra-13",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Scusi, questo posto è libero?",
+      "de": "Entschuldigung, ist dieser Platz frei?",
+      "verbs": [
+        "essere"
+      ],
+      "note": "Besetzt heißt occupato."
+    },
+    {
+      "id": "i-tra-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Dove posso comprare i biglietti dell'autobus?",
+      "de": "Wo kann ich Busfahrkarten kaufen?",
+      "verbs": [
+        "potere",
+        "comprare"
+      ],
+      "note": "dell' ist di + l'.",
+      "traps": [
+        "al-del",
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-tra-15",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Dal tabaccaio, lì all'angolo.",
+      "de": "Im Tabakladen, da an der Ecke.",
+      "note": "Bus- und Metrotickets gibt es im Tabakladen (Schild mit großem T), am Kiosk oder per App. dal heißt „beim“: dal tabaccaio.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-tra-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Questo autobus va in centro?",
+      "de": "Fährt dieser Bus ins Zentrum?",
+      "verbs": [
+        "andare"
+      ],
+      "note": "in centro heißt ins Zentrum und im Zentrum.",
+      "traps": [
+        "a-en"
+      ]
+    },
+    {
+      "id": "i-tra-17",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "it": "No, deve prendere il ventitré.",
+      "de": "Nein, Sie müssen die 23 nehmen.",
+      "verbs": [
+        "dovere",
+        "prendere"
+      ],
+      "note": "Buslinien sind männlich: il 23, also l'autobus numero 23.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "i-tra-18",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Mi dice quando devo scendere?",
+      "de": "Sagen Sie mir, wann ich aussteigen muss?",
+      "verbs": [
+        "dire",
+        "dovere",
+        "scendere"
+      ],
+      "note": "scendere heißt aussteigen, salire einsteigen.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-tra-19",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Qual è la prossima fermata?",
+      "de": "Was ist die nächste Haltestelle?",
+      "verbs": [
+        "essere"
+      ],
+      "note": "la fermata ist die Haltestelle. qual è schreibt man ohne Apostroph."
+    },
+    {
+      "id": "i-tra-20",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Scendo alla prossima.",
+      "de": "Ich steige an der nächsten aus.",
+      "verbs": [
+        "scendere"
+      ],
+      "note": "alla prossima (fermata) heißt „an der nächsten“.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-tra-21",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Biglietti, prego!",
+      "de": "Die Fahrkarten, bitte!",
+      "note": "So spricht dich der Kontrolleur an."
+    },
+    {
+      "id": "i-tra-22",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Quanto costa un biglietto per la metro?",
+      "de": "Was kostet eine Fahrkarte für die U-Bahn?",
+      "verbs": [
+        "costare"
+      ],
+      "note": "Die U-Bahn heißt la metro (in Rom, Mailand, Neapel)."
+    },
+    {
+      "id": "i-tra-23",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Mi può chiamare un taxi?",
+      "de": "Können Sie mir ein Taxi rufen?",
+      "verbs": [
+        "potere",
+        "chiamare"
+      ],
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-tra-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "All'aeroporto, per favore.",
+      "de": "Zum Flughafen, bitte.",
+      "note": "all' ist a + l'. Zum Bahnhof: alla stazione.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "i-tra-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Quanto costa fino al centro?",
+      "de": "Was kostet es bis ins Zentrum?",
+      "verbs": [
+        "costare"
+      ],
+      "note": "fino a heißt „bis“. In Rom und Florenz gibt es Festpreise vom Flughafen in die Stadt."
+    },
+    {
+      "id": "i-tra-26",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Sono circa trenta euro.",
+      "de": "Das sind etwa dreißig Euro.",
+      "verbs": [
+        "essere"
+      ]
+    },
+    {
+      "id": "i-tra-27",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Mi porta a quest'indirizzo?",
+      "de": "Bringen Sie mich zu dieser Adresse?",
+      "verbs": [
+        "portare"
+      ],
+      "note": "quest' ist questo, gekürzt vor Vokal."
+    },
+    {
+      "id": "i-tra-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "it": "Si può pagare con la carta?",
+      "de": "Kann man mit Karte zahlen?",
+      "verbs": [
+        "potere",
+        "pagare"
+      ],
+      "note": "si può heißt „man kann“.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "i-tra-29",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "it": "Si fermi qui, per favore.",
+      "de": "Halten Sie bitte hier.",
+      "verbs": [
+        "fermarsi"
+      ],
+      "note": "si fermi heißt „halten Sie an“.",
+      "traps": [
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "i-tra-30",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Oggi c'è sciopero.",
+      "de": "Heute wird gestreikt.",
+      "verbs": [
+        "esserci"
+      ],
+      "note": "Streiks (lo sciopero) bei Bahn und Bus sind in Italien häufig und werden vorher angekündigt. Einige Verbindungen fahren trotzdem."
+    },
+    {
+      "id": "i-tra-31",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Il treno è stato cancellato?",
+      "de": "Ist der Zug ausgefallen?",
+      "verbs": [
+        "essere",
+        "cancellare"
+      ],
+      "tense": "pasado",
+      "note": "cancellato heißt gestrichen, ausgefallen."
+    },
+    {
+      "id": "i-tra-32",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "it": "Ho perso la coincidenza.",
+      "de": "Ich habe den Anschluss verpasst.",
+      "verbs": [
+        "avere",
+        "perdere"
+      ],
+      "tense": "pasado",
+      "note": "la coincidenza ist der Anschlusszug. perdere heißt verlieren und verpassen."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "i-tra-d1",
+      "title": "Am Fahrkartenschalter",
+      "lesson": "i-tra-l1",
+      "turns": [
+        {
+          "ich": "i-tra-01",
+          "wrong": [
+            "i-tra-20",
+            "i-tra-24"
+          ]
+        },
+        {
+          "lokal": "i-tra-02"
+        },
+        {
+          "ich": "i-tra-03",
+          "wrong": [
+            "i-tra-29",
+            "i-tra-13"
+          ]
+        },
+        {
+          "ich": "i-tra-04",
+          "wrong": [
+            "i-tra-19",
+            "i-tra-25"
+          ]
+        },
+        {
+          "lokal": "i-tra-05"
+        },
+        {
+          "ich": "i-tra-06",
+          "wrong": [
+            "i-tra-16",
+            "i-tra-22"
+          ]
+        },
+        {
+          "lokal": "i-tra-07"
+        },
+        {
+          "ich": "i-tra-08",
+          "wrong": [
+            "i-tra-03",
+            "i-tra-20"
+          ]
+        },
+        {
+          "lokal": "i-tra-09"
+        },
+        {
+          "lokal": "i-tra-11"
+        }
+      ]
+    },
+    {
+      "id": "i-tra-d2",
+      "title": "Im Bus",
+      "lesson": "i-tra-l2",
+      "turns": [
+        {
+          "ich": "i-tra-14",
+          "wrong": [
+            "i-tra-24",
+            "i-tra-08"
+          ]
+        },
+        {
+          "lokal": "i-tra-15"
+        },
+        {
+          "info": "Mit Ticket an der Haltestelle."
+        },
+        {
+          "ich": "i-tra-16",
+          "wrong": [
+            "i-tra-12",
+            "i-tra-27"
+          ]
+        },
+        {
+          "lokal": "i-tra-17"
+        },
+        {
+          "info": "Du steigst in die 23."
+        },
+        {
+          "ich": "i-tra-18",
+          "wrong": [
+            "i-tra-13",
+            "i-tra-01"
+          ]
+        },
+        {
+          "info": "Nach ein paar Stationen."
+        },
+        {
+          "ich": "i-tra-19",
+          "wrong": [
+            "i-tra-04",
+            "i-tra-26"
+          ]
+        },
+        {
+          "ich": "i-tra-20",
+          "wrong": [
+            "i-tra-03",
+            "i-tra-29"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-tra-d3",
+      "title": "Mit dem Taxi",
+      "lesson": "i-tra-l3",
+      "turns": [
+        {
+          "ich": "i-tra-24",
+          "wrong": [
+            "i-tra-20",
+            "i-tra-03"
+          ]
+        },
+        {
+          "ich": "i-tra-25",
+          "wrong": [
+            "i-tra-19",
+            "i-tra-08"
+          ]
+        },
+        {
+          "lokal": "i-tra-26"
+        },
+        {
+          "ich": "i-tra-28",
+          "wrong": [
+            "i-tra-16",
+            "i-tra-13"
+          ]
+        },
+        {
+          "info": "Kurz vor dem Ziel."
+        },
+        {
+          "ich": "i-tra-29",
+          "wrong": [
+            "i-tra-01",
+            "i-tra-06"
+          ]
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist am Bahnhof Roma Termini und willst nach Florenz. Claude spielt den Mitarbeiter am Schalter.",
+    "goals": [
+      "Eine Fahrkarte kaufen",
+      "Abfahrtszeit und Gleis erfragen",
+      "Fragen, ob du umsteigen musst",
+      "Nachfragen, wenn der Zug Verspätung hat"
+    ],
+    "phrases": [
+      "i-tra-01",
+      "i-tra-03",
+      "i-tra-04",
+      "i-tra-06",
+      "i-tra-08",
+      "i-tra-31"
+    ]
+  }
+}
