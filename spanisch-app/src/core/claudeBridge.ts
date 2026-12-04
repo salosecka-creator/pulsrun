@@ -37,7 +37,7 @@ export function buildPrompt(p: PromptInput): string {
   const recent = p.recentSentences.length ? p.recentSentences.map((s) => `- ${s}`).join('\n') : '- (keine)';
   const mission = p.mission
     ? `MISSION (so steht sie auch in meiner App)
-- Situation: ${p.mission.situation}
+- Situation (aus meiner Sicht beschrieben, mit „Claude“ bist du gemeint): ${p.mission.situation}
 - Meine Ziele: ${p.mission.goals.join('; ')}`
     : '';
   return `Du bist mein geduldiger ${c.teacher} und spielst mit mir ein Rollenspiel im Sprachmodus.

@@ -8,16 +8,23 @@ import { practiceStep, type Step } from './session';
 
 export interface PlacementItem { lessonId: string; step: Step }
 
-export function buildPlacement(content: Content, scenarioId: string, rng: () => number = Math.random): PlacementItem[] {
+/**
+ * Ohne lessonId: aus jeder Lektion 2 Aufgaben. Mit lessonId (Kurztest einer einzelnen Lektion):
+ * 3 Aufgaben nur aus dieser Lektion, alle müssen sitzen.
+ */
+export function buildPlacement(content: Content, scenarioId: string, rng: () => number = Math.random, lessonId?: string): PlacementItem[] {
   const sc = content.scenarios.find((s) => s.id === scenarioId);
   if (!sc) return [];
   const items: PlacementItem[] = [];
   for (const l of sc.lessons) {
+    if (lessonId && l.id !== lessonId) continue;
     const ss = l.sentenceIds.map((id) => content.sentences.get(id)!).filter(Boolean);
     const own = ss.filter((s) => s.who === 'ich').sort((a, b) => a.prio - b.prio);
     const local = ss.filter((s) => s.who === 'lokal').sort((a, b) => a.prio - b.prio);
     // Möglichst ein eigener Satz und eine Antwort von Einheimischen, sonst zwei gleicher Art
-    const pick = [own[0] ?? local[1], local[0] ?? own[1]].filter(Boolean);
+    const pick = lessonId
+      ? [own[0] ?? local[2], local[0] ?? own[2], own[1] ?? local[1]].filter(Boolean)
+      : [own[0] ?? local[1], local[0] ?? own[1]].filter(Boolean);
     for (const s of pick) items.push({ lessonId: l.id, step: practiceStep(s, content, rng) });
   }
   return items;

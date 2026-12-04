@@ -16,7 +16,6 @@ export type Step =
   | { kind: 'section'; phase: Phase; title: string; text?: string }
   | { kind: 'tip'; lessonId: string }
   | { kind: 'repeat'; sid: string }
-  | { kind: 'build'; sid: string }
   | { kind: 'recall'; sid: string }
   | { kind: 'listen'; sid: string; options: string[]; answer: number }
   | { kind: 'assemble'; sid: string; tiles: string[] }
@@ -82,11 +81,17 @@ export function assembleStep(s: Sentence, content: Content, rng: () => number = 
   return { kind: 'assemble', sid: s.id, tiles: shuffle([...words, ...distract], rng) };
 }
 
-/** Nächste Lektion eines Szenarios: die erste mit noch nicht gelernten Sätzen. */
+/** Satz noch nie selbst gesagt (unbekannt oder nur vorgestellt) */
+export function isFresh(cards: Map<string, CardState>, id: string): boolean {
+  const c = cards.get(id);
+  return !c || c.reviews === 0;
+}
+
+/** Nächste Lektion eines Szenarios: die erste mit noch nicht geübten Sätzen. */
 export function nextLesson(content: Content, scenarioId: string, cards: Map<string, CardState>) {
   const sc = content.scenarios.find((x) => x.id === scenarioId);
   if (!sc) return undefined;
-  const open = sc.lessons.find((l) => l.sentenceIds.some((id) => !cards.has(id)));
+  const open = sc.lessons.find((l) => l.sentenceIds.some((id) => isFresh(cards, id)));
   if (open) return open;
   // Alles eingeführt: Lektion mit den wenigsten gefestigten Sätzen vertiefen
   const weakness = (l: (typeof sc.lessons)[number]) =>
@@ -123,22 +128,23 @@ export function buildSession(input: SessionInput): Session {
   // 2. Thema des Tages
   const sc = content.scenarios.find((x) => x.id === scenarioId)!;
   const lesson = (input.lessonId && sc.lessons.find((l) => l.id === input.lessonId)) || nextLesson(content, scenarioId, cards)!;
-  steps.push({ kind: 'tip', lessonId: lesson.id });
 
   // 3. Anwenden: neue Sätze (oder Vertiefung, wenn alles bekannt ist)
-  let fresh = lesson.sentenceIds.filter((id) => !cards.has(id) && !used.has(id)).slice(0, newPer);
+  let fresh = lesson.sentenceIds.filter((id) => isFresh(cards, id) && !used.has(id)).slice(0, newPer);
   const deepen = fresh.length === 0;
   if (deepen) {
     fresh = shuffle(lesson.sentenceIds.filter((id) => !used.has(id)), rng).slice(0, newPer);
   }
   const freshS = fresh.map(get).filter((s): s is Sentence => !!s);
-  steps.push({ kind: 'section', phase: 'anwenden', title: deepen ? 'Vertiefen' : 'Neue Sätze', text: deepen ? 'Diese Sätze kennst du schon. Jetzt festigen wir sie.' : `${freshS.length} Sätze: erst hören und nachsprechen, dann selbst sagen.` });
+  steps.push({ kind: 'section', phase: 'thema', title: deepen ? 'Vertiefen' : 'Neue Sätze', text: deepen ? 'Diese Sätze kennst du schon. Jetzt festigen wir sie.' : `${freshS.length} Sätze: erst hören und nachsprechen, dann selbst sagen.` });
+  steps.push({ kind: 'tip', lessonId: lesson.id });
+  // Immer ganze Sätze: hören und nachsprechen, danach (gemischt) selbst sagen
   for (const s of freshS) {
     used.add(s.id);
-    if (deepen) { steps.push(practiceStep(s, content, rng)); continue; }
-    steps.push(s.who === 'ich' && s.parts.length > 1 ? { kind: 'build', sid: s.id } : { kind: 'repeat', sid: s.id });
+    steps.push(deepen ? practiceStep(s, content, rng) : { kind: 'repeat', sid: s.id });
   }
   if (!deepen) {
+    steps.push({ kind: 'section', phase: 'anwenden', title: 'Selbst sagen', text: 'Jetzt ohne Vorlage.' });
     // Abfrage der neuen Sätze in gemischter Reihenfolge
     const quiz = shuffle(freshS, rng);
     const assembleCandidate = quiz.find((s) => s.who === 'ich' && s.text.split(/\s+/).length >= 4);
@@ -159,7 +165,7 @@ export function buildSession(input: SessionInput): Session {
   // Rollenspiel der Lektion (oder des Szenarios)
   const dialog = sc.dialogs.find((d) => d.lesson === lesson.id);
   if (dialog && dialog.turns.length) {
-    steps.push({ kind: 'section', phase: 'anwenden', title: 'Rollenspiel', text: `${dialog.title}. Jetzt wendest du die Sätze im Gespräch an.` });
+    steps.push({ kind: 'section', phase: 'abschluss', title: 'Rollenspiel', text: `${dialog.title}. Jetzt wendest du die Sätze im Gespräch an.` });
     steps.push({ kind: 'dialog', dialogId: dialog.id });
   }
 

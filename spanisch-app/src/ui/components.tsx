@@ -1,12 +1,14 @@
 /**
  * Wiederverwendbare Bausteine der Oberfläche.
  */
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { parseRich } from '../core/format';
 import { lookupWord } from '../core/content';
 import type { Sentence } from '../core/types';
 import { LANG, speak, speechLangFor, stopSpeaking, unlockAudio } from '../services/speech';
 import { playClip } from '../services/clips';
-import { addReport, getState, markCoachSeen } from './store';
+import { playSound, setSoundsEnabled, type SoundName } from '../services/sounds';
+import { addReport, getState, markCoachSeen, saveSettings, useApp } from './store';
 import { Icon, type IconName } from './icons';
 
 /* ---------- Navigation (Hash-Router) ---------- */
@@ -33,18 +35,40 @@ export async function sayEs(text: string, slow = false): Promise<void> {
   return speak(text, { lang: speechLangFor(settings.region), rate: settings.rate * (slow ? 0.6 : 0.95), voiceName });
 }
 
-export function sayDe(text: string): Promise<void> {
+/** Vorlesen auf Deutsch: natürliche Aufnahme (falls vorhanden), sonst Handystimme. */
+export async function sayDe(text: string): Promise<void> {
   const { settings } = getState();
   unlockAudio();
+  stopSpeaking();
+  if (settings.naturalVoice !== false) {
+    const played = await playClip('de-de', text, false);
+    if (played) return;
+  }
   return speak(text, { lang: LANG.de, rate: Math.min(1.1, settings.rate), voiceName: settings.voiceDe });
 }
 
-export function AudioButtons({ text, compact = false }: { text: string; compact?: boolean }) {
+/** Ton abspielen, wenn in den Einstellungen erlaubt */
+export function sound(name: SoundName) {
+  setSoundsEnabled(getState().settings.sounds !== false);
+  playSound(name);
+}
+
+export function AudioButtons({ text, compact = false, children }: { text: string; compact?: boolean; children?: ReactNode }) {
   return (
     <div className={`audio-row ${compact ? 'compact' : ''}`}>
       <button className="pill" aria-label="Anhören" onClick={() => sayEs(text)}><Icon name="speaker" size={18} />Anhören</button>
-      <button className="pill" aria-label="Langsam anhören" onClick={() => sayEs(text, true)}><Icon name="speaker" size={18} />Langsam</button>
+      <button className="pill" aria-label="Langsam anhören" onClick={() => sayEs(text, true)}><Icon name="turtle" size={18} />Langsam</button>
+      {children}
     </div>
+  );
+}
+
+/** Runder Abspielknopf für Listen */
+export function PlayButton({ text, size = 40 }: { text: string; size?: number }) {
+  return (
+    <button className="play-round" style={{ width: size, height: size }} aria-label="Anhören" onClick={(e) => { e.stopPropagation(); sayEs(text); }}>
+      <Icon name="speaker" size={Math.round(size * 0.48)} />
+    </button>
   );
 }
 
@@ -70,9 +94,9 @@ export function Badge({ children, tone = 'grey' }: { children: ReactNode; tone?:
 export function RegisterBadge({ s }: { s: Sentence }) {
   return (
     <>
-      {s.who === 'lokal' ? <Badge tone="violet">Einheimische</Badge> : <Badge tone="teal">Du sagst</Badge>}
-      {s.reg === 'formell' && <Badge>förmlich (usted)</Badge>}
-      {s.reg === 'locker' && <Badge>locker (tú)</Badge>}
+      {s.who === 'lokal' ? <Badge tone="violet">Einheimische sagen</Badge> : <Badge tone="teal">Du sagst</Badge>}
+      {s.reg === 'formell' && <Badge>förmlich</Badge>}
+      {s.reg === 'locker' && <Badge>locker</Badge>}
     </>
   );
 }
@@ -86,11 +110,53 @@ export function ProgressBar({ value, max, tone = 'coral' }: { value: number; max
   );
 }
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`card ${className}`}>{children}</div>;
+/** Fortschrittsring (z. B. um Lektionen, Tagesziel, Verben) */
+export function Ring({ value, max, size = 44, stroke = 5, tone = 'teal', children }: {
+  value: number; max: number; size?: number; stroke?: number; tone?: 'teal' | 'coral' | 'sun' | 'violet' | 'white'; children?: ReactNode;
+}) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const pct = max > 0 ? Math.min(1, value / max) : 0;
+  return (
+    <span className={`ring ring-${tone}`} style={{ width: size, height: size }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+        <circle className="ring-track" cx={size / 2} cy={size / 2} r={r} strokeWidth={stroke} fill="none" />
+        <circle className="ring-fill" cx={size / 2} cy={size / 2} r={r} strokeWidth={stroke} fill="none"
+          strokeDasharray={c} strokeDashoffset={c * (1 - pct)} strokeLinecap="round" transform={`rotate(-90 ${size / 2} ${size / 2})`} />
+      </svg>
+      {children !== undefined && <span className="ring-inner">{children}</span>}
+    </span>
+  );
 }
 
-/* ---------- Spanischer Text mit Nachschlagen per Antippen ---------- */
+export function Card({ children, className = '', onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
+  return <div className={`card ${className}`} onClick={onClick}>{children}</div>;
+}
+
+/** Zahl, die beim Erscheinen hochzählt (z. B. Punkte am Ende einer Einheit) */
+export function CountUp({ to, ms = 900, prefix = '' }: { to: number; ms?: number; prefix?: string }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / ms);
+      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return <>{prefix}{n}</>;
+}
+
+/* ---------- Text mit *Hervorhebung* ---------- */
+
+export function Rich({ text }: { text: string }) {
+  return <>{parseRich(text).map((p, i) => (p.strong ? <b key={i} className="hl">{p.text}</b> : <span key={i}>{p.text}</span>))}</>;
+}
+
+/* ---------- Text der Lernsprache mit Nachschlagen per Antippen ---------- */
 
 export function TappableText({ text, onLookup, className = '' }: { text: string; onLookup?: (word: string) => void; className?: string }) {
   const [open, setOpen] = useState<{ word: string; meaning: string | null } | null>(null);
@@ -123,7 +189,26 @@ export function TappableText({ text, onLookup, className = '' }: { text: string;
   );
 }
 
-/* ---------- Satzkarte: Spanisch, Deutsch, Lautschrift, Audio, Hinweis ---------- */
+/* ---------- Satzkarte ---------- */
+
+/** Lautschrift (falls eingeschaltet) */
+export function Aus({ text }: { text: string }) {
+  const { settings } = useApp();
+  if (settings.showAus === false || !text) return null;
+  return <div className="aus" title="Aussprache in deutscher Lautschrift, betonte Silbe groß">{text}</div>;
+}
+
+/** Hinweis zum Aufklappen (statt immer sichtbar) */
+export function NoteToggle({ note }: { note?: string }) {
+  const [open, setOpen] = useState(false);
+  if (!note) return null;
+  return (
+    <>
+      <button className={`pill ${open ? 'on' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open}><Icon name="bulb" size={18} />Hinweis</button>
+      {open && <div className="note full"><Icon name="bulb" size={18} /><span><Rich text={note} /></span></div>}
+    </>
+  );
+}
 
 export function SentenceView({ s, showSpanish = true, showGerman = true, onLookup, autoPlay = false }: {
   s: Sentence; showSpanish?: boolean; showGerman?: boolean; onLookup?: (w: string) => void; autoPlay?: boolean;
@@ -135,44 +220,84 @@ export function SentenceView({ s, showSpanish = true, showGerman = true, onLooku
   }, [s.id, autoPlay]);
   return (
     <div className="sentence">
-      <div className="badges"><RegisterBadge s={s} /></div>
+      <div className="sentence-top">
+        <div className="badges"><RegisterBadge s={s} /></div>
+        <MoreMenu s={s} />
+      </div>
       {showSpanish && <div className="es"><TappableText text={s.text} onLookup={onLookup} /></div>}
-      {showSpanish && <div className="aus" title="Aussprache in deutscher Lautschrift, betonte Silbe groß">{s.aus}</div>}
+      {showSpanish && <Aus text={s.aus} />}
       {showGerman && <div className="de">{s.de}</div>}
-      {showSpanish && <AudioButtons text={s.text} />}
-      {s.note && showSpanish && <div className="note"><Icon name="bulb" size={18} /><span>{s.note}</span></div>}
-      <ReportButton s={s} />
+      {showSpanish && <AudioButtons text={s.text}><NoteToggle note={s.note} /></AudioButtons>}
     </div>
   );
 }
 
-export function ReportButton({ s }: { s: Sentence }) {
+/** Menü „⋯“: Lautschrift ein/aus, Satz melden */
+export function MoreMenu({ s }: { s: Sentence }) {
+  const { settings } = useApp();
   const [open, setOpen] = useState(false);
+  const [report, setReport] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, [open]);
+  return (
+    <div className="more" ref={ref}>
+      <button className="more-btn" aria-label="Mehr" onClick={() => setOpen(!open)}><Icon name="more" size={22} /></button>
+      {open && (
+        <div className="menu">
+          <button onClick={() => { saveSettings({ showAus: settings.showAus === false }); setOpen(false); }}>
+            {settings.showAus === false ? 'Lautschrift einblenden' : 'Lautschrift ausblenden'}
+          </button>
+          <button onClick={() => { setReport(true); setOpen(false); }}><Icon name="flag" size={16} />Satz melden</button>
+        </div>
+      )}
+      {report && <ReportBox s={s} onClose={() => setReport(false)} />}
+    </div>
+  );
+}
+
+function ReportBox({ s, onClose }: { s: Sentence; onClose: () => void }) {
   const [comment, setComment] = useState('');
   const [sent, setSent] = useState(false);
-  if (sent) return <div className="report-done">Danke, gemeldet. Die Meldung ist in deiner Sicherungsdatei enthalten.</div>;
-  if (!open) return <button className="report-link" onClick={() => setOpen(true)}>⚑ Satz melden</button>;
   return (
-    <div className="report-box">
-      <textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Was stimmt nicht? (z. B. „klingt unnatürlich“, „Übersetzung falsch“)" />
-      <div className="row">
-        <Btn kind="ghost" onClick={() => setOpen(false)}>Abbrechen</Btn>
-        <Btn kind="secondary" onClick={async () => { await addReport(s.id, s.text, comment); setSent(true); }}>Melden</Btn>
+    <div className="coach-backdrop" onClick={onClose}>
+      <div className="coach" onClick={(e) => e.stopPropagation()}>
+        {sent ? (
+          <>
+            <h2>Danke!</h2>
+            <p className="muted">Die Meldung ist gespeichert und steht in den Einstellungen unter „Erweitert“.</p>
+            <Btn big onClick={onClose}>Schließen</Btn>
+          </>
+        ) : (
+          <>
+            <h2>Satz melden</h2>
+            <p className="es">{s.text}</p>
+            <textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Was stimmt nicht? (z. B. „klingt unnatürlich“, „Übersetzung falsch“)" />
+            <div className="row">
+              <Btn kind="ghost" onClick={onClose}>Abbrechen</Btn>
+              <Btn onClick={async () => { await addReport(s.id, s.text, comment); setSent(true); }}>Melden</Btn>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
 }
 
-export function Header({ title, back = '#/' }: { title: string; back?: string }) {
+export function Header({ title, back = '#/' }: { title: string; back?: string | null }) {
   return (
     <header className="page-header">
-      <a className="back" href={back} onClick={() => stopSpeaking()} aria-label="Zurück"><Icon name="back" size={26} /></a>
+      {back !== null && <a className="back" href={back} onClick={() => stopSpeaking()} aria-label="Zurück"><Icon name="back" size={26} /></a>}
       <h1>{title}</h1>
     </header>
   );
 }
 
-/* ---------- Gerüst einer Übung: klarer Auftrag oben, Hauptknopf unten ---------- */
+/* ---------- Gerüst einer Übung: klarer Auftrag oben, Hauptaktion unten ---------- */
 
 export interface TaskInfo {
   icon: IconName;
@@ -188,7 +313,6 @@ export function TaskHead({ info }: { info: TaskInfo }) {
   return (
     <>
       <div className="task-head">
-        <div className={`task-icon ic-${info.tone}`}><Icon name={info.icon} /></div>
         <div>
           <div className="task-title">{info.title}</div>
           {info.sub && <div className="task-sub">{info.sub}</div>}
@@ -209,12 +333,17 @@ export function TaskHead({ info }: { info: TaskInfo }) {
   );
 }
 
+/** Feste Leiste unten mit der Hauptaktion (bleibt beim Scrollen sichtbar) */
 export function BottomBar({ children }: { children: ReactNode }) {
   return <div className="bottom-bar"><div className="bottom-bar-inner">{children}</div></div>;
 }
 
-/** Rückmeldung als Feld von unten: grün (richtig) oder orange (noch nicht ganz). */
-export function Sheet({ ok, title, children }: { ok: boolean; title: string; children: ReactNode }) {
+/** Rückmeldung als Feld von unten: grün (richtig) oder orange (noch nicht ganz), mit Ton. */
+export function Sheet({ ok, title, children, tone }: { ok: boolean; title: string; children: ReactNode; tone?: SoundName | null }) {
+  useEffect(() => {
+    const t = tone === undefined ? (ok ? 'richtig' : 'weich') : tone;
+    if (t) sound(t);
+  }, []);
   return (
     <div className={`sheet ${ok ? 'ok' : 'soft'}`} role="status">
       <div className="sheet-inner">

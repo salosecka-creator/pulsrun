@@ -229,6 +229,10 @@ export interface Settings {
   freihandPause: number;
   theme: 'auto' | 'hell' | 'dunkel';
   dailyGoal: number;
+  /** Töne bei richtig/falsch und am Ende einer Einheit (Standard: an) */
+  sounds?: boolean;
+  /** Lautschrift unter den Sätzen anzeigen (Standard: an) */
+  showAus?: boolean;
 }
 
 /** Fehlertypen des Fehler-Trackers */

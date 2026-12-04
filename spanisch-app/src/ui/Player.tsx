@@ -4,13 +4,14 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buildContent } from '../core/content';
-import { buildSession, findSentenceWithWord, pickMerksaetze, practiceStep, type Session, type Step } from '../core/session';
+import { buildSession, findSentenceWithWord, pickMerksaetze, practiceStep, type Phase, type Session, type Step } from '../core/session';
+import { computeStreak, dayKey } from '../core/progress';
 import { stopSpeaking } from '../services/speech';
-import { BottomBar, Btn, go, ProgressBar } from './components';
+import { Btn, go, ProgressBar } from './components';
 import { Icon } from './icons';
 import { getSession, setRecent, setSession } from './sessionHolder';
 import { customFor, getState, setLastScenario, setMerksaetze, useApp, useContent } from './store';
-import { AssembleStep, BuildStep, DialogStep, ListenStep, RecallStep, RepeatStep, ResultView, TipStep, type StepResult } from './steps';
+import { AssembleStep, DialogStep, ListenStep, RecallStep, RepeatStep, ResultView, StreakView, TipStep, type StepResult } from './steps';
 
 export function startLesson(scenarioId: string, lessonId?: string) {
   const st = getState();
@@ -35,11 +36,16 @@ export function Player() {
   const requeued = useRef(new Set<string>());
   /** Punkte zu Beginn der Einheit (für die Ergebnisanzeige) */
   const xpStart = useRef(app.xp);
+  /** Heute schon gelernt, bevor diese Einheit begann? Sonst gibt es am Ende den Serien-Bildschirm. */
+  const learnedTodayBefore = useRef((app.dayLog[dayKey()] ?? 0) > 0);
+  const [streakShown, setStreakShown] = useState(false);
 
   useEffect(() => () => stopSpeaking(), []);
   useEffect(() => { window.scrollTo(0, 0); }, [idx]);
 
   const step = steps[idx];
+  // Abschnitte sind keine eigenen Bildschirme mehr, nur Beschriftung über dem Fortschrittsbalken
+  useEffect(() => { if (step?.kind === 'section') setIdx((i) => i + 1); }, [idx, step?.kind]);
 
   useEffect(() => {
     if (step?.kind === 'merksaetze' && !merk && session) {
@@ -71,8 +77,8 @@ export function Player() {
         const already = new Set(list.slice(idx + 1).filter((x): x is Extract<Step, { sid: string }> => 'sid' in x).map((x) => x.sid));
         const extra = wrong.filter((w) => !already.has(w.sid) && content.sentences.has(w.sid)).map((w) => practiceStep(content.sentences.get(w.sid)!, content));
         if (!extra.length || end < 0) return list;
-        const hasRetrySection = list.some((x) => x.kind === 'section' && x.title === 'Nochmal');
-        const head = hasRetrySection ? [] : [{ kind: 'section', phase: 'wiederholen', title: 'Nochmal', text: 'Die Sätze, die vorhin noch nicht saßen.' } as Step];
+        const hasRetrySection = list.some((x) => x.kind === 'section' && x.title.startsWith('Nochmal'));
+        const head = hasRetrySection ? [] : [{ kind: 'section', phase: 'wiederholen', title: 'Nochmal: was vorhin nicht saß' } as Step];
         return [...list.slice(0, end), ...head, ...extra, ...list.slice(end)];
       });
     }
@@ -92,6 +98,7 @@ export function Player() {
 
   const practiceCount = steps.filter((s) => s.kind !== 'section').length;
   const doneCount = steps.slice(0, idx).filter((s) => s.kind !== 'section').length;
+  const section = [...steps.slice(0, idx + 1)].reverse().find((s): s is Extract<Step, { kind: 'section' }> => s.kind === 'section');
 
   const props = { content, onComplete: next, onLookup };
 
@@ -99,35 +106,28 @@ export function Player() {
   if (!step) {
     body = <div className="center"><Btn onClick={() => go('/')}>Zur Startseite</Btn></div>;
   } else if (step.kind === 'section') {
-    const kicker = { aufwaermen: 'Schritt 1', thema: 'Schritt 2', anwenden: 'Schritt 3', wiederholen: 'Wiederholung', abschluss: 'Abschluss' }[step.phase];
-    body = (
-      <div className={`section-card phase-${step.phase}`}>
-        <div className="section-kicker">{kicker}</div>
-        <div className="section-title">{step.title}</div>
-        {step.text && <div className="section-text">{step.text}</div>}
-        <BottomBar><Btn big onClick={() => next()}>Weiter</Btn></BottomBar>
-      </div>
-    );
+    body = null;
   } else if (step.kind === 'tip') body = <TipStep key={idx} lessonId={step.lessonId} {...props} />;
   else if (step.kind === 'repeat') body = <RepeatStep key={idx} sid={step.sid} {...props} />;
-  else if (step.kind === 'build') body = <BuildStep key={idx} sid={step.sid} {...props} />;
   else if (step.kind === 'recall') body = <RecallStep key={idx} sid={step.sid} {...props} />;
   else if (step.kind === 'listen') body = <ListenStep key={idx} step={step} {...props} />;
   else if (step.kind === 'assemble') body = <AssembleStep key={idx} step={step} {...props} />;
   else if (step.kind === 'dialog') body = <DialogStep key={idx} dialogId={step.dialogId} {...props} />;
   else if (step.kind === 'merksaetze') {
     const graded = results;
-    body = merk ? (
+    const showStreak = !learnedTodayBefore.current && !streakShown;
+    body = merk && showStreak ? <StreakView streak={computeStreak(app.dayLog)} onNext={() => setStreakShown(true)} /> : merk ? (
       <ResultView
         ids={merk}
         content={content}
         stats={{ correct: graded.filter((r) => r.ok).length, total: graded.length, fresh: session.newIds.length, xp: app.xp - xpStart.current }}
-        onConversation={() => go('/gespraech')}
+        onConversation={() => go(`/gespraech/${session.scenarioId || app.lastScenario}`)}
         onMore={() => {
           const st = getState();
           const sc = session.scenarioId || st.lastScenario;
           const s2 = buildSession({ content, cards: st.cards, errors: st.errors, merksaetze: [], scenarioId: sc });
           setSession(s2); setLocal(s2); setSteps(s2.steps); setIdx(0); setResults([]); setMerk(null); requeued.current.clear(); xpStart.current = st.xp;
+          learnedTodayBefore.current = true;
         }}
         onEnd={() => go('/')}
       />
@@ -136,10 +136,15 @@ export function Player() {
 
   return (
     <div className="page player">
-      <div className="player-top">
-        <button className="close" aria-label="Einheit beenden" onClick={() => setConfirmExit(true)}><Icon name="x" size={26} /></button>
-        <ProgressBar value={doneCount} max={practiceCount} />
-      </div>
+      {step?.kind !== 'merksaetze' && (
+        <div className="player-top">
+          <button className="close" aria-label="Einheit beenden" onClick={() => setConfirmExit(true)}><Icon name="x" size={26} /></button>
+          <div className="player-progress">
+            {section && <div className={`phase-label phase-${section.phase as Phase}`}>{section.title}</div>}
+            <ProgressBar value={doneCount} max={practiceCount} />
+          </div>
+        </div>
+      )}
       {confirmExit && (
         <div className="confirm">
           <p>Einheit beenden? Alles bisher Geübte ist gespeichert.</p>

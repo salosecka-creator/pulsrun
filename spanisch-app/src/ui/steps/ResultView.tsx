@@ -1,0 +1,97 @@
+/**
+ * Abschluss einer Einheit: Tagesserie (beim ersten Lernen des Tages), Ergebnis mit hochzählenden
+ * Punkten, Tagesziel als Ring und 3 Merksätze für das nächste Mal.
+ */
+import { useEffect, useMemo } from 'react';
+import type { Content } from '../../core/content';
+import { dayKey, lastDays } from '../../core/progress';
+import { AudioButtons, Btn, Card, CountUp, Ring, sound } from '../components';
+import { Icon } from '../icons';
+import { useApp } from '../store';
+
+/** „Tag 4 in Folge“: erscheint einmal am Tag nach der ersten Einheit */
+export function StreakView({ streak, onNext }: { streak: number; onNext: () => void }) {
+  const app = useApp();
+  const week = lastDays(app.dayLog, 7);
+  useEffect(() => { sound('geschafft'); }, []);
+  return (
+    <div className="streak-view">
+      <div className="streak-flame"><Icon name="flame" size={84} /></div>
+      <div className="streak-num"><CountUp to={streak} ms={700} /></div>
+      <h1>{streak === 1 ? 'Tag 1. Der Anfang ist gemacht!' : `${streak} Tage in Folge!`}</h1>
+      <p className="muted">Ein Ruhetag pro Woche unterbricht deine Serie nicht.</p>
+      <div className="week">
+        {week.map((d) => (
+          <div key={d.key} className={`wd ${d.points > 0 ? 'on' : ''} ${d.key === dayKey() ? 'today' : ''}`}>
+            <span className="wd-dot">{d.points > 0 ? <Icon name="check" size={16} /> : null}</span>
+            <small>{d.weekday}</small>
+          </div>
+        ))}
+      </div>
+      <div className="bottom-bar"><div className="bottom-bar-inner"><Btn big onClick={onNext}>Weiter</Btn></div></div>
+    </div>
+  );
+}
+
+export function ResultView({ ids, content, stats, onConversation, onMore, onEnd }: {
+  ids: string[]; content: Content; stats: { correct: number; total: number; fresh: number; xp: number };
+  onConversation: () => void; onMore: () => void; onEnd: () => void;
+}) {
+  const app = useApp();
+  const pct = stats.total ? Math.round((stats.correct / stats.total) * 100) : 100;
+  const today = app.dayLog[dayKey()] ?? 0;
+  const goal = app.settings.dailyGoal;
+  useEffect(() => { sound('geschafft'); }, []);
+  return (
+    <div className="result">
+      <Confetti />
+      <div className="result-hero">
+        <div className="trophy"><Icon name="trophy" size={52} /></div>
+        <h1>Einheit geschafft!</h1>
+        <p className="muted">{pct >= 80 ? 'Stark gesprochen.' : pct >= 50 ? 'Gut dabei. Die schwierigen Sätze kommen bald wieder.' : 'Dranbleiben lohnt sich. Die Sätze kommen bald wieder.'}</p>
+      </div>
+      <div className="kpis">
+        <div className="kpi-sun"><small>Punkte</small><b><CountUp to={stats.xp} prefix="+" /></b></div>
+        <div className="kpi-teal"><small>Auf Anhieb</small><b><CountUp to={pct} />%</b></div>
+        <div className="kpi-coral"><small>Neue Sätze</small><b><CountUp to={stats.fresh} /></b></div>
+      </div>
+      <Card className="goal-card">
+        <Ring value={today} max={goal} size={64} stroke={7} tone="sun"><Icon name="star" size={22} /></Ring>
+        <div>
+          <b>{today >= goal ? 'Tagesziel erreicht!' : `Tagesziel: ${today} von ${goal} Punkten`}</b>
+          <div className="muted small">{today >= goal ? 'Alles darüber ist Bonus.' : `Noch ${goal - today} Punkte, etwa eine kurze Einheit.`}</div>
+        </div>
+      </Card>
+      <h3 className="section-h">Deine 3 Merksätze</h3>
+      <p className="muted small">Sie kommen beim nächsten Mal im Aufwärmen wieder.</p>
+      {ids.map((id) => {
+        const s = content.sentences.get(id);
+        if (!s) return null;
+        return (
+          <Card key={id} className="merk">
+            <div className="es">{s.text}</div>
+            <div className="de">{s.de}</div>
+            <AudioButtons text={s.text} compact />
+          </Card>
+        );
+      })}
+      <div className="stack">
+        <Btn big onClick={onMore}>Nächste Einheit</Btn>
+        <Btn big kind="secondary" onClick={onConversation}><Icon name="chat" />Frei sprechen mit Claude</Btn>
+        <Btn kind="ghost" onClick={onEnd}>Fertig für jetzt</Btn>
+      </div>
+    </div>
+  );
+}
+
+function Confetti() {
+  const colors = ['#ff7f5f', '#3cc8b4', '#ffcb62', '#9b8cff'];
+  const pieces = useMemo(() => Array.from({ length: 44 }, (_, i) => ({
+    left: Math.random() * 100, delay: Math.random() * 0.8, color: colors[i % colors.length], rot: Math.random() * 360,
+  })), []);
+  return (
+    <div className="confetti" aria-hidden="true">
+      {pieces.map((p, i) => <i key={i} style={{ left: `${p.left}%`, animationDelay: `${p.delay}s`, background: p.color, transform: `rotate(${p.rot}deg)` }} />)}
+    </div>
+  );
+}

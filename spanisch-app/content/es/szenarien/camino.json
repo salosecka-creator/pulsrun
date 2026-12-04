@@ -15,8 +15,8 @@
         "example": "¿Dónde está la estación?",
         "de": "Wo ist der Bahnhof?",
         "highlight": "Dónde está",
-        "text": "¿Dónde está …? = Wo ist …? Für einen bestimmten Ort.",
-        "bridge": "Gibt es hier eine Apotheke? = ¿Hay una farmacia por aquí?"
+        "text": "Mit *¿Dónde está …?* fragst du nach einem bestimmten Ort, den es sicher gibt: Bahnhof, Hotel, Toilette. Setz einfach den Ort dahinter.",
+        "bridge": "Weißt du nicht, ob es so etwas in der Nähe gibt, fragst du mit *¿Hay …?* (Gibt es …?): ¿Hay una farmacia por aquí? = Gibt es hier eine Apotheke?"
       },
       "sentences": [
         "cam-01",
@@ -37,10 +37,10 @@
         "exampleMx": "Dé vuelta a la derecha.",
         "de": "Biegen Sie rechts ab.",
         "highlight": "a la derecha",
-        "text": "a la derecha = rechts, a la izquierda = links, todo recto = geradeaus.",
-        "textMx": "a la derecha = rechts, a la izquierda = links. Achtung: todo derecho = geradeaus!",
-        "bridge": "Wegbeschreibungen kommen als Aufforderung: siga (gehen Sie weiter), gire (biegen Sie ab).",
-        "bridgeMx": "Wegbeschreibungen kommen als Aufforderung: siga (gehen Sie weiter), dé vuelta (biegen Sie ab), tome (nehmen Sie)."
+        "text": "Wegbeschreibungen bestehen fast nur aus drei Richtungen: *a la derecha* (rechts), *a la izquierda* (links), *todo recto* (geradeaus). Achte beim Zuhören nur auf diese Wörter.",
+        "textMx": "Wegbeschreibungen bestehen fast nur aus drei Richtungen: *a la derecha* (rechts), *a la izquierda* (links), *todo derecho* (geradeaus). Vorsicht: *derecho* klingt nach rechts, heißt aber geradeaus.",
+        "bridge": "Davor steht meist eine Aufforderung: *siga* (gehen Sie weiter), *gire* (biegen Sie ab). Siga todo recto y gire a la izquierda = Gehen Sie geradeaus und biegen Sie links ab.",
+        "bridgeMx": "Davor steht meist eine Aufforderung: *siga* (gehen Sie weiter), *dé vuelta* (biegen Sie ab). Siga derecho y dé vuelta a la izquierda = Gehen Sie geradeaus und biegen Sie links ab."
       },
       "sentences": [
         "cam-07",
@@ -62,9 +62,9 @@
         "example": "¿Puede repetirlo, por favor?",
         "de": "Können Sie das bitte wiederholen?",
         "highlight": "Puede",
-        "text": "¿Puede …? = Können Sie …? Danach die Grundform: repetir, hablar más despacio.",
-        "bridge": "Nicht verstanden? Perdone, no entiendo.",
-        "bridgeMx": "Nicht verstanden? Disculpe, no entendí."
+        "text": "Mit *¿Puede …?* (Können Sie …?) bittest du höflich um etwas. Danach kommt das Verb in der Grundform, so wie es im Wörterbuch steht: ¿Puede repetir? ¿Puede hablar más despacio?",
+        "bridge": "Hast du gar nichts verstanden, sag einfach: Perdone, no entiendo (Entschuldigung, ich verstehe nicht). Die meisten sprechen dann langsamer.",
+        "bridgeMx": "Hast du gar nichts verstanden, sag einfach: Disculpe, no entendí (Entschuldigung, ich habe es nicht verstanden). Die meisten sprechen dann langsamer."
       },
       "sentences": [
         "cam-17",
@@ -125,7 +125,7 @@
       "verbs": [
         "haber"
       ],
-      "tip": "gibt es = hay"
+      "tip": "„Gibt es …?“ heißt ¿Hay …?"
     },
     {
       "id": "cam-03",
@@ -161,8 +161,8 @@
         "poder",
         "ir"
       ],
-      "tip": "zu Fuß = andando",
-      "tipMx": "zu Fuß = caminando",
+      "tip": "„zu Fuß“ heißt andando",
+      "tipMx": "„zu Fuß“ heißt caminando",
       "traps": [
         "infinitiv"
       ]
@@ -177,7 +177,7 @@
       "verbs": [
         "estar"
       ],
-      "note": "Entfernung mit „a“: está a cinco minutos = ist fünf Minuten weg.",
+      "note": "Bei Entfernungen steht „a“ vor der Zeit oder Strecke: Está a cinco minutos = Es ist fünf Minuten entfernt. Está a 200 metros = Es ist 200 Meter entfernt.",
       "traps": [
         "a-en"
       ]
@@ -212,7 +212,7 @@
       "verbs": [
         "seguir"
       ],
-      "noteMx": "„Derecho“ = geradeaus, „a la derecha“ = rechts. Leicht zu verwechseln!"
+      "noteMx": "Vorsicht: „derecho“ heißt geradeaus, „a la derecha“ heißt rechts. Hör auf das „a la“ davor."
     },
     {
       "id": "cam-08",
@@ -251,7 +251,7 @@
       "prio": 2,
       "es": "Al final de la calle.",
       "de": "Am Ende der Straße.",
-      "note": "al = a + el.",
+      "note": "„al“ ist a + el (an dem, zu dem) in einem Wort. „a el“ sagt man nie, immer „al“: al final, al lado.",
       "traps": [
         "al-del"
       ]
@@ -266,7 +266,7 @@
       "verbs": [
         "estar"
       ],
-      "note": "al lado de = neben. de + el banco wird zu „del banco“.",
+      "note": "„neben“ heißt al lado de. Folgt ein Wort mit „el“, verschmilzt de + el zu „del“: al lado del banco. Bei „la“ bleibt es getrennt: al lado de la farmacia.",
       "traps": [
         "al-del"
       ]
@@ -348,7 +348,7 @@
         "poder",
         "hablar"
       ],
-      "tip": "langsam = despacio",
+      "tip": "„langsamer“ heißt más despacio",
       "traps": [
         "infinitiv"
       ]
@@ -371,7 +371,7 @@
         "poder",
         "repetir"
       ],
-      "note": "„repetirlo“ = es wiederholen: „lo“ (es) hängt sich an die Grundform.",
+      "note": "„repetirlo“ heißt „es wiederholen“: Das „lo“ (es) wird hinten an die Grundform gehängt. Du kannst es auch weglassen: ¿Puede repetir?",
       "traps": [
         "infinitiv"
       ]
@@ -389,7 +389,7 @@
         "entender"
       ],
       "tenseMx": "pasado",
-      "noteMx": "„entendí“ = ich habe verstanden (einfache Vergangenheit, Ich-Form endet auf -í)."
+      "noteMx": "In Mexiko sagt man meist „no entendí“ (ich habe nicht verstanden) statt „no entiendo“ (ich verstehe nicht). Beides wird verstanden."
     },
     {
       "id": "cam-20",
@@ -415,7 +415,7 @@
         "poder",
         "mostrar"
       ],
-      "note": "Stadtplan = el mapa (männlich, obwohl auf -a). Speisekarte = la carta.",
+      "note": "„mapa“ endet auf -a, ist aber männlich: el mapa. Eine der wenigen Ausnahmen. Nicht verwechseln mit „la carta“, der Speisekarte.",
       "traps": [
         "artikel",
         "reflexiv"
@@ -464,7 +464,7 @@
       "verbs": [
         "buscar"
       ],
-      "note": "„dirección“ heißt Adresse und Richtung."
+      "note": "„dirección“ heißt Adresse, aber auch Richtung. Zeig dabei einfach die Adresse auf dem Handy."
     },
     {
       "id": "cam-23",
@@ -501,8 +501,8 @@
       "verbs": [
         "estar"
       ],
-      "note": "„más cercana“ = nächstgelegene. Steht hinter dem Nomen.",
-      "noteMx": "Stadtbus heißt in Mexiko „camión“. „más cercana“ = nächstgelegene.",
+      "note": "„la más cercana“ heißt „die nächste“. Anders als im Deutschen steht es hinter dem Wort: la parada más cercana = die nächste Haltestelle.",
+      "noteMx": "Der Stadtbus heißt in Mexiko „camión“. „la más cercana“ heißt „die nächste“ und steht hinter dem Wort: la parada más cercana = die nächste Haltestelle.",
       "traps": [
         "wortstellung"
       ]
@@ -713,8 +713,8 @@
     }
   ],
   "mission": {
-    "situation": "Du bist in Sevilla und suchst den Bahnhof. Ich spiele eine Einheimische auf der Straße.",
-    "situationMx": "Du bist in Guadalajara und suchst den Bahnhof. Ich spiele eine Einheimische auf der Straße.",
+    "situation": "Du bist in Sevilla und suchst den Bahnhof. Claude spielt eine Einheimische auf der Straße.",
+    "situationMx": "Du bist in Guadalajara und suchst den Bahnhof. Claude spielt eine Einheimische auf der Straße.",
     "goals": [
       "Nach dem Weg fragen",
       "Die Beschreibung verstehen",

@@ -13,18 +13,6 @@
    "key": "decf7142"
   },
   {
-   "text": "Una mesa",
-   "role": "a",
-   "slow": false,
-   "key": "ffd03861"
-  },
-  {
-   "text": "Una mesa para dos",
-   "role": "a",
-   "slow": false,
-   "key": "dc5ee4e3"
-  },
-  {
    "text": "¿Cuántos sois?",
    "role": "b",
    "slow": true,
@@ -49,12 +37,6 @@
    "key": "8c107169"
   },
   {
-   "text": "En la terraza,",
-   "role": "a",
-   "slow": false,
-   "key": "28e311ae"
-  },
-  {
    "text": "Ahora mismo está todo lleno.",
    "role": "b",
    "slow": true,
@@ -71,12 +53,6 @@
    "role": "a",
    "slow": false,
    "key": "46e00044"
-  },
-  {
-   "text": "¿Cuánto",
-   "role": "a",
-   "slow": false,
-   "key": "14d4ec10"
   },
   {
    "text": "Unos diez minutos.",
@@ -103,40 +79,16 @@
    "key": "b81fadae"
   },
   {
-   "text": "¿Me pone",
-   "role": "a",
-   "slow": false,
-   "key": "4253ee38"
-  },
-  {
-   "text": "¿Me pone una caña,",
-   "role": "a",
-   "slow": false,
-   "key": "ed9f9138"
-  },
-  {
    "text": "Para mí, un agua con gas.",
    "role": "a",
    "slow": true,
    "key": "520eeebf"
   },
   {
-   "text": "Para mí,",
-   "role": "a",
-   "slow": false,
-   "key": "a1477d75"
-  },
-  {
    "text": "¿Tienen vino de la casa?",
    "role": "a",
    "slow": true,
    "key": "a3235296"
-  },
-  {
-   "text": "¿Tienen",
-   "role": "a",
-   "slow": false,
-   "key": "19b3c129"
   },
   {
    "text": "¿Tinto o blanco?",
@@ -151,18 +103,6 @@
    "key": "4b07505a"
   },
   {
-   "text": "Una copa",
-   "role": "a",
-   "slow": false,
-   "key": "ea6548d2"
-  },
-  {
-   "text": "Una copa de tinto,",
-   "role": "a",
-   "slow": false,
-   "key": "e213cd95"
-  },
-  {
    "text": "¿Algo más?",
    "role": "b",
    "slow": true,
@@ -173,18 +113,6 @@
    "role": "a",
    "slow": true,
    "key": "588c7519"
-  },
-  {
-   "text": "No,",
-   "role": "a",
-   "slow": false,
-   "key": "543d6f02"
-  },
-  {
-   "text": "No, nada más,",
-   "role": "a",
-   "slow": false,
-   "key": "1797bc29"
   },
   {
    "text": "¿Qué me recomienda?",
@@ -203,18 +131,6 @@
    "role": "a",
    "slow": true,
    "key": "3bb26f18"
-  },
-  {
-   "text": "Quería",
-   "role": "a",
-   "slow": false,
-   "key": "ae37805a"
-  },
-  {
-   "text": "Quería una ración",
-   "role": "a",
-   "slow": false,
-   "key": "5a2295bc"
   },
   {
    "text": "¿Qué lleva?",
@@ -241,12 +157,6 @@
    "key": "98373dd1"
   },
   {
-   "text": "Soy alérgico",
-   "role": "a",
-   "slow": false,
-   "key": "a1bcc682"
-  },
-  {
    "text": "¿Es picante?",
    "role": "a",
    "slow": true,
@@ -265,12 +175,6 @@
    "key": "178c8abe"
   },
   {
-   "text": "Otra de croquetas,",
-   "role": "a",
-   "slow": false,
-   "key": "a92d7bd9"
-  },
-  {
    "text": "La cuenta, por favor.",
    "role": "a",
    "slow": true,
@@ -281,12 +185,6 @@
    "role": "a",
    "slow": true,
    "key": "b9d1e3d8"
-  },
-  {
-   "text": "¿Puedo pagar",
-   "role": "a",
-   "slow": false,
-   "key": "c26d6d22"
   },
   {
    "text": "¿Juntos o por separado?",
@@ -331,22 +229,10 @@
    "key": "490df07d"
   },
   {
-   "text": "Así está bien,",
-   "role": "a",
-   "slow": false,
-   "key": "ce99ed45"
-  },
-  {
    "text": "Estaba todo muy rico.",
    "role": "a",
    "slow": true,
    "key": "8e4d557f"
-  },
-  {
-   "text": "Estaba todo",
-   "role": "a",
-   "slow": false,
-   "key": "af8e6bb1"
   },
   {
    "text": "¿Qué tal todo?",
@@ -361,34 +247,10 @@
    "key": "54519304"
   },
   {
-   "text": "Perdone,",
-   "role": "a",
-   "slow": false,
-   "key": "161cf878"
-  },
-  {
-   "text": "Perdone, ¿dónde está",
-   "role": "a",
-   "slow": false,
-   "key": "b3eb5eb0"
-  },
-  {
    "text": "¿Hay una farmacia por aquí?",
    "role": "a",
    "slow": true,
    "key": "67fb592c"
-  },
-  {
-   "text": "¿Hay",
-   "role": "a",
-   "slow": false,
-   "key": "9e68b870"
-  },
-  {
-   "text": "¿Hay una farmacia",
-   "role": "a",
-   "slow": false,
-   "key": "c9472b20"
   },
   {
    "text": "¿Está lejos?",
@@ -401,12 +263,6 @@
    "role": "a",
    "slow": true,
    "key": "93319646"
-  },
-  {
-   "text": "¿Se puede ir",
-   "role": "a",
-   "slow": false,
-   "key": "5e99eb7a"
   },
   {
    "text": "Está a unos cinco minutos.",
@@ -425,12 +281,6 @@
    "role": "a",
    "slow": true,
    "key": "dda7189f"
-  },
-  {
-   "text": "¿Voy bien",
-   "role": "a",
-   "slow": false,
-   "key": "314c079e"
   },
   {
    "text": "Sí, sí, siga por aquí.",
@@ -505,18 +355,6 @@
    "key": "825dcf1a"
   },
   {
-   "text": "¿Puede hablar",
-   "role": "a",
-   "slow": false,
-   "key": "c3aa5f43"
-  },
-  {
-   "text": "¿Puede hablar más despacio,",
-   "role": "a",
-   "slow": false,
-   "key": "56dbbcc4"
-  },
-  {
    "text": "¿Puede repetirlo, por favor?",
    "role": "a",
    "slow": true,
@@ -527,12 +365,6 @@
    "role": "a",
    "slow": false,
    "key": "519eae48"
-  },
-  {
-   "text": "¿Puede repetirlo,",
-   "role": "a",
-   "slow": false,
-   "key": "36c53f99"
   },
   {
    "text": "Perdone, no entiendo.",
@@ -547,34 +379,10 @@
    "key": "00d623db"
   },
   {
-   "text": "¿Me lo puede enseñar",
-   "role": "a",
-   "slow": false,
-   "key": "53cb363d"
-  },
-  {
    "text": "Entonces, todo recto y luego a la derecha, ¿no?",
    "role": "a",
    "slow": true,
    "key": "42400665"
-  },
-  {
-   "text": "Entonces,",
-   "role": "a",
-   "slow": false,
-   "key": "7130c6c8"
-  },
-  {
-   "text": "Entonces, todo recto",
-   "role": "a",
-   "slow": false,
-   "key": "8e216363"
-  },
-  {
-   "text": "Entonces, todo recto y luego a la derecha,",
-   "role": "a",
-   "slow": false,
-   "key": "ad68824a"
   },
   {
    "text": "Sí, eso es.",
@@ -601,40 +409,16 @@
    "key": "9230f4c7"
   },
   {
-   "text": "¿Dónde está",
-   "role": "a",
-   "slow": false,
-   "key": "17a67e6b"
-  },
-  {
-   "text": "¿Dónde está la parada de autobús",
-   "role": "a",
-   "slow": false,
-   "key": "b4489be6"
-  },
-  {
    "text": "¿Cuánto se tarda andando?",
    "role": "a",
    "slow": true,
    "key": "2e112334"
   },
   {
-   "text": "¿Cuánto se tarda",
-   "role": "a",
-   "slow": false,
-   "key": "a41da1b4"
-  },
-  {
    "text": "Muchas gracias, muy amable.",
    "role": "a",
    "slow": true,
    "key": "756f387d"
-  },
-  {
-   "text": "Muchas gracias,",
-   "role": "a",
-   "slow": false,
-   "key": "06cfee74"
   },
   {
    "text": "De nada, ¡que le vaya bien!",
@@ -721,12 +505,6 @@
    "key": "23ea288b"
   },
   {
-   "text": "Me quedo",
-   "role": "a",
-   "slow": false,
-   "key": "b138ae9f"
-  },
-  {
    "text": "¡Hablas muy bien español!",
    "role": "b",
    "slow": true,
@@ -737,12 +515,6 @@
    "role": "a",
    "slow": true,
    "key": "ccdc00cf"
-  },
-  {
-   "text": "Bueno, un poco.",
-   "role": "a",
-   "slow": false,
-   "key": "f4994cb0"
   },
   {
    "text": "¿A qué te dedicas?",
@@ -757,46 +529,16 @@
    "key": "50ae69c1"
   },
   {
-   "text": "Trabajo",
-   "role": "a",
-   "slow": false,
-   "key": "aaea29b8"
-  },
-  {
    "text": "Controlo los costes y los plazos de los proyectos.",
    "role": "a",
    "slow": true,
    "key": "d7c703dd"
   },
   {
-   "text": "Controlo",
-   "role": "a",
-   "slow": false,
-   "key": "faf22c83"
-  },
-  {
-   "text": "Controlo los costes",
-   "role": "a",
-   "slow": false,
-   "key": "985e7472"
-  },
-  {
-   "text": "Controlo los costes y los plazos",
-   "role": "a",
-   "slow": false,
-   "key": "1a6ae034"
-  },
-  {
    "text": "Trabajo en una oficina, con muchos números.",
    "role": "a",
    "slow": true,
    "key": "f32f77e1"
-  },
-  {
-   "text": "Trabajo en una oficina,",
-   "role": "a",
-   "slow": false,
-   "key": "c544841c"
   },
   {
    "text": "¿Y te gusta?",
@@ -809,12 +551,6 @@
    "role": "a",
    "slow": true,
    "key": "5ba90431"
-  },
-  {
-   "text": "Sí,",
-   "role": "a",
-   "slow": false,
-   "key": "8202e563"
   },
   {
    "text": "¿Trabajas mucho?",
@@ -841,12 +577,6 @@
    "key": "7a780a51"
   },
   {
-   "text": "Me levanto",
-   "role": "a",
-   "slow": false,
-   "key": "814c18de"
-  },
-  {
    "text": "¿Qué haces en tu tiempo libre?",
    "role": "b",
    "slow": true,
@@ -859,34 +589,16 @@
    "key": "e6d5f083"
   },
   {
-   "text": "Voy al gimnasio",
-   "role": "a",
-   "slow": false,
-   "key": "ad00086d"
-  },
-  {
    "text": "Después del trabajo voy al gimnasio.",
    "role": "a",
    "slow": true,
    "key": "cf15c666"
   },
   {
-   "text": "Después del trabajo",
-   "role": "a",
-   "slow": false,
-   "key": "e18d2c12"
-  },
-  {
    "text": "¿Hay un gimnasio cerca del hotel?",
    "role": "a",
    "slow": true,
    "key": "88a72824"
-  },
-  {
-   "text": "¿Hay un gimnasio",
-   "role": "a",
-   "slow": false,
-   "key": "196f249a"
   },
   {
    "text": "Ayer fui al gimnasio.",
@@ -913,18 +625,6 @@
    "key": "a13c7871"
   },
   {
-   "text": "Viajo",
-   "role": "a",
-   "slow": false,
-   "key": "3607951c"
-  },
-  {
-   "text": "Viajo dos o tres veces",
-   "role": "a",
-   "slow": false,
-   "key": "c7f2a839"
-  },
-  {
    "text": "Me gusta salir de fiesta.",
    "role": "a",
    "slow": true,
@@ -935,18 +635,6 @@
    "role": "a",
    "slow": true,
    "key": "6b6c8688"
-  },
-  {
-   "text": "¿Dónde se sale",
-   "role": "a",
-   "slow": false,
-   "key": "26866a4f"
-  },
-  {
-   "text": "¿Dónde se sale de fiesta",
-   "role": "a",
-   "slow": false,
-   "key": "d2cd1eac"
   },
   {
    "text": "Me gusta mucho la música techno.",
@@ -1015,12 +703,6 @@
    "key": "12fa7bf3"
   },
   {
-   "text": "¿Y a ti?",
-   "role": "a",
-   "slow": false,
-   "key": "8b8f677e"
-  },
-  {
    "text": "A mí me gusta mucho bailar.",
    "role": "b",
    "slow": true,
@@ -1075,40 +757,16 @@
    "key": "e4b8cd4b"
   },
   {
-   "text": "El año pasado",
-   "role": "a",
-   "slow": false,
-   "key": "d9bd4a83"
-  },
-  {
    "text": "El año que viene voy a ir a México.",
    "role": "a",
    "slow": true,
    "key": "9389ca11"
   },
   {
-   "text": "El año que viene",
-   "role": "a",
-   "slow": false,
-   "key": "fa174c23"
-  },
-  {
-   "text": "El año que viene voy a ir",
-   "role": "a",
-   "slow": false,
-   "key": "e497bdad"
-  },
-  {
    "text": "¿Qué me recomiendas ver aquí?",
    "role": "a",
    "slow": true,
    "key": "92577fa9"
-  },
-  {
-   "text": "¿Qué me recomiendas",
-   "role": "a",
-   "slow": false,
-   "key": "bfaac15d"
   },
   {
    "text": "Tienes que ir al casco antiguo.",
@@ -1127,12 +785,6 @@
    "role": "a",
    "slow": true,
    "key": "50e1748f"
-  },
-  {
-   "text": "Bueno, me voy.",
-   "role": "a",
-   "slow": false,
-   "key": "8513df82"
   },
   {
    "text": "¡Venga, hasta luego!",
@@ -1187,12 +839,6 @@
    "role": "a",
    "slow": true,
    "key": "f85cf1eb"
-  },
-  {
-   "text": "Trabajo desde casa",
-   "role": "a",
-   "slow": false,
-   "key": "29073169"
   },
   {
    "text": "Me levanto a las seis.",
@@ -1319,12 +965,6 @@
    "role": "a",
    "slow": true,
    "key": "df4bc20e"
-  },
-  {
-   "text": "Me levanto tarde,",
-   "role": "a",
-   "slow": false,
-   "key": "3be2c49e"
   },
   {
    "text": "Sí, tengo tres hijos.",
@@ -1489,12 +1129,6 @@
    "key": "cd7c6433"
   },
   {
-   "text": "Soy alérgica",
-   "role": "a",
-   "slow": false,
-   "key": "a3bcc9a8"
-  },
-  {
    "text": "Encantada.",
    "role": "a",
    "slow": true,
@@ -1569,18 +1203,6 @@
    "key": "decf7142"
   },
   {
-   "text": "Una mesa",
-   "role": "a",
-   "slow": false,
-   "key": "ffd03861"
-  },
-  {
-   "text": "Una mesa para dos",
-   "role": "a",
-   "slow": false,
-   "key": "dc5ee4e3"
-  },
-  {
    "text": "¿Cuántas personas?",
    "role": "b",
    "slow": true,
@@ -1605,12 +1227,6 @@
    "key": "d37c6e5f"
   },
   {
-   "text": "En la terraza,",
-   "role": "a",
-   "slow": false,
-   "key": "28e311ae"
-  },
-  {
    "text": "Ahorita está todo lleno.",
    "role": "b",
    "slow": true,
@@ -1627,12 +1243,6 @@
    "role": "a",
    "slow": false,
    "key": "46e00044"
-  },
-  {
-   "text": "¿Cuánto",
-   "role": "a",
-   "slow": false,
-   "key": "14d4ec10"
   },
   {
    "text": "Unos diez minutos.",
@@ -1659,40 +1269,16 @@
    "key": "4c4126a9"
   },
   {
-   "text": "¿Me da",
-   "role": "a",
-   "slow": false,
-   "key": "b8543a6b"
-  },
-  {
-   "text": "¿Me da una cerveza,",
-   "role": "a",
-   "slow": false,
-   "key": "c28b83e1"
-  },
-  {
    "text": "Para mí, un agua mineral.",
    "role": "a",
    "slow": true,
    "key": "a4e15126"
   },
   {
-   "text": "Para mí,",
-   "role": "a",
-   "slow": false,
-   "key": "a1477d75"
-  },
-  {
    "text": "¿Tienen vino de la casa?",
    "role": "a",
    "slow": true,
    "key": "a3235296"
-  },
-  {
-   "text": "¿Tienen",
-   "role": "a",
-   "slow": false,
-   "key": "19b3c129"
   },
   {
    "text": "¿Tinto o blanco?",
@@ -1707,18 +1293,6 @@
    "key": "18699eea"
   },
   {
-   "text": "Una copa",
-   "role": "a",
-   "slow": false,
-   "key": "ea6548d2"
-  },
-  {
-   "text": "Una copa de vino tinto,",
-   "role": "a",
-   "slow": false,
-   "key": "79d42245"
-  },
-  {
    "text": "¿Algo más?",
    "role": "b",
    "slow": true,
@@ -1729,18 +1303,6 @@
    "role": "a",
    "slow": true,
    "key": "588c7519"
-  },
-  {
-   "text": "No,",
-   "role": "a",
-   "slow": false,
-   "key": "543d6f02"
-  },
-  {
-   "text": "No, nada más,",
-   "role": "a",
-   "slow": false,
-   "key": "1797bc29"
   },
   {
    "text": "¿Qué me recomienda?",
@@ -1759,24 +1321,6 @@
    "role": "a",
    "slow": true,
    "key": "78b827a6"
-  },
-  {
-   "text": "Me da",
-   "role": "a",
-   "slow": false,
-   "key": "c1c53136"
-  },
-  {
-   "text": "Me da una orden",
-   "role": "a",
-   "slow": false,
-   "key": "a9dc0d7c"
-  },
-  {
-   "text": "Me da una orden de tacos al pastor,",
-   "role": "a",
-   "slow": false,
-   "key": "262efd21"
   },
   {
    "text": "¿Qué lleva?",
@@ -1803,12 +1347,6 @@
    "key": "11939878"
   },
   {
-   "text": "Soy alérgico",
-   "role": "a",
-   "slow": false,
-   "key": "a1bcc682"
-  },
-  {
    "text": "¿Pica mucho?",
    "role": "a",
    "slow": true,
@@ -1827,12 +1365,6 @@
    "key": "0b15bd85"
   },
   {
-   "text": "Otra orden de tacos,",
-   "role": "a",
-   "slow": false,
-   "key": "81c7c8ec"
-  },
-  {
    "text": "La cuenta, por favor.",
    "role": "a",
    "slow": true,
@@ -1843,12 +1375,6 @@
    "role": "a",
    "slow": true,
    "key": "b9d1e3d8"
-  },
-  {
-   "text": "¿Puedo pagar",
-   "role": "a",
-   "slow": false,
-   "key": "c26d6d22"
   },
   {
    "text": "¿Todo junto o separado?",
@@ -1893,22 +1419,10 @@
    "key": "490df07d"
   },
   {
-   "text": "Así está bien,",
-   "role": "a",
-   "slow": false,
-   "key": "ce99ed45"
-  },
-  {
    "text": "Estaba todo muy rico.",
    "role": "a",
    "slow": true,
    "key": "8e4d557f"
-  },
-  {
-   "text": "Estaba todo",
-   "role": "a",
-   "slow": false,
-   "key": "af8e6bb1"
   },
   {
    "text": "¿Qué tal todo?",
@@ -1923,34 +1437,10 @@
    "key": "955cdd3a"
   },
   {
-   "text": "Disculpe,",
-   "role": "a",
-   "slow": false,
-   "key": "fb513ea6"
-  },
-  {
-   "text": "Disculpe, ¿dónde está",
-   "role": "a",
-   "slow": false,
-   "key": "e7e4a3be"
-  },
-  {
    "text": "¿Hay una farmacia por aquí?",
    "role": "a",
    "slow": true,
    "key": "67fb592c"
-  },
-  {
-   "text": "¿Hay",
-   "role": "a",
-   "slow": false,
-   "key": "9e68b870"
-  },
-  {
-   "text": "¿Hay una farmacia",
-   "role": "a",
-   "slow": false,
-   "key": "c9472b20"
   },
   {
    "text": "¿Está lejos?",
@@ -1963,12 +1453,6 @@
    "role": "a",
    "slow": true,
    "key": "fb3d7a5d"
-  },
-  {
-   "text": "¿Se puede ir",
-   "role": "a",
-   "slow": false,
-   "key": "5e99eb7a"
   },
   {
    "text": "Está a unos cinco minutos.",
@@ -1987,12 +1471,6 @@
    "role": "a",
    "slow": true,
    "key": "4e963764"
-  },
-  {
-   "text": "¿Por aquí",
-   "role": "a",
-   "slow": false,
-   "key": "d32c4bc1"
   },
   {
    "text": "Sí, sí, siga por aquí.",
@@ -2067,18 +1545,6 @@
    "key": "825dcf1a"
   },
   {
-   "text": "¿Puede hablar",
-   "role": "a",
-   "slow": false,
-   "key": "c3aa5f43"
-  },
-  {
-   "text": "¿Puede hablar más despacio,",
-   "role": "a",
-   "slow": false,
-   "key": "56dbbcc4"
-  },
-  {
    "text": "¿Puede repetirlo, por favor?",
    "role": "a",
    "slow": true,
@@ -2089,12 +1555,6 @@
    "role": "a",
    "slow": false,
    "key": "519eae48"
-  },
-  {
-   "text": "¿Puede repetirlo,",
-   "role": "a",
-   "slow": false,
-   "key": "36c53f99"
   },
   {
    "text": "Disculpe, no entendí.",
@@ -2109,34 +1569,10 @@
    "key": "69730a2a"
   },
   {
-   "text": "¿Me lo puede mostrar",
-   "role": "a",
-   "slow": false,
-   "key": "868cef34"
-  },
-  {
    "text": "Entonces, todo derecho y luego a la derecha, ¿verdad?",
    "role": "a",
    "slow": true,
    "key": "eb42e711"
-  },
-  {
-   "text": "Entonces,",
-   "role": "a",
-   "slow": false,
-   "key": "7130c6c8"
-  },
-  {
-   "text": "Entonces, todo derecho",
-   "role": "a",
-   "slow": false,
-   "key": "0574a5d2"
-  },
-  {
-   "text": "Entonces, todo derecho y luego a la derecha,",
-   "role": "a",
-   "slow": false,
-   "key": "509f4cff"
   },
   {
    "text": "Sí, eso es.",
@@ -2163,40 +1599,16 @@
    "key": "98188ff2"
   },
   {
-   "text": "¿Dónde está",
-   "role": "a",
-   "slow": false,
-   "key": "17a67e6b"
-  },
-  {
-   "text": "¿Dónde está la parada de camión",
-   "role": "a",
-   "slow": false,
-   "key": "5c2d0141"
-  },
-  {
    "text": "¿Cuánto tiempo se tarda caminando?",
    "role": "a",
    "slow": true,
    "key": "c34d6d13"
   },
   {
-   "text": "¿Cuánto tiempo se tarda",
-   "role": "a",
-   "slow": false,
-   "key": "8568b3e0"
-  },
-  {
    "text": "Muchas gracias, muy amable.",
    "role": "a",
    "slow": true,
    "key": "756f387d"
-  },
-  {
-   "text": "Muchas gracias,",
-   "role": "a",
-   "slow": false,
-   "key": "06cfee74"
   },
   {
    "text": "De nada, ¡que le vaya bien!",
@@ -2283,12 +1695,6 @@
    "key": "23ea288b"
   },
   {
-   "text": "Me quedo",
-   "role": "a",
-   "slow": false,
-   "key": "b138ae9f"
-  },
-  {
    "text": "¡Hablas muy bien español!",
    "role": "b",
    "slow": true,
@@ -2299,12 +1705,6 @@
    "role": "a",
    "slow": true,
    "key": "ccdc00cf"
-  },
-  {
-   "text": "Bueno, un poco.",
-   "role": "a",
-   "slow": false,
-   "key": "f4994cb0"
   },
   {
    "text": "¿A qué te dedicas?",
@@ -2319,46 +1719,16 @@
    "key": "50ae69c1"
   },
   {
-   "text": "Trabajo",
-   "role": "a",
-   "slow": false,
-   "key": "aaea29b8"
-  },
-  {
    "text": "Controlo los costos y los plazos de los proyectos.",
    "role": "a",
    "slow": true,
    "key": "dd72ad6f"
   },
   {
-   "text": "Controlo",
-   "role": "a",
-   "slow": false,
-   "key": "faf22c83"
-  },
-  {
-   "text": "Controlo los costos",
-   "role": "a",
-   "slow": false,
-   "key": "986d7efc"
-  },
-  {
-   "text": "Controlo los costos y los plazos",
-   "role": "a",
-   "slow": false,
-   "key": "40eafaee"
-  },
-  {
    "text": "Trabajo en una oficina, con muchos números.",
    "role": "a",
    "slow": true,
    "key": "f32f77e1"
-  },
-  {
-   "text": "Trabajo en una oficina,",
-   "role": "a",
-   "slow": false,
-   "key": "c544841c"
   },
   {
    "text": "¿Y te gusta?",
@@ -2371,12 +1741,6 @@
    "role": "a",
    "slow": true,
    "key": "5ba90431"
-  },
-  {
-   "text": "Sí,",
-   "role": "a",
-   "slow": false,
-   "key": "8202e563"
   },
   {
    "text": "¿Trabajas mucho?",
@@ -2403,12 +1767,6 @@
    "key": "7a780a51"
   },
   {
-   "text": "Me levanto",
-   "role": "a",
-   "slow": false,
-   "key": "814c18de"
-  },
-  {
    "text": "¿Qué haces en tu tiempo libre?",
    "role": "b",
    "slow": true,
@@ -2421,34 +1779,16 @@
    "key": "e6d5f083"
   },
   {
-   "text": "Voy al gimnasio",
-   "role": "a",
-   "slow": false,
-   "key": "ad00086d"
-  },
-  {
    "text": "Después del trabajo voy al gimnasio.",
    "role": "a",
    "slow": true,
    "key": "cf15c666"
   },
   {
-   "text": "Después del trabajo",
-   "role": "a",
-   "slow": false,
-   "key": "e18d2c12"
-  },
-  {
    "text": "¿Hay un gimnasio cerca del hotel?",
    "role": "a",
    "slow": true,
    "key": "88a72824"
-  },
-  {
-   "text": "¿Hay un gimnasio",
-   "role": "a",
-   "slow": false,
-   "key": "196f249a"
   },
   {
    "text": "Ayer fui al gimnasio.",
@@ -2475,18 +1815,6 @@
    "key": "a13c7871"
   },
   {
-   "text": "Viajo",
-   "role": "a",
-   "slow": false,
-   "key": "3607951c"
-  },
-  {
-   "text": "Viajo dos o tres veces",
-   "role": "a",
-   "slow": false,
-   "key": "c7f2a839"
-  },
-  {
    "text": "Me gusta salir de fiesta.",
    "role": "a",
    "slow": true,
@@ -2497,12 +1825,6 @@
    "role": "a",
    "slow": true,
    "key": "8eb8d335"
-  },
-  {
-   "text": "¿Dónde hay antros",
-   "role": "a",
-   "slow": false,
-   "key": "9b929afd"
   },
   {
    "text": "Me gusta mucho la música techno.",
@@ -2571,12 +1893,6 @@
    "key": "12fa7bf3"
   },
   {
-   "text": "¿Y a ti?",
-   "role": "a",
-   "slow": false,
-   "key": "8b8f677e"
-  },
-  {
    "text": "A mí me gusta mucho bailar.",
    "role": "b",
    "slow": true,
@@ -2631,40 +1947,16 @@
    "key": "e4b8cd4b"
   },
   {
-   "text": "El año pasado",
-   "role": "a",
-   "slow": false,
-   "key": "d9bd4a83"
-  },
-  {
    "text": "El año que viene voy a ir a México.",
    "role": "a",
    "slow": true,
    "key": "9389ca11"
   },
   {
-   "text": "El año que viene",
-   "role": "a",
-   "slow": false,
-   "key": "fa174c23"
-  },
-  {
-   "text": "El año que viene voy a ir",
-   "role": "a",
-   "slow": false,
-   "key": "e497bdad"
-  },
-  {
    "text": "¿Qué me recomiendas ver aquí?",
    "role": "a",
    "slow": true,
    "key": "92577fa9"
-  },
-  {
-   "text": "¿Qué me recomiendas",
-   "role": "a",
-   "slow": false,
-   "key": "bfaac15d"
   },
   {
    "text": "Tienes que ir al centro histórico.",
@@ -2683,12 +1975,6 @@
    "role": "a",
    "slow": true,
    "key": "7d4ef760"
-  },
-  {
-   "text": "Bueno, me voy.",
-   "role": "a",
-   "slow": false,
-   "key": "8513df82"
   },
   {
    "text": "¡Órale, nos vemos!",
@@ -2743,12 +2029,6 @@
    "role": "a",
    "slow": true,
    "key": "f85cf1eb"
-  },
-  {
-   "text": "Trabajo desde casa",
-   "role": "a",
-   "slow": false,
-   "key": "29073169"
   },
   {
    "text": "Me levanto a las seis.",
@@ -2875,12 +2155,6 @@
    "role": "a",
    "slow": true,
    "key": "df4bc20e"
-  },
-  {
-   "text": "Me levanto tarde,",
-   "role": "a",
-   "slow": false,
-   "key": "3be2c49e"
   },
   {
    "text": "Sí, tengo tres hijos.",
@@ -3045,12 +2319,6 @@
    "key": "cb1dfe7a"
   },
   {
-   "text": "Soy alérgica",
-   "role": "a",
-   "slow": false,
-   "key": "a3bcc9a8"
-  },
-  {
    "text": "Encantada.",
    "role": "a",
    "slow": true,
@@ -3119,18 +2387,6 @@
    "key": "89d0356e"
   },
   {
-   "text": "Uma mesa",
-   "role": "a",
-   "slow": false,
-   "key": "f559f364"
-  },
-  {
-   "text": "Uma mesa para dois,",
-   "role": "a",
-   "slow": false,
-   "key": "cf7f8d69"
-  },
-  {
    "text": "São quantos?",
    "role": "b",
    "slow": true,
@@ -3155,12 +2411,6 @@
    "key": "07385d68"
   },
   {
-   "text": "Na esplanada,",
-   "role": "a",
-   "slow": false,
-   "key": "506f1d8f"
-  },
-  {
    "text": "Neste momento está tudo cheio.",
    "role": "b",
    "slow": true,
@@ -3171,12 +2421,6 @@
    "role": "a",
    "slow": true,
    "key": "9f880c72"
-  },
-  {
-   "text": "Quanto tempo",
-   "role": "a",
-   "slow": false,
-   "key": "9fe1bd56"
   },
   {
    "text": "Mais ou menos dez minutos.",
@@ -3203,18 +2447,6 @@
    "key": "1900057d"
   },
   {
-   "text": "Queria",
-   "role": "a",
-   "slow": false,
-   "key": "94ef98b6"
-  },
-  {
-   "text": "Queria uma imperial,",
-   "role": "a",
-   "slow": false,
-   "key": "cd10a6c4"
-  },
-  {
    "text": "Para mim, uma água com gás.",
    "role": "a",
    "slow": true,
@@ -3225,12 +2457,6 @@
    "role": "a",
    "slow": false,
    "key": "be73dab4"
-  },
-  {
-   "text": "Para mim,",
-   "role": "a",
-   "slow": false,
-   "key": "fedd1f36"
   },
   {
    "text": "Têm vinho da casa?",
@@ -3251,18 +2477,6 @@
    "key": "7d848dfe"
   },
   {
-   "text": "Um copo",
-   "role": "a",
-   "slow": false,
-   "key": "9e7ee5ce"
-  },
-  {
-   "text": "Um copo de tinto,",
-   "role": "a",
-   "slow": false,
-   "key": "e36fb699"
-  },
-  {
    "text": "Mais alguma coisa?",
    "role": "b",
    "slow": true,
@@ -3273,18 +2487,6 @@
    "role": "a",
    "slow": true,
    "key": "b9498c09"
-  },
-  {
-   "text": "Não,",
-   "role": "a",
-   "slow": false,
-   "key": "5e9d3815"
-  },
-  {
-   "text": "Não, é tudo,",
-   "role": "a",
-   "slow": false,
-   "key": "a6f93d4c"
   },
   {
    "text": "O que me recomenda?",
@@ -3303,12 +2505,6 @@
    "role": "a",
    "slow": true,
    "key": "8c54e944"
-  },
-  {
-   "text": "Queria uma dose",
-   "role": "a",
-   "slow": false,
-   "key": "d8d2c1e4"
   },
   {
    "text": "O que é que leva?",
@@ -3335,12 +2531,6 @@
    "key": "04b06da3"
   },
   {
-   "text": "Sou alérgico",
-   "role": "a",
-   "slow": false,
-   "key": "44a4beae"
-  },
-  {
    "text": "É picante?",
    "role": "a",
    "slow": true,
@@ -3359,12 +2549,6 @@
    "key": "fc2b8680"
   },
   {
-   "text": "Mais uma dose de pastéis,",
-   "role": "a",
-   "slow": false,
-   "key": "7c720fa3"
-  },
-  {
    "text": "A conta, se faz favor.",
    "role": "a",
    "slow": true,
@@ -3377,22 +2561,10 @@
    "key": "16f41ae6"
   },
   {
-   "text": "A conta,",
-   "role": "a",
-   "slow": false,
-   "key": "3e33b0e1"
-  },
-  {
    "text": "Posso pagar com cartão?",
    "role": "a",
    "slow": true,
    "key": "7f923778"
-  },
-  {
-   "text": "Posso pagar",
-   "role": "a",
-   "slow": false,
-   "key": "33c33ee4"
   },
   {
    "text": "Junto ou separado?",
@@ -3431,22 +2603,10 @@
    "key": "d428a263"
   },
   {
-   "text": "Pode ficar",
-   "role": "a",
-   "slow": false,
-   "key": "8b081e2a"
-  },
-  {
    "text": "Estava tudo delicioso.",
    "role": "a",
    "slow": true,
    "key": "5e60de82"
-  },
-  {
-   "text": "Estava tudo",
-   "role": "a",
-   "slow": false,
-   "key": "87dd7617"
   },
   {
    "text": "Está tudo bem?",
@@ -3461,34 +2621,10 @@
    "key": "7cffdfc9"
   },
   {
-   "text": "Desculpe,",
-   "role": "a",
-   "slow": false,
-   "key": "89f62dd2"
-  },
-  {
-   "text": "Desculpe, onde fica",
-   "role": "a",
-   "slow": false,
-   "key": "474ba3f1"
-  },
-  {
    "text": "Há uma farmácia aqui perto?",
    "role": "a",
    "slow": true,
    "key": "0c9d4238"
-  },
-  {
-   "text": "Há",
-   "role": "a",
-   "slow": false,
-   "key": "dfea6ea2"
-  },
-  {
-   "text": "Há uma farmácia",
-   "role": "a",
-   "slow": false,
-   "key": "cb5daa3b"
   },
   {
    "text": "É longe?",
@@ -3501,12 +2637,6 @@
    "role": "a",
    "slow": true,
    "key": "3b4850e8"
-  },
-  {
-   "text": "Dá para ir",
-   "role": "a",
-   "slow": false,
-   "key": "bce8dcbf"
   },
   {
    "text": "Fica a uns cinco minutos.",
@@ -3531,12 +2661,6 @@
    "role": "a",
    "slow": false,
    "key": "4ed92ee2"
-  },
-  {
-   "text": "É por aqui",
-   "role": "a",
-   "slow": false,
-   "key": "0550a523"
   },
   {
    "text": "Sim, é só seguir por aqui.",
@@ -3611,18 +2735,6 @@
    "key": "54417ac9"
   },
   {
-   "text": "Pode falar",
-   "role": "a",
-   "slow": false,
-   "key": "79f6ffa3"
-  },
-  {
-   "text": "Pode falar mais devagar,",
-   "role": "a",
-   "slow": false,
-   "key": "23ff0481"
-  },
-  {
    "text": "Pode repetir, por favor?",
    "role": "a",
    "slow": true,
@@ -3633,12 +2745,6 @@
    "role": "a",
    "slow": false,
    "key": "48fb5b9f"
-  },
-  {
-   "text": "Pode repetir,",
-   "role": "a",
-   "slow": false,
-   "key": "59fb7662"
   },
   {
    "text": "Desculpe, não percebi.",
@@ -3653,34 +2759,10 @@
    "key": "88c54469"
   },
   {
-   "text": "Pode mostrar-me",
-   "role": "a",
-   "slow": false,
-   "key": "1519ff1c"
-  },
-  {
    "text": "Então, sempre em frente e depois à direita, certo?",
    "role": "a",
    "slow": true,
    "key": "ecdb5e57"
-  },
-  {
-   "text": "Então,",
-   "role": "a",
-   "slow": false,
-   "key": "08b88650"
-  },
-  {
-   "text": "Então, sempre em frente",
-   "role": "a",
-   "slow": false,
-   "key": "9aa53432"
-  },
-  {
-   "text": "Então, sempre em frente e depois à direita,",
-   "role": "a",
-   "slow": false,
-   "key": "243b6301"
   },
   {
    "text": "Isso mesmo.",
@@ -3695,12 +2777,6 @@
    "key": "169a86b6"
   },
   {
-   "text": "Estou à procura",
-   "role": "a",
-   "slow": false,
-   "key": "ec0e04a9"
-  },
-  {
    "text": "Como se chama esta rua?",
    "role": "a",
    "slow": true,
@@ -3713,40 +2789,16 @@
    "key": "aab6e37c"
   },
   {
-   "text": "Onde é",
-   "role": "a",
-   "slow": false,
-   "key": "939cc0d8"
-  },
-  {
-   "text": "Onde é a paragem de autocarro",
-   "role": "a",
-   "slow": false,
-   "key": "08bf5b9d"
-  },
-  {
    "text": "Quanto tempo se demora a pé?",
    "role": "a",
    "slow": true,
    "key": "2df239fb"
   },
   {
-   "text": "Quanto tempo se demora",
-   "role": "a",
-   "slow": false,
-   "key": "3bf19370"
-  },
-  {
    "text": "Muito obrigado, é muito simpático.",
    "role": "a",
    "slow": true,
    "key": "d55b2754"
-  },
-  {
-   "text": "Muito obrigado,",
-   "role": "a",
-   "slow": false,
-   "key": "1b0decc4"
   },
   {
    "text": "Não tem de quê!",
@@ -3821,12 +2873,6 @@
    "key": "08ed53c7"
   },
   {
-   "text": "Fico",
-   "role": "a",
-   "slow": false,
-   "key": "1500ba72"
-  },
-  {
    "text": "Falas muito bem português!",
    "role": "b",
    "slow": true,
@@ -3837,12 +2883,6 @@
    "role": "a",
    "slow": true,
    "key": "c529c4c6"
-  },
-  {
-   "text": "Bem, um bocadinho.",
-   "role": "a",
-   "slow": false,
-   "key": "650473b4"
   },
   {
    "text": "O que é que fazes?",
@@ -3857,46 +2897,16 @@
    "key": "bb903b0d"
   },
   {
-   "text": "Trabalho",
-   "role": "a",
-   "slow": false,
-   "key": "ea07f78c"
-  },
-  {
    "text": "Controlo os custos e os prazos dos projetos.",
    "role": "a",
    "slow": true,
    "key": "a8764ace"
   },
   {
-   "text": "Controlo",
-   "role": "a",
-   "slow": false,
-   "key": "faf22c83"
-  },
-  {
-   "text": "Controlo os custos",
-   "role": "a",
-   "slow": false,
-   "key": "84ca1d88"
-  },
-  {
-   "text": "Controlo os custos e os prazos",
-   "role": "a",
-   "slow": false,
-   "key": "20c8f7a2"
-  },
-  {
    "text": "Trabalho num escritório, com muitos números.",
    "role": "a",
    "slow": true,
    "key": "9e743221"
-  },
-  {
-   "text": "Trabalho num escritório,",
-   "role": "a",
-   "slow": false,
-   "key": "55c3727f"
   },
   {
    "text": "E gostas?",
@@ -3909,12 +2919,6 @@
    "role": "a",
    "slow": true,
    "key": "6c5a231e"
-  },
-  {
-   "text": "Sim,",
-   "role": "a",
-   "slow": false,
-   "key": "6d7215c8"
   },
   {
    "text": "Trabalhas muito?",
@@ -3941,12 +2945,6 @@
    "key": "97b65d86"
   },
   {
-   "text": "Levanto-me",
-   "role": "a",
-   "slow": false,
-   "key": "31ee3c6b"
-  },
-  {
    "text": "O que fazes nos tempos livres?",
    "role": "b",
    "slow": true,
@@ -3959,34 +2957,16 @@
    "key": "705a607a"
   },
   {
-   "text": "Vou ao ginásio",
-   "role": "a",
-   "slow": false,
-   "key": "7e4f938d"
-  },
-  {
    "text": "Depois do trabalho vou ao ginásio.",
    "role": "a",
    "slow": true,
    "key": "4b90a24f"
   },
   {
-   "text": "Depois do trabalho",
-   "role": "a",
-   "slow": false,
-   "key": "595a2ef5"
-  },
-  {
    "text": "Há um ginásio perto do hotel?",
    "role": "a",
    "slow": true,
    "key": "e1d729dc"
-  },
-  {
-   "text": "Há um ginásio",
-   "role": "a",
-   "slow": false,
-   "key": "52f86726"
   },
   {
    "text": "Ontem fui ao ginásio.",
@@ -4013,18 +2993,6 @@
    "key": "17b94a84"
   },
   {
-   "text": "Viajo",
-   "role": "a",
-   "slow": false,
-   "key": "3607951c"
-  },
-  {
-   "text": "Viajo duas ou três vezes",
-   "role": "a",
-   "slow": false,
-   "key": "36e976b3"
-  },
-  {
    "text": "Gosto de sair à noite.",
    "role": "a",
    "slow": true,
@@ -4035,18 +3003,6 @@
    "role": "a",
    "slow": true,
    "key": "4a952aa5"
-  },
-  {
-   "text": "Onde é que se sai",
-   "role": "a",
-   "slow": false,
-   "key": "c6e3f414"
-  },
-  {
-   "text": "Onde é que se sai à noite",
-   "role": "a",
-   "slow": false,
-   "key": "51f96459"
   },
   {
    "text": "Gosto muito de música techno.",
@@ -4163,40 +3119,16 @@
    "key": "8c07b2df"
   },
   {
-   "text": "No ano passado",
-   "role": "a",
-   "slow": false,
-   "key": "746f5017"
-  },
-  {
    "text": "Para o ano vou conhecer Portugal.",
    "role": "a",
    "slow": true,
    "key": "503c7173"
   },
   {
-   "text": "Para o ano",
-   "role": "a",
-   "slow": false,
-   "key": "03e2d992"
-  },
-  {
-   "text": "Para o ano vou conhecer",
-   "role": "a",
-   "slow": false,
-   "key": "910b55ff"
-  },
-  {
    "text": "O que me recomendas ver aqui?",
    "role": "a",
    "slow": true,
    "key": "61db68a6"
-  },
-  {
-   "text": "O que me recomendas",
-   "role": "a",
-   "slow": false,
-   "key": "e3b48fb2"
   },
   {
    "text": "Tens de ir ao centro histórico.",
@@ -4215,12 +3147,6 @@
    "role": "a",
    "slow": true,
    "key": "905c44af"
-  },
-  {
-   "text": "Bem, tenho de ir.",
-   "role": "a",
-   "slow": false,
-   "key": "6ef825dd"
   },
   {
    "text": "Até já!",
@@ -4257,12 +3183,6 @@
    "role": "a",
    "slow": true,
    "key": "d4fc2350"
-  },
-  {
-   "text": "Trabalho a partir de casa",
-   "role": "a",
-   "slow": false,
-   "key": "aa4f56fe"
   },
   {
    "text": "Levanto-me às seis.",
@@ -4389,12 +3309,6 @@
    "role": "a",
    "slow": true,
    "key": "5fca6b8e"
-  },
-  {
-   "text": "Levanto-me tarde,",
-   "role": "a",
-   "slow": false,
-   "key": "d43503bd"
   },
   {
    "text": "Sim, tenho três filhos.",
@@ -4529,22 +3443,10 @@
    "key": "37f2efa5"
   },
   {
-   "text": "Sou alérgica",
-   "role": "a",
-   "slow": false,
-   "key": "3ea4b53c"
-  },
-  {
    "text": "Muito obrigada, é muito simpático.",
    "role": "a",
    "slow": true,
    "key": "81a41692"
-  },
-  {
-   "text": "Muito obrigada,",
-   "role": "a",
-   "slow": false,
-   "key": "1f308552"
   },
   {
    "text": "Sou alemã.",
@@ -4603,18 +3505,6 @@
    "key": "89d0356e"
   },
   {
-   "text": "Uma mesa",
-   "role": "a",
-   "slow": false,
-   "key": "f559f364"
-  },
-  {
-   "text": "Uma mesa para dois,",
-   "role": "a",
-   "slow": false,
-   "key": "cf7f8d69"
-  },
-  {
    "text": "Quantas pessoas?",
    "role": "b",
    "slow": true,
@@ -4639,12 +3529,6 @@
    "key": "40e1eb6f"
   },
   {
-   "text": "Lá fora,",
-   "role": "a",
-   "slow": false,
-   "key": "a9b4f51c"
-  },
-  {
    "text": "No momento está lotado.",
    "role": "b",
    "slow": true,
@@ -4655,12 +3539,6 @@
    "role": "a",
    "slow": true,
    "key": "34b4f116"
-  },
-  {
-   "text": "Quanto tempo",
-   "role": "a",
-   "slow": false,
-   "key": "9fe1bd56"
   },
   {
    "text": "Uns dez minutos.",
@@ -4687,18 +3565,6 @@
    "key": "1a1a0f2b"
   },
   {
-   "text": "Me vê",
-   "role": "a",
-   "slow": false,
-   "key": "28f2f2f9"
-  },
-  {
-   "text": "Me vê um chope,",
-   "role": "a",
-   "slow": false,
-   "key": "51593eba"
-  },
-  {
    "text": "Pra mim, uma água com gás.",
    "role": "a",
    "slow": true,
@@ -4709,12 +3575,6 @@
    "role": "a",
    "slow": false,
    "key": "81e1b18b"
-  },
-  {
-   "text": "Pra mim,",
-   "role": "a",
-   "slow": false,
-   "key": "158145d9"
   },
   {
    "text": "Vocês têm vinho da casa?",
@@ -4735,18 +3595,6 @@
    "key": "b7295c6b"
   },
   {
-   "text": "Uma taça",
-   "role": "a",
-   "slow": false,
-   "key": "a43ed5c5"
-  },
-  {
-   "text": "Uma taça de vinho tinto,",
-   "role": "a",
-   "slow": false,
-   "key": "c1330e7a"
-  },
-  {
    "text": "Mais alguma coisa?",
    "role": "b",
    "slow": true,
@@ -4757,18 +3605,6 @@
    "role": "a",
    "slow": true,
    "key": "b9498c09"
-  },
-  {
-   "text": "Não,",
-   "role": "a",
-   "slow": false,
-   "key": "5e9d3815"
-  },
-  {
-   "text": "Não, é tudo,",
-   "role": "a",
-   "slow": false,
-   "key": "a6f93d4c"
   },
   {
    "text": "O que você recomenda?",
@@ -4787,18 +3623,6 @@
    "role": "a",
    "slow": true,
    "key": "6c12a148"
-  },
-  {
-   "text": "Vou querer",
-   "role": "a",
-   "slow": false,
-   "key": "819554a9"
-  },
-  {
-   "text": "Vou querer uma porção",
-   "role": "a",
-   "slow": false,
-   "key": "8204bd94"
   },
   {
    "text": "O que vem nesse prato?",
@@ -4825,12 +3649,6 @@
    "key": "79e50197"
   },
   {
-   "text": "Tenho alergia",
-   "role": "a",
-   "slow": false,
-   "key": "10fa6cf8"
-  },
-  {
    "text": "É apimentado?",
    "role": "a",
    "slow": true,
@@ -4849,34 +3667,16 @@
    "key": "d7f5037b"
   },
   {
-   "text": "Mais uma porção,",
-   "role": "a",
-   "slow": false,
-   "key": "8f4f84aa"
-  },
-  {
    "text": "A conta, por favor.",
    "role": "a",
    "slow": true,
    "key": "16f41ae6"
   },
   {
-   "text": "A conta,",
-   "role": "a",
-   "slow": false,
-   "key": "3e33b0e1"
-  },
-  {
    "text": "Posso pagar com cartão?",
    "role": "a",
    "slow": true,
    "key": "7f923778"
-  },
-  {
-   "text": "Posso pagar",
-   "role": "a",
-   "slow": false,
-   "key": "33c33ee4"
   },
   {
    "text": "Junto ou separado?",
@@ -4915,22 +3715,10 @@
    "key": "d428a263"
   },
   {
-   "text": "Pode ficar",
-   "role": "a",
-   "slow": false,
-   "key": "8b081e2a"
-  },
-  {
    "text": "Estava tudo delicioso.",
    "role": "a",
    "slow": true,
    "key": "5e60de82"
-  },
-  {
-   "text": "Estava tudo",
-   "role": "a",
-   "slow": false,
-   "key": "87dd7617"
   },
   {
    "text": "Tudo certo?",
@@ -4945,34 +3733,10 @@
    "key": "6d4017de"
   },
   {
-   "text": "Com licença,",
-   "role": "a",
-   "slow": false,
-   "key": "5c20c0eb"
-  },
-  {
-   "text": "Com licença, onde fica",
-   "role": "a",
-   "slow": false,
-   "key": "c355e1e8"
-  },
-  {
    "text": "Tem uma farmácia aqui perto?",
    "role": "a",
    "slow": true,
    "key": "c487d57d"
-  },
-  {
-   "text": "Tem",
-   "role": "a",
-   "slow": false,
-   "key": "228c90ad"
-  },
-  {
-   "text": "Tem uma farmácia",
-   "role": "a",
-   "slow": false,
-   "key": "d08d24a2"
   },
   {
    "text": "É longe?",
@@ -4985,12 +3749,6 @@
    "role": "a",
    "slow": true,
    "key": "3b4850e8"
-  },
-  {
-   "text": "Dá para ir",
-   "role": "a",
-   "slow": false,
-   "key": "bce8dcbf"
   },
   {
    "text": "Fica a uns cinco minutos daqui.",
@@ -5015,12 +3773,6 @@
    "role": "a",
    "slow": false,
    "key": "98ec2fe4"
-  },
-  {
-   "text": "É por aqui",
-   "role": "a",
-   "slow": false,
-   "key": "0550a523"
   },
   {
    "text": "Sim, é só seguir por aqui.",
@@ -5095,18 +3847,6 @@
    "key": "54417ac9"
   },
   {
-   "text": "Pode falar",
-   "role": "a",
-   "slow": false,
-   "key": "79f6ffa3"
-  },
-  {
-   "text": "Pode falar mais devagar,",
-   "role": "a",
-   "slow": false,
-   "key": "23ff0481"
-  },
-  {
    "text": "Pode repetir, por favor?",
    "role": "a",
    "slow": true,
@@ -5117,12 +3857,6 @@
    "role": "a",
    "slow": false,
    "key": "48fb5b9f"
-  },
-  {
-   "text": "Pode repetir,",
-   "role": "a",
-   "slow": false,
-   "key": "59fb7662"
   },
   {
    "text": "Desculpa, não entendi.",
@@ -5137,34 +3871,10 @@
    "key": "a39218bc"
   },
   {
-   "text": "Pode me mostrar",
-   "role": "a",
-   "slow": false,
-   "key": "e78e00e7"
-  },
-  {
    "text": "Então, reto e depois à direita, né?",
    "role": "a",
    "slow": true,
    "key": "f2323b31"
-  },
-  {
-   "text": "Então,",
-   "role": "a",
-   "slow": false,
-   "key": "08b88650"
-  },
-  {
-   "text": "Então, reto",
-   "role": "a",
-   "slow": false,
-   "key": "ef5609a8"
-  },
-  {
-   "text": "Então, reto e depois à direita,",
-   "role": "a",
-   "slow": false,
-   "key": "e7faa123"
   },
   {
    "text": "Isso mesmo.",
@@ -5179,12 +3889,6 @@
    "key": "9e08453c"
   },
   {
-   "text": "Estou procurando",
-   "role": "a",
-   "slow": false,
-   "key": "abfea15c"
-  },
-  {
    "text": "Como se chama esta rua?",
    "role": "a",
    "slow": true,
@@ -5197,40 +3901,16 @@
    "key": "c2fc7a86"
   },
   {
-   "text": "Onde fica",
-   "role": "a",
-   "slow": false,
-   "key": "31b7c6cc"
-  },
-  {
-   "text": "Onde fica o ponto de ônibus",
-   "role": "a",
-   "slow": false,
-   "key": "380e3405"
-  },
-  {
    "text": "Quanto tempo leva a pé?",
    "role": "a",
    "slow": true,
    "key": "cdef973b"
   },
   {
-   "text": "Quanto tempo leva",
-   "role": "a",
-   "slow": false,
-   "key": "d4c31530"
-  },
-  {
    "text": "Muito obrigado, você é muito gentil.",
    "role": "a",
    "slow": true,
    "key": "8c453d52"
-  },
-  {
-   "text": "Muito obrigado,",
-   "role": "a",
-   "slow": false,
-   "key": "1b0decc4"
   },
   {
    "text": "De nada!",
@@ -5305,12 +3985,6 @@
    "key": "fb7527c5"
   },
   {
-   "text": "Vou ficar",
-   "role": "a",
-   "slow": false,
-   "key": "b6a1a988"
-  },
-  {
    "text": "Você fala muito bem português!",
    "role": "b",
    "slow": true,
@@ -5321,12 +3995,6 @@
    "role": "a",
    "slow": true,
    "key": "1fdbac09"
-  },
-  {
-   "text": "Bom, um pouquinho.",
-   "role": "a",
-   "slow": false,
-   "key": "a039ea1b"
   },
   {
    "text": "Você trabalha com o quê?",
@@ -5341,46 +4009,16 @@
    "key": "198e0a14"
   },
   {
-   "text": "Trabalho",
-   "role": "a",
-   "slow": false,
-   "key": "ea07f78c"
-  },
-  {
    "text": "Controlo os custos e os prazos dos projetos.",
    "role": "a",
    "slow": true,
    "key": "a8764ace"
   },
   {
-   "text": "Controlo",
-   "role": "a",
-   "slow": false,
-   "key": "faf22c83"
-  },
-  {
-   "text": "Controlo os custos",
-   "role": "a",
-   "slow": false,
-   "key": "84ca1d88"
-  },
-  {
-   "text": "Controlo os custos e os prazos",
-   "role": "a",
-   "slow": false,
-   "key": "20c8f7a2"
-  },
-  {
    "text": "Trabalho em um escritório, com muitos números.",
    "role": "a",
    "slow": true,
    "key": "4f168d31"
-  },
-  {
-   "text": "Trabalho em um escritório,",
-   "role": "a",
-   "slow": false,
-   "key": "752ac1cf"
   },
   {
    "text": "E você gosta?",
@@ -5393,12 +4031,6 @@
    "role": "a",
    "slow": true,
    "key": "6c5a231e"
-  },
-  {
-   "text": "Sim,",
-   "role": "a",
-   "slow": false,
-   "key": "6d7215c8"
   },
   {
    "text": "Você trabalha muito?",
@@ -5425,12 +4057,6 @@
    "key": "aef93873"
   },
   {
-   "text": "Me levanto",
-   "role": "a",
-   "slow": false,
-   "key": "814c18de"
-  },
-  {
    "text": "O que você faz no tempo livre?",
    "role": "b",
    "slow": true,
@@ -5443,34 +4069,16 @@
    "key": "28e574e7"
   },
   {
-   "text": "Vou à academia",
-   "role": "a",
-   "slow": false,
-   "key": "6137977a"
-  },
-  {
    "text": "Depois do trabalho vou à academia.",
    "role": "a",
    "slow": true,
    "key": "1cf369ba"
   },
   {
-   "text": "Depois do trabalho",
-   "role": "a",
-   "slow": false,
-   "key": "595a2ef5"
-  },
-  {
    "text": "Tem alguma academia perto do hotel?",
    "role": "a",
    "slow": true,
    "key": "940f8fc3"
-  },
-  {
-   "text": "Tem alguma academia",
-   "role": "a",
-   "slow": false,
-   "key": "6f549091"
   },
   {
    "text": "Ontem fui à academia.",
@@ -5497,18 +4105,6 @@
    "key": "17b94a84"
   },
   {
-   "text": "Viajo",
-   "role": "a",
-   "slow": false,
-   "key": "3607951c"
-  },
-  {
-   "text": "Viajo duas ou três vezes",
-   "role": "a",
-   "slow": false,
-   "key": "36e976b3"
-  },
-  {
    "text": "Gosto de sair pra balada.",
    "role": "a",
    "slow": true,
@@ -5519,12 +4115,6 @@
    "role": "a",
    "slow": true,
    "key": "99683bca"
-  },
-  {
-   "text": "Onde tem balada",
-   "role": "a",
-   "slow": false,
-   "key": "c4ddb6c6"
   },
   {
    "text": "Gosto muito de música techno.",
@@ -5641,40 +4231,16 @@
    "key": "63043d10"
   },
   {
-   "text": "Ano passado",
-   "role": "a",
-   "slow": false,
-   "key": "236c646a"
-  },
-  {
    "text": "Ano que vem vou conhecer Portugal.",
    "role": "a",
    "slow": true,
    "key": "33ee6a5b"
   },
   {
-   "text": "Ano que vem",
-   "role": "a",
-   "slow": false,
-   "key": "6ed2fbda"
-  },
-  {
-   "text": "Ano que vem vou conhecer",
-   "role": "a",
-   "slow": false,
-   "key": "ef161cf7"
-  },
-  {
    "text": "O que você me recomenda ver aqui?",
    "role": "a",
    "slow": true,
    "key": "9d4a04a9"
-  },
-  {
-   "text": "O que você me recomenda",
-   "role": "a",
-   "slow": false,
-   "key": "2eecd219"
   },
   {
    "text": "Você precisa conhecer o centro histórico.",
@@ -5693,12 +4259,6 @@
    "role": "a",
    "slow": true,
    "key": "7578366a"
-  },
-  {
-   "text": "Bom, preciso ir.",
-   "role": "a",
-   "slow": false,
-   "key": "c69e7113"
   },
   {
    "text": "Falou, até mais!",
@@ -5735,12 +4295,6 @@
    "role": "a",
    "slow": true,
    "key": "bf6ebb77"
-  },
-  {
-   "text": "Trabalho de casa",
-   "role": "a",
-   "slow": false,
-   "key": "f5602945"
   },
   {
    "text": "Me levanto às seis.",
@@ -5867,12 +4421,6 @@
    "role": "a",
    "slow": true,
    "key": "ba1537e7"
-  },
-  {
-   "text": "Me levanto tarde,",
-   "role": "a",
-   "slow": false,
-   "key": "3be2c49e"
   },
   {
    "text": "Sim, tenho três filhos.",
@@ -6007,12 +4555,6 @@
    "key": "18b3cb44"
   },
   {
-   "text": "Muito obrigada,",
-   "role": "a",
-   "slow": false,
-   "key": "1f308552"
-  },
-  {
    "text": "Sou alemã.",
    "role": "a",
    "slow": false,
@@ -6059,6 +4601,1622 @@
    "role": "a",
    "slow": true,
    "key": "a892b584"
+  }
+ ],
+ "de-de": [
+  {
+   "text": "Los geht's. Sag „listo“, wenn du fertig bist.",
+   "role": "a",
+   "slow": false,
+   "key": "59deb27b"
+  },
+  {
+   "text": "Los geht's. Sag „pronto“, wenn du fertig bist.",
+   "role": "a",
+   "slow": false,
+   "key": "8f8d5472"
+  },
+  {
+   "text": "Los geht's. Antworte laut in der Pause.",
+   "role": "a",
+   "slow": false,
+   "key": "4cdc130f"
+  },
+  {
+   "text": "Richtig.",
+   "role": "a",
+   "slow": false,
+   "key": "84579cb1"
+  },
+  {
+   "text": "Fast. Richtig ist:",
+   "role": "a",
+   "slow": false,
+   "key": "a7631eb9"
+  },
+  {
+   "text": "Die Lösung:",
+   "role": "a",
+   "slow": false,
+   "key": "1fde2eb4"
+  },
+  {
+   "text": "Fertig. Gut gemacht!",
+   "role": "a",
+   "slow": false,
+   "key": "d5837412"
+  },
+  {
+   "text": "Die Rechnung, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "c94e3405"
+  },
+  {
+   "text": "Hallo, guten Tag.",
+   "role": "a",
+   "slow": false,
+   "key": "3aea0218"
+  },
+  {
+   "text": "Einen Tisch für zwei, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "c43c0816"
+  },
+  {
+   "text": "Wie viele seid ihr?",
+   "role": "a",
+   "slow": false,
+   "key": "527a460a"
+  },
+  {
+   "text": "Wir sind vier.",
+   "role": "a",
+   "slow": false,
+   "key": "66b5de6d"
+  },
+  {
+   "text": "Drinnen oder draußen?",
+   "role": "a",
+   "slow": false,
+   "key": "26ade062"
+  },
+  {
+   "text": "Auf der Terrasse, wenn möglich.",
+   "role": "a",
+   "slow": false,
+   "key": "f3a55257"
+  },
+  {
+   "text": "Gerade ist alles voll.",
+   "role": "a",
+   "slow": false,
+   "key": "0620e8b3"
+  },
+  {
+   "text": "Wie lange muss man warten?",
+   "role": "a",
+   "slow": false,
+   "key": "575032bf"
+  },
+  {
+   "text": "Ungefähr zehn Minuten.",
+   "role": "a",
+   "slow": false,
+   "key": "8281c247"
+  },
+  {
+   "text": "Wo ist die Toilette?",
+   "role": "a",
+   "slow": false,
+   "key": "a5629dee"
+  },
+  {
+   "text": "Was darf ich euch bringen?",
+   "role": "a",
+   "slow": false,
+   "key": "0aca6556"
+  },
+  {
+   "text": "Ein kleines Bier vom Fass, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "36667dab"
+  },
+  {
+   "text": "Für mich ein Wasser mit Kohlensäure.",
+   "role": "a",
+   "slow": false,
+   "key": "5a482b2b"
+  },
+  {
+   "text": "Haben Sie Hauswein?",
+   "role": "a",
+   "slow": false,
+   "key": "90c5abdd"
+  },
+  {
+   "text": "Rot oder weiß?",
+   "role": "a",
+   "slow": false,
+   "key": "a0616267"
+  },
+  {
+   "text": "Ein Glas Rotwein, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "35c297ea"
+  },
+  {
+   "text": "Noch etwas?",
+   "role": "a",
+   "slow": false,
+   "key": "46cf8cd4"
+  },
+  {
+   "text": "Nein, sonst nichts, danke.",
+   "role": "a",
+   "slow": false,
+   "key": "367d132a"
+  },
+  {
+   "text": "Was empfehlen Sie mir?",
+   "role": "a",
+   "slow": false,
+   "key": "c09b5f06"
+  },
+  {
+   "text": "Die Kroketten sind sehr gut.",
+   "role": "a",
+   "slow": false,
+   "key": "c2058b46"
+  },
+  {
+   "text": "Ich hätte gern eine Portion Patatas bravas.",
+   "role": "a",
+   "slow": false,
+   "key": "719996ab"
+  },
+  {
+   "text": "Was ist da drin?",
+   "role": "a",
+   "slow": false,
+   "key": "f8a88457"
+  },
+  {
+   "text": "Da sind Schinken und Käse drin.",
+   "role": "a",
+   "slow": false,
+   "key": "5bc882a2"
+  },
+  {
+   "text": "Ohne Zwiebeln, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "033205c5"
+  },
+  {
+   "text": "Ich bin allergisch gegen Nüsse.",
+   "role": "a",
+   "slow": false,
+   "key": "dc2254d1"
+  },
+  {
+   "text": "Ist das scharf?",
+   "role": "a",
+   "slow": false,
+   "key": "9a238079"
+  },
+  {
+   "text": "Zum Teilen?",
+   "role": "a",
+   "slow": false,
+   "key": "a52d734d"
+  },
+  {
+   "text": "Noch eine Portion Kroketten, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "8650ccc0"
+  },
+  {
+   "text": "Kann ich mit Karte zahlen?",
+   "role": "a",
+   "slow": false,
+   "key": "fcd97331"
+  },
+  {
+   "text": "Zusammen oder getrennt?",
+   "role": "a",
+   "slow": false,
+   "key": "3c0bf5bb"
+  },
+  {
+   "text": "Alles zusammen, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "ef75bb0e"
+  },
+  {
+   "text": "Das macht 23,50 Euro.",
+   "role": "a",
+   "slow": false,
+   "key": "e522bcfd"
+  },
+  {
+   "text": "Sie können die Karte jetzt hinhalten.",
+   "role": "a",
+   "slow": false,
+   "key": "4b44522b"
+  },
+  {
+   "text": "Bar.",
+   "role": "a",
+   "slow": false,
+   "key": "7db9affc"
+  },
+  {
+   "text": "Stimmt so, danke.",
+   "role": "a",
+   "slow": false,
+   "key": "869f6c66"
+  },
+  {
+   "text": "Es war alles sehr lecker.",
+   "role": "a",
+   "slow": false,
+   "key": "68320aa6"
+  },
+  {
+   "text": "Ist alles in Ordnung?",
+   "role": "a",
+   "slow": false,
+   "key": "0b07039b"
+  },
+  {
+   "text": "Entschuldigung, wo ist der Bahnhof?",
+   "role": "a",
+   "slow": false,
+   "key": "91cc28a5"
+  },
+  {
+   "text": "Gibt es hier in der Nähe eine Apotheke?",
+   "role": "a",
+   "slow": false,
+   "key": "80947493"
+  },
+  {
+   "text": "Ist es weit?",
+   "role": "a",
+   "slow": false,
+   "key": "8197a9cf"
+  },
+  {
+   "text": "Kann man zu Fuß hingehen?",
+   "role": "a",
+   "slow": false,
+   "key": "5cc92b93"
+  },
+  {
+   "text": "Das ist ungefähr fünf Minuten entfernt.",
+   "role": "a",
+   "slow": false,
+   "key": "1d0514c4"
+  },
+  {
+   "text": "Das ist ein bisschen weit. Nehmen Sie lieber ein Taxi.",
+   "role": "a",
+   "slow": false,
+   "key": "5514404c"
+  },
+  {
+   "text": "Bin ich hier richtig zum Strand?",
+   "role": "a",
+   "slow": false,
+   "key": "9b870a4d"
+  },
+  {
+   "text": "Ja, ja, gehen Sie hier weiter.",
+   "role": "a",
+   "slow": false,
+   "key": "cd2f0cc1"
+  },
+  {
+   "text": "Gehen Sie immer geradeaus.",
+   "role": "a",
+   "slow": false,
+   "key": "4c4168ae"
+  },
+  {
+   "text": "Biegen Sie rechts ab.",
+   "role": "a",
+   "slow": false,
+   "key": "854c45a4"
+  },
+  {
+   "text": "Nehmen Sie die zweite Straße links.",
+   "role": "a",
+   "slow": false,
+   "key": "099aad3e"
+  },
+  {
+   "text": "Am Ende der Straße.",
+   "role": "a",
+   "slow": false,
+   "key": "0d976dde"
+  },
+  {
+   "text": "Es ist neben der Bank.",
+   "role": "a",
+   "slow": false,
+   "key": "5dbbfd58"
+  },
+  {
+   "text": "Es ist gegenüber der Kirche.",
+   "role": "a",
+   "slow": false,
+   "key": "fec696ab"
+  },
+  {
+   "text": "Direkt an der Ecke.",
+   "role": "a",
+   "slow": false,
+   "key": "e67333ce"
+  },
+  {
+   "text": "Gehen Sie über den Platz.",
+   "role": "a",
+   "slow": false,
+   "key": "f54dcfc0"
+  },
+  {
+   "text": "Sie können es nicht verfehlen.",
+   "role": "a",
+   "slow": false,
+   "key": "bdca4253"
+  },
+  {
+   "text": "Tut mir leid, ich bin nicht von hier.",
+   "role": "a",
+   "slow": false,
+   "key": "9295286a"
+  },
+  {
+   "text": "Können Sie bitte langsamer sprechen?",
+   "role": "a",
+   "slow": false,
+   "key": "857a1503"
+  },
+  {
+   "text": "Können Sie das bitte wiederholen?",
+   "role": "a",
+   "slow": false,
+   "key": "b4186baf"
+  },
+  {
+   "text": "Entschuldigung, ich verstehe nicht.",
+   "role": "a",
+   "slow": false,
+   "key": "b7c31665"
+  },
+  {
+   "text": "Können Sie es mir auf der Karte zeigen?",
+   "role": "a",
+   "slow": false,
+   "key": "0841d5b1"
+  },
+  {
+   "text": "Also geradeaus und dann rechts, oder?",
+   "role": "a",
+   "slow": false,
+   "key": "739bd645"
+  },
+  {
+   "text": "Ja, genau.",
+   "role": "a",
+   "slow": false,
+   "key": "95ff56be"
+  },
+  {
+   "text": "Ich suche diese Adresse.",
+   "role": "a",
+   "slow": false,
+   "key": "8b9abb18"
+  },
+  {
+   "text": "Wie heißt diese Straße?",
+   "role": "a",
+   "slow": false,
+   "key": "bf7148d4"
+  },
+  {
+   "text": "Wo ist die nächste Bushaltestelle?",
+   "role": "a",
+   "slow": false,
+   "key": "f6ce417e"
+  },
+  {
+   "text": "Wie lange braucht man zu Fuß?",
+   "role": "a",
+   "slow": false,
+   "key": "115f2b28"
+  },
+  {
+   "text": "Vielen Dank, sehr nett.",
+   "role": "a",
+   "slow": false,
+   "key": "39c53fb1"
+  },
+  {
+   "text": "Gern geschehen, alles Gute!",
+   "role": "a",
+   "slow": false,
+   "key": "b7f050d6"
+  },
+  {
+   "text": "Wie heißt du?",
+   "role": "a",
+   "slow": false,
+   "key": "4c744365"
+  },
+  {
+   "text": "Und du?",
+   "role": "a",
+   "slow": false,
+   "key": "d74d7a6a"
+  },
+  {
+   "text": "Freut mich.",
+   "role": "a",
+   "slow": false,
+   "key": "c68723e0"
+  },
+  {
+   "text": "Woher kommst du?",
+   "role": "a",
+   "slow": false,
+   "key": "3d8c3dbd"
+  },
+  {
+   "text": "Ich komme aus Deutschland.",
+   "role": "a",
+   "slow": false,
+   "key": "08b8b110"
+  },
+  {
+   "text": "Bist du zum ersten Mal in Spanien?",
+   "role": "a",
+   "slow": false,
+   "key": "1c6861ab"
+  },
+  {
+   "text": "Ja, das ist mein erstes Mal.",
+   "role": "a",
+   "slow": false,
+   "key": "66c23fe1"
+  },
+  {
+   "text": "Wie lange bleibst du?",
+   "role": "a",
+   "slow": false,
+   "key": "fdae15ca"
+  },
+  {
+   "text": "Ich bleibe zwei Wochen.",
+   "role": "a",
+   "slow": false,
+   "key": "af43fba1"
+  },
+  {
+   "text": "Du sprichst sehr gut Spanisch!",
+   "role": "a",
+   "slow": false,
+   "key": "5dd2f230"
+  },
+  {
+   "text": "Na ja, ein bisschen. Ich lerne gerade.",
+   "role": "a",
+   "slow": false,
+   "key": "7e48f7e2"
+  },
+  {
+   "text": "Was machst du beruflich?",
+   "role": "a",
+   "slow": false,
+   "key": "3cb5b7ae"
+  },
+  {
+   "text": "Ich arbeite im Projektcontrolling.",
+   "role": "a",
+   "slow": false,
+   "key": "3d4b4335"
+  },
+  {
+   "text": "Ich überwache Kosten und Termine der Projekte.",
+   "role": "a",
+   "slow": false,
+   "key": "a95e8520"
+  },
+  {
+   "text": "Ich arbeite in einem Büro, mit vielen Zahlen.",
+   "role": "a",
+   "slow": false,
+   "key": "97b60932"
+  },
+  {
+   "text": "Und gefällt es dir?",
+   "role": "a",
+   "slow": false,
+   "key": "60d79230"
+  },
+  {
+   "text": "Ja, das gefällt mir ziemlich gut.",
+   "role": "a",
+   "slow": false,
+   "key": "d5d4d761"
+  },
+  {
+   "text": "Arbeitest du viel?",
+   "role": "a",
+   "slow": false,
+   "key": "ce70afac"
+  },
+  {
+   "text": "Ja, zu viel.",
+   "role": "a",
+   "slow": false,
+   "key": "aa4cb417"
+  },
+  {
+   "text": "Ich gehe jeden Tag ins Büro.",
+   "role": "a",
+   "slow": false,
+   "key": "8064448f"
+  },
+  {
+   "text": "Ich stehe um fünf Uhr auf.",
+   "role": "a",
+   "slow": false,
+   "key": "7e8d2863"
+  },
+  {
+   "text": "Was machst du in deiner Freizeit?",
+   "role": "a",
+   "slow": false,
+   "key": "5e22300e"
+  },
+  {
+   "text": "Ich gehe fast jeden Tag ins Fitnessstudio.",
+   "role": "a",
+   "slow": false,
+   "key": "89ac3580"
+  },
+  {
+   "text": "Nach der Arbeit gehe ich ins Fitnessstudio.",
+   "role": "a",
+   "slow": false,
+   "key": "0b12f9a6"
+  },
+  {
+   "text": "Gibt es ein Fitnessstudio in der Nähe des Hotels?",
+   "role": "a",
+   "slow": false,
+   "key": "f399ceb2"
+  },
+  {
+   "text": "Gestern war ich im Fitnessstudio.",
+   "role": "a",
+   "slow": false,
+   "key": "c66da6c1"
+  },
+  {
+   "text": "Morgen gehe ich trainieren.",
+   "role": "a",
+   "slow": false,
+   "key": "f208891d"
+  },
+  {
+   "text": "Ich reise total gern.",
+   "role": "a",
+   "slow": false,
+   "key": "a0141d1f"
+  },
+  {
+   "text": "Ich verreise zwei- bis dreimal im Jahr.",
+   "role": "a",
+   "slow": false,
+   "key": "8b70bfbf"
+  },
+  {
+   "text": "Ich gehe gern feiern.",
+   "role": "a",
+   "slow": false,
+   "key": "5b63ea05"
+  },
+  {
+   "text": "Wo kann man hier feiern gehen?",
+   "role": "a",
+   "slow": false,
+   "key": "2b458662"
+  },
+  {
+   "text": "Ich mag Techno sehr.",
+   "role": "a",
+   "slow": false,
+   "key": "48e8b707"
+  },
+  {
+   "text": "Wann macht der Club auf?",
+   "role": "a",
+   "slow": false,
+   "key": "1e65fa60"
+  },
+  {
+   "text": "Gestern Nacht war ich bis fünf Uhr unterwegs.",
+   "role": "a",
+   "slow": false,
+   "key": "17b761cc"
+  },
+  {
+   "text": "Ich gehe morgens joggen.",
+   "role": "a",
+   "slow": false,
+   "key": "8f89031f"
+  },
+  {
+   "text": "Ich mag Fußball sehr.",
+   "role": "a",
+   "slow": false,
+   "key": "d0145767"
+  },
+  {
+   "text": "Ich koche gern.",
+   "role": "a",
+   "slow": false,
+   "key": "e92dc905"
+  },
+  {
+   "text": "Ich höre gern Musik.",
+   "role": "a",
+   "slow": false,
+   "key": "4d4a9d89"
+  },
+  {
+   "text": "Ich lese gern.",
+   "role": "a",
+   "slow": false,
+   "key": "d1ee05c4"
+  },
+  {
+   "text": "Ich liebe den Strand.",
+   "role": "a",
+   "slow": false,
+   "key": "c0ae9e61"
+  },
+  {
+   "text": "Wie cool!",
+   "role": "a",
+   "slow": false,
+   "key": "688cab08"
+  },
+  {
+   "text": "Und du? Was machst du gern?",
+   "role": "a",
+   "slow": false,
+   "key": "fd350d3f"
+  },
+  {
+   "text": "Ich tanze sehr gern.",
+   "role": "a",
+   "slow": false,
+   "key": "b7bfeabf"
+  },
+  {
+   "text": "Ich auch!",
+   "role": "a",
+   "slow": false,
+   "key": "6c95ecc3"
+  },
+  {
+   "text": "Hast du Kinder?",
+   "role": "a",
+   "slow": false,
+   "key": "e315051a"
+  },
+  {
+   "text": "Ich bin Single.",
+   "role": "a",
+   "slow": false,
+   "key": "b3fbe7f4"
+  },
+  {
+   "text": "Nein, ich habe keine Kinder.",
+   "role": "a",
+   "slow": false,
+   "key": "c1854d4e"
+  },
+  {
+   "text": "Wie alt bist du?",
+   "role": "a",
+   "slow": false,
+   "key": "05ba1c7f"
+  },
+  {
+   "text": "Reist du viel?",
+   "role": "a",
+   "slow": false,
+   "key": "a97e76d2"
+  },
+  {
+   "text": "Letztes Jahr war ich in Mexiko.",
+   "role": "a",
+   "slow": false,
+   "key": "a5a25bb7"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Mexiko.",
+   "role": "a",
+   "slow": false,
+   "key": "b5166605"
+  },
+  {
+   "text": "Was sollte ich mir hier anschauen?",
+   "role": "a",
+   "slow": false,
+   "key": "72da609c"
+  },
+  {
+   "text": "Du musst in die Altstadt gehen.",
+   "role": "a",
+   "slow": false,
+   "key": "a7a5f5f1"
+  },
+  {
+   "text": "Hast du WhatsApp?",
+   "role": "a",
+   "slow": false,
+   "key": "53bb47df"
+  },
+  {
+   "text": "So, ich geh dann. Bis später!",
+   "role": "a",
+   "slow": false,
+   "key": "e61b3bf3"
+  },
+  {
+   "text": "Na gut, bis dann!",
+   "role": "a",
+   "slow": false,
+   "key": "9741369c"
+  },
+  {
+   "text": "Ich arbeite in einem Büro.",
+   "role": "a",
+   "slow": false,
+   "key": "d3880c3b"
+  },
+  {
+   "text": "Ich arbeite zwei Tage pro Woche von zu Hause.",
+   "role": "a",
+   "slow": false,
+   "key": "c0ac56ee"
+  },
+  {
+   "text": "Ich stehe um sechs Uhr auf.",
+   "role": "a",
+   "slow": false,
+   "key": "4a995dc9"
+  },
+  {
+   "text": "Ich habe einen Partner / eine Partnerin.",
+   "role": "a",
+   "slow": false,
+   "key": "612fb3c3"
+  },
+  {
+   "text": "Ja, ich habe einen Sohn.",
+   "role": "a",
+   "slow": false,
+   "key": "323290ef"
+  },
+  {
+   "text": "Letztes Jahr war ich in Spanien.",
+   "role": "a",
+   "slow": false,
+   "key": "0fefb17e"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Spanien.",
+   "role": "a",
+   "slow": false,
+   "key": "cb7af75c"
+  },
+  {
+   "text": "Ich bin Ingenieur.",
+   "role": "a",
+   "slow": false,
+   "key": "e350bb8a"
+  },
+  {
+   "text": "Ich arbeite von zu Hause.",
+   "role": "a",
+   "slow": false,
+   "key": "1712fd89"
+  },
+  {
+   "text": "Ich stehe um sieben Uhr auf.",
+   "role": "a",
+   "slow": false,
+   "key": "ddc8b1cd"
+  },
+  {
+   "text": "Ich bin verheiratet.",
+   "role": "a",
+   "slow": false,
+   "key": "2f22d1c7"
+  },
+  {
+   "text": "Ja, ich habe eine Tochter.",
+   "role": "a",
+   "slow": false,
+   "key": "5de5a2ae"
+  },
+  {
+   "text": "Letztes Jahr war ich auf Mallorca.",
+   "role": "a",
+   "slow": false,
+   "key": "ff1f78d6"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Mallorca.",
+   "role": "a",
+   "slow": false,
+   "key": "4598c215"
+  },
+  {
+   "text": "Ich arbeite in der IT.",
+   "role": "a",
+   "slow": false,
+   "key": "f35e69fa"
+  },
+  {
+   "text": "Ich reise beruflich viel.",
+   "role": "a",
+   "slow": false,
+   "key": "624711bb"
+  },
+  {
+   "text": "Ich stehe um acht Uhr auf.",
+   "role": "a",
+   "slow": false,
+   "key": "6a6c3291"
+  },
+  {
+   "text": "Ja, ich habe zwei Kinder.",
+   "role": "a",
+   "slow": false,
+   "key": "75767a9a"
+  },
+  {
+   "text": "Letztes Jahr war ich auf Ibiza.",
+   "role": "a",
+   "slow": false,
+   "key": "56549838"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Ibiza.",
+   "role": "a",
+   "slow": false,
+   "key": "a09309f5"
+  },
+  {
+   "text": "Ich bin Lehrer.",
+   "role": "a",
+   "slow": false,
+   "key": "8f58225e"
+  },
+  {
+   "text": "Ich stehe spät auf, um neun.",
+   "role": "a",
+   "slow": false,
+   "key": "ac092277"
+  },
+  {
+   "text": "Ja, ich habe drei Kinder.",
+   "role": "a",
+   "slow": false,
+   "key": "afe84be7"
+  },
+  {
+   "text": "Letztes Jahr war ich auf den Kanaren.",
+   "role": "a",
+   "slow": false,
+   "key": "003c8a9e"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich auf die Kanaren.",
+   "role": "a",
+   "slow": false,
+   "key": "401a4e92"
+  },
+  {
+   "text": "Ich arbeite in einem Krankenhaus.",
+   "role": "a",
+   "slow": false,
+   "key": "6f1cd039"
+  },
+  {
+   "text": "Letztes Jahr war ich in Barcelona.",
+   "role": "a",
+   "slow": false,
+   "key": "3abcb1c9"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Barcelona.",
+   "role": "a",
+   "slow": false,
+   "key": "46fe9c1f"
+  },
+  {
+   "text": "Ich arbeite in einem Geschäft.",
+   "role": "a",
+   "slow": false,
+   "key": "c950f0fc"
+  },
+  {
+   "text": "Letztes Jahr war ich in Madrid.",
+   "role": "a",
+   "slow": false,
+   "key": "126f3241"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Madrid.",
+   "role": "a",
+   "slow": false,
+   "key": "a03582cb"
+  },
+  {
+   "text": "Ich bin selbstständig.",
+   "role": "a",
+   "slow": false,
+   "key": "5b714648"
+  },
+  {
+   "text": "Letztes Jahr war ich in Andalusien.",
+   "role": "a",
+   "slow": false,
+   "key": "679ca086"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Andalusien.",
+   "role": "a",
+   "slow": false,
+   "key": "28dbaf08"
+  },
+  {
+   "text": "Ich bin Student.",
+   "role": "a",
+   "slow": false,
+   "key": "b61482d5"
+  },
+  {
+   "text": "Letztes Jahr war ich in Valencia.",
+   "role": "a",
+   "slow": false,
+   "key": "b173356f"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Valencia.",
+   "role": "a",
+   "slow": false,
+   "key": "22a0e639"
+  },
+  {
+   "text": "Ich bin in Rente.",
+   "role": "a",
+   "slow": false,
+   "key": "69eeabc7"
+  },
+  {
+   "text": "Letztes Jahr war ich in Kolumbien.",
+   "role": "a",
+   "slow": false,
+   "key": "6d1a63c4"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Kolumbien.",
+   "role": "a",
+   "slow": false,
+   "key": "3a92f646"
+  },
+  {
+   "text": "Letztes Jahr war ich in Costa Rica.",
+   "role": "a",
+   "slow": false,
+   "key": "ba7cde89"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Costa Rica.",
+   "role": "a",
+   "slow": false,
+   "key": "73397523"
+  },
+  {
+   "text": "Letztes Jahr war ich auf Kuba.",
+   "role": "a",
+   "slow": false,
+   "key": "7cf7b950"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Kuba.",
+   "role": "a",
+   "slow": false,
+   "key": "0cdb6adb"
+  },
+  {
+   "text": "Letztes Jahr war ich in Argentinien.",
+   "role": "a",
+   "slow": false,
+   "key": "05e62ec0"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Argentinien.",
+   "role": "a",
+   "slow": false,
+   "key": "101e3396"
+  },
+  {
+   "text": "Letztes Jahr war ich in Peru.",
+   "role": "a",
+   "slow": false,
+   "key": "20ad1020"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Peru.",
+   "role": "a",
+   "slow": false,
+   "key": "cf3ef1aa"
+  },
+  {
+   "text": "Ich bin Ingenieurin.",
+   "role": "a",
+   "slow": false,
+   "key": "14bf5863"
+  },
+  {
+   "text": "Ich bin Lehrerin.",
+   "role": "a",
+   "slow": false,
+   "key": "6cff978f"
+  },
+  {
+   "text": "Ich bin Studentin.",
+   "role": "a",
+   "slow": false,
+   "key": "1582339c"
+  },
+  {
+   "text": "Guten Tag.",
+   "role": "a",
+   "slow": false,
+   "key": "8ea135a2"
+  },
+  {
+   "text": "Wie viele Personen?",
+   "role": "a",
+   "slow": false,
+   "key": "4386e434"
+  },
+  {
+   "text": "Was darf ich Ihnen bringen?",
+   "role": "a",
+   "slow": false,
+   "key": "3ad15905"
+  },
+  {
+   "text": "Ein Bier, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "52f10dc9"
+  },
+  {
+   "text": "Die Enchiladas sind sehr gut.",
+   "role": "a",
+   "slow": false,
+   "key": "2a4032fb"
+  },
+  {
+   "text": "Eine Portion Tacos al pastor, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "da71d763"
+  },
+  {
+   "text": "Da sind Hähnchen, Käse und Sauerrahm drin.",
+   "role": "a",
+   "slow": false,
+   "key": "abac43f3"
+  },
+  {
+   "text": "Ist das sehr scharf?",
+   "role": "a",
+   "slow": false,
+   "key": "29fc7111"
+  },
+  {
+   "text": "Noch eine Portion Tacos, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "a87e008f"
+  },
+  {
+   "text": "Das macht 350 Pesos.",
+   "role": "a",
+   "slow": false,
+   "key": "08e1b310"
+  },
+  {
+   "text": "Klar, ich bringe Ihnen gleich das Kartengerät.",
+   "role": "a",
+   "slow": false,
+   "key": "e2d205df"
+  },
+  {
+   "text": "Geht es hier zum Strand?",
+   "role": "a",
+   "slow": false,
+   "key": "eea4acdc"
+  },
+  {
+   "text": "Ganz einfach, Sie werden sich nicht verlaufen.",
+   "role": "a",
+   "slow": false,
+   "key": "a4718fe4"
+  },
+  {
+   "text": "Entschuldigung, ich habe nicht verstanden.",
+   "role": "a",
+   "slow": false,
+   "key": "d2dd538b"
+  },
+  {
+   "text": "Bist du zum ersten Mal in Mexiko?",
+   "role": "a",
+   "slow": false,
+   "key": "677d1d16"
+  },
+  {
+   "text": "Wo gibt es hier Clubs?",
+   "role": "a",
+   "slow": false,
+   "key": "a301ad8f"
+  },
+  {
+   "text": "So, ich geh dann. Bis bald!",
+   "role": "a",
+   "slow": false,
+   "key": "685e1d3c"
+  },
+  {
+   "text": "Wie viele sind Sie?",
+   "role": "a",
+   "slow": false,
+   "key": "9d938035"
+  },
+  {
+   "text": "Drinnen oder auf der Terrasse?",
+   "role": "a",
+   "slow": false,
+   "key": "68da7254"
+  },
+  {
+   "text": "Wie lange müssen wir warten?",
+   "role": "a",
+   "slow": false,
+   "key": "2475fa6d"
+  },
+  {
+   "text": "Was darf es sein?",
+   "role": "a",
+   "slow": false,
+   "key": "2aadc31f"
+  },
+  {
+   "text": "Ich hätte gern ein kleines Bier vom Fass.",
+   "role": "a",
+   "slow": false,
+   "key": "9625036c"
+  },
+  {
+   "text": "Sonst noch etwas?",
+   "role": "a",
+   "slow": false,
+   "key": "a935ca93"
+  },
+  {
+   "text": "Nein, das ist alles, danke.",
+   "role": "a",
+   "slow": false,
+   "key": "d37ecf41"
+  },
+  {
+   "text": "Die Stockfischkroketten sind sehr gut.",
+   "role": "a",
+   "slow": false,
+   "key": "8cf99e09"
+  },
+  {
+   "text": "Ich hätte gern eine Portion Stockfischkroketten.",
+   "role": "a",
+   "slow": false,
+   "key": "46784232"
+  },
+  {
+   "text": "Da sind Käse und Kochschinken drin.",
+   "role": "a",
+   "slow": false,
+   "key": "6059f643"
+  },
+  {
+   "text": "Ist das zum Teilen?",
+   "role": "a",
+   "slow": false,
+   "key": "e43b8969"
+  },
+  {
+   "text": "Stimmt so.",
+   "role": "a",
+   "slow": false,
+   "key": "c066fcc5"
+  },
+  {
+   "text": "Es war alles köstlich.",
+   "role": "a",
+   "slow": false,
+   "key": "dd9b99d4"
+  },
+  {
+   "text": "Ja, einfach hier weiter.",
+   "role": "a",
+   "slow": false,
+   "key": "d0a10e1a"
+  },
+  {
+   "text": "Biegen Sie bei der zweiten links ab.",
+   "role": "a",
+   "slow": false,
+   "key": "c5bed745"
+  },
+  {
+   "text": "Also geradeaus und dann rechts, richtig?",
+   "role": "a",
+   "slow": false,
+   "key": "950f0a93"
+  },
+  {
+   "text": "Genau.",
+   "role": "a",
+   "slow": false,
+   "key": "2b0a4f9f"
+  },
+  {
+   "text": "Vielen Dank, sehr nett von Ihnen.",
+   "role": "a",
+   "slow": false,
+   "key": "b32cee2a"
+  },
+  {
+   "text": "Keine Ursache!",
+   "role": "a",
+   "slow": false,
+   "key": "483e1e19"
+  },
+  {
+   "text": "Bist du zum ersten Mal in Portugal?",
+   "role": "a",
+   "slow": false,
+   "key": "5bffa515"
+  },
+  {
+   "text": "Du sprichst sehr gut Portugiesisch!",
+   "role": "a",
+   "slow": false,
+   "key": "120bac62"
+  },
+  {
+   "text": "Ich gehe gern abends weg.",
+   "role": "a",
+   "slow": false,
+   "key": "81b32490"
+  },
+  {
+   "text": "Wo kann man hier abends weggehen?",
+   "role": "a",
+   "slow": false,
+   "key": "55d77a15"
+  },
+  {
+   "text": "Letztes Jahr war ich in Portugal.",
+   "role": "a",
+   "slow": false,
+   "key": "4d51fe04"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Portugal.",
+   "role": "a",
+   "slow": false,
+   "key": "788b18ee"
+  },
+  {
+   "text": "So, ich muss los. Bis später!",
+   "role": "a",
+   "slow": false,
+   "key": "4a07fcb0"
+  },
+  {
+   "text": "Bis gleich!",
+   "role": "a",
+   "slow": false,
+   "key": "35e3ce6c"
+  },
+  {
+   "text": "Ich bin in einer Beziehung.",
+   "role": "a",
+   "slow": false,
+   "key": "a07226d5"
+  },
+  {
+   "text": "Letztes Jahr war ich in Lissabon.",
+   "role": "a",
+   "slow": false,
+   "key": "339df837"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Lissabon.",
+   "role": "a",
+   "slow": false,
+   "key": "0981ab51"
+  },
+  {
+   "text": "Letztes Jahr war ich in Porto.",
+   "role": "a",
+   "slow": false,
+   "key": "b2cd57be"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Porto.",
+   "role": "a",
+   "slow": false,
+   "key": "0a5bff1c"
+  },
+  {
+   "text": "Letztes Jahr war ich an der Algarve.",
+   "role": "a",
+   "slow": false,
+   "key": "e5649a5b"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich an die Algarve.",
+   "role": "a",
+   "slow": false,
+   "key": "a76edd8d"
+  },
+  {
+   "text": "Letztes Jahr war ich auf Madeira.",
+   "role": "a",
+   "slow": false,
+   "key": "44bda642"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Madeira.",
+   "role": "a",
+   "slow": false,
+   "key": "64b9457b"
+  },
+  {
+   "text": "Letztes Jahr war ich auf den Azoren.",
+   "role": "a",
+   "slow": false,
+   "key": "fb16f937"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich auf die Azoren.",
+   "role": "a",
+   "slow": false,
+   "key": "7e073d93"
+  },
+  {
+   "text": "Letztes Jahr war ich in Brasilien.",
+   "role": "a",
+   "slow": false,
+   "key": "b5240eef"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Brasilien.",
+   "role": "a",
+   "slow": false,
+   "key": "88872879"
+  },
+  {
+   "text": "Letztes Jahr war ich in Rio de Janeiro.",
+   "role": "a",
+   "slow": false,
+   "key": "1948f75d"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Rio de Janeiro.",
+   "role": "a",
+   "slow": false,
+   "key": "0d1f69e3"
+  },
+  {
+   "text": "Letztes Jahr war ich in São Paulo.",
+   "role": "a",
+   "slow": false,
+   "key": "11d0f13a"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach São Paulo.",
+   "role": "a",
+   "slow": false,
+   "key": "e6c2f40c"
+  },
+  {
+   "text": "Letztes Jahr war ich in Salvador.",
+   "role": "a",
+   "slow": false,
+   "key": "f99bdc14"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Salvador.",
+   "role": "a",
+   "slow": false,
+   "key": "e820442a"
+  },
+  {
+   "text": "Letztes Jahr war ich auf Kap Verde.",
+   "role": "a",
+   "slow": false,
+   "key": "f9305ed7"
+  },
+  {
+   "text": "Nächstes Jahr fahre ich nach Kap Verde.",
+   "role": "a",
+   "slow": false,
+   "key": "b2401272"
+  },
+  {
+   "text": "Hier drinnen oder draußen?",
+   "role": "a",
+   "slow": false,
+   "key": "d8282c18"
+  },
+  {
+   "text": "Draußen, wenn's geht.",
+   "role": "a",
+   "slow": false,
+   "key": "cdffa07d"
+  },
+  {
+   "text": "Was möchtet ihr?",
+   "role": "a",
+   "slow": false,
+   "key": "9565156f"
+  },
+  {
+   "text": "Ein Bier vom Fass, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "2e8d529e"
+  },
+  {
+   "text": "Was empfiehlst du?",
+   "role": "a",
+   "slow": false,
+   "key": "ba3f3c0b"
+  },
+  {
+   "text": "Die Coxinha hier ist sehr gut.",
+   "role": "a",
+   "slow": false,
+   "key": "b30a6a81"
+  },
+  {
+   "text": "Ich nehme eine Portion Coxinhas.",
+   "role": "a",
+   "slow": false,
+   "key": "57744f0d"
+  },
+  {
+   "text": "Was ist in dem Gericht?",
+   "role": "a",
+   "slow": false,
+   "key": "94c57206"
+  },
+  {
+   "text": "Das kommt mit Käse und Kochschinken.",
+   "role": "a",
+   "slow": false,
+   "key": "ff6d9627"
+  },
+  {
+   "text": "Ich habe eine Nussallergie.",
+   "role": "a",
+   "slow": false,
+   "key": "37a252ac"
+  },
+  {
+   "text": "Noch eine Portion, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "baab6b95"
+  },
+  {
+   "text": "Das macht 120 Reais.",
+   "role": "a",
+   "slow": false,
+   "key": "70cec1d9"
+  },
+  {
+   "text": "Debit- oder Kreditkarte?",
+   "role": "a",
+   "slow": false,
+   "key": "9b1264cb"
+  },
+  {
+   "text": "Gehen Sie geradeaus.",
+   "role": "a",
+   "slow": false,
+   "key": "15b3c9a4"
+  },
+  {
+   "text": "Nehmen Sie die zweite links.",
+   "role": "a",
+   "slow": false,
+   "key": "29a95792"
+  },
+  {
+   "text": "Gern geschehen!",
+   "role": "a",
+   "slow": false,
+   "key": "d212aad8"
+  },
+  {
+   "text": "Bist du zum ersten Mal in Brasilien?",
+   "role": "a",
+   "slow": false,
+   "key": "8d499e32"
+  },
+  {
+   "text": "Wo gibt es hier Partys?",
+   "role": "a",
+   "slow": false,
+   "key": "e232ec39"
+  },
+  {
+   "text": "Wann fängt die Party an?",
+   "role": "a",
+   "slow": false,
+   "key": "baf4c6b4"
+  },
+  {
+   "text": "Du musst dir die Altstadt anschauen.",
+   "role": "a",
+   "slow": false,
+   "key": "4e834c92"
+  },
+  {
+   "text": "So, ich muss los. Bis dann!",
+   "role": "a",
+   "slow": false,
+   "key": "61d337e9"
+  },
+  {
+   "text": "Alles klar, bis dann!",
+   "role": "a",
+   "slow": false,
+   "key": "82f02fb8"
   }
  ]
 }

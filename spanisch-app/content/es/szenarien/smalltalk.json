@@ -15,8 +15,8 @@
         "example": "Me llamo Ana.",
         "de": "Ich heiße Ana.",
         "highlight": "Me llamo",
-        "text": "Me llamo = ich heiße. Die Frage dazu: ¿Cómo te llamas?",
-        "bridge": "Wörtlich: Ich nenne mich. me = mich, te = dich."
+        "text": "*Me llamo* + Name heißt „ich heiße“, wörtlich „ich nenne mich“. So stellst du dich vor: Me llamo Ana.",
+        "bridge": "Die Gegenfrage lautet ¿Cómo te llamas? = Wie heißt du? Aus *me* (mich) wird *te* (dich), weil du jetzt den anderen fragst."
       },
       "sentences": [
         "sm-02",
@@ -41,8 +41,8 @@
         "example": "¿A qué te dedicas?",
         "de": "Was machst du beruflich?",
         "highlight": "te dedicas",
-        "text": "Die übliche Frage nach dem Beruf. Antwort: Trabajo en … (Ich arbeite in …).",
-        "bridge": "Beruf ohne „un“: Soy ingeniero, nicht soy un ingeniero."
+        "text": "Mit *¿A qué te dedicas?* fragt man nach dem Beruf, wörtlich „Womit beschäftigst du dich?“. Du antwortest mit Trabajo en … (Ich arbeite bei …) oder Soy … (Ich bin …).",
+        "bridge": "Beim Beruf fällt das „ein“ weg: Soy ingeniero = Ich bin Ingenieur. Nicht: soy un ingeniero."
       },
       "sentences": [
         "sm-14",
@@ -62,8 +62,8 @@
         "example": "Me gusta viajar.",
         "de": "Ich reise gern.",
         "highlight": "Me gusta",
-        "text": "Me gusta + Grundform = ich … gern. Noch stärker: Me encanta.",
-        "bridge": "Ich auch = A mí también (nicht yo también)."
+        "text": "*Me gusta* + Verb in der Grundform heißt „ich mache etwas gern“: Me gusta viajar = Ich reise gern. Noch stärker: *Me encanta* (ich liebe es).",
+        "bridge": "Sagt jemand „Me gusta viajar“ und du auch, antwortest du *A mí también* (mir auch), nicht yo también. Denn me gusta heißt wörtlich „mir gefällt“."
       },
       "sentences": [
         "sm-19",
@@ -81,8 +81,8 @@
         "example": "Tengo dos hijos.",
         "de": "Ich habe zwei Kinder.",
         "highlight": "Tengo",
-        "text": "tener = haben. Damit sagst du Familie und Alter: Tengo 35 años (ich bin 35).",
-        "bridge": "Zukunft ganz einfach: voy a + Grundform. Voy a ir = Ich werde gehen."
+        "text": "*Tengo* heißt „ich habe“. Damit sagst du auch dein Alter, denn auf Spanisch „hat“ man Jahre: Tengo 35 años = Ich bin 35.",
+        "bridge": "Für Pläne brauchst du keine neue Zeitform: *voy a* + Grundform. Voy a ir a México = Ich werde nach Mexiko reisen. Voy a comer = Ich werde essen."
       },
       "sentences": [
         "sm-24",
@@ -172,7 +172,7 @@
       "verbs": [
         "ser"
       ],
-      "note": "Herkunft mit ser: soy de = ich bin aus. Oder: Soy alemán (Deutscher) / alemana (Deutsche).",
+      "note": "„Soy de …“ heißt „ich komme aus …“. Oder ohne Land: Soy alemán (Deutscher), als Frau alemana.",
       "alt": [
         "Soy [[alemán|alemana]]."
       ],
@@ -253,7 +253,7 @@
       "verbs": [
         "quedarse"
       ],
-      "tip": "Ich bleibe = me quedo (mit „me“)",
+      "tip": "„Ich bleibe“ heißt me quedo, mit „me“",
       "traps": [
         "reflexiv"
       ]
@@ -268,7 +268,7 @@
       "verbs": [
         "hablar"
       ],
-      "note": "Endung -s = du: hablas. Ohne -s: habla = er/sie spricht oder Sie sprechen.",
+      "note": "„Hablas“ mit -s heißt „du sprichst“. Ohne -s, „habla“, heißt es „Sie sprechen“ oder „er/sie spricht“. Das -s am Ende zeigt immer: du.",
       "traps": [
         "verbendung"
       ]
@@ -288,7 +288,7 @@
         "estar",
         "aprender"
       ],
-      "note": "estar + -ando/-iendo = gerade dabei sein: estoy aprendiendo = ich lerne gerade."
+      "note": "„Estoy aprendiendo“ heißt „ich lerne gerade“. So sagst du, was du gerade tust: estoy + Verb auf -ando oder -iendo. Genauso: Estoy comiendo (ich esse gerade)."
     },
     {
       "id": "sm-14",
@@ -469,7 +469,7 @@
       "verbs": [
         "tener"
       ],
-      "tip": "Alter mit tener: Ich habe … Jahre",
+      "tip": "Alter sagt man mit tener: Tengo … años, wörtlich „ich habe … Jahre“",
       "traps": [
         "ser-estar"
       ]
@@ -503,7 +503,7 @@
         "ir"
       ],
       "tense": "pasado",
-      "note": "„fui“ = ich ging / ich war (gleiche Form für ir und ser). Wichtigste Vergangenheitsform überhaupt.",
+      "note": "„Fui a …“ heißt „ich war in …“ oder „ich bin nach … gereist“. Mit diesem einen Wort erzählst du von jeder Reise: Fui a Italia.",
       "traps": [
         "a-en"
       ]
@@ -524,7 +524,7 @@
         "ir"
       ],
       "tense": "futuro",
-      "tip": "Zukunft = voy a + Grundform",
+      "tip": "Pläne: voy a + Grundform. „reisen nach“ heißt ir a",
       "traps": [
         "a-en",
         "infinitiv"
@@ -562,7 +562,7 @@
         "tener",
         "ir"
       ],
-      "note": "tener que + Grundform = müssen. Das „que“ nicht vergessen.",
+      "note": "„Tienes que …“ heißt „du musst …“, danach die Grundform. Das „que“ gehört immer dazu: Tengo que irme = Ich muss los.",
       "traps": [
         "tener-que",
         "al-del"
@@ -603,7 +603,7 @@
       "verbs": [
         "ir"
       ],
-      "note": "„me voy“ = ich gehe (weg). Mit „me“, weil man sich entfernt."
+      "note": "„Me voy“ heißt „ich gehe jetzt“. Damit verabschiedest du dich. Ohne „me“ heißt „voy“ nur „ich gehe (irgendwohin)“."
     },
     {
       "id": "sm-34",
@@ -781,7 +781,7 @@
     }
   ],
   "mission": {
-    "situation": "Du lernst abends an einer Hostel-Bar jemanden kennen. Ich spiele einen lockeren Einheimischen.",
+    "situation": "Du lernst abends an einer Hostel-Bar jemanden kennen. Claude spielt einen lockeren Einheimischen.",
     "goals": [
       "Dich vorstellen",
       "Von deiner Arbeit erzählen",

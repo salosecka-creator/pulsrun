@@ -1,130 +1,134 @@
 /**
- * Startseite: Szenario wählen, Lernpfad mit Lektionen als Stationen,
- * am Ende Rollenspiel mit Claude. Darunter Kacheln mit kurzer Erklärung.
+ * Startseite: kompakte Kopfzeile (Sprache, Serie, Punkte, Tagesziel), Situation wählen,
+ * farbiges Banner der Situation und Lernpfad im Zickzack mit Fortschrittsringen.
+ * Antippen einer Station öffnet ein Feld mit Start, Kurztest und Spickzettel.
  */
 import { useState } from 'react';
-import { buildReviewSession, nextLesson } from '../../core/session';
+import { buildReviewSession, isFresh, nextLesson } from '../../core/session';
 import { dueCards, isLearned } from '../../core/srs';
 import { computeStreak, dayKey } from '../../core/progress';
-import { go, ProgressBar } from '../components';
-import { Icon, type IconName } from '../icons';
+import type { Lesson } from '../../core/types';
+import { Btn, go, ProgressBar, Ring } from '../components';
+import { Icon } from '../icons';
 import { LANG_ORDER, pack, PACKS } from '../../lang';
 import { startCustom, startLesson } from '../Player';
 import { setLastScenario, switchLanguage, useApp, useContent } from '../store';
+
+/** Seitlicher Versatz der Stationen (Zickzack) */
+const OFFSETS = [0, 44, 68, 44, 0, -44, -68, -44];
+const TONES = ['coral', 'teal', 'violet', 'sun'] as const;
 
 export function Home() {
   const app = useApp();
   const content = useContent();
   const [scId, setScId] = useState(app.lastScenario);
+  const [sel, setSel] = useState<string | null>(null);
   const effectiveSc = content.scenarios.some((s) => s.id === scId) ? scId : app.lastScenario;
-  const sc = content.scenarios.find((s) => s.id === effectiveSc) ?? content.scenarios[0];
+  const scIndex = Math.max(0, content.scenarios.findIndex((s) => s.id === effectiveSc));
+  const sc = content.scenarios[scIndex] ?? content.scenarios[0];
+  const tone = TONES[scIndex % TONES.length];
   const today = app.dayLog[dayKey()] ?? 0;
   const streak = computeStreak(app.dayLog);
   const due = dueCards([...app.cards.values()]).filter((c) => content.sentences.has(c.id));
-  const openErrors = app.errors.filter((e) => !e.resolved && content.sentences.has(e.sentenceId));
   const next = nextLesson(content, sc.id, app.cards);
-  const started = sc.lessons.some((l) => l.sentenceIds.some((id) => app.cards.has(id)));
   const name = app.profile?.name?.trim();
   const learnedIn = (ids: string[]) => ids.filter((id) => { const c = app.cards.get(id); return c && isLearned(c); }).length;
   const total = sc.lessons.reduce((n, l) => n + l.sentenceIds.length, 0);
   const learnedTotal = learnedIn(sc.lessons.flatMap((l) => l.sentenceIds));
+  const selLesson = sc.lessons.find((l) => l.id === sel);
 
   return (
     <div className="page home">
       <div className="topbar">
-        <div className="hello-title">{pack().ui.hello}{name ? `, ${name}` : ''}!</div>
+        <div className="lang-switch" role="group" aria-label="Sprache">
+          {LANG_ORDER.map((id) => (
+            <button key={id} className={app.settings.language === id ? 'on' : ''} aria-label={PACKS[id].ui.name}
+              onClick={() => { switchLanguage(id); setScId(PACKS[id].scenarios[0].id); setSel(null); }}>{PACKS[id].flag}</button>
+          ))}
+        </div>
         <div className="stats">
-          <div className="lang-switch" role="group" aria-label="Sprache">
-            {LANG_ORDER.map((id) => (
-              <button key={id} className={app.settings.language === id ? 'on' : ''} title={PACKS[id].ui.name} onClick={() => { switchLanguage(id); setScId(PACKS[id].scenarios[0].id); }}>{PACKS[id].flag}</button>
-            ))}
-          </div>
-          <span className="stat flame" title="Tage in Folge"><Icon name="flame" size={18} />{streak}</span>
-          <span className="stat star" title="Punkte"><Icon name="star" size={18} />{app.xp}</span>
+          <span className={`stat flame ${today > 0 ? 'lit' : ''}`} title="Tage in Folge"><Icon name="flame" size={20} />{streak}</span>
+          <span className="stat star" title="Punkte"><Icon name="star" size={20} />{app.xp}</span>
+          <span className="stat goal" title={`Tagesziel: ${Math.min(today, app.settings.dailyGoal)} von ${app.settings.dailyGoal} Punkten`}>
+            <Ring value={today} max={app.settings.dailyGoal} size={30} stroke={4} tone="sun">{today >= app.settings.dailyGoal ? <Icon name="check" size={14} /> : null}</Ring>
+          </span>
         </div>
       </div>
-      <div className="goal-line">
-        <span className="small muted">Tagesziel</span>
-        <ProgressBar value={Math.min(today, app.settings.dailyGoal)} max={app.settings.dailyGoal} tone="sun" />
-        <span className="small muted">{Math.min(today, app.settings.dailyGoal)}/{app.settings.dailyGoal}</span>
-      </div>
 
-      <h2 className="section-h">Wähle eine Situation</h2>
-      <div className="sc-tabs">
+      <div className="sc-tabs" role="tablist">
         {content.scenarios.map((s) => (
-          <button key={s.id} className={s.id === sc.id ? 'on' : ''} onClick={() => { setScId(s.id); setLastScenario(s.id); }}>
+          <button key={s.id} className={s.id === sc.id ? 'on' : ''} onClick={() => { setScId(s.id); setLastScenario(s.id); setSel(null); }}>
             <span>{s.icon}</span>{s.title}
           </button>
         ))}
       </div>
 
-      <div className="path-head">
-        <div className="sc-emoji">{sc.icon}</div>
-        <div>
-          <h2 style={{ margin: 0 }}>{sc.title}</h2>
-          <small>{learnedTotal} von {total} Sätzen gelernt</small>
+      <div className={`unit-banner tone-${tone}`}>
+        <div className="ub-text">
+          <div className="ub-kicker">{pack().ui.hello}{name ? `, ${name}` : ''}!</div>
+          <div className="ub-title">{sc.title}</div>
+          <div className="ub-sub">{learnedTotal} von {total} Sätzen gelernt</div>
+          <ProgressBar value={learnedTotal} max={total} tone="white" />
         </div>
+        <button className="ub-btn" onClick={() => go(`/spick/${sc.id}`)} aria-label="Spickzettel dieser Situation"><Icon name="book" size={24} /></button>
       </div>
 
+      {due.length > 0 && (
+        <button className="nudge" onClick={() => startCustom(buildReviewSession(content, due.slice(0, 15).map((c) => c.id), 'Wiederholen'))}>
+          <span className="tile-icon ic-teal"><Icon name="repeat" /></span>
+          <span><b>{due.length} {due.length === 1 ? 'Satz ist' : 'Sätze sind'} fällig</b><small>Kurz wiederholen, bevor du sie vergisst</small></span>
+          <Icon name="chevron" />
+        </button>
+      )}
+
       <div className="path">
-        {!started && (
-          <div className="path-node special">
-            <button className="node" onClick={() => go(`/einstufung/${sc.id}`)} aria-label="Einstufungstest"><Icon name="target" size={30} /></button>
-            <div className="node-text" onClick={() => go(`/einstufung/${sc.id}`)}>
-              <div className="node-title">Kannst du das schon?</div>
-              <div className="node-sub">Kurzer Test (2 Minuten). Bekannte Lektionen werden übersprungen.</div>
-            </div>
-          </div>
-        )}
         {sc.lessons.map((l, i) => {
           const learned = learnedIn(l.sentenceIds);
           const done = learned >= l.sentenceIds.length;
           const current = next?.id === l.id && !done;
+          const started = l.sentenceIds.some((id) => !isFresh(app.cards, id));
           return (
-            <div key={l.id} className={`path-node ${done ? 'done' : ''} ${current ? 'current' : ''}`}>
-              <button className="node" onClick={() => startLesson(sc.id, l.id)} aria-label={`Lektion ${i + 1} starten`}>
-                {done ? <Icon name="check" size={32} /> : current ? <Icon name="play" size={28} /> : i + 1}
+            <div key={l.id} className={`path-node ${done ? 'done' : ''} ${current ? 'current' : ''} ${started ? 'started' : ''}`} style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
+              {current && <div className="start-bubble">{started ? 'WEITER' : 'START'}</div>}
+              <button className={`node tone-${tone}`} onClick={() => setSel(l.id)} aria-label={`Lektion ${i + 1}: ${l.title}`}>
+                <Ring value={learned} max={l.sentenceIds.length} size={92} stroke={6} tone={done ? 'sun' : 'teal'} />
+                <span className="node-face">{done ? <Icon name="check" size={34} /> : current ? <Icon name="play" size={30} /> : <b>{i + 1}</b>}</span>
               </button>
-              <div className="node-text" onClick={() => startLesson(sc.id, l.id)}>
-                <div className="node-title">{l.title}</div>
-                <div className="node-sub">{done ? 'Geschafft. Antippen zum Vertiefen.' : `${learned} von ${l.sentenceIds.length} Sätzen`}</div>
-                {current && <span className="start-chip">{learned ? 'Weiter' : 'Start'}</span>}
-              </div>
+              <div className="node-label">{l.title}</div>
             </div>
           );
         })}
-        <div className="path-node special">
-          <button className="node" onClick={() => go(`/gespraech/${sc.id}`)} aria-label="Gespräch mit Claude"><Icon name="chat" size={30} /></button>
-          <div className="node-text" onClick={() => go(`/gespraech/${sc.id}`)}>
-            <div className="node-title">Mission: frei sprechen</div>
-            <div className="node-sub">Rollenspiel mit Claude im Sprachmodus. Geht jederzeit, am besten nach ein paar Lektionen.</div>
-          </div>
+        <div className="path-node mission" style={{ transform: `translateX(${OFFSETS[sc.lessons.length % OFFSETS.length]}px)` }}>
+          <button className="node tone-violet" onClick={() => go(`/gespraech/${sc.id}`)} aria-label="Mission: frei sprechen mit Claude">
+            <span className="node-face"><Icon name="chat" size={32} /></span>
+          </button>
+          <div className="node-label">Mission: frei sprechen</div>
         </div>
       </div>
 
-      <h2 className="section-h">Außerdem</h2>
-      <div className="quick">
-        <Tile icon="repeat" tone="teal" title="Wiederholen" sub={due.length ? `${due.length} Sätze sind fällig` : 'Gerade nichts fällig'}
-          disabled={!due.length} onClick={() => startCustom(buildReviewSession(content, due.slice(0, 15).map((c) => c.id), 'Wiederholen'))} />
-        <Tile icon="target" tone="coral" title="Fehler üben" sub={openErrors.length ? `${openErrors.length} offene Fehler gezielt üben` : 'Keine offenen Fehler'}
-          disabled={!openErrors.length} onClick={() => go('/fehler')} />
-        <Tile icon="headphones" tone="violet" title="Freihand" sub="Hören und antworten, ohne aufs Handy zu schauen" onClick={() => go('/freihand')} />
-        <Tile icon="book" tone="sun" title="Spickzettel" sub="Alle Sätze zum Nachschlagen, auch offline" onClick={() => go('/spick')} />
-      </div>
-      <div className="footer-links">
-        <a href="#/fortschritt">Fortschritt</a>
-        <a href="#/einfuehrung">So funktioniert's</a>
-      </div>
+      {selLesson && <LessonPanel lesson={selLesson} index={sc.lessons.indexOf(selLesson)} scenarioId={sc.id} learned={learnedIn(selLesson.sentenceIds)} onClose={() => setSel(null)} />}
     </div>
   );
 }
 
-function Tile({ icon, tone, title, sub, onClick, disabled }: { icon: IconName; tone: string; title: string; sub: string; onClick: () => void; disabled?: boolean }) {
+function LessonPanel({ lesson, index, scenarioId, learned, onClose }: { lesson: Lesson; index: number; scenarioId: string; learned: number; onClose: () => void }) {
+  const app = useApp();
+  const total = lesson.sentenceIds.length;
+  const started = lesson.sentenceIds.some((id) => !isFresh(app.cards, id));
+  const done = learned >= total;
   return (
-    <button className="tile-btn" disabled={disabled} onClick={onClick}>
-      <span className={`tile-icon ic-${tone}`}><Icon name={icon} /></span>
-      <b>{title}</b>
-      <small>{sub}</small>
-    </button>
+    <div className="panel-backdrop" onClick={onClose}>
+      <div className="lesson-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="kicker">Lektion {index + 1}</div>
+        <h2>{lesson.title}</h2>
+        <ProgressBar value={learned} max={total} tone="teal" />
+        <p className="muted small">{learned} von {total} Sätzen gelernt{done ? '. Antippen zum Vertiefen.' : '.'}</p>
+        <Btn big onClick={() => startLesson(scenarioId, lesson.id)}>{done ? 'Vertiefen' : started ? 'Weiterlernen' : 'Lektion starten'}</Btn>
+        {!started && (
+          <Btn big kind="ghost" onClick={() => go(`/einstufung/${scenarioId}/${lesson.id}`)}>Kann ich schon: kurz testen</Btn>
+        )}
+        <button className="link center-link" onClick={() => go(`/spick/${scenarioId}`)}>Sätze im Spickzettel ansehen</button>
+      </div>
+    </div>
   );
 }
