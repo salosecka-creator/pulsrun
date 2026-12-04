@@ -6,6 +6,12 @@
 import restaurante from '../../../content/pt/szenarien/restaurante.json';
 import caminho from '../../../content/pt/szenarien/caminho.json';
 import smalltalk from '../../../content/pt/szenarien/smalltalk.json';
+import compras from '../../../content/pt/szenarien/compras.json';
+import transportes from '../../../content/pt/szenarien/transportes.json';
+import alojamento from '../../../content/pt/szenarien/alojamento.json';
+import saude from '../../../content/pt/szenarien/saude.json';
+import planos from '../../../content/pt/szenarien/planos.json';
+import contar from '../../../content/pt/szenarien/contar.json';
 import perfil from '../../../content/pt/perfil.json';
 import glossario from '../../../content/pt/glosario.json';
 import stolpersteine from '../../../content/pt/stolpersteine.json';
@@ -89,7 +95,7 @@ export const pt: LanguagePack = {
   ],
   keys: { main: 'pt', alt: 'br', suffix: 'Br' },
   idPrefix: 'p-',
-  scenarios: [restaurante as unknown as RawScenario, caminho as unknown as RawScenario, smalltalk as unknown as RawScenario],
+  scenarios: [restaurante, caminho, smalltalk, compras, transportes, alojamento, saude, planos, contar] as unknown as RawScenario[],
   profileQuestions: perfil.questions as unknown as (ProfileQuestion & { useOptionsOf?: string })[],
   glossary: glossario.words as Record<string, string>,
   traps: stolpersteine.traps,

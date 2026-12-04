@@ -3,6 +3,7 @@
   "title": "Restaurant & Tasca",
   "titleBr": "Restaurant & Boteco",
   "icon": "🐟",
+  "level": "A1",
   "claude": {
     "topic": "Restaurant und Bar: Tisch bekommen, Getränke und Petiscos bestellen, Sonderwünsche, Rechnung, Kartenzahlung",
     "roleplay": "Du bist Kellner in einer kleinen Tasca in Lissabon. Ich komme mit einem Freund herein. Sprich wie ein echter portugiesischer Kellner: freundlich, eher knapp, mit typischen Rückfragen.",

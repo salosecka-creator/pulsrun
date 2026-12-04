@@ -2,6 +2,7 @@
   "id": "camino",
   "title": "Nach dem Weg fragen",
   "icon": "🧭",
+  "level": "A1",
   "claude": {
     "topic": "Nach dem Weg fragen und Wegbeschreibungen verstehen, nachfragen, Entfernungen",
     "roleplay": "Du bist eine hilfsbereite Einheimische in Sevilla. Ich spreche dich auf der Straße an und suche verschiedene Orte (Bahnhof, Apotheke, Strand, Bushaltestelle). Beschreib den Weg so, wie Spanier es wirklich tun: mit siga, gire, coja, al lado de, enfrente de.",

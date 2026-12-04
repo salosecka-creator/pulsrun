@@ -1,0 +1,814 @@
+{
+  "id": "compras",
+  "title": "Einkaufen: Markt und Laden",
+  "icon": "🛍️",
+  "level": "A1",
+  "claude": {
+    "topic": "Einkaufen auf dem Markt und im Laden: Preise, Mengen, Größen, Farben, bezahlen",
+    "roleplay": "Du bist Verkäuferin an einem Obststand im Mercado do Bolhão in Porto. Ich kaufe bei dir ein. Nenn Preise pro Kilo, frag O que deseja? und Deseja mais alguma coisa?, und biete mir an, etwas zu probieren.",
+    "roleplayBr": "Du bist Verkäuferin an einem Obststand auf einer feira (Wochenmarkt) in São Paulo. Ich kaufe bei dir ein. Nenn Preise pro Kilo in Reais, frag Pois não? und Vai querer mais alguma coisa?, und biete mir an, etwas zu probieren."
+  },
+  "lessons": [
+    {
+      "id": "p-com-l1",
+      "title": "Auf dem Markt: Preis und Menge",
+      "tip": {
+        "example": "Meio quilo de morangos, se faz favor.",
+        "exampleBr": "Meio quilo de morangos, por favor.",
+        "de": "Ein halbes Kilo Erdbeeren, bitte.",
+        "highlight": "de",
+        "text": "Zwischen Menge und Ware steht immer *de*: um quilo *de* tomates, meio quilo *de* morangos, uma garrafa *de* água. Im Deutschen fehlt dieses Wort.",
+        "bridge": "Höflich bestellen: *Queria …* (wörtlich: ich wollte). *se faz favor* heißt in Portugal bitte.",
+        "bridgeBr": "Auf dem Markt bestellst du in Brasilien mit *Me vê …*: Me vê um quilo de tomate."
+      },
+      "sentences": [
+        "p-com-12",
+        "p-com-01",
+        "p-com-02",
+        "p-com-03",
+        "p-com-04",
+        "p-com-05",
+        "p-com-10",
+        "p-com-11",
+        "p-com-06",
+        "p-com-07",
+        "p-com-08"
+      ]
+    },
+    {
+      "id": "p-com-l2",
+      "title": "Im Laden: Größe und Farbe",
+      "tip": {
+        "example": "Posso experimentar?",
+        "de": "Kann ich es anprobieren?",
+        "highlight": "experimentar",
+        "text": "Vorsicht: Anprobieren heißt *experimentar*, probieren (Essen) heißt *provar*. Posso *experimentar* esta t-shirt? Posso *provar* um morango?",
+        "textBr": "Vorsicht: Anprobieren heißt *experimentar*, probieren (Essen) heißt *provar*. Posso *experimentar* essa camiseta? Posso *provar* um morango?",
+        "bridge": "Verlaufsform in Portugal: *estar a* + Grundform: estou a ver (ich schaue gerade).",
+        "bridgeBr": "Verlaufsform in Brasilien: *estar* + -ndo: estou olhando (ich schaue gerade)."
+      },
+      "sentences": [
+        "p-com-13",
+        "p-com-14",
+        "p-com-15",
+        "p-com-31",
+        "p-com-17",
+        "p-com-18",
+        "p-com-19",
+        "p-com-16",
+        "p-com-21",
+        "p-com-20"
+      ]
+    },
+    {
+      "id": "p-com-l3",
+      "title": "An der Kasse",
+      "tip": {
+        "example": "Aceitam cartão?",
+        "de": "Nehmen Sie Karte?",
+        "highlight": "Aceitam",
+        "text": "Sprichst du das Geschäft als Ganzes an, nimmst du die Mehrzahlform: *Aceitam* cartão? (Nehmen Sie hier Karte?), *Têm* sacos? (Haben Sie Tüten?)",
+        "textBr": "Sprichst du das Geschäft als Ganzes an, nimmst du die Mehrzahlform: *Aceitam* cartão? (Nehmen Sie hier Karte?), Vocês *têm* sacola? (Haben Sie Tüten?)",
+        "bridge": "An der Kasse fragt man dich nach dem *contribuinte* (Steuernummer). Als Tourist antwortest du einfach: Não, obrigado.",
+        "bridgeBr": "An der Kasse fragt man dich: *CPF na nota?* (Steuernummer auf den Beleg?). Als Tourist antwortest du einfach: Não, obrigado."
+      },
+      "sentences": [
+        "p-com-22",
+        "p-com-23",
+        "p-com-09",
+        "p-com-24",
+        "p-com-25",
+        "p-com-26",
+        "p-com-27",
+        "p-com-28",
+        "p-com-32",
+        "p-com-29",
+        "p-com-30"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "p-com-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Quanto custa?",
+      "de": "Wie viel kostet das?",
+      "verbs": [
+        "custar"
+      ],
+      "note": "Für mehrere Dinge: Quanto custam? (Wie viel kosten sie?)",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-com-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "A quanto estão os tomates?",
+      "br": "Quanto está o quilo do tomate?",
+      "de": "Was kosten die Tomaten?",
+      "deBr": "Was kostet das Kilo Tomaten?",
+      "verbs": [
+        "estar"
+      ],
+      "tip": "„Was kosten …?“ heißt auf dem Markt A quanto estão …?",
+      "tipBr": "„Was kostet das Kilo …?“ heißt Quanto está o quilo de …?",
+      "note": "Mit A quanto estão …? fragst du nach dem Tagespreis pro Kilo.",
+      "noteBr": "Auf brasilianischen Märkten fragt man nach dem Kilopreis: o quilo do tomate. do ist de + o."
+    },
+    {
+      "id": "p-com-03",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Dois euros o quilo.",
+      "br": "Oito reais o quilo.",
+      "de": "Zwei Euro das Kilo.",
+      "deBr": "Acht Reais das Kilo.",
+      "note": "Preis pro Menge: Preis + o quilo. Genauso: um euro a unidade (ein Euro das Stück).",
+      "noteBr": "Die Währung heißt real, Mehrzahl reais."
+    },
+    {
+      "id": "p-com-04",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Queria um quilo, se faz favor.",
+      "br": "Me vê um quilo, por favor.",
+      "de": "Ich hätte gern ein Kilo, bitte.",
+      "deBr": "Geben Sie mir bitte ein Kilo.",
+      "verbs": [
+        "querer"
+      ],
+      "verbsBr": [
+        "ver"
+      ],
+      "note": "Queria (wörtlich: ich wollte) ist in Portugal die übliche höfliche Bestellform. se faz favor heißt bitte.",
+      "noteBr": "Me vê … (wörtlich: Sehen Sie mir …) ist in Brasilien die typische Art, etwas zu bestellen."
+    },
+    {
+      "id": "p-com-05",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "E meio quilo de morangos.",
+      "de": "Und ein halbes Kilo Erdbeeren.",
+      "tip": "„ein halbes Kilo“ heißt meio quilo",
+      "note": "Halb heißt meio, ohne um davor: meio quilo, meia hora. Zwischen Menge und Ware steht de.",
+      "traps": [
+        "fehlendes-wort",
+        "artikel"
+      ]
+    },
+    {
+      "id": "p-com-06",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Deseja mais alguma coisa?",
+      "br": "Vai querer mais alguma coisa?",
+      "de": "Darf es noch etwas sein?",
+      "verbs": [
+        "desejar"
+      ],
+      "verbsBr": [
+        "ir",
+        "querer"
+      ],
+      "note": "Deseja (Sie wünschen) klingt in Portugal höflich und ist im Laden ganz normal.",
+      "noteBr": "Vai querer …? (Werden Sie … wollen?) hörst du in Brasilien an jedem Stand."
+    },
+    {
+      "id": "p-com-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "É só isso, [[obrigado|obrigada]].",
+      "de": "Das ist alles, danke.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "obrigado sagen Männer, obrigada Frauen. Es heißt wörtlich „verpflichtet“.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-com-08",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "São três euros e cinquenta.",
+      "br": "Deu vinte e cinco reais.",
+      "de": "Das macht drei Euro fünfzig.",
+      "deBr": "Das macht fünfundzwanzig Reais.",
+      "verbs": [
+        "ser"
+      ],
+      "verbsBr": [
+        "dar"
+      ],
+      "note": "Cent kommen nach e: três euros e cinquenta = 3,50 €.",
+      "noteBr": "Deu … (wörtlich: es ergab) hörst du in Brasilien an jeder Kasse."
+    },
+    {
+      "id": "p-com-09",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Pode dar-me um saco, por favor?",
+      "br": "Pode me dar uma sacola, por favor?",
+      "de": "Können Sie mir bitte eine Tüte geben?",
+      "verbs": [
+        "poder",
+        "dar"
+      ],
+      "note": "Tüte heißt in Portugal o saco. Das me hängt in Portugal hinten am Verb: dar-me.",
+      "noteBr": "Tüte heißt in Brasilien a sacola. Das me steht in Brasilien vor dem Verb: me dar.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-com-10",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Posso provar um?",
+      "de": "Darf ich einen probieren?",
+      "verbs": [
+        "poder",
+        "provar"
+      ],
+      "note": "provar heißt probieren (Essen). Nach posso folgt die Grundform: posso provar.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-com-11",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Claro, prove.",
+      "br": "Claro, pode provar.",
+      "de": "Klar, probieren Sie.",
+      "verbs": [
+        "provar"
+      ],
+      "verbsBr": [
+        "poder",
+        "provar"
+      ]
+    },
+    {
+      "id": "p-com-12",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "O que deseja?",
+      "br": "Pois não?",
+      "de": "Was darf es sein?",
+      "deBr": "Bitte schön, was darf es sein?",
+      "verbs": [
+        "desejar"
+      ],
+      "noteBr": "Pois não? heißt in Brasilien „Bitte schön, was darf es sein?“, obwohl não (nein) drinsteckt."
+    },
+    {
+      "id": "p-com-13",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Precisa de ajuda?",
+      "br": "Posso ajudar?",
+      "de": "Brauchen Sie Hilfe?",
+      "deBr": "Kann ich helfen?",
+      "verbs": [
+        "precisar"
+      ],
+      "verbsBr": [
+        "poder",
+        "ajudar"
+      ],
+      "note": "In Portugal steht nach precisar ein de: precisa de ajuda.",
+      "traps": [
+        "fehlendes-wort"
+      ]
+    },
+    {
+      "id": "p-com-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Não, [[obrigado|obrigada]], estou só a ver.",
+      "br": "Não, [[obrigado|obrigada]], só estou olhando.",
+      "de": "Nein danke, ich schaue nur.",
+      "verbs": [
+        "estar",
+        "ver"
+      ],
+      "verbsBr": [
+        "estar",
+        "olhar"
+      ],
+      "tip": "„ich schaue nur“ heißt estou só a ver",
+      "tipBr": "„ich schaue nur“ heißt só estou olhando",
+      "note": "In Portugal bildet man die Verlaufsform mit a + Grundform: estou a ver (ich schaue gerade).",
+      "noteBr": "In Brasilien bildet man die Verlaufsform mit -ndo: estou olhando (ich schaue gerade)."
+    },
+    {
+      "id": "p-com-15",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Tem esta t-shirt noutra cor?",
+      "br": "Tem essa camiseta em outra cor?",
+      "de": "Haben Sie dieses T-Shirt in einer anderen Farbe?",
+      "verbs": [
+        "ter"
+      ],
+      "note": "noutra ist em + outra. T-Shirt heißt in Portugal a t-shirt.",
+      "noteBr": "T-Shirt heißt in Brasilien a camiseta. em outra bleibt dort meist getrennt.",
+      "traps": [
+        "al-del",
+        "artikel"
+      ]
+    },
+    {
+      "id": "p-com-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Tem num tamanho maior?",
+      "de": "Haben Sie es eine Größe größer?",
+      "verbs": [
+        "ter"
+      ],
+      "tip": "„Größe“ heißt o tamanho",
+      "note": "num ist em + um. Bei Schuhen heißt die Größe o número.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-com-17",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Posso experimentar?",
+      "de": "Kann ich es anprobieren?",
+      "verbs": [
+        "poder",
+        "experimentar"
+      ],
+      "note": "Anprobieren heißt experimentar, nicht provar. provar nimmt man für Essen.",
+      "traps": [
+        "falsche-freunde"
+      ]
+    },
+    {
+      "id": "p-com-18",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Os provadores são ao fundo.",
+      "br": "O provador fica lá no fundo.",
+      "de": "Die Umkleiden sind hinten.",
+      "deBr": "Die Umkleide ist ganz hinten.",
+      "verbs": [
+        "ser"
+      ],
+      "verbsBr": [
+        "ficar"
+      ],
+      "note": "ao fundo heißt hinten. ao ist a + o.",
+      "noteBr": "lá no fundo heißt ganz hinten. no ist em + o.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-com-19",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Está-me pequena.",
+      "br": "Ficou pequena.",
+      "de": "Sie ist mir zu klein.",
+      "verbs": [
+        "estar"
+      ],
+      "verbsBr": [
+        "ficar"
+      ],
+      "note": "Das me hängt in Portugal hinten: está-me pequena. Genauso: está-me grande (zu groß), fica-me bem (steht mir gut).",
+      "noteBr": "ficou heißt hier „ist geworden“: ficou pequena (ist zu klein), ficou ótima (passt super).",
+      "traps": [
+        "genus-endung",
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-com-20",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Levo esta.",
+      "br": "Vou levar essa.",
+      "de": "Ich nehme das.",
+      "verbs": [
+        "levar"
+      ],
+      "verbsBr": [
+        "ir",
+        "levar"
+      ],
+      "note": "esta steht für a t-shirt. Bei einem männlichen Wort: levo este.",
+      "noteBr": "vou levar (ich werde nehmen) klingt in Brasilien natürlicher als levo. essa steht für a camiseta.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-com-21",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Esta está em saldos.",
+      "br": "Essa está em promoção.",
+      "de": "Das hier ist reduziert.",
+      "deBr": "Das hier ist im Angebot.",
+      "verbs": [
+        "estar"
+      ],
+      "note": "Schlussverkauf heißt in Portugal os saldos.",
+      "noteBr": "Im Angebot heißt in Brasilien em promoção."
+    },
+    {
+      "id": "p-com-22",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Quer saco?",
+      "br": "Vai querer sacola?",
+      "de": "Möchten Sie eine Tüte?",
+      "verbs": [
+        "querer"
+      ],
+      "verbsBr": [
+        "ir",
+        "querer"
+      ],
+      "note": "Plastiktüten kosten in Portugal ein paar Cent."
+    },
+    {
+      "id": "p-com-23",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Não é preciso, tenho saco.",
+      "br": "Não precisa, tenho sacola.",
+      "de": "Nicht nötig, ich habe eine Tasche.",
+      "verbs": [
+        "ser",
+        "ter"
+      ],
+      "verbsBr": [
+        "precisar",
+        "ter"
+      ],
+      "noteBr": "Não precisa heißt in Brasilien „nicht nötig“."
+    },
+    {
+      "id": "p-com-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Aceitam cartão?",
+      "de": "Nehmen Sie Karte?",
+      "verbs": [
+        "aceitar"
+      ],
+      "note": "Mit aceitam sprichst du das ganze Geschäft an. Auf Märkten zahlt man oft bar.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-com-25",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Só aceitamos dinheiro.",
+      "br": "Só dinheiro ou Pix.",
+      "de": "Wir nehmen nur Bargeld.",
+      "deBr": "Nur bar oder Pix.",
+      "verbs": [
+        "aceitar"
+      ],
+      "note": "dinheiro heißt Geld und Bargeld.",
+      "noteBr": "Pix ist in Brasilien das übliche Sofort-Bezahlen per Handy. Ohne brasilianisches Konto zahlst du bar oder mit Karte."
+    },
+    {
+      "id": "p-com-26",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Há um multibanco aqui perto?",
+      "br": "Tem um caixa eletrônico aqui perto?",
+      "de": "Gibt es hier in der Nähe einen Geldautomaten?",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "Geldautomaten heißen in Portugal nach ihrem Netz o multibanco.",
+      "noteBr": "Geldautomat heißt in Brasilien o caixa eletrônico. Für „gibt es“ sagt man tem."
+    },
+    {
+      "id": "p-com-27",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Não tem trocos?",
+      "br": "Não tem trocado?",
+      "de": "Haben Sie es nicht kleiner?",
+      "verbs": [
+        "ter"
+      ],
+      "note": "os trocos heißt Kleingeld. Die Frage kommt, wenn du mit einem großen Schein zahlst.",
+      "noteBr": "o trocado heißt Kleingeld. Die Frage kommt, wenn du mit einem großen Schein zahlst."
+    },
+    {
+      "id": "p-com-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Desculpe, só tenho esta nota.",
+      "br": "Desculpa, só tenho essa nota.",
+      "de": "Tut mir leid, ich habe nur diesen Schein.",
+      "verbs": [
+        "ter"
+      ],
+      "note": "Schein heißt a nota, Münze a moeda.",
+      "noteBr": "Desculpa (ohne e) hört man in Brasilien auch gegenüber Fremden."
+    },
+    {
+      "id": "p-com-29",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 3,
+      "pt": "Quer fatura com contribuinte?",
+      "br": "CPF na nota?",
+      "de": "Möchten Sie eine Rechnung mit Steuernummer?",
+      "deBr": "Ihre Steuernummer auf den Beleg?",
+      "verbs": [
+        "querer"
+      ],
+      "note": "Das fragt man in Portugal an jeder Kasse. Als Tourist sagst du einfach: Não, obrigado.",
+      "noteBr": "Der CPF ist die brasilianische Steuernummer. Als Tourist sagst du einfach: Não, obrigado."
+    },
+    {
+      "id": "p-com-30",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 3,
+      "pt": "Queria trocar isto.",
+      "br": "Queria trocar isso.",
+      "de": "Ich möchte das umtauschen.",
+      "verbs": [
+        "querer",
+        "trocar"
+      ],
+      "tense": "pasado",
+      "note": "Queria klingt höflicher als quero. Danach folgt die Grundform: trocar.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-com-31",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Sim, temos em azul e em preto.",
+      "de": "Ja, wir haben es in Blau und in Schwarz.",
+      "verbs": [
+        "ter"
+      ],
+      "note": "Farben stehen mit em: em azul (in Blau), em vermelho (in Rot)."
+    },
+    {
+      "id": "p-com-32",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Não faz mal.",
+      "br": "Sem problema.",
+      "de": "Macht nichts.",
+      "deBr": "Kein Problem.",
+      "verbs": [
+        "fazer"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "p-com-d1",
+      "title": "Am Obststand",
+      "lesson": "p-com-l1",
+      "turns": [
+        {
+          "lokal": "p-com-12"
+        },
+        {
+          "ich": "p-com-02",
+          "wrong": [
+            "p-com-14",
+            "p-com-26"
+          ]
+        },
+        {
+          "lokal": "p-com-03"
+        },
+        {
+          "ich": "p-com-10",
+          "wrong": [
+            "p-com-17",
+            "p-com-24"
+          ]
+        },
+        {
+          "lokal": "p-com-11"
+        },
+        {
+          "ich": "p-com-04",
+          "wrong": [
+            "p-com-19",
+            "p-com-28"
+          ]
+        },
+        {
+          "lokal": "p-com-06"
+        },
+        {
+          "ich": "p-com-05",
+          "wrong": [
+            "p-com-20",
+            "p-com-15"
+          ]
+        },
+        {
+          "lokal": "p-com-06"
+        },
+        {
+          "ich": "p-com-07",
+          "wrong": [
+            "p-com-16",
+            "p-com-30"
+          ]
+        },
+        {
+          "lokal": "p-com-08"
+        }
+      ]
+    },
+    {
+      "id": "p-com-d2",
+      "title": "Im Kleiderladen",
+      "lesson": "p-com-l2",
+      "turns": [
+        {
+          "lokal": "p-com-13"
+        },
+        {
+          "ich": "p-com-14",
+          "wrong": [
+            "p-com-20",
+            "p-com-04"
+          ]
+        },
+        {
+          "info": "Du hast ein T-Shirt gefunden und gehst zur Verkäuferin."
+        },
+        {
+          "ich": "p-com-15",
+          "wrong": [
+            "p-com-26",
+            "p-com-07"
+          ]
+        },
+        {
+          "lokal": "p-com-31"
+        },
+        {
+          "ich": "p-com-17",
+          "wrong": [
+            "p-com-23",
+            "p-com-02"
+          ]
+        },
+        {
+          "lokal": "p-com-18"
+        },
+        {
+          "info": "Du kommst aus der Umkleide."
+        },
+        {
+          "ich": "p-com-19",
+          "wrong": [
+            "p-com-20",
+            "p-com-07"
+          ]
+        },
+        {
+          "ich": "p-com-16",
+          "wrong": [
+            "p-com-24",
+            "p-com-10"
+          ]
+        },
+        {
+          "lokal": "p-com-21"
+        },
+        {
+          "ich": "p-com-20",
+          "wrong": [
+            "p-com-14",
+            "p-com-30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-com-d3",
+      "title": "An der Kasse",
+      "lesson": "p-com-l3",
+      "turns": [
+        {
+          "lokal": "p-com-22"
+        },
+        {
+          "ich": "p-com-23",
+          "wrong": [
+            "p-com-20",
+            "p-com-05"
+          ]
+        },
+        {
+          "ich": "p-com-24",
+          "wrong": [
+            "p-com-26",
+            "p-com-15"
+          ]
+        },
+        {
+          "lokal": "p-com-25"
+        },
+        {
+          "info": "Du zahlst mit einem großen Schein."
+        },
+        {
+          "lokal": "p-com-27"
+        },
+        {
+          "ich": "p-com-28",
+          "wrong": [
+            "p-com-07",
+            "p-com-17"
+          ]
+        },
+        {
+          "lokal": "p-com-32"
+        },
+        {
+          "lokal": "p-com-29"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist im Mercado do Bolhão in Porto und kaufst Obst für ein Picknick. Claude spielt die Verkäuferin am Stand.",
+    "situationBr": "Du bist auf einem Wochenmarkt (feira) in São Paulo und kaufst Obst für ein Picknick. Claude spielt die Verkäuferin am Stand.",
+    "goals": [
+      "Nach dem Preis fragen",
+      "Eine Menge bestellen (ein Kilo, ein halbes Kilo)",
+      "Etwas probieren",
+      "Bezahlen und nach einer Tüte fragen"
+    ],
+    "phrases": [
+      "p-com-02",
+      "p-com-04",
+      "p-com-05",
+      "p-com-10",
+      "p-com-07",
+      "p-com-09"
+    ]
+  }
+}

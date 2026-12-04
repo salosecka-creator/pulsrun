@@ -11,6 +11,8 @@ export type Gender = 'm' | 'f';
 export type Speaker = 'ich' | 'lokal';
 export type Register = 'formell' | 'locker' | 'neutral';
 export type Tense = 'presente' | 'pasado' | 'futuro';
+/** Sprachniveau nach dem Europäischen Referenzrahmen */
+export type Level = 'A1' | 'A2';
 
 /** Ein Satz, wie er in den JSON-Dateien steht. Felder mit "Mx" überschreiben für Lateinamerika. */
 export interface RawSentence {
@@ -106,6 +108,8 @@ export interface RawScenario {
   title: string;
   titleMx?: string;
   icon: string;
+  /** Niveau des Themas (ohne Angabe: A1) */
+  level?: Level;
   claude: { topic: string; roleplay: string; roleplayMx?: string };
   mission: Mission;
   lessons: RawLesson[];
@@ -188,6 +192,7 @@ export interface Scenario {
   id: string;
   title: string;
   icon: string;
+  level: Level;
   claude: { topic: string; roleplay: string };
   mission: { situation: string; goals: string[]; phrases: string[] };
   lessons: Lesson[];

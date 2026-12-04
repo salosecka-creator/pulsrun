@@ -1,0 +1,857 @@
+{
+  "id": "contar",
+  "title": "Erzählen, was war",
+  "icon": "📖",
+  "level": "A2",
+  "claude": {
+    "topic": "Von Erlebnissen erzählen: Wochenende, Tagesablauf, Urlaub, Vergangenheitsformen",
+    "roleplay": "Du bist eine Freundin aus Lissabon. Frag mich, was ich am Wochenende und im letzten Urlaub gemacht habe, und reagier mit Que bom!, Que pena! oder A sério?. Sprich mich mit tu an.",
+    "roleplayBr": "Du bist eine Freundin aus Belo Horizonte. Frag mich, was ich am Wochenende und im letzten Urlaub gemacht habe, und reagier mit Que bom!, Que pena! oder Sério?. Sprich mich mit você an."
+  },
+  "lessons": [
+    {
+      "id": "p-con-l1",
+      "title": "Gestern und am Wochenende",
+      "tip": {
+        "example": "No domingo fui à praia.",
+        "exampleBr": "Domingo fui pra praia.",
+        "de": "Am Sonntag war ich am Strand.",
+        "highlight": "fui",
+        "text": "Für Abgeschlossenes nimmst du die einfache Vergangenheit. Endung für „ich“: *-ei* bei -ar (jantei), *-i* bei -er und -ir (comi, parti).",
+        "bridge": "*fui* ist die Vergangenheit von ir *und* von ser: *fui* à praia (ich war am Strand), *foi* ótimo (es war super).",
+        "bridgeBr": "*fui* ist die Vergangenheit von ir *und* von ser: *fui* pra praia (ich war am Strand), *foi* muito legal (es war richtig cool)."
+      },
+      "sentences": [
+        "p-con-01",
+        "p-con-08",
+        "p-con-04",
+        "p-con-02",
+        "p-con-10",
+        "p-con-33",
+        "p-con-03",
+        "p-con-09",
+        "p-con-05",
+        "p-con-06",
+        "p-con-07"
+      ]
+    },
+    {
+      "id": "p-con-l2",
+      "title": "Heute und schon mal",
+      "tip": {
+        "example": "Hoje trabalhei muito.",
+        "de": "Heute habe ich viel gearbeitet.",
+        "highlight": "trabalhei",
+        "text": "Portugiesisch hat keine „habe gemacht“-Form wie das Deutsche. Für alles Abgeschlossene, auch für heute, nimmst du die einfache Vergangenheit: hoje *trabalhei*, ainda não *almocei*, já *estiveste* no Porto?",
+        "textBr": "Portugiesisch hat keine „habe gemacht“-Form wie das Deutsche. Für alles Abgeschlossene, auch für heute, nimmst du die einfache Vergangenheit: hoje *trabalhei*, ainda não *almocei*, você já *foi* a Salvador?",
+        "bridge": "Vorsicht: *tenho trabalhado* heißt nicht „ich habe gearbeitet“, sondern „ich arbeite in letzter Zeit viel“."
+      },
+      "sentences": [
+        "p-con-11",
+        "p-con-12",
+        "p-con-13",
+        "p-con-14",
+        "p-con-18",
+        "p-con-19",
+        "p-con-20",
+        "p-con-15",
+        "p-con-16",
+        "p-con-17",
+        "p-con-34"
+      ]
+    },
+    {
+      "id": "p-con-l3",
+      "title": "Wie es war",
+      "tip": {
+        "example": "Estava imenso calor.",
+        "exampleBr": "Estava muito calor.",
+        "de": "Es war sehr heiß.",
+        "highlight": "Estava",
+        "text": "Beschreibungen in der Vergangenheit (Wetter, Stimmung, wie etwas war) stehen in der *-ava/-ia*-Form: *estava* calor, *havia* muita gente, *era* bonito.",
+        "textBr": "Beschreibungen in der Vergangenheit (Wetter, Stimmung, wie etwas war) stehen in der *-ava/-ia*-Form: *estava* calor, *tinha* muita gente, *era* lindo.",
+        "bridge": "Faustregel: die Kulisse mit -ava/-ia (*esperava*, ich wartete), das plötzliche Ereignis mit der einfachen Vergangenheit (*começou* a chover, es fing an zu regnen)."
+      },
+      "sentences": [
+        "p-con-21",
+        "p-con-22",
+        "p-con-23",
+        "p-con-24",
+        "p-con-31",
+        "p-con-29",
+        "p-con-28",
+        "p-con-32",
+        "p-con-25",
+        "p-con-26",
+        "p-con-27",
+        "p-con-30"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "p-con-01",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "O que fizeste no fim de semana?",
+      "br": "O que você fez no fim de semana?",
+      "de": "Was hast du am Wochenende gemacht?",
+      "verbs": [
+        "fazer"
+      ],
+      "tense": "pasado",
+      "note": "fizeste ist die Vergangenheit von fazer (du machtest). fazer ist unregelmäßig: fiz, fizeste, fez.",
+      "noteBr": "fez ist die Vergangenheit von fazer. fazer ist unregelmäßig: fiz, fez, fizemos."
+    },
+    {
+      "id": "p-con-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "No domingo fui à praia.",
+      "br": "Domingo fui pra praia.",
+      "de": "Am Sonntag war ich am Strand.",
+      "verbs": [
+        "ir"
+      ],
+      "tense": "pasado",
+      "tip": "„ich ging/fuhr“ heißt fui",
+      "note": "Wörtlich: Am Sonntag ging ich an den Strand. fui ist die Vergangenheit von ir und von ser.",
+      "noteBr": "In Brasilien fällt das no vor Wochentagen oft weg: domingo fui …",
+      "traps": [
+        "verbendung",
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-con-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Ontem jantei num restaurante muito bom.",
+      "de": "Gestern habe ich in einem sehr guten Restaurant zu Abend gegessen.",
+      "verbs": [
+        "jantar"
+      ],
+      "tense": "pasado",
+      "note": "Bei -ar-Verben endet „ich“ in der Vergangenheit auf -ei: jantei, trabalhei, falei. num ist em + um.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-con-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "No sábado vi um filme.",
+      "br": "Sábado vi um filme.",
+      "de": "Am Samstag habe ich einen Film gesehen.",
+      "verbs": [
+        "ver"
+      ],
+      "tense": "pasado",
+      "note": "vi ist die Vergangenheit von ver (ich sah).",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-con-05",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Então, como foi?",
+      "br": "E aí, como foi?",
+      "de": "Und, wie war es?",
+      "verbs": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "note": "Então heißt hier „und, also“. Für ein Erlebnis fragt man mit foi.",
+      "noteBr": "E aí? heißt „Und?“ oder „Na?“ und ist in Brasilien sehr häufig."
+    },
+    {
+      "id": "p-con-06",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Foi ótimo.",
+      "br": "Foi muito legal.",
+      "de": "Es war super.",
+      "deBr": "Es war richtig cool.",
+      "verbs": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "noteBr": "legal heißt in Brasilien „cool, nett“, nicht legal.",
+      "traps": [
+        "falsche-freunde"
+      ]
+    },
+    {
+      "id": "p-con-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Foi um bocado aborrecido.",
+      "br": "Foi meio chato.",
+      "de": "Es war ein bisschen langweilig.",
+      "verbs": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "note": "aborrecido heißt in Portugal langweilig. um bocado heißt ein bisschen.",
+      "noteBr": "chato heißt langweilig oder nervig. meio heißt hier „irgendwie, ziemlich“."
+    },
+    {
+      "id": "p-con-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Levantei-me muito tarde.",
+      "br": "Acordei muito tarde.",
+      "de": "Ich bin sehr spät aufgestanden.",
+      "deBr": "Ich bin sehr spät aufgewacht.",
+      "verbs": [
+        "levantar-se"
+      ],
+      "verbsBr": [
+        "acordar"
+      ],
+      "tense": "pasado",
+      "note": "Das me hängt in Portugal hinten: levantei-me (ich stand auf).",
+      "noteBr": "acordar heißt aufwachen. In Brasilien sagt man das meist statt aufstehen.",
+      "traps": [
+        "reflexiv",
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-con-09",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Comi bacalhau com a minha família.",
+      "br": "Comi feijoada com minha família.",
+      "de": "Ich habe mit meiner Familie Stockfisch gegessen.",
+      "deBr": "Ich habe mit meiner Familie Feijoada gegessen.",
+      "verbs": [
+        "comer"
+      ],
+      "tense": "pasado",
+      "note": "In Portugal steht vor minha meist ein Artikel: a minha família. Bei -er-Verben endet „ich“ in der Vergangenheit auf -i: comi.",
+      "noteBr": "In Brasilien steht vor minha meist kein Artikel: minha família. Feijoada ist ein Bohneneintopf.",
+      "traps": [
+        "artikel",
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-con-10",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Com quem foste?",
+      "br": "Você foi com quem?",
+      "de": "Mit wem warst du da?",
+      "verbs": [
+        "ir"
+      ],
+      "tense": "pasado",
+      "note": "foste ist die du-Form der Vergangenheit von ir.",
+      "noteBr": "In Brasilien steht das Fragewort oft am Ende: você foi com quem?"
+    },
+    {
+      "id": "p-con-11",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Como correu o teu dia?",
+      "br": "Como foi o seu dia?",
+      "de": "Wie ist dein Tag gelaufen?",
+      "deBr": "Wie war dein Tag?",
+      "verbs": [
+        "correr"
+      ],
+      "verbsBr": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "note": "correr heißt hier „verlaufen“: Como correu? (Wie ist es gelaufen?)",
+      "noteBr": "seu heißt in Brasilien meist „dein“ (zu você)."
+    },
+    {
+      "id": "p-con-12",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Hoje trabalhei muito.",
+      "de": "Heute habe ich viel gearbeitet.",
+      "verbs": [
+        "trabalhar"
+      ],
+      "tense": "pasado",
+      "tip": "„heute habe ich gearbeitet“ heißt hoje trabalhei",
+      "note": "Auch für heute nimmt man die einfache Vergangenheit: trabalhei. muito steht hier nach dem Verb und heißt viel.",
+      "traps": [
+        "verbendung",
+        "muy-mucho"
+      ]
+    },
+    {
+      "id": "p-con-13",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Esta manhã fui ao mercado.",
+      "br": "Hoje de manhã fui à feira.",
+      "de": "Heute Morgen war ich auf dem Markt.",
+      "verbs": [
+        "ir"
+      ],
+      "tense": "pasado",
+      "note": "esta manhã heißt heute Morgen. ao ist a + o.",
+      "noteBr": "hoje de manhã heißt heute Morgen. a feira ist der Wochenmarkt.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-con-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Ainda não almocei.",
+      "de": "Ich habe noch nicht zu Mittag gegessen.",
+      "verbs": [
+        "almoçar"
+      ],
+      "tense": "pasado",
+      "note": "ainda não heißt noch nicht. Auch hier steht die einfache Vergangenheit. ç wird vor e zu c: almocei.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-con-15",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Já estiveste no Porto?",
+      "br": "Você já foi a Salvador?",
+      "de": "Warst du schon mal in Porto?",
+      "deBr": "Warst du schon mal in Salvador?",
+      "verbs": [
+        "estar"
+      ],
+      "verbsBr": [
+        "ir"
+      ],
+      "tense": "pasado",
+      "note": "já heißt hier „schon mal“. Porto steht mit Artikel: o Porto, no Porto.",
+      "noteBr": "Für „warst du schon mal“ sagt man in Brasilien meist já foi (wörtlich: bist du schon hingefahren)."
+    },
+    {
+      "id": "p-con-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Não, nunca estive lá.",
+      "br": "Não, nunca fui.",
+      "de": "Nein, da war ich noch nie.",
+      "verbs": [
+        "estar"
+      ],
+      "verbsBr": [
+        "ir"
+      ],
+      "tense": "pasado",
+      "note": "nunca heißt nie und steht vor dem Verb."
+    },
+    {
+      "id": "p-con-17",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Sim, estive lá no ano passado.",
+      "br": "Sim, fui no ano passado.",
+      "de": "Ja, ich war letztes Jahr dort.",
+      "deBr": "Ja, ich war letztes Jahr da.",
+      "verbs": [
+        "estar"
+      ],
+      "verbsBr": [
+        "ir"
+      ],
+      "tense": "pasado",
+      "note": "estive ist die Vergangenheit von estar (ich war). no ano passado heißt letztes Jahr."
+    },
+    {
+      "id": "p-con-18",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Já acabaste?",
+      "br": "Já terminou?",
+      "de": "Bist du schon fertig?",
+      "verbs": [
+        "acabar"
+      ],
+      "verbsBr": [
+        "terminar"
+      ],
+      "tense": "pasado",
+      "note": "Wörtlich: Hast du schon beendet? Portugiesisch braucht dafür kein „haben“.",
+      "noteBr": "Wörtlich: Hast du schon beendet? In Brasilien fällt das você oft weg."
+    },
+    {
+      "id": "p-con-19",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Sim, já acabei.",
+      "br": "Sim, já terminei.",
+      "de": "Ja, ich bin schon fertig.",
+      "verbs": [
+        "acabar"
+      ],
+      "verbsBr": [
+        "terminar"
+      ],
+      "tense": "pasado"
+    },
+    {
+      "id": "p-con-20",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Esta semana aprendi muitas palavras novas.",
+      "de": "Diese Woche habe ich viele neue Wörter gelernt.",
+      "verbs": [
+        "aprender"
+      ],
+      "tense": "pasado",
+      "note": "muitas passt sich an as palavras an (weiblich, Mehrzahl).",
+      "traps": [
+        "muy-mucho",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-con-21",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Estava imenso calor.",
+      "br": "Estava muito calor.",
+      "de": "Es war sehr heiß.",
+      "verbs": [
+        "estar"
+      ],
+      "tense": "pasado",
+      "note": "Wetter beschreibt man mit estava: estava calor, estava frio. imenso heißt in Portugal „sehr viel“.",
+      "noteBr": "Wetter beschreibt man mit estava oder fazia: estava calor, fazia frio.",
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "p-con-22",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Havia muita gente.",
+      "br": "Tinha muita gente.",
+      "de": "Es waren viele Leute da.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "tense": "pasado",
+      "note": "havia heißt es gab. a gente heißt hier Leute und ist Einzahl: muita gente.",
+      "noteBr": "Für „es gab“ sagt man in Brasilien meist tinha. muita gente heißt viele Leute.",
+      "traps": [
+        "muy-mucho",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-con-23",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "O hotel era muito bonito.",
+      "br": "O hotel era lindo.",
+      "de": "Das Hotel war sehr schön.",
+      "deBr": "Das Hotel war wunderschön.",
+      "verbs": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "note": "era ist die Beschreibungsform von ser: era bonito (es war schön).",
+      "noteBr": "lindo heißt wunderschön und ist in Brasilien sehr beliebt.",
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "p-con-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Quando era [[pequeno|pequena]], jogava muito futebol.",
+      "br": "Quando eu era criança, jogava muito futebol.",
+      "de": "Als Kind habe ich viel Fußball gespielt.",
+      "verbs": [
+        "ser",
+        "jogar"
+      ],
+      "tense": "pasado",
+      "note": "Als Kind heißt in Portugal oft quando era pequeno (als ich klein war). Was früher regelmäßig war, steht in der -ava-Form: jogava.",
+      "noteBr": "quando eu era criança heißt als ich ein Kind war. Was früher regelmäßig war, steht in der -ava-Form: jogava.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-con-25",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Que bom!",
+      "de": "Wie schön!"
+    },
+    {
+      "id": "p-con-26",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Que pena!",
+      "de": "Wie schade!"
+    },
+    {
+      "id": "p-con-27",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "A sério?",
+      "br": "Sério?",
+      "de": "Im Ernst?"
+    },
+    {
+      "id": "p-con-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "No fim, perdi o comboio.",
+      "br": "No final, perdi o ônibus.",
+      "de": "Am Ende habe ich den Zug verpasst.",
+      "deBr": "Am Ende habe ich den Bus verpasst.",
+      "verbs": [
+        "perder"
+      ],
+      "tense": "pasado",
+      "note": "perder heißt verlieren und verpassen. Die ich-Form ist unregelmäßig: perdi.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-con-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Enquanto esperava, começou a chover.",
+      "de": "Während ich wartete, fing es an zu regnen.",
+      "verbs": [
+        "esperar",
+        "começar",
+        "chover"
+      ],
+      "tense": "pasado",
+      "note": "Kulisse mit -ava (esperava), plötzliches Ereignis mit der einfachen Vergangenheit (começou). Nach começar folgt a + Grundform.",
+      "traps": [
+        "verbendung",
+        "fehlendes-wort"
+      ]
+    },
+    {
+      "id": "p-con-30",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "pt": "Diverti-me imenso.",
+      "br": "Me diverti muito.",
+      "de": "Ich hatte viel Spaß.",
+      "verbs": [
+        "divertir-se"
+      ],
+      "tense": "pasado",
+      "note": "Wörtlich: Ich habe mich riesig amüsiert. Das me hängt in Portugal hinten.",
+      "noteBr": "Wörtlich: Ich habe mich sehr amüsiert. In Brasilien steht das me vorne, auch am Satzanfang.",
+      "traps": [
+        "reflexiv",
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-con-31",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "E depois, o que aconteceu?",
+      "de": "Und was ist dann passiert?",
+      "verbs": [
+        "acontecer"
+      ],
+      "tense": "pasado",
+      "note": "aconteceu ist die Vergangenheit von acontecer (passieren)."
+    },
+    {
+      "id": "p-con-32",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Cheguei a casa às três da manhã.",
+      "br": "Cheguei em casa às três da manhã.",
+      "de": "Ich bin um drei Uhr morgens nach Hause gekommen.",
+      "verbs": [
+        "chegar"
+      ],
+      "tense": "pasado",
+      "note": "nach Hause heißt in Portugal a casa, ohne Artikel.",
+      "noteBr": "In Brasilien sagt man chegar em casa (wörtlich: im Haus ankommen).",
+      "traps": [
+        "a-en"
+      ]
+    },
+    {
+      "id": "p-con-33",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Com uns amigos do trabalho.",
+      "de": "Mit ein paar Freunden von der Arbeit.",
+      "note": "do ist de + o: do trabalho.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-con-34",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Tens de ir!",
+      "br": "Você tem que ir!",
+      "de": "Da musst du hin!",
+      "verbs": [
+        "ter",
+        "ir"
+      ],
+      "traps": [
+        "tener-que"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "p-con-d1",
+      "title": "Wie war dein Wochenende?",
+      "lesson": "p-con-l1",
+      "turns": [
+        {
+          "lokal": "p-con-01"
+        },
+        {
+          "ich": "p-con-08",
+          "wrong": [
+            "p-con-14",
+            "p-con-23"
+          ]
+        },
+        {
+          "ich": "p-con-04",
+          "wrong": [
+            "p-con-22",
+            "p-con-19"
+          ]
+        },
+        {
+          "lokal": "p-con-05"
+        },
+        {
+          "ich": "p-con-07",
+          "wrong": [
+            "p-con-33",
+            "p-con-16"
+          ]
+        },
+        {
+          "ich": "p-con-02",
+          "wrong": [
+            "p-con-17",
+            "p-con-20"
+          ]
+        },
+        {
+          "lokal": "p-con-10"
+        },
+        {
+          "ich": "p-con-33",
+          "wrong": [
+            "p-con-07",
+            "p-con-21"
+          ]
+        },
+        {
+          "lokal": "p-con-25"
+        },
+        {
+          "ich": "p-con-30",
+          "wrong": [
+            "p-con-28",
+            "p-con-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-con-d2",
+      "title": "Wie war dein Tag?",
+      "lesson": "p-con-l2",
+      "turns": [
+        {
+          "lokal": "p-con-11"
+        },
+        {
+          "ich": "p-con-12",
+          "wrong": [
+            "p-con-24",
+            "p-con-33"
+          ]
+        },
+        {
+          "ich": "p-con-13",
+          "wrong": [
+            "p-con-23",
+            "p-con-29"
+          ]
+        },
+        {
+          "ich": "p-con-14",
+          "wrong": [
+            "p-con-06",
+            "p-con-22"
+          ]
+        },
+        {
+          "info": "Später sprecht ihr über Reisen."
+        },
+        {
+          "lokal": "p-con-15"
+        },
+        {
+          "ich": "p-con-16",
+          "wrong": [
+            "p-con-12",
+            "p-con-08"
+          ]
+        },
+        {
+          "lokal": "p-con-34"
+        }
+      ]
+    },
+    {
+      "id": "p-con-d3",
+      "title": "Ein verrückter Ausflug",
+      "lesson": "p-con-l3",
+      "turns": [
+        {
+          "lokal": "p-con-05"
+        },
+        {
+          "ich": "p-con-23",
+          "wrong": [
+            "p-con-14",
+            "p-con-19"
+          ]
+        },
+        {
+          "ich": "p-con-21",
+          "wrong": [
+            "p-con-33",
+            "p-con-16"
+          ]
+        },
+        {
+          "ich": "p-con-22",
+          "wrong": [
+            "p-con-19",
+            "p-con-12"
+          ]
+        },
+        {
+          "lokal": "p-con-31"
+        },
+        {
+          "ich": "p-con-29",
+          "wrong": [
+            "p-con-16",
+            "p-con-33"
+          ]
+        },
+        {
+          "ich": "p-con-28",
+          "wrong": [
+            "p-con-13",
+            "p-con-02"
+          ]
+        },
+        {
+          "lokal": "p-con-26"
+        },
+        {
+          "ich": "p-con-32",
+          "wrong": [
+            "p-con-17",
+            "p-con-20"
+          ]
+        },
+        {
+          "lokal": "p-con-27"
+        },
+        {
+          "ich": "p-con-30",
+          "wrong": [
+            "p-con-07",
+            "p-con-14"
+          ]
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Eine Freundin aus Lissabon fragt dich, wie dein letzter Urlaub war. Erzähl ihr davon. Claude spielt die Freundin.",
+    "situationBr": "Eine Freundin aus Belo Horizonte fragt dich, wie dein letzter Urlaub war. Erzähl ihr davon. Claude spielt die Freundin.",
+    "goals": [
+      "Erzählen, wohin du gefahren bist und mit wem",
+      "Beschreiben, wie es war (Wetter, Hotel, Leute)",
+      "Etwas erzählen, das schiefgegangen ist",
+      "Sagen, ob es dir gefallen hat"
+    ],
+    "phrases": [
+      "p-con-02",
+      "p-con-21",
+      "p-con-22",
+      "p-con-23",
+      "p-con-28",
+      "p-con-30"
+    ]
+  }
+}

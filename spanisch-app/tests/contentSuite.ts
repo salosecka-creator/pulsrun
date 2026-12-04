@@ -115,6 +115,12 @@ describe(`Inhalte ${lang}`, () => {
     }
   });
 
+  it('jedes Thema hat ein Niveau, A1 kommt vor A2', () => {
+    const levels = scenarioFiles().map((sc) => sc.level);
+    levels.forEach((l, i) => expect(['A1', 'A2'], scenarioFiles()[i].id).toContain(l));
+    expect(levels.join(','), 'Reihenfolge').toBe([...levels].sort().join(','));
+  });
+
   it('Glossar enthält keine leeren Einträge', () => {
     for (const [k, v] of Object.entries(glossary())) expect(v.trim(), k).not.toBe('');
   });

@@ -234,6 +234,7 @@ export function buildContent(region: Region, profile: Profile | null, extra: Sen
       id: raw.id,
       title: variant<string>(rr, 'title', alt)!,
       icon: raw.icon,
+      level: raw.level ?? 'A1',
       claude: { topic: raw.claude.topic, roleplay: variant<string>(rr.claude, 'roleplay', alt)! },
       mission: {
         situation: variant<string>(rr.mission, 'situation', alt)!,

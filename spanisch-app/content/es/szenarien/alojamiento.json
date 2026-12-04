@@ -1,0 +1,364 @@
+{
+  "id": "alojamiento",
+  "title": "Hotel und Unterkunft",
+  "icon": "🏨",
+  "level": "A1",
+  "claude": {
+    "topic": "Im Hotel: einchecken, Fragen an der Rezeption, Probleme im Zimmer melden",
+    "roleplay": "Du arbeitest an der Rezeption eines kleinen Hotels in Sevilla. Ich checke ein. Frag nach Reservierung und Pass, nenn Zimmernummer, Stockwerk (planta) und Frühstückszeiten. Später melde ich ein Problem im Zimmer.",
+    "roleplayMx": "Du arbeitest an der Rezeption eines kleinen Hotels in Mérida, Yucatán. Ich checke ein. Frag nach Reservierung und Pass, nenn Zimmernummer, Stockwerk (piso) und Frühstückszeiten. Später melde ich ein Problem im Zimmer."
+  },
+  "lessons": [
+    {
+      "id": "alo-l1",
+      "title": "Einchecken",
+      "tip": {
+        "example": "Tengo una reserva para dos noches.",
+        "exampleMx": "Tengo una reservación para dos noches.",
+        "de": "Ich habe eine Reservierung für zwei Nächte.",
+        "highlight": "para",
+        "text": "„für“ mit einer Dauer oder Personenzahl heißt *para*: una reserva *para* dos noches, una mesa *para* dos personas.",
+        "textMx": "„für“ mit einer Dauer oder Personenzahl heißt *para*: una reservación *para* dos noches, una mesa *para* dos personas.",
+        "bridge": "Stockwerke: *la planta baja* ist das Erdgeschoss, *la primera planta* der erste Stock.",
+        "bridgeMx": "Stockwerke: *la planta baja* ist das Erdgeschoss, *el primer piso* der erste Stock."
+      },
+      "sentences": ["alo-01", "alo-02", "alo-03", "alo-04", "alo-05", "alo-06", "alo-07", "alo-10", "alo-08", "alo-09"]
+    },
+    {
+      "id": "alo-l2",
+      "title": "Fragen an der Rezeption",
+      "tip": {
+        "example": "¿Dónde se puede aparcar?",
+        "exampleMx": "¿Dónde se puede estacionar?",
+        "de": "Wo kann man parken?",
+        "highlight": "se puede",
+        "text": "*se puede* + Grundform heißt „man kann“: ¿*Se puede* pagar con tarjeta? (Kann man mit Karte zahlen?), ¿*Se puede* fumar aquí? (Darf man hier rauchen?)",
+        "bridge": "Für dich selbst bittest du mit *¿Me puede …?*: ¿Me puede dar otra toalla? (Können Sie mir noch ein Handtuch geben?)"
+      },
+      "sentences": ["alo-17", "alo-18", "alo-15", "alo-16", "alo-14", "alo-19", "alo-20", "alo-13", "alo-11", "alo-12"]
+    },
+    {
+      "id": "alo-l3",
+      "title": "Probleme im Zimmer",
+      "tip": {
+        "example": "La ducha no funciona.",
+        "exampleMx": "La regadera no funciona.",
+        "de": "Die Dusche funktioniert nicht.",
+        "highlight": "no funciona",
+        "text": "Ein Problem meldest du mit dem Ding und *no funciona*: la luz *no funciona* (das Licht geht nicht), el wifi *no funciona*. Das no steht immer direkt vor dem Verb.",
+        "bridge": "Vorsicht: *caliente* heißt warm oder heiß, nicht kalt! Kalt heißt *frío*: agua fría (kaltes Wasser)."
+      },
+      "sentences": ["alo-21", "alo-22", "alo-23", "alo-24", "alo-25", "alo-29", "alo-26", "alo-27", "alo-28", "alo-30"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "alo-01", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "Buenas tardes, [[bienvenido|bienvenida]]. ¿Tiene reserva?",
+      "mx": "Buenas tardes, [[bienvenido|bienvenida]]. ¿Tiene reservación?",
+      "de": "Guten Tag, willkommen. Haben Sie eine Reservierung?",
+      "verbs": ["tener"],
+      "note": "Bei der Reservierung fällt das una oft weg: ¿Tiene reserva?",
+      "noteMx": "Reservierung heißt in Mexiko la reservación, in Spanien la reserva."
+    },
+    {
+      "id": "alo-02", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Sí, tengo una reserva para dos noches.",
+      "mx": "Sí, tengo una reservación para dos noches.",
+      "de": "Ja, ich habe eine Reservierung für zwei Nächte.",
+      "verbs": ["tener"],
+      "tip": "„für zwei Nächte“ heißt para dos noches",
+      "note": "„für“ mit einer Dauer heißt para: para dos noches, para una semana.",
+      "traps": ["por-para"]
+    },
+    {
+      "id": "alo-03", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "¿Me deja su pasaporte, por favor?",
+      "mx": "¿Me permite su pasaporte, por favor?",
+      "de": "Darf ich bitte Ihren Pass haben?",
+      "verbs": ["dejar"],
+      "verbsMx": ["permitir"],
+      "note": "Wörtlich: Lassen Sie mir Ihren Pass? Ein Personalausweis heißt el DNI (Spanien) oder la identificación.",
+      "noteMx": "Wörtlich: Erlauben Sie mir Ihren Pass? Mit ¿Me permite …? bittet man in Mexiko sehr höflich um etwas."
+    },
+    {
+      "id": "alo-04", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Sí, aquí tiene.",
+      "de": "Ja, bitte schön.",
+      "verbs": ["tener"],
+      "note": "Wörtlich: Hier haben Sie. Das sagst du immer, wenn du jemandem etwas gibst."
+    },
+    {
+      "id": "alo-05", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "Su habitación es la doscientos cuatro, en la segunda planta.",
+      "mx": "Su habitación es la doscientos cuatro, en el segundo piso.",
+      "de": "Ihr Zimmer ist die 204, im zweiten Stock.",
+      "verbs": ["ser"],
+      "note": "Stockwerk heißt in Spanien la planta. Zimmernummern sagt man als ganze Zahl: la doscientos cuatro.",
+      "noteMx": "Stockwerk heißt in Mexiko el piso. Zimmernummern sagt man als ganze Zahl: la doscientos cuatro."
+    },
+    {
+      "id": "alo-06", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "El desayuno es de siete a diez.",
+      "de": "Frühstück gibt es von sieben bis zehn.",
+      "verbs": ["ser"],
+      "note": "von … bis heißt de … a: de siete a diez, de lunes a viernes."
+    },
+    {
+      "id": "alo-07", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Dónde está el ascensor?",
+      "mx": "¿Dónde está el elevador?",
+      "de": "Wo ist der Aufzug?",
+      "verbs": ["estar"],
+      "noteMx": "Aufzug heißt in Mexiko el elevador, in Spanien el ascensor."
+    },
+    {
+      "id": "alo-08", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿A qué hora hay que dejar la habitación?",
+      "de": "Bis wann muss man das Zimmer räumen?",
+      "verbs": ["haber", "dejar"],
+      "note": "hay que + Grundform heißt „man muss“: hay que pagar (man muss zahlen).",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "alo-09", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Antes de las doce.",
+      "de": "Vor zwölf Uhr.",
+      "note": "Uhrzeiten stehen mit las: antes de las doce, a las doce."
+    },
+    {
+      "id": "alo-10", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Cuál es la contraseña del wifi?",
+      "de": "Wie lautet das WLAN-Passwort?",
+      "verbs": ["ser"],
+      "note": "WLAN heißt el wifi. Bei „welches“ vor es nimmt man cuál, nicht qué.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "alo-11", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Puedo dejar la maleta aquí?",
+      "de": "Kann ich den Koffer hier lassen?",
+      "verbs": ["poder", "dejar"],
+      "note": "Das fragst du am Abreisetag, wenn dein Zug oder Flug erst später geht.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "alo-12", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Sí, claro, se la guardamos.",
+      "de": "Ja, klar, wir bewahren ihn für Sie auf.",
+      "verbs": ["guardar"],
+      "note": "se la heißt hier „Ihnen ihn“ (la maleta). Lern es als festen Ausdruck."
+    },
+    {
+      "id": "alo-13", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "¿Me puede dar otra toalla?",
+      "de": "Können Sie mir noch ein Handtuch geben?",
+      "verbs": ["poder", "dar"],
+      "note": "„noch ein“ heißt otro/otra, ohne un davor: otra toalla, otra almohada.",
+      "traps": ["artikel"]
+    },
+    {
+      "id": "alo-14", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿La habitación tiene aire acondicionado?",
+      "mx": "¿La habitación tiene clima?",
+      "de": "Hat das Zimmer eine Klimaanlage?",
+      "verbs": ["tener"],
+      "noteMx": "Klimaanlage heißt in Mexiko meist el clima, seltener aire acondicionado."
+    },
+    {
+      "id": "alo-15", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Dónde se puede aparcar?",
+      "mx": "¿Dónde se puede estacionar?",
+      "de": "Wo kann man parken?",
+      "verbs": ["poder", "aparcar"],
+      "verbsMx": ["poder", "estacionar"],
+      "note": "se puede + Grundform heißt „man kann“. Parken heißt in Spanien aparcar.",
+      "noteMx": "se puede + Grundform heißt „man kann“. Parken heißt in Mexiko estacionar."
+    },
+    {
+      "id": "alo-16", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Hay un parking aquí al lado.",
+      "mx": "Hay un estacionamiento aquí a un lado.",
+      "de": "Gleich nebenan gibt es ein Parkhaus.",
+      "deMx": "Gleich daneben gibt es einen Parkplatz.",
+      "verbs": ["haber"],
+      "note": "aquí al lado heißt gleich nebenan.",
+      "noteMx": "Parkplatz heißt in Mexiko el estacionamiento. aquí a un lado heißt gleich daneben."
+    },
+    {
+      "id": "alo-17", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "¿Me recomienda algún restaurante cerca?",
+      "de": "Können Sie mir ein Restaurant in der Nähe empfehlen?",
+      "verbs": ["recomendar"],
+      "note": "Wörtlich: Empfehlen Sie mir irgendein Restaurant in der Nähe? Das e im Stamm wird zu ie: recomendar → recomienda.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "alo-18", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Hay uno muy bueno en esta calle.",
+      "de": "In dieser Straße gibt es ein sehr gutes.",
+      "verbs": ["haber"],
+      "note": "Ohne Wort danach wird un zu uno: hay uno muy bueno.",
+      "traps": ["muy-mucho"]
+    },
+    {
+      "id": "alo-19", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿A qué hora cierra la recepción?",
+      "de": "Wann schließt die Rezeption?",
+      "verbs": ["cerrar"],
+      "note": "cerrar heißt schließen. Das e im Stamm wird zu ie: cierra.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "alo-20", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Está abierta las veinticuatro horas.",
+      "de": "Sie ist rund um die Uhr geöffnet.",
+      "verbs": ["estar"],
+      "note": "abierta endet auf -a, weil la recepción weiblich ist. Bei el bar: está abierto.",
+      "traps": ["genus-endung"]
+    },
+    {
+      "id": "alo-21", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "Perdone, hay un problema con la habitación.",
+      "mx": "Disculpe, hay un problema con la habitación.",
+      "de": "Entschuldigung, es gibt ein Problem mit dem Zimmer.",
+      "verbs": ["haber"],
+      "note": "Mit Perdone sprichst du jemanden höflich an.",
+      "noteMx": "Mit Disculpe sprichst du in Mexiko jemanden höflich an."
+    },
+    {
+      "id": "alo-22", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "La ducha no funciona.",
+      "mx": "La regadera no funciona.",
+      "de": "Die Dusche funktioniert nicht.",
+      "verbs": ["funcionar"],
+      "noteMx": "Dusche heißt in Mexiko la regadera, in Spanien la ducha."
+    },
+    {
+      "id": "alo-23", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "No hay agua caliente.",
+      "de": "Es gibt kein warmes Wasser.",
+      "verbs": ["haber"],
+      "note": "caliente heißt warm oder heiß, nicht kalt! Kalt heißt frío: agua fría.",
+      "traps": ["falsche-freunde"]
+    },
+    {
+      "id": "alo-24", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "El aire acondicionado no funciona.",
+      "mx": "El clima no funciona.",
+      "de": "Die Klimaanlage funktioniert nicht.",
+      "verbs": ["funcionar"]
+    },
+    {
+      "id": "alo-25", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Hay mucho ruido por la noche.",
+      "mx": "Hay mucho ruido en la noche.",
+      "de": "Nachts ist es sehr laut.",
+      "verbs": ["haber"],
+      "note": "Wörtlich: Es gibt viel Lärm in der Nacht. Vor einem Ding steht mucho, nicht muy.",
+      "noteMx": "Nachts heißt in Mexiko en la noche, in Spanien por la noche. Vor einem Ding steht mucho, nicht muy.",
+      "traps": ["muy-mucho"]
+    },
+    {
+      "id": "alo-26", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Lo siento mucho. Ahora mismo mando a alguien.",
+      "mx": "Lo siento mucho. Ahorita mando a alguien.",
+      "de": "Das tut mir sehr leid. Ich schicke sofort jemanden.",
+      "verbs": ["mandar"],
+      "note": "ahora mismo heißt sofort. Vor Personen steht nach dem Verb ein a: mando a alguien.",
+      "noteMx": "ahorita heißt gleich. Vorsicht: In Mexiko kann ahorita auch „irgendwann später“ bedeuten."
+    },
+    {
+      "id": "alo-27", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "¿Quiere cambiar de habitación?",
+      "de": "Möchten Sie das Zimmer wechseln?",
+      "verbs": ["querer", "cambiar"],
+      "note": "cambiar de + Ding heißt etwas wechseln, ohne Artikel: cambiar de habitación, cambiar de tren.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "alo-28", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Sí, por favor, si es posible.",
+      "de": "Ja, bitte, wenn es möglich ist.",
+      "verbs": ["ser"],
+      "note": "si ohne Akzent heißt wenn, sí mit Akzent heißt ja."
+    },
+    {
+      "id": "alo-29", "who": "ich", "reg": "formell", "prio": 2,
+      "es": "¿Me puede traer otra almohada?",
+      "de": "Können Sie mir noch ein Kissen bringen?",
+      "verbs": ["poder", "traer"],
+      "note": "traer heißt bringen (zu mir her), llevar heißt mitnehmen (von hier weg).",
+      "traps": ["artikel"]
+    },
+    {
+      "id": "alo-30", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "La tarjeta de la puerta no funciona.",
+      "de": "Die Türkarte funktioniert nicht.",
+      "verbs": ["funcionar"],
+      "note": "Wörtlich: die Karte der Tür. Ein Schlüssel heißt la llave."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "alo-d1",
+      "title": "An der Rezeption",
+      "lesson": "alo-l1",
+      "turns": [
+        { "lokal": "alo-01" },
+        { "ich": "alo-02", "wrong": ["alo-23", "alo-15"] },
+        { "lokal": "alo-03" },
+        { "ich": "alo-04", "wrong": ["alo-28", "alo-21"] },
+        { "lokal": "alo-05" },
+        { "ich": "alo-07", "wrong": ["alo-22", "alo-13"] },
+        { "lokal": "alo-06" },
+        { "ich": "alo-10", "wrong": ["alo-19", "alo-25"] },
+        { "ich": "alo-08", "wrong": ["alo-24", "alo-17"] },
+        { "lokal": "alo-09" }
+      ]
+    },
+    {
+      "id": "alo-d2",
+      "title": "Fragen an der Rezeption",
+      "lesson": "alo-l2",
+      "turns": [
+        { "ich": "alo-17", "wrong": ["alo-22", "alo-04"] },
+        { "lokal": "alo-18" },
+        { "ich": "alo-15", "wrong": ["alo-02", "alo-23"] },
+        { "lokal": "alo-16" },
+        { "ich": "alo-19", "wrong": ["alo-28", "alo-24"] },
+        { "lokal": "alo-20" },
+        { "info": "Am Abreisetag. Dein Zug fährt erst am Abend." },
+        { "ich": "alo-11", "wrong": ["alo-25", "alo-07"] },
+        { "lokal": "alo-12" }
+      ]
+    },
+    {
+      "id": "alo-d3",
+      "title": "Ärger im Zimmer",
+      "lesson": "alo-l3",
+      "turns": [
+        { "info": "Du rufst an der Rezeption an." },
+        { "ich": "alo-21", "wrong": ["alo-04", "alo-10"] },
+        { "ich": "alo-22", "wrong": ["alo-17", "alo-02"] },
+        { "ich": "alo-23", "wrong": ["alo-11", "alo-07"] },
+        { "lokal": "alo-26" },
+        { "info": "Eine Stunde später rufst du noch einmal an." },
+        { "ich": "alo-25", "wrong": ["alo-06", "alo-15"] },
+        { "lokal": "alo-27" },
+        { "ich": "alo-28", "wrong": ["alo-13", "alo-08"] }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du kommst abends in deinem Hotel in Sevilla an und checkst ein. Später stellst du fest, dass die Klimaanlage im Zimmer nicht funktioniert. Claude spielt die Rezeptionistin.",
+    "situationMx": "Du kommst abends in deinem Hotel in Mérida (Yucatán) an und checkst ein. Später stellst du fest, dass die Klimaanlage im Zimmer nicht funktioniert. Claude spielt die Rezeptionistin.",
+    "goals": [
+      "Mit deiner Reservierung einchecken",
+      "Nach Frühstück oder WLAN fragen",
+      "Ein Problem im Zimmer melden",
+      "Nach einem Restaurant in der Nähe fragen"
+    ],
+    "phrases": ["alo-02", "alo-04", "alo-10", "alo-24", "alo-17"]
+  }
+}

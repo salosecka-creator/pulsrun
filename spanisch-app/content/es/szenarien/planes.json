@@ -1,0 +1,397 @@
+{
+  "id": "planes",
+  "title": "Sich verabreden",
+  "icon": "📅",
+  "level": "A2",
+  "claude": {
+    "topic": "Sich verabreden: Vorschläge machen, Tag, Uhrzeit und Treffpunkt ausmachen, absagen und verschieben",
+    "roleplay": "Du bist eine neue Bekannte aus Madrid. Wir schreiben uns und wollen am Wochenende etwas unternehmen. Schlag Aktivitäten vor, sag einmal ab (mit Grund) und verabrede dich dann mit mir. Benutz Wörter wie quedar, vale und me apetece.",
+    "roleplayMx": "Du bist eine neue Bekannte aus Mexiko-Stadt. Wir schreiben uns und wollen am Wochenende etwas unternehmen. Schlag Aktivitäten vor, sag einmal ab (mit Grund) und verabrede dich dann mit mir. Benutz Wörter wie nos vemos, sale und se me antoja."
+  },
+  "lessons": [
+    {
+      "id": "pla-l1",
+      "title": "Vorschlagen und zusagen",
+      "tip": {
+        "example": "¿Quedamos mañana?",
+        "exampleMx": "¿Nos vemos mañana?",
+        "de": "Treffen wir uns morgen?",
+        "highlight": "Quedamos",
+        "highlightMx": "vemos",
+        "text": "Mit der *wir*-Form machst du einen Vorschlag: ¿*Quedamos* mañana? (Treffen wir uns morgen?), ¿*Vamos* al cine? (Gehen wir ins Kino?)",
+        "textMx": "Mit der *wir*-Form machst du einen Vorschlag: ¿Nos *vemos* mañana? (Sehen wir uns morgen?), ¿*Vamos* al cine? (Gehen wir ins Kino?)",
+        "bridge": "Wochentage stehen mit *el*: *el* sábado (am Samstag), *los* sábados (samstags)."
+      },
+      "sentences": ["pla-02", "pla-03", "pla-01", "pla-04", "pla-05", "pla-06", "pla-07", "pla-08", "pla-09", "pla-10"]
+    },
+    {
+      "id": "pla-l2",
+      "title": "Absagen und verschieben",
+      "tip": {
+        "example": "Lo siento, hoy no puedo.",
+        "de": "Tut mir leid, heute kann ich nicht.",
+        "highlight": "no puedo",
+        "text": "Absagen geht kurz und höflich: *Lo siento* + *no puedo*. Mit *Es que …* lieferst du den Grund nach: Es que tengo que trabajar (Ich muss nämlich arbeiten).",
+        "bridge": "*Vale* heißt in Spanien „okay“. Du hörst es ständig: ¿Quedamos a las siete? ¡Vale!",
+        "bridgeMx": "*Sale* oder *va* heißt in Mexiko „okay“: ¿Nos vemos a las siete? ¡Sale!"
+      },
+      "sentences": ["pla-11", "pla-12", "pla-13", "pla-14", "pla-15", "pla-16", "pla-17", "pla-18", "pla-19", "pla-20"]
+    },
+    {
+      "id": "pla-l3",
+      "title": "Was unternehmen wir?",
+      "tip": {
+        "example": "¿Qué vas a hacer este fin de semana?",
+        "de": "Was machst du dieses Wochenende?",
+        "highlight": "vas a",
+        "text": "*ir a* + Grundform ist die einfachste Zukunft: *voy a* ir (ich werde gehen), *vas a* hacer (du wirst machen). Damit kommst du in fast jedem Gespräch über Pläne aus.",
+        "bridge": "Lust ausdrücken: *me encantaría* (sehr gern), *prefiero* + Grundform (lieber): prefiero ir a un concierto (ich gehe lieber auf ein Konzert)."
+      },
+      "sentences": ["pla-21", "pla-22", "pla-23", "pla-24", "pla-25", "pla-26", "pla-27", "pla-28", "pla-29", "pla-30", "pla-31", "pla-32"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "pla-01", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Quedamos mañana?",
+      "mx": "¿Nos vemos mañana?",
+      "de": "Treffen wir uns morgen?",
+      "verbs": ["quedar"],
+      "verbsMx": ["ver"],
+      "note": "quedar heißt in Spanien „sich verabreden“: ¿Quedamos? (Treffen wir uns?)",
+      "noteMx": "In Mexiko verabredet man sich meist mit nos vemos (wir sehen uns). quedar hört man dafür selten."
+    },
+    {
+      "id": "pla-02", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Te apetece tomar algo?",
+      "mx": "¿Se te antoja tomar algo?",
+      "de": "Hast du Lust, etwas trinken zu gehen?",
+      "verbs": ["apetecer", "tomar"],
+      "verbsMx": ["antojarse", "tomar"],
+      "tip": "„Hast du Lust …?“ heißt ¿Te apetece …?",
+      "tipMx": "„Hast du Lust …?“ heißt ¿Se te antoja …?",
+      "note": "apetecer funktioniert wie gustar: me apetece (ich habe Lust), te apetece (du hast Lust). tomar algo heißt etwas trinken gehen.",
+      "noteMx": "antojarse funktioniert wie gustar: se me antoja (ich habe Lust auf), se te antoja (du hast Lust auf). tomar algo heißt etwas trinken gehen.",
+      "traps": ["gustar"]
+    },
+    {
+      "id": "pla-03", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¡Vale, me apunto!",
+      "mx": "¡Sí, va!",
+      "de": "Klar, ich bin dabei!",
+      "deMx": "Ja, passt!",
+      "verbs": ["apuntarse"],
+      "note": "me apunto heißt wörtlich „ich trage mich ein“, also: ich bin dabei.",
+      "noteMx": "va oder sale heißt in Mexiko „okay, passt“."
+    },
+    {
+      "id": "pla-04", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Qué tal el sábado por la tarde?",
+      "mx": "¿Qué tal el sábado en la tarde?",
+      "de": "Wie wäre es mit Samstagnachmittag?",
+      "tip": "„am Nachmittag“ heißt por la tarde",
+      "tipMx": "„am Nachmittag“ heißt en la tarde",
+      "note": "¿Qué tal …? heißt hier „Wie wäre es mit …?“. Nachmittags heißt in Spanien por la tarde.",
+      "noteMx": "¿Qué tal …? heißt hier „Wie wäre es mit …?“. Nachmittags heißt in Mexiko en la tarde.",
+      "traps": ["artikel"]
+    },
+    {
+      "id": "pla-05", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "El sábado no puedo, tengo que trabajar.",
+      "de": "Samstag kann ich nicht, ich muss arbeiten.",
+      "verbs": ["poder", "tener", "trabajar"],
+      "traps": ["tener-que"]
+    },
+    {
+      "id": "pla-06", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿Y el domingo?",
+      "de": "Und am Sonntag?"
+    },
+    {
+      "id": "pla-07", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "Perfecto, el domingo me va bien.",
+      "mx": "Perfecto, el domingo me queda bien.",
+      "de": "Perfekt, Sonntag passt mir gut.",
+      "verbs": ["ir"],
+      "verbsMx": ["quedar"],
+      "note": "me va bien heißt „passt mir“. Das Gegenteil: me va mal (passt mir schlecht).",
+      "noteMx": "me queda bien heißt „passt mir“. Das Gegenteil: no me queda (passt mir nicht)."
+    },
+    {
+      "id": "pla-08", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿A qué hora quedamos?",
+      "mx": "¿A qué hora nos vemos?",
+      "de": "Um wie viel Uhr treffen wir uns?",
+      "verbs": ["quedar"],
+      "verbsMx": ["ver"]
+    },
+    {
+      "id": "pla-09", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "¿A las siete en la plaza?",
+      "mx": "¿A las siete en el zócalo?",
+      "de": "Um sieben auf dem Platz?",
+      "deMx": "Um sieben auf dem Hauptplatz?",
+      "note": "Uhrzeiten stehen mit a las: a las siete (um sieben).",
+      "noteMx": "el zócalo ist der Hauptplatz einer mexikanischen Stadt."
+    },
+    {
+      "id": "pla-10", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¡Genial, hasta el domingo!",
+      "mx": "¡Va, nos vemos el domingo!",
+      "de": "Super, bis Sonntag!",
+      "verbsMx": ["ver"],
+      "note": "hasta + Tag heißt „bis“: hasta mañana, hasta el lunes."
+    },
+    {
+      "id": "pla-11", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Lo siento, hoy no puedo.",
+      "de": "Tut mir leid, heute kann ich nicht.",
+      "verbs": ["poder"],
+      "note": "Das no steht direkt vor dem Verb: no puedo."
+    },
+    {
+      "id": "pla-12", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Es que estoy muy [[cansado|cansada]].",
+      "de": "Ich bin nämlich sehr müde.",
+      "verbs": ["ser", "estar"],
+      "note": "Es que … leitet eine Begründung ein: „Es ist so, dass …“. Müde mit estar, weil es ein Zustand ist.",
+      "traps": ["ser-estar", "genus-endung"]
+    },
+    {
+      "id": "pla-13", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Lo dejamos para otro día?",
+      "de": "Verschieben wir es auf einen anderen Tag?",
+      "verbs": ["dejar"],
+      "tip": "„verschieben wir es“ heißt ¿Lo dejamos …?",
+      "note": "Wörtlich: Lassen wir es für einen anderen Tag? otro día steht ohne un.",
+      "traps": ["artikel", "por-para"]
+    },
+    {
+      "id": "pla-14", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "No pasa nada. ¿Te va bien el jueves?",
+      "mx": "No hay problema. ¿Te queda bien el jueves?",
+      "de": "Kein Problem. Passt dir Donnerstag?",
+      "verbs": ["pasar", "ir"],
+      "verbsMx": ["haber", "quedar"]
+    },
+    {
+      "id": "pla-15", "who": "ich", "reg": "locker", "prio": 2,
+      "es": "Mejor el viernes.",
+      "de": "Lieber am Freitag.",
+      "note": "mejor heißt hier „lieber, besser“."
+    },
+    {
+      "id": "pla-16", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "Voy a llegar un poco tarde.",
+      "de": "Ich komme ein bisschen später.",
+      "verbs": ["ir", "llegar"],
+      "tense": "futuro",
+      "note": "Wörtlich: Ich werde ein bisschen spät ankommen. un poco heißt ein bisschen.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "pla-17", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "[[Tranquilo|Tranquila]], te espero.",
+      "de": "Keine Sorge, ich warte auf dich.",
+      "verbs": ["esperar"],
+      "note": "esperar heißt warten und hoffen. Auf jemanden warten: te espero (ohne Präposition).",
+      "traps": ["genus-endung"]
+    },
+    {
+      "id": "pla-18", "who": "ich", "reg": "locker", "prio": 2,
+      "es": "Te escribo luego.",
+      "mx": "Te escribo al rato.",
+      "de": "Ich schreibe dir später.",
+      "verbs": ["escribir"],
+      "noteMx": "al rato heißt in Mexiko „später, gleich“."
+    },
+    {
+      "id": "pla-19", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "Ya estoy aquí. ¿Dónde estás?",
+      "mx": "Ya llegué. ¿Dónde estás?",
+      "de": "Ich bin schon da. Wo bist du?",
+      "deMx": "Ich bin angekommen. Wo bist du?",
+      "verbs": ["estar"],
+      "verbsMx": ["llegar", "estar"],
+      "tenseMx": "pasado",
+      "note": "Für Orte nimmst du estar: estoy aquí, ¿dónde estás?",
+      "noteMx": "Ya llegué (Ich bin schon angekommen) schreibt man in Mexiko ständig per Nachricht.",
+      "traps": ["ser-estar"]
+    },
+    {
+      "id": "pla-20", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "Estoy en la puerta, al lado del bar.",
+      "mx": "Estoy en la entrada, a un lado del bar.",
+      "de": "Ich bin am Eingang, neben der Bar.",
+      "verbs": ["estar"],
+      "note": "al lado de heißt neben. de + el wird zu del: al lado del bar.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "pla-21", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Qué vas a hacer este fin de semana?",
+      "de": "Was machst du dieses Wochenende?",
+      "verbs": ["ir", "hacer"],
+      "tense": "futuro",
+      "tip": "„Was wirst du machen?“ heißt ¿Qué vas a hacer?",
+      "note": "vas a + Grundform heißt „du wirst“. Wochenende heißt el fin de semana.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "pla-22", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "Voy a ir a la playa con unos amigos.",
+      "de": "Ich fahre mit ein paar Freunden an den Strand.",
+      "verbs": ["ir"],
+      "tense": "futuro",
+      "note": "voy a ir heißt „ich werde gehen/fahren“. unos amigos heißt ein paar Freunde."
+    },
+    {
+      "id": "pla-23", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Quieres venir?",
+      "de": "Willst du mitkommen?",
+      "verbs": ["querer", "venir"],
+      "note": "venir heißt kommen (zu mir, zu uns). Nach quieres folgt die Grundform.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "pla-24", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¡Me encantaría!",
+      "de": "Sehr gern!",
+      "verbs": ["encantar"],
+      "note": "Wörtlich: Das würde mich begeistern. Klingt herzlicher als sí, gracias.",
+      "traps": ["gustar"]
+    },
+    {
+      "id": "pla-25", "who": "ich", "reg": "locker", "prio": 1,
+      "es": "¿Vamos al cine esta noche?",
+      "de": "Gehen wir heute Abend ins Kino?",
+      "verbs": ["ir"],
+      "note": "esta noche heißt heute Abend. a + el wird zu al: al cine.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "pla-26", "who": "ich", "reg": "locker", "prio": 2,
+      "es": "Prefiero ir a un concierto.",
+      "de": "Ich gehe lieber auf ein Konzert.",
+      "verbs": ["preferir", "ir"],
+      "note": "prefiero + Grundform heißt „ich … lieber“. Das e im Stamm wird zu ie: preferir → prefiero.",
+      "traps": ["infinitiv", "verbendung"]
+    },
+    {
+      "id": "pla-27", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "Hay un concierto gratis en el parque.",
+      "de": "Im Park gibt es ein kostenloses Konzert.",
+      "verbs": ["haber"],
+      "note": "gratis heißt kostenlos und bleibt immer gleich."
+    },
+    {
+      "id": "pla-28", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Cuánto cuestan las entradas?",
+      "mx": "¿Cuánto cuestan los boletos?",
+      "de": "Wie viel kosten die Eintrittskarten?",
+      "verbs": ["costar"],
+      "note": "Eintrittskarte heißt in Spanien la entrada. Bei mehreren Dingen heißt es cuestan.",
+      "noteMx": "Eintrittskarte heißt in Mexiko el boleto. Bei mehreren Dingen heißt es cuestan.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "pla-29", "who": "ich", "reg": "locker", "prio": 2,
+      "es": "¿Cenamos algo antes?",
+      "de": "Essen wir vorher etwas zu Abend?",
+      "verbs": ["cenar"],
+      "note": "cenar heißt zu Abend essen. In Spanien isst man meist erst ab 21 Uhr.",
+      "noteMx": "cenar heißt zu Abend essen. In Mexiko isst man mittags (la comida) am meisten, abends oft leichter."
+    },
+    {
+      "id": "pla-30", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "Buena idea. Conozco un sitio muy bueno.",
+      "mx": "Buena idea. Conozco un lugar muy bueno.",
+      "de": "Gute Idee. Ich kenne ein sehr gutes Lokal.",
+      "verbs": ["conocer"],
+      "note": "un sitio heißt ein Ort, ein Lokal. conocer heißt kennen: conozco (ich kenne).",
+      "noteMx": "un lugar heißt ein Ort, ein Lokal. conocer heißt kennen: conozco (ich kenne)."
+    },
+    {
+      "id": "pla-31", "who": "ich", "reg": "locker", "prio": 2,
+      "es": "¿Me mandas la ubicación?",
+      "de": "Schickst du mir den Standort?",
+      "verbs": ["mandar"],
+      "note": "mandar heißt schicken. Standort heißt la ubicación."
+    },
+    {
+      "id": "pla-32", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "Te la mando ahora.",
+      "mx": "Ahorita te la mando.",
+      "de": "Ich schicke ihn dir gleich.",
+      "verbs": ["mandar"],
+      "note": "te la heißt „dir ihn“ (la ubicación). Die kleinen Wörter stehen vor dem Verb.",
+      "traps": ["wortstellung"]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "pla-d1",
+      "title": "Eine Verabredung ausmachen",
+      "lesson": "pla-l1",
+      "turns": [
+        { "ich": "pla-02", "wrong": ["pla-11", "pla-28"] },
+        { "lokal": "pla-03" },
+        { "ich": "pla-04", "wrong": ["pla-19", "pla-15"] },
+        { "lokal": "pla-05" },
+        { "lokal": "pla-06" },
+        { "ich": "pla-07", "wrong": ["pla-12", "pla-31"] },
+        { "ich": "pla-08", "wrong": ["pla-28", "pla-21"] },
+        { "lokal": "pla-09" },
+        { "ich": "pla-10", "wrong": ["pla-16", "pla-11"] }
+      ]
+    },
+    {
+      "id": "pla-d2",
+      "title": "Absagen und verschieben",
+      "lesson": "pla-l2",
+      "turns": [
+        { "info": "Am Samstag schreibst du deiner Bekannten." },
+        { "ich": "pla-11", "wrong": ["pla-24", "pla-07"] },
+        { "ich": "pla-12", "wrong": ["pla-25", "pla-02"] },
+        { "ich": "pla-13", "wrong": ["pla-10", "pla-29"] },
+        { "lokal": "pla-14" },
+        { "ich": "pla-15", "wrong": ["pla-24", "pla-19"] },
+        { "info": "Am Freitag. Du bist spät dran." },
+        { "ich": "pla-16", "wrong": ["pla-26", "pla-01"] },
+        { "lokal": "pla-17" },
+        { "info": "Eine Viertelstunde später." },
+        { "ich": "pla-19", "wrong": ["pla-18", "pla-08"] },
+        { "lokal": "pla-20" }
+      ]
+    },
+    {
+      "id": "pla-d3",
+      "title": "Pläne fürs Wochenende",
+      "lesson": "pla-l3",
+      "turns": [
+        { "ich": "pla-21", "wrong": ["pla-28", "pla-19"] },
+        { "lokal": "pla-22" },
+        { "lokal": "pla-23" },
+        { "ich": "pla-24", "wrong": ["pla-11", "pla-13"] },
+        { "info": "Am Abend schreibt ihr euch noch einmal." },
+        { "ich": "pla-25", "wrong": ["pla-16", "pla-15"] },
+        { "lokal": "pla-27" },
+        { "ich": "pla-29", "wrong": ["pla-12", "pla-07"] },
+        { "lokal": "pla-30" },
+        { "ich": "pla-31", "wrong": ["pla-11", "pla-04"] },
+        { "lokal": "pla-32" }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du lebst seit ein paar Wochen in Madrid und willst mit einer neuen Bekannten am Wochenende etwas unternehmen. Claude spielt die Bekannte.",
+    "situationMx": "Du lebst seit ein paar Wochen in Mexiko-Stadt und willst mit einer neuen Bekannten am Wochenende etwas unternehmen. Claude spielt die Bekannte.",
+    "goals": [
+      "Etwas vorschlagen",
+      "Tag und Uhrzeit ausmachen",
+      "Einen Treffpunkt vereinbaren",
+      "Einmal höflich absagen oder verschieben"
+    ],
+    "phrases": ["pla-02", "pla-04", "pla-08", "pla-11", "pla-13", "pla-21"]
+  }
+}

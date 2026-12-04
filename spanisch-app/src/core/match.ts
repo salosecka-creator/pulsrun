@@ -129,6 +129,14 @@ function isKnownWord(said: string, expected: string, vocab: Set<string>): boolea
   return false;
 }
 
+/** Zwei vertauschte Nachbarbuchstaben (cuarto statt cuatro): fast immer ein Tipp- oder Hörfehler, auch wenn ein echtes Wort entsteht. */
+function isTransposition(said: string, expected: string): boolean {
+  const a = stripAccents(said), b = stripAccents(expected);
+  if (a.length !== b.length || a === b) return false;
+  const idx = [...a].map((ch, i) => (ch !== b[i] ? i : -1)).filter((i) => i >= 0);
+  return idx.length === 2 && idx[1] === idx[0] + 1 && a[idx[0]] === b[idx[1]] && a[idx[1]] === b[idx[0]];
+}
+
 function sortedKey(words: string[]): string {
   return words.filter((w) => !OPTIONAL.has(w)).map((w) => phoneticKey(w)).sort().join(' ');
 }
@@ -163,7 +171,7 @@ export function compareAnswer(answer: string, solutions: string[], vocab: Set<st
     if (op.kind === 'fehlt' && OPTIONAL.has(op.expected!)) continue;
     if (op.kind === 'extra' && OPTIONAL.has(op.said!)) continue;
     if ((op.kind === 'nah' || op.kind === 'ersetzt') && op.said && op.expected) {
-      const known = isKnownWord(op.said, op.expected, vocab);
+      const known = !isTransposition(op.said, op.expected) && isKnownWord(op.said, op.expected, vocab);
       if (!known) {
         // Unplausibles Wort: wahrscheinlich Erkennungsfehler -> nachfragen statt werten
         doubts.push({ heard: op.said, meant: op.expected });

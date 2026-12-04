@@ -225,7 +225,7 @@
   {
    "text": "Quédese con el cambio.",
    "role": "a",
-   "slow": false,
+   "slow": true,
    "key": "490df07d"
   },
   {
@@ -793,6 +793,1176 @@
    "key": "56628283"
   },
   {
+   "text": "¿Qué le pongo?",
+   "role": "b",
+   "slow": true,
+   "key": "439e28a6"
+  },
+  {
+   "text": "¿Cuánto cuesta?",
+   "role": "a",
+   "slow": true,
+   "key": "445e4418"
+  },
+  {
+   "text": "¿A cuánto están los tomates?",
+   "role": "a",
+   "slow": true,
+   "key": "bf90bd52"
+  },
+  {
+   "text": "A dos euros el kilo.",
+   "role": "b",
+   "slow": true,
+   "key": "1efff504"
+  },
+  {
+   "text": "Póngame un kilo, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "4a81a1b5"
+  },
+  {
+   "text": "Y medio kilo de fresas.",
+   "role": "a",
+   "slow": true,
+   "key": "7e318384"
+  },
+  {
+   "text": "¿Puedo probar una?",
+   "role": "a",
+   "slow": true,
+   "key": "b3b5c90e"
+  },
+  {
+   "text": "Claro, pruebe.",
+   "role": "b",
+   "slow": true,
+   "key": "8fcfdd8f"
+  },
+  {
+   "text": "¿Qué más le pongo?",
+   "role": "b",
+   "slow": true,
+   "key": "3f69ae55"
+  },
+  {
+   "text": "Eso es todo, gracias.",
+   "role": "a",
+   "slow": true,
+   "key": "d73869a0"
+  },
+  {
+   "text": "Son tres con cincuenta.",
+   "role": "b",
+   "slow": true,
+   "key": "7e781419"
+  },
+  {
+   "text": "¿Necesita ayuda?",
+   "role": "b",
+   "slow": true,
+   "key": "ddfb44e3"
+  },
+  {
+   "text": "No, gracias, solo estoy mirando.",
+   "role": "a",
+   "slow": true,
+   "key": "adccfab3"
+  },
+  {
+   "text": "¿Tiene esta camiseta en otro color?",
+   "role": "a",
+   "slow": true,
+   "key": "f1d95fb0"
+  },
+  {
+   "text": "Sí, la tenemos en azul y en negro.",
+   "role": "b",
+   "slow": true,
+   "key": "9cb2c771"
+  },
+  {
+   "text": "¿Me la puedo probar?",
+   "role": "a",
+   "slow": true,
+   "key": "21616c2d"
+  },
+  {
+   "text": "Los probadores están al fondo.",
+   "role": "b",
+   "slow": true,
+   "key": "89c21644"
+  },
+  {
+   "text": "Me queda pequeña.",
+   "role": "a",
+   "slow": true,
+   "key": "3af148e7"
+  },
+  {
+   "text": "¿La tiene en una talla más grande?",
+   "role": "a",
+   "slow": true,
+   "key": "297fa8a0"
+  },
+  {
+   "text": "Esta está rebajada.",
+   "role": "b",
+   "slow": true,
+   "key": "4445a91d"
+  },
+  {
+   "text": "Me la llevo.",
+   "role": "a",
+   "slow": true,
+   "key": "15dbd29c"
+  },
+  {
+   "text": "¿Quiere bolsa?",
+   "role": "b",
+   "slow": true,
+   "key": "2d04d3a7"
+  },
+  {
+   "text": "No, gracias, llevo bolsa.",
+   "role": "a",
+   "slow": true,
+   "key": "803d7823"
+  },
+  {
+   "text": "¿Me da una bolsa, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "70e65e5e"
+  },
+  {
+   "text": "¿Aceptan tarjeta?",
+   "role": "a",
+   "slow": true,
+   "key": "891f9390"
+  },
+  {
+   "text": "Solo en efectivo.",
+   "role": "b",
+   "slow": true,
+   "key": "7f08ae42"
+  },
+  {
+   "text": "¿Hay un cajero por aquí?",
+   "role": "a",
+   "slow": true,
+   "key": "55dd6d87"
+  },
+  {
+   "text": "¿No tendrá suelto?",
+   "role": "b",
+   "slow": true,
+   "key": "7b37475e"
+  },
+  {
+   "text": "Lo siento, solo tengo este billete.",
+   "role": "a",
+   "slow": true,
+   "key": "95b76fea"
+  },
+  {
+   "text": "No pasa nada.",
+   "role": "b",
+   "slow": true,
+   "key": "e5207221"
+  },
+  {
+   "text": "¿Me da el ticket, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "8967510e"
+  },
+  {
+   "text": "Quería cambiar esto.",
+   "role": "a",
+   "slow": true,
+   "key": "f32d565a"
+  },
+  {
+   "text": "Un billete para Sevilla, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "c1bbee6c"
+  },
+  {
+   "text": "¿Solo ida o ida y vuelta?",
+   "role": "b",
+   "slow": true,
+   "key": "585b815b"
+  },
+  {
+   "text": "Ida y vuelta, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "a12161e2"
+  },
+  {
+   "text": "¿A qué hora sale el próximo tren?",
+   "role": "a",
+   "slow": true,
+   "key": "29706cae"
+  },
+  {
+   "text": "Sale a las diez y cuarto.",
+   "role": "b",
+   "slow": true,
+   "key": "25b0b298"
+  },
+  {
+   "text": "¿Cuánto tarda el viaje?",
+   "role": "a",
+   "slow": true,
+   "key": "9d0c34c9"
+  },
+  {
+   "text": "Unas dos horas.",
+   "role": "b",
+   "slow": true,
+   "key": "5e73506d"
+  },
+  {
+   "text": "¿De qué vía sale?",
+   "role": "a",
+   "slow": true,
+   "key": "6c0d7bf8"
+  },
+  {
+   "text": "De la vía cuatro.",
+   "role": "b",
+   "slow": true,
+   "key": "e7c746b1"
+  },
+  {
+   "text": "El tren lleva diez minutos de retraso.",
+   "role": "b",
+   "slow": true,
+   "key": "7af04549"
+  },
+  {
+   "text": "¿Qué autobús va al centro?",
+   "role": "a",
+   "slow": true,
+   "key": "4248d9ff"
+  },
+  {
+   "text": "El veintisiete.",
+   "role": "b",
+   "slow": true,
+   "key": "ee98a987"
+  },
+  {
+   "text": "¿Dónde está la parada?",
+   "role": "a",
+   "slow": true,
+   "key": "7a4fe778"
+  },
+  {
+   "text": "Está enfrente del banco.",
+   "role": "b",
+   "slow": true,
+   "key": "3e3b17bb"
+  },
+  {
+   "text": "¿Este autobús para en la estación?",
+   "role": "a",
+   "slow": true,
+   "key": "4533ecd0"
+  },
+  {
+   "text": "¿Dónde tengo que bajarme?",
+   "role": "a",
+   "slow": true,
+   "key": "b3d85fe5"
+  },
+  {
+   "text": "En la tercera parada.",
+   "role": "b",
+   "slow": true,
+   "key": "619c8132"
+  },
+  {
+   "text": "¿Me avisa cuando lleguemos?",
+   "role": "a",
+   "slow": true,
+   "key": "90030d1c"
+  },
+  {
+   "text": "¿Dónde puedo comprar una tarjeta para el metro?",
+   "role": "a",
+   "slow": true,
+   "key": "581abcab"
+  },
+  {
+   "text": "En la máquina, al lado de la entrada.",
+   "role": "b",
+   "slow": true,
+   "key": "3ae25df5"
+  },
+  {
+   "text": "¿Está libre este asiento?",
+   "role": "a",
+   "slow": true,
+   "key": "9a42e2d4"
+  },
+  {
+   "text": "Sí, siéntese.",
+   "role": "b",
+   "slow": true,
+   "key": "b0271d75"
+  },
+  {
+   "text": "¿Adónde va?",
+   "role": "b",
+   "slow": true,
+   "key": "fb4651a3"
+  },
+  {
+   "text": "A esta dirección, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "9995fdd8"
+  },
+  {
+   "text": "¿Cuánto cuesta más o menos hasta el aeropuerto?",
+   "role": "a",
+   "slow": true,
+   "key": "4df511d4"
+  },
+  {
+   "text": "Unos treinta euros.",
+   "role": "b",
+   "slow": true,
+   "key": "3c0e2343"
+  },
+  {
+   "text": "¿Me puede pedir un taxi?",
+   "role": "a",
+   "slow": true,
+   "key": "cd529dcf"
+  },
+  {
+   "text": "¿Puede parar aquí, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "7ec37ce7"
+  },
+  {
+   "text": "Ahora hay mucho tráfico.",
+   "role": "b",
+   "slow": true,
+   "key": "2dc78dd4"
+  },
+  {
+   "text": "¿Cuánto le debo?",
+   "role": "a",
+   "slow": true,
+   "key": "43e315f2"
+  },
+  {
+   "text": "Son veinticinco euros.",
+   "role": "b",
+   "slow": true,
+   "key": "09584124"
+  },
+  {
+   "text": "Buenas tardes, bienvenido. ¿Tiene reserva?",
+   "role": "b",
+   "slow": true,
+   "key": "848a1f7a"
+  },
+  {
+   "text": "Sí, tengo una reserva para dos noches.",
+   "role": "a",
+   "slow": true,
+   "key": "ff82d1a2"
+  },
+  {
+   "text": "¿Me deja su pasaporte, por favor?",
+   "role": "b",
+   "slow": true,
+   "key": "c8381c6b"
+  },
+  {
+   "text": "Sí, aquí tiene.",
+   "role": "a",
+   "slow": true,
+   "key": "323b18bc"
+  },
+  {
+   "text": "Su habitación es la doscientos cuatro, en la segunda planta.",
+   "role": "b",
+   "slow": true,
+   "key": "e99482fa"
+  },
+  {
+   "text": "El desayuno es de siete a diez.",
+   "role": "b",
+   "slow": true,
+   "key": "6e42a7e4"
+  },
+  {
+   "text": "¿Dónde está el ascensor?",
+   "role": "a",
+   "slow": true,
+   "key": "a01a9023"
+  },
+  {
+   "text": "¿Cuál es la contraseña del wifi?",
+   "role": "a",
+   "slow": true,
+   "key": "bce7b90c"
+  },
+  {
+   "text": "¿A qué hora hay que dejar la habitación?",
+   "role": "a",
+   "slow": true,
+   "key": "25a69fe7"
+  },
+  {
+   "text": "Antes de las doce.",
+   "role": "b",
+   "slow": true,
+   "key": "ac73ce60"
+  },
+  {
+   "text": "¿Me recomienda algún restaurante cerca?",
+   "role": "a",
+   "slow": true,
+   "key": "92923a28"
+  },
+  {
+   "text": "Hay uno muy bueno en esta calle.",
+   "role": "b",
+   "slow": true,
+   "key": "74778f78"
+  },
+  {
+   "text": "¿Dónde se puede aparcar?",
+   "role": "a",
+   "slow": true,
+   "key": "8c6e362a"
+  },
+  {
+   "text": "Hay un parking aquí al lado.",
+   "role": "b",
+   "slow": true,
+   "key": "206daadd"
+  },
+  {
+   "text": "¿La habitación tiene aire acondicionado?",
+   "role": "a",
+   "slow": true,
+   "key": "1df68045"
+  },
+  {
+   "text": "¿A qué hora cierra la recepción?",
+   "role": "a",
+   "slow": true,
+   "key": "99ecf9f4"
+  },
+  {
+   "text": "Está abierta las veinticuatro horas.",
+   "role": "b",
+   "slow": true,
+   "key": "6e548888"
+  },
+  {
+   "text": "¿Me puede dar otra toalla?",
+   "role": "a",
+   "slow": true,
+   "key": "eb101004"
+  },
+  {
+   "text": "¿Puedo dejar la maleta aquí?",
+   "role": "a",
+   "slow": true,
+   "key": "4cd3a12b"
+  },
+  {
+   "text": "Sí, claro, se la guardamos.",
+   "role": "b",
+   "slow": true,
+   "key": "916e51f2"
+  },
+  {
+   "text": "Perdone, hay un problema con la habitación.",
+   "role": "a",
+   "slow": true,
+   "key": "04b39a26"
+  },
+  {
+   "text": "La ducha no funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "354b08b3"
+  },
+  {
+   "text": "No hay agua caliente.",
+   "role": "a",
+   "slow": true,
+   "key": "40c31931"
+  },
+  {
+   "text": "El aire acondicionado no funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "6d214d40"
+  },
+  {
+   "text": "Hay mucho ruido por la noche.",
+   "role": "a",
+   "slow": true,
+   "key": "87e26e79"
+  },
+  {
+   "text": "¿Me puede traer otra almohada?",
+   "role": "a",
+   "slow": true,
+   "key": "9f4d5929"
+  },
+  {
+   "text": "Lo siento mucho. Ahora mismo mando a alguien.",
+   "role": "b",
+   "slow": true,
+   "key": "2ef518df"
+  },
+  {
+   "text": "¿Quiere cambiar de habitación?",
+   "role": "b",
+   "slow": true,
+   "key": "22daac3c"
+  },
+  {
+   "text": "Sí, por favor, si es posible.",
+   "role": "a",
+   "slow": true,
+   "key": "20bfa0ae"
+  },
+  {
+   "text": "La tarjeta de la puerta no funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "ea2826e4"
+  },
+  {
+   "text": "¿Qué te pasa? Tienes mala cara.",
+   "role": "b",
+   "slow": true,
+   "key": "737e5bb2"
+  },
+  {
+   "text": "Me siento mal.",
+   "role": "a",
+   "slow": true,
+   "key": "685f53d5"
+  },
+  {
+   "text": "Me duele la cabeza.",
+   "role": "a",
+   "slow": true,
+   "key": "03855603"
+  },
+  {
+   "text": "Me duele la garganta.",
+   "role": "a",
+   "slow": true,
+   "key": "76fbc946"
+  },
+  {
+   "text": "Me duelen los pies.",
+   "role": "a",
+   "slow": true,
+   "key": "eade2049"
+  },
+  {
+   "text": "Tengo fiebre.",
+   "role": "a",
+   "slow": true,
+   "key": "c647b6cd"
+  },
+  {
+   "text": "Estoy resfriado.",
+   "role": "a",
+   "slow": true,
+   "key": "6cbbfed0"
+  },
+  {
+   "text": "¿Desde cuándo?",
+   "role": "b",
+   "slow": true,
+   "key": "793a2c66"
+  },
+  {
+   "text": "Desde hace dos días.",
+   "role": "a",
+   "slow": true,
+   "key": "80c1502e"
+  },
+  {
+   "text": "Me he cortado el dedo.",
+   "role": "a",
+   "slow": true,
+   "key": "c6e235b5"
+  },
+  {
+   "text": "Soy alérgico a la penicilina.",
+   "role": "a",
+   "slow": true,
+   "key": "3c1c4c86"
+  },
+  {
+   "text": "Deberías ir al médico.",
+   "role": "b",
+   "slow": true,
+   "key": "777be8a5"
+  },
+  {
+   "text": "¿Tiene algo para el dolor de cabeza?",
+   "role": "a",
+   "slow": true,
+   "key": "88aacdbd"
+  },
+  {
+   "text": "¿Es para usted?",
+   "role": "b",
+   "slow": true,
+   "key": "34c1a0b6"
+  },
+  {
+   "text": "Sí, es para mí.",
+   "role": "a",
+   "slow": true,
+   "key": "24cde1f9"
+  },
+  {
+   "text": "¿Necesito receta?",
+   "role": "a",
+   "slow": true,
+   "key": "12279289"
+  },
+  {
+   "text": "No, este se vende sin receta.",
+   "role": "b",
+   "slow": true,
+   "key": "d77016a7"
+  },
+  {
+   "text": "Tome una pastilla cada ocho horas.",
+   "role": "b",
+   "slow": true,
+   "key": "d580100d"
+  },
+  {
+   "text": "¿Tiene algo para la tos?",
+   "role": "a",
+   "slow": true,
+   "key": "6a021010"
+  },
+  {
+   "text": "Este jarabe va muy bien.",
+   "role": "b",
+   "slow": true,
+   "key": "e53428b9"
+  },
+  {
+   "text": "¿Cuántas veces al día?",
+   "role": "a",
+   "slow": true,
+   "key": "44887d1d"
+  },
+  {
+   "text": "Tres veces al día, después de comer.",
+   "role": "b",
+   "slow": true,
+   "key": "1ae3db8e"
+  },
+  {
+   "text": "¿Dónde hay una farmacia de guardia?",
+   "role": "a",
+   "slow": true,
+   "key": "47effb53"
+  },
+  {
+   "text": "Necesito ver a un médico.",
+   "role": "a",
+   "slow": true,
+   "key": "10770a6d"
+  },
+  {
+   "text": "Quería pedir cita.",
+   "role": "a",
+   "slow": true,
+   "key": "8b07fea7"
+  },
+  {
+   "text": "¿Qué le pasa?",
+   "role": "b",
+   "slow": true,
+   "key": "734c2d0a"
+  },
+  {
+   "text": "¿Tiene seguro médico?",
+   "role": "b",
+   "slow": true,
+   "key": "b68c3fe8"
+  },
+  {
+   "text": "Sí, tengo la tarjeta sanitaria europea.",
+   "role": "a",
+   "slow": true,
+   "key": "274684bb"
+  },
+  {
+   "text": "Abra la boca, por favor.",
+   "role": "b",
+   "slow": true,
+   "key": "064e4090"
+  },
+  {
+   "text": "No es nada grave.",
+   "role": "b",
+   "slow": true,
+   "key": "b4a6bbcd"
+  },
+  {
+   "text": "Le voy a recetar un antibiótico.",
+   "role": "b",
+   "slow": true,
+   "key": "25d7a861"
+  },
+  {
+   "text": "Entonces le receto otro.",
+   "role": "b",
+   "slow": true,
+   "key": "fc8c0003"
+  },
+  {
+   "text": "Beba mucha agua y descanse.",
+   "role": "b",
+   "slow": true,
+   "key": "d0f6152e"
+  },
+  {
+   "text": "¿Tengo que volver?",
+   "role": "a",
+   "slow": true,
+   "key": "50e14235"
+  },
+  {
+   "text": "Si no mejora en tres días, vuelva.",
+   "role": "b",
+   "slow": true,
+   "key": "505a85f3"
+  },
+  {
+   "text": "Llame a una ambulancia, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "a874aba9"
+  },
+  {
+   "text": "¿Te apetece tomar algo?",
+   "role": "a",
+   "slow": true,
+   "key": "f9de1f69"
+  },
+  {
+   "text": "¡Vale, me apunto!",
+   "role": "b",
+   "slow": true,
+   "key": "831ec32a"
+  },
+  {
+   "text": "¿Quedamos mañana?",
+   "role": "a",
+   "slow": true,
+   "key": "82b4c23f"
+  },
+  {
+   "text": "¿Qué tal el sábado por la tarde?",
+   "role": "a",
+   "slow": true,
+   "key": "d71240a8"
+  },
+  {
+   "text": "El sábado no puedo, tengo que trabajar.",
+   "role": "b",
+   "slow": true,
+   "key": "cfe076e5"
+  },
+  {
+   "text": "¿Y el domingo?",
+   "role": "b",
+   "slow": true,
+   "key": "14c41d28"
+  },
+  {
+   "text": "Perfecto, el domingo me va bien.",
+   "role": "a",
+   "slow": true,
+   "key": "4eff2004"
+  },
+  {
+   "text": "¿A qué hora quedamos?",
+   "role": "a",
+   "slow": true,
+   "key": "28ee9f4c"
+  },
+  {
+   "text": "¿A las siete en la plaza?",
+   "role": "b",
+   "slow": true,
+   "key": "ba01a766"
+  },
+  {
+   "text": "¡Genial, hasta el domingo!",
+   "role": "a",
+   "slow": true,
+   "key": "4a1916b0"
+  },
+  {
+   "text": "Lo siento, hoy no puedo.",
+   "role": "a",
+   "slow": true,
+   "key": "35235c9c"
+  },
+  {
+   "text": "Es que estoy muy cansado.",
+   "role": "a",
+   "slow": true,
+   "key": "d4a59258"
+  },
+  {
+   "text": "¿Lo dejamos para otro día?",
+   "role": "a",
+   "slow": true,
+   "key": "88afdd65"
+  },
+  {
+   "text": "No pasa nada. ¿Te va bien el jueves?",
+   "role": "b",
+   "slow": true,
+   "key": "55823fcc"
+  },
+  {
+   "text": "Mejor el viernes.",
+   "role": "a",
+   "slow": true,
+   "key": "8e8f2d6b"
+  },
+  {
+   "text": "Voy a llegar un poco tarde.",
+   "role": "a",
+   "slow": true,
+   "key": "7652b513"
+  },
+  {
+   "text": "Tranquilo, te espero.",
+   "role": "b",
+   "slow": true,
+   "key": "6431e301"
+  },
+  {
+   "text": "Te escribo luego.",
+   "role": "a",
+   "slow": true,
+   "key": "36500c4d"
+  },
+  {
+   "text": "Ya estoy aquí. ¿Dónde estás?",
+   "role": "a",
+   "slow": true,
+   "key": "2cc88957"
+  },
+  {
+   "text": "Estoy en la puerta, al lado del bar.",
+   "role": "b",
+   "slow": true,
+   "key": "1e6e3615"
+  },
+  {
+   "text": "¿Qué vas a hacer este fin de semana?",
+   "role": "a",
+   "slow": true,
+   "key": "12d1d240"
+  },
+  {
+   "text": "Voy a ir a la playa con unos amigos.",
+   "role": "b",
+   "slow": true,
+   "key": "f50bc4cb"
+  },
+  {
+   "text": "¿Quieres venir?",
+   "role": "b",
+   "slow": true,
+   "key": "a0a0198f"
+  },
+  {
+   "text": "¡Me encantaría!",
+   "role": "a",
+   "slow": true,
+   "key": "bca74ed5"
+  },
+  {
+   "text": "¿Vamos al cine esta noche?",
+   "role": "a",
+   "slow": true,
+   "key": "c60fee67"
+  },
+  {
+   "text": "Prefiero ir a un concierto.",
+   "role": "a",
+   "slow": true,
+   "key": "23d9eefe"
+  },
+  {
+   "text": "Hay un concierto gratis en el parque.",
+   "role": "b",
+   "slow": true,
+   "key": "ebf2e3dc"
+  },
+  {
+   "text": "¿Cuánto cuestan las entradas?",
+   "role": "a",
+   "slow": true,
+   "key": "bdd68012"
+  },
+  {
+   "text": "¿Cenamos algo antes?",
+   "role": "a",
+   "slow": true,
+   "key": "e5e6f8db"
+  },
+  {
+   "text": "Buena idea. Conozco un sitio muy bueno.",
+   "role": "b",
+   "slow": true,
+   "key": "c42d26bf"
+  },
+  {
+   "text": "¿Me mandas la ubicación?",
+   "role": "a",
+   "slow": true,
+   "key": "873b4db5"
+  },
+  {
+   "text": "Te la mando ahora.",
+   "role": "b",
+   "slow": true,
+   "key": "0d11d217"
+  },
+  {
+   "text": "¿Qué hiciste el fin de semana?",
+   "role": "b",
+   "slow": true,
+   "key": "208b591f"
+  },
+  {
+   "text": "Me levanté muy tarde.",
+   "role": "a",
+   "slow": true,
+   "key": "348aa229"
+  },
+  {
+   "text": "El sábado vi una película.",
+   "role": "a",
+   "slow": true,
+   "key": "c50b34cc"
+  },
+  {
+   "text": "El domingo fui a la playa.",
+   "role": "a",
+   "slow": true,
+   "key": "ac242032"
+  },
+  {
+   "text": "¿Con quién fuiste?",
+   "role": "b",
+   "slow": true,
+   "key": "95552d4f"
+  },
+  {
+   "text": "Con unos amigos del trabajo.",
+   "role": "a",
+   "slow": true,
+   "key": "e2202204"
+  },
+  {
+   "text": "Ayer cené en un restaurante muy bueno.",
+   "role": "a",
+   "slow": true,
+   "key": "d45dbd03"
+  },
+  {
+   "text": "Comí paella con mi familia.",
+   "role": "a",
+   "slow": true,
+   "key": "87884edf"
+  },
+  {
+   "text": "¿Y qué tal estuvo?",
+   "role": "b",
+   "slow": true,
+   "key": "30c619c4"
+  },
+  {
+   "text": "Estuvo genial.",
+   "role": "a",
+   "slow": true,
+   "key": "648cb387"
+  },
+  {
+   "text": "Fue un poco aburrido.",
+   "role": "a",
+   "slow": true,
+   "key": "d48a4adb"
+  },
+  {
+   "text": "¿Qué has hecho hoy?",
+   "role": "b",
+   "slow": true,
+   "key": "31760353"
+  },
+  {
+   "text": "Hoy he trabajado mucho.",
+   "role": "a",
+   "slow": true,
+   "key": "899c69de"
+  },
+  {
+   "text": "Esta mañana he ido al mercado.",
+   "role": "a",
+   "slow": true,
+   "key": "075780ea"
+  },
+  {
+   "text": "Todavía no he comido.",
+   "role": "a",
+   "slow": true,
+   "key": "b8c253fa"
+  },
+  {
+   "text": "¿Ya has terminado?",
+   "role": "b",
+   "slow": true,
+   "key": "7e121b3a"
+  },
+  {
+   "text": "Sí, ya he terminado.",
+   "role": "a",
+   "slow": true,
+   "key": "4e212997"
+  },
+  {
+   "text": "Esta semana he aprendido muchas palabras nuevas.",
+   "role": "a",
+   "slow": true,
+   "key": "c4321227"
+  },
+  {
+   "text": "¿Has estado alguna vez en Granada?",
+   "role": "b",
+   "slow": true,
+   "key": "4ea43047"
+  },
+  {
+   "text": "No, nunca he estado allí.",
+   "role": "a",
+   "slow": true,
+   "key": "d7b08a60"
+  },
+  {
+   "text": "Sí, estuve allí el año pasado.",
+   "role": "a",
+   "slow": true,
+   "key": "14cf372f"
+  },
+  {
+   "text": "¡Tienes que ir!",
+   "role": "b",
+   "slow": true,
+   "key": "ecea99a3"
+  },
+  {
+   "text": "Hacía mucho calor.",
+   "role": "a",
+   "slow": true,
+   "key": "8bdb73dc"
+  },
+  {
+   "text": "Había mucha gente.",
+   "role": "a",
+   "slow": true,
+   "key": "f98fa4ab"
+  },
+  {
+   "text": "El hotel era muy bonito.",
+   "role": "a",
+   "slow": true,
+   "key": "a7e8282e"
+  },
+  {
+   "text": "Cuando era niño, jugaba mucho al fútbol.",
+   "role": "a",
+   "slow": true,
+   "key": "c4d5b5a8"
+  },
+  {
+   "text": "¿Y qué pasó después?",
+   "role": "b",
+   "slow": true,
+   "key": "3678fb57"
+  },
+  {
+   "text": "Mientras esperaba, empezó a llover.",
+   "role": "a",
+   "slow": true,
+   "key": "ea7cc7b8"
+  },
+  {
+   "text": "Al final perdí el tren.",
+   "role": "a",
+   "slow": true,
+   "key": "942f6d90"
+  },
+  {
+   "text": "Llegué a casa a las tres de la mañana.",
+   "role": "a",
+   "slow": true,
+   "key": "a7ddaf70"
+  },
+  {
+   "text": "¡Qué bien!",
+   "role": "b",
+   "slow": true,
+   "key": "8b7dc1e0"
+  },
+  {
+   "text": "¡Qué pena!",
+   "role": "b",
+   "slow": true,
+   "key": "ad6be850"
+  },
+  {
+   "text": "¿En serio?",
+   "role": "b",
+   "slow": true,
+   "key": "cebd630c"
+  },
+  {
+   "text": "Me lo pasé muy bien.",
+   "role": "a",
+   "slow": true,
+   "key": "c59981ba"
+  },
+  {
    "text": "¿Me pone una caña?",
    "role": "a",
    "slow": true,
@@ -827,6 +1997,18 @@
    "role": "a",
    "slow": true,
    "key": "8dfbebf1"
+  },
+  {
+   "text": "Un kilo de tomates, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "0ee1d896"
+  },
+  {
+   "text": "Tengo una reserva para dos noches.",
+   "role": "a",
+   "slow": true,
+   "key": "0d9c3cae"
   },
   {
    "text": "Trabajo en una oficina.",
@@ -1153,6 +2335,42 @@
    "key": "c1db214f"
   },
   {
+   "text": "Buenas tardes, bienvenida. ¿Tiene reserva?",
+   "role": "b",
+   "slow": true,
+   "key": "140c4d58"
+  },
+  {
+   "text": "Estoy resfriada.",
+   "role": "a",
+   "slow": true,
+   "key": "4cacc1e6"
+  },
+  {
+   "text": "Soy alérgica a la penicilina.",
+   "role": "a",
+   "slow": true,
+   "key": "9b55e938"
+  },
+  {
+   "text": "Es que estoy muy cansada.",
+   "role": "a",
+   "slow": true,
+   "key": "54be60be"
+  },
+  {
+   "text": "Tranquila, te espero.",
+   "role": "b",
+   "slow": true,
+   "key": "76a56b03"
+  },
+  {
+   "text": "Cuando era niña, jugaba mucho al fútbol.",
+   "role": "a",
+   "slow": true,
+   "key": "a79a212a"
+  },
+  {
    "text": "Soy ingeniera.",
    "role": "a",
    "slow": true,
@@ -1415,7 +2633,7 @@
   {
    "text": "Quédese con el cambio.",
    "role": "a",
-   "slow": false,
+   "slow": true,
    "key": "490df07d"
   },
   {
@@ -1983,6 +3201,1176 @@
    "key": "8895bc46"
   },
   {
+   "text": "¿Qué va a llevar?",
+   "role": "b",
+   "slow": true,
+   "key": "753bceda"
+  },
+  {
+   "text": "¿Cuánto cuesta?",
+   "role": "a",
+   "slow": true,
+   "key": "445e4418"
+  },
+  {
+   "text": "¿A cómo están los jitomates?",
+   "role": "a",
+   "slow": true,
+   "key": "afecfab3"
+  },
+  {
+   "text": "A treinta pesos el kilo.",
+   "role": "b",
+   "slow": true,
+   "key": "8e42c0e1"
+  },
+  {
+   "text": "Deme un kilo, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "ad6f7fc9"
+  },
+  {
+   "text": "Y medio kilo de fresas.",
+   "role": "a",
+   "slow": true,
+   "key": "7e318384"
+  },
+  {
+   "text": "¿Puedo probar una?",
+   "role": "a",
+   "slow": true,
+   "key": "b3b5c90e"
+  },
+  {
+   "text": "Claro, pruébele.",
+   "role": "b",
+   "slow": true,
+   "key": "1c08a006"
+  },
+  {
+   "text": "¿Qué más le doy?",
+   "role": "b",
+   "slow": true,
+   "key": "58b0cb38"
+  },
+  {
+   "text": "Eso es todo, gracias.",
+   "role": "a",
+   "slow": true,
+   "key": "d73869a0"
+  },
+  {
+   "text": "Son sesenta y cinco pesos.",
+   "role": "b",
+   "slow": true,
+   "key": "560b7173"
+  },
+  {
+   "text": "¿Le puedo ayudar en algo?",
+   "role": "b",
+   "slow": true,
+   "key": "823046e9"
+  },
+  {
+   "text": "No, gracias, nada más estoy viendo.",
+   "role": "a",
+   "slow": true,
+   "key": "28cc0760"
+  },
+  {
+   "text": "¿Tiene esta playera en otro color?",
+   "role": "a",
+   "slow": true,
+   "key": "4e4a2957"
+  },
+  {
+   "text": "Sí, la tenemos en azul y en negro.",
+   "role": "b",
+   "slow": true,
+   "key": "9cb2c771"
+  },
+  {
+   "text": "¿Me la puedo probar?",
+   "role": "a",
+   "slow": true,
+   "key": "21616c2d"
+  },
+  {
+   "text": "Los probadores están allá al fondo.",
+   "role": "b",
+   "slow": true,
+   "key": "b2a96164"
+  },
+  {
+   "text": "Me queda chica.",
+   "role": "a",
+   "slow": true,
+   "key": "4cde8307"
+  },
+  {
+   "text": "¿La tiene en una talla más grande?",
+   "role": "a",
+   "slow": true,
+   "key": "297fa8a0"
+  },
+  {
+   "text": "Esta está en oferta.",
+   "role": "b",
+   "slow": true,
+   "key": "b8132265"
+  },
+  {
+   "text": "Me la llevo.",
+   "role": "a",
+   "slow": true,
+   "key": "15dbd29c"
+  },
+  {
+   "text": "¿Gusta bolsa?",
+   "role": "b",
+   "slow": true,
+   "key": "08c1e306"
+  },
+  {
+   "text": "No, gracias, traigo bolsa.",
+   "role": "a",
+   "slow": true,
+   "key": "01fcc551"
+  },
+  {
+   "text": "¿Me da una bolsa, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "70e65e5e"
+  },
+  {
+   "text": "¿Aceptan tarjeta?",
+   "role": "a",
+   "slow": true,
+   "key": "891f9390"
+  },
+  {
+   "text": "Nada más en efectivo.",
+   "role": "b",
+   "slow": true,
+   "key": "dbd3aa4c"
+  },
+  {
+   "text": "¿Hay un cajero por aquí?",
+   "role": "a",
+   "slow": true,
+   "key": "55dd6d87"
+  },
+  {
+   "text": "¿No tiene cambio?",
+   "role": "b",
+   "slow": true,
+   "key": "a9a6fd2a"
+  },
+  {
+   "text": "Lo siento, nada más traigo este billete.",
+   "role": "a",
+   "slow": true,
+   "key": "42b9a13d"
+  },
+  {
+   "text": "No hay problema.",
+   "role": "b",
+   "slow": true,
+   "key": "6fc18ff4"
+  },
+  {
+   "text": "¿Me da el ticket, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "8967510e"
+  },
+  {
+   "text": "Quisiera cambiar esto.",
+   "role": "a",
+   "slow": true,
+   "key": "841ee67c"
+  },
+  {
+   "text": "Un boleto para Puebla, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "3d923713"
+  },
+  {
+   "text": "¿Sencillo o redondo?",
+   "role": "b",
+   "slow": true,
+   "key": "cd9e04d0"
+  },
+  {
+   "text": "Redondo, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "e12bcc61"
+  },
+  {
+   "text": "¿A qué hora sale el próximo autobús?",
+   "role": "a",
+   "slow": true,
+   "key": "26c346c5"
+  },
+  {
+   "text": "Sale a las diez y cuarto.",
+   "role": "b",
+   "slow": true,
+   "key": "25b0b298"
+  },
+  {
+   "text": "¿Cuánto tarda el viaje?",
+   "role": "a",
+   "slow": true,
+   "key": "9d0c34c9"
+  },
+  {
+   "text": "Unas dos horas.",
+   "role": "b",
+   "slow": true,
+   "key": "5e73506d"
+  },
+  {
+   "text": "¿De qué andén sale?",
+   "role": "a",
+   "slow": true,
+   "key": "2f029516"
+  },
+  {
+   "text": "Del andén cuatro.",
+   "role": "b",
+   "slow": true,
+   "key": "fd71cc70"
+  },
+  {
+   "text": "El autobús viene con retraso.",
+   "role": "b",
+   "slow": true,
+   "key": "2b0b73f9"
+  },
+  {
+   "text": "¿Qué camión va al centro?",
+   "role": "a",
+   "slow": true,
+   "key": "619bc7ee"
+  },
+  {
+   "text": "El que dice Centro.",
+   "role": "b",
+   "slow": true,
+   "key": "62fca105"
+  },
+  {
+   "text": "¿Dónde está la parada?",
+   "role": "a",
+   "slow": true,
+   "key": "7a4fe778"
+  },
+  {
+   "text": "Está enfrente del banco.",
+   "role": "b",
+   "slow": true,
+   "key": "3e3b17bb"
+  },
+  {
+   "text": "¿Este camión para en el mercado?",
+   "role": "a",
+   "slow": true,
+   "key": "851ead34"
+  },
+  {
+   "text": "¿Dónde tengo que bajarme?",
+   "role": "a",
+   "slow": true,
+   "key": "b3d85fe5"
+  },
+  {
+   "text": "En la tercera parada.",
+   "role": "b",
+   "slow": true,
+   "key": "619c8132"
+  },
+  {
+   "text": "¿Me avisa cuando lleguemos?",
+   "role": "a",
+   "slow": true,
+   "key": "90030d1c"
+  },
+  {
+   "text": "¿Dónde puedo recargar la tarjeta del metro?",
+   "role": "a",
+   "slow": true,
+   "key": "e40c74db"
+  },
+  {
+   "text": "En la taquilla, al lado de la entrada.",
+   "role": "b",
+   "slow": true,
+   "key": "dd3a216a"
+  },
+  {
+   "text": "¿Está ocupado este lugar?",
+   "role": "a",
+   "slow": true,
+   "key": "cfacfc77"
+  },
+  {
+   "text": "No, adelante.",
+   "role": "b",
+   "slow": true,
+   "key": "08b31d5c"
+  },
+  {
+   "text": "¿A dónde va?",
+   "role": "b",
+   "slow": true,
+   "key": "3544e799"
+  },
+  {
+   "text": "A esta dirección, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "9995fdd8"
+  },
+  {
+   "text": "¿Cuánto me cobra al aeropuerto?",
+   "role": "a",
+   "slow": true,
+   "key": "5d71bc21"
+  },
+  {
+   "text": "Doscientos pesos.",
+   "role": "b",
+   "slow": true,
+   "key": "efea9550"
+  },
+  {
+   "text": "¿Me puede pedir un taxi?",
+   "role": "a",
+   "slow": true,
+   "key": "cd529dcf"
+  },
+  {
+   "text": "¿Puede parar aquí, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "7ec37ce7"
+  },
+  {
+   "text": "Ahora hay mucho tráfico.",
+   "role": "b",
+   "slow": true,
+   "key": "2dc78dd4"
+  },
+  {
+   "text": "¿Cuánto le debo?",
+   "role": "a",
+   "slow": true,
+   "key": "43e315f2"
+  },
+  {
+   "text": "Son ciento ochenta pesos.",
+   "role": "b",
+   "slow": true,
+   "key": "ab9cae73"
+  },
+  {
+   "text": "Buenas tardes, bienvenido. ¿Tiene reservación?",
+   "role": "b",
+   "slow": true,
+   "key": "c92a5409"
+  },
+  {
+   "text": "Sí, tengo una reservación para dos noches.",
+   "role": "a",
+   "slow": true,
+   "key": "414fdcdd"
+  },
+  {
+   "text": "¿Me permite su pasaporte, por favor?",
+   "role": "b",
+   "slow": true,
+   "key": "1a72ec17"
+  },
+  {
+   "text": "Sí, aquí tiene.",
+   "role": "a",
+   "slow": true,
+   "key": "323b18bc"
+  },
+  {
+   "text": "Su habitación es la doscientos cuatro, en el segundo piso.",
+   "role": "b",
+   "slow": true,
+   "key": "74752679"
+  },
+  {
+   "text": "El desayuno es de siete a diez.",
+   "role": "b",
+   "slow": true,
+   "key": "6e42a7e4"
+  },
+  {
+   "text": "¿Dónde está el elevador?",
+   "role": "a",
+   "slow": true,
+   "key": "44f8b737"
+  },
+  {
+   "text": "¿Cuál es la contraseña del wifi?",
+   "role": "a",
+   "slow": true,
+   "key": "bce7b90c"
+  },
+  {
+   "text": "¿A qué hora hay que dejar la habitación?",
+   "role": "a",
+   "slow": true,
+   "key": "25a69fe7"
+  },
+  {
+   "text": "Antes de las doce.",
+   "role": "b",
+   "slow": true,
+   "key": "ac73ce60"
+  },
+  {
+   "text": "¿Me recomienda algún restaurante cerca?",
+   "role": "a",
+   "slow": true,
+   "key": "92923a28"
+  },
+  {
+   "text": "Hay uno muy bueno en esta calle.",
+   "role": "b",
+   "slow": true,
+   "key": "74778f78"
+  },
+  {
+   "text": "¿Dónde se puede estacionar?",
+   "role": "a",
+   "slow": true,
+   "key": "38a6bf83"
+  },
+  {
+   "text": "Hay un estacionamiento aquí a un lado.",
+   "role": "b",
+   "slow": true,
+   "key": "c29bdb5f"
+  },
+  {
+   "text": "¿La habitación tiene clima?",
+   "role": "a",
+   "slow": true,
+   "key": "ab84641d"
+  },
+  {
+   "text": "¿A qué hora cierra la recepción?",
+   "role": "a",
+   "slow": true,
+   "key": "99ecf9f4"
+  },
+  {
+   "text": "Está abierta las veinticuatro horas.",
+   "role": "b",
+   "slow": true,
+   "key": "6e548888"
+  },
+  {
+   "text": "¿Me puede dar otra toalla?",
+   "role": "a",
+   "slow": true,
+   "key": "eb101004"
+  },
+  {
+   "text": "¿Puedo dejar la maleta aquí?",
+   "role": "a",
+   "slow": true,
+   "key": "4cd3a12b"
+  },
+  {
+   "text": "Sí, claro, se la guardamos.",
+   "role": "b",
+   "slow": true,
+   "key": "916e51f2"
+  },
+  {
+   "text": "Disculpe, hay un problema con la habitación.",
+   "role": "a",
+   "slow": true,
+   "key": "227745f0"
+  },
+  {
+   "text": "La regadera no funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "94f821a3"
+  },
+  {
+   "text": "No hay agua caliente.",
+   "role": "a",
+   "slow": true,
+   "key": "40c31931"
+  },
+  {
+   "text": "El clima no funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "c2d44298"
+  },
+  {
+   "text": "Hay mucho ruido en la noche.",
+   "role": "a",
+   "slow": true,
+   "key": "d2699f2f"
+  },
+  {
+   "text": "¿Me puede traer otra almohada?",
+   "role": "a",
+   "slow": true,
+   "key": "9f4d5929"
+  },
+  {
+   "text": "Lo siento mucho. Ahorita mando a alguien.",
+   "role": "b",
+   "slow": true,
+   "key": "20a7a70f"
+  },
+  {
+   "text": "¿Quiere cambiar de habitación?",
+   "role": "b",
+   "slow": true,
+   "key": "22daac3c"
+  },
+  {
+   "text": "Sí, por favor, si es posible.",
+   "role": "a",
+   "slow": true,
+   "key": "20bfa0ae"
+  },
+  {
+   "text": "La tarjeta de la puerta no funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "ea2826e4"
+  },
+  {
+   "text": "¿Qué te pasa? Tienes mala cara.",
+   "role": "b",
+   "slow": true,
+   "key": "737e5bb2"
+  },
+  {
+   "text": "Me siento mal.",
+   "role": "a",
+   "slow": true,
+   "key": "685f53d5"
+  },
+  {
+   "text": "Me duele la cabeza.",
+   "role": "a",
+   "slow": true,
+   "key": "03855603"
+  },
+  {
+   "text": "Me duele la garganta.",
+   "role": "a",
+   "slow": true,
+   "key": "76fbc946"
+  },
+  {
+   "text": "Me duelen los pies.",
+   "role": "a",
+   "slow": true,
+   "key": "eade2049"
+  },
+  {
+   "text": "Tengo fiebre.",
+   "role": "a",
+   "slow": true,
+   "key": "c647b6cd"
+  },
+  {
+   "text": "Tengo gripa.",
+   "role": "a",
+   "slow": true,
+   "key": "e12d6b2d"
+  },
+  {
+   "text": "¿Desde cuándo?",
+   "role": "b",
+   "slow": true,
+   "key": "793a2c66"
+  },
+  {
+   "text": "Desde hace dos días.",
+   "role": "a",
+   "slow": true,
+   "key": "80c1502e"
+  },
+  {
+   "text": "Me corté el dedo.",
+   "role": "a",
+   "slow": true,
+   "key": "1c91bdc5"
+  },
+  {
+   "text": "Soy alérgico a la penicilina.",
+   "role": "a",
+   "slow": true,
+   "key": "3c1c4c86"
+  },
+  {
+   "text": "Deberías ir al doctor.",
+   "role": "b",
+   "slow": true,
+   "key": "3dfde5d5"
+  },
+  {
+   "text": "¿Tiene algo para el dolor de cabeza?",
+   "role": "a",
+   "slow": true,
+   "key": "88aacdbd"
+  },
+  {
+   "text": "¿Es para usted?",
+   "role": "b",
+   "slow": true,
+   "key": "34c1a0b6"
+  },
+  {
+   "text": "Sí, es para mí.",
+   "role": "a",
+   "slow": true,
+   "key": "24cde1f9"
+  },
+  {
+   "text": "¿Necesito receta?",
+   "role": "a",
+   "slow": true,
+   "key": "12279289"
+  },
+  {
+   "text": "No, este se vende sin receta.",
+   "role": "b",
+   "slow": true,
+   "key": "d77016a7"
+  },
+  {
+   "text": "Tómese una pastilla cada ocho horas.",
+   "role": "b",
+   "slow": true,
+   "key": "603c5b41"
+  },
+  {
+   "text": "¿Tiene algo para la tos?",
+   "role": "a",
+   "slow": true,
+   "key": "6a021010"
+  },
+  {
+   "text": "Este jarabe es muy bueno.",
+   "role": "b",
+   "slow": true,
+   "key": "6db55427"
+  },
+  {
+   "text": "¿Cuántas veces al día?",
+   "role": "a",
+   "slow": true,
+   "key": "44887d1d"
+  },
+  {
+   "text": "Tres veces al día, después de comer.",
+   "role": "b",
+   "slow": true,
+   "key": "1ae3db8e"
+  },
+  {
+   "text": "¿Dónde hay una farmacia abierta las veinticuatro horas?",
+   "role": "a",
+   "slow": true,
+   "key": "d465a983"
+  },
+  {
+   "text": "Necesito ver a un doctor.",
+   "role": "a",
+   "slow": true,
+   "key": "ec72f21d"
+  },
+  {
+   "text": "Quisiera hacer una cita.",
+   "role": "a",
+   "slow": true,
+   "key": "46a7616a"
+  },
+  {
+   "text": "¿Qué le pasa?",
+   "role": "b",
+   "slow": true,
+   "key": "734c2d0a"
+  },
+  {
+   "text": "¿Tiene seguro médico?",
+   "role": "b",
+   "slow": true,
+   "key": "b68c3fe8"
+  },
+  {
+   "text": "Sí, tengo seguro de viaje.",
+   "role": "a",
+   "slow": true,
+   "key": "84a0f05d"
+  },
+  {
+   "text": "Abra la boca, por favor.",
+   "role": "b",
+   "slow": true,
+   "key": "064e4090"
+  },
+  {
+   "text": "No es nada grave.",
+   "role": "b",
+   "slow": true,
+   "key": "b4a6bbcd"
+  },
+  {
+   "text": "Le voy a recetar un antibiótico.",
+   "role": "b",
+   "slow": true,
+   "key": "25d7a861"
+  },
+  {
+   "text": "Entonces le receto otro.",
+   "role": "b",
+   "slow": true,
+   "key": "fc8c0003"
+  },
+  {
+   "text": "Tome mucha agua y descanse.",
+   "role": "b",
+   "slow": true,
+   "key": "7dc7c923"
+  },
+  {
+   "text": "¿Tengo que volver?",
+   "role": "a",
+   "slow": true,
+   "key": "50e14235"
+  },
+  {
+   "text": "Si no mejora en tres días, vuelva.",
+   "role": "b",
+   "slow": true,
+   "key": "505a85f3"
+  },
+  {
+   "text": "Llame a una ambulancia, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "a874aba9"
+  },
+  {
+   "text": "¿Se te antoja tomar algo?",
+   "role": "a",
+   "slow": true,
+   "key": "2fb06f67"
+  },
+  {
+   "text": "¡Sí, va!",
+   "role": "b",
+   "slow": true,
+   "key": "6966d934"
+  },
+  {
+   "text": "¿Nos vemos mañana?",
+   "role": "a",
+   "slow": true,
+   "key": "b465e822"
+  },
+  {
+   "text": "¿Qué tal el sábado en la tarde?",
+   "role": "a",
+   "slow": true,
+   "key": "e4492294"
+  },
+  {
+   "text": "El sábado no puedo, tengo que trabajar.",
+   "role": "b",
+   "slow": true,
+   "key": "cfe076e5"
+  },
+  {
+   "text": "¿Y el domingo?",
+   "role": "b",
+   "slow": true,
+   "key": "14c41d28"
+  },
+  {
+   "text": "Perfecto, el domingo me queda bien.",
+   "role": "a",
+   "slow": true,
+   "key": "05452f91"
+  },
+  {
+   "text": "¿A qué hora nos vemos?",
+   "role": "a",
+   "slow": true,
+   "key": "15c2e46b"
+  },
+  {
+   "text": "¿A las siete en el zócalo?",
+   "role": "b",
+   "slow": true,
+   "key": "009dbbb2"
+  },
+  {
+   "text": "¡Va, nos vemos el domingo!",
+   "role": "a",
+   "slow": true,
+   "key": "f08ba1aa"
+  },
+  {
+   "text": "Lo siento, hoy no puedo.",
+   "role": "a",
+   "slow": true,
+   "key": "35235c9c"
+  },
+  {
+   "text": "Es que estoy muy cansado.",
+   "role": "a",
+   "slow": true,
+   "key": "d4a59258"
+  },
+  {
+   "text": "¿Lo dejamos para otro día?",
+   "role": "a",
+   "slow": true,
+   "key": "88afdd65"
+  },
+  {
+   "text": "No hay problema. ¿Te queda bien el jueves?",
+   "role": "b",
+   "slow": true,
+   "key": "93a96a50"
+  },
+  {
+   "text": "Mejor el viernes.",
+   "role": "a",
+   "slow": true,
+   "key": "8e8f2d6b"
+  },
+  {
+   "text": "Voy a llegar un poco tarde.",
+   "role": "a",
+   "slow": true,
+   "key": "7652b513"
+  },
+  {
+   "text": "Tranquilo, te espero.",
+   "role": "b",
+   "slow": true,
+   "key": "6431e301"
+  },
+  {
+   "text": "Te escribo al rato.",
+   "role": "a",
+   "slow": true,
+   "key": "6f48f3ec"
+  },
+  {
+   "text": "Ya llegué. ¿Dónde estás?",
+   "role": "a",
+   "slow": true,
+   "key": "5b55cb05"
+  },
+  {
+   "text": "Estoy en la entrada, a un lado del bar.",
+   "role": "b",
+   "slow": true,
+   "key": "f10c9170"
+  },
+  {
+   "text": "¿Qué vas a hacer este fin de semana?",
+   "role": "a",
+   "slow": true,
+   "key": "12d1d240"
+  },
+  {
+   "text": "Voy a ir a la playa con unos amigos.",
+   "role": "b",
+   "slow": true,
+   "key": "f50bc4cb"
+  },
+  {
+   "text": "¿Quieres venir?",
+   "role": "b",
+   "slow": true,
+   "key": "a0a0198f"
+  },
+  {
+   "text": "¡Me encantaría!",
+   "role": "a",
+   "slow": true,
+   "key": "bca74ed5"
+  },
+  {
+   "text": "¿Vamos al cine esta noche?",
+   "role": "a",
+   "slow": true,
+   "key": "c60fee67"
+  },
+  {
+   "text": "Prefiero ir a un concierto.",
+   "role": "a",
+   "slow": true,
+   "key": "23d9eefe"
+  },
+  {
+   "text": "Hay un concierto gratis en el parque.",
+   "role": "b",
+   "slow": true,
+   "key": "ebf2e3dc"
+  },
+  {
+   "text": "¿Cuánto cuestan los boletos?",
+   "role": "a",
+   "slow": true,
+   "key": "974bfd64"
+  },
+  {
+   "text": "¿Cenamos algo antes?",
+   "role": "a",
+   "slow": true,
+   "key": "e5e6f8db"
+  },
+  {
+   "text": "Buena idea. Conozco un lugar muy bueno.",
+   "role": "b",
+   "slow": true,
+   "key": "e9015c62"
+  },
+  {
+   "text": "¿Me mandas la ubicación?",
+   "role": "a",
+   "slow": true,
+   "key": "873b4db5"
+  },
+  {
+   "text": "Ahorita te la mando.",
+   "role": "b",
+   "slow": true,
+   "key": "9af72a0a"
+  },
+  {
+   "text": "¿Qué hiciste el fin de semana?",
+   "role": "b",
+   "slow": true,
+   "key": "208b591f"
+  },
+  {
+   "text": "Me levanté muy tarde.",
+   "role": "a",
+   "slow": true,
+   "key": "348aa229"
+  },
+  {
+   "text": "El sábado vi una película.",
+   "role": "a",
+   "slow": true,
+   "key": "c50b34cc"
+  },
+  {
+   "text": "El domingo fui a la playa.",
+   "role": "a",
+   "slow": true,
+   "key": "ac242032"
+  },
+  {
+   "text": "¿Con quién fuiste?",
+   "role": "b",
+   "slow": true,
+   "key": "95552d4f"
+  },
+  {
+   "text": "Con unos amigos del trabajo.",
+   "role": "a",
+   "slow": true,
+   "key": "e2202204"
+  },
+  {
+   "text": "Ayer cené en un restaurante muy bueno.",
+   "role": "a",
+   "slow": true,
+   "key": "d45dbd03"
+  },
+  {
+   "text": "Comí tacos con mi familia.",
+   "role": "a",
+   "slow": true,
+   "key": "f03f4042"
+  },
+  {
+   "text": "¿Y qué tal estuvo?",
+   "role": "b",
+   "slow": true,
+   "key": "30c619c4"
+  },
+  {
+   "text": "Estuvo padrísimo.",
+   "role": "a",
+   "slow": true,
+   "key": "f448e6f1"
+  },
+  {
+   "text": "Fue un poco aburrido.",
+   "role": "a",
+   "slow": true,
+   "key": "d48a4adb"
+  },
+  {
+   "text": "¿Qué hiciste hoy?",
+   "role": "b",
+   "slow": true,
+   "key": "5ba84969"
+  },
+  {
+   "text": "Hoy trabajé mucho.",
+   "role": "a",
+   "slow": true,
+   "key": "f8feed4e"
+  },
+  {
+   "text": "Hoy en la mañana fui al mercado.",
+   "role": "a",
+   "slow": true,
+   "key": "05a71078"
+  },
+  {
+   "text": "Todavía no he comido.",
+   "role": "a",
+   "slow": true,
+   "key": "b8c253fa"
+  },
+  {
+   "text": "¿Ya terminaste?",
+   "role": "b",
+   "slow": true,
+   "key": "ddeec32b"
+  },
+  {
+   "text": "Sí, ya terminé.",
+   "role": "a",
+   "slow": true,
+   "key": "49f5058f"
+  },
+  {
+   "text": "Esta semana aprendí muchas palabras nuevas.",
+   "role": "a",
+   "slow": true,
+   "key": "250ef15f"
+  },
+  {
+   "text": "¿Has estado alguna vez en Oaxaca?",
+   "role": "b",
+   "slow": true,
+   "key": "3e0f9c44"
+  },
+  {
+   "text": "No, nunca he estado allá.",
+   "role": "a",
+   "slow": true,
+   "key": "57a6c684"
+  },
+  {
+   "text": "Sí, estuve allá el año pasado.",
+   "role": "a",
+   "slow": true,
+   "key": "4f344893"
+  },
+  {
+   "text": "¡Tienes que ir!",
+   "role": "b",
+   "slow": true,
+   "key": "ecea99a3"
+  },
+  {
+   "text": "Hacía mucho calor.",
+   "role": "a",
+   "slow": true,
+   "key": "8bdb73dc"
+  },
+  {
+   "text": "Había mucha gente.",
+   "role": "a",
+   "slow": true,
+   "key": "f98fa4ab"
+  },
+  {
+   "text": "El hotel era muy bonito.",
+   "role": "a",
+   "slow": true,
+   "key": "a7e8282e"
+  },
+  {
+   "text": "Cuando era niño, jugaba mucho fútbol.",
+   "role": "a",
+   "slow": true,
+   "key": "416d1345"
+  },
+  {
+   "text": "¿Y qué pasó después?",
+   "role": "b",
+   "slow": true,
+   "key": "3678fb57"
+  },
+  {
+   "text": "Mientras esperaba, empezó a llover.",
+   "role": "a",
+   "slow": true,
+   "key": "ea7cc7b8"
+  },
+  {
+   "text": "Al final perdí el autobús.",
+   "role": "a",
+   "slow": true,
+   "key": "23c1b2c5"
+  },
+  {
+   "text": "Llegué a casa a las tres de la mañana.",
+   "role": "a",
+   "slow": true,
+   "key": "a7ddaf70"
+  },
+  {
+   "text": "¡Qué bien!",
+   "role": "b",
+   "slow": true,
+   "key": "8b7dc1e0"
+  },
+  {
+   "text": "¡Qué lástima!",
+   "role": "b",
+   "slow": true,
+   "key": "1eb88f77"
+  },
+  {
+   "text": "¿En serio?",
+   "role": "b",
+   "slow": true,
+   "key": "cebd630c"
+  },
+  {
+   "text": "Me la pasé muy bien.",
+   "role": "a",
+   "slow": true,
+   "key": "44027a90"
+  },
+  {
    "text": "¿Me da una cerveza?",
    "role": "a",
    "slow": true,
@@ -2017,6 +4405,18 @@
    "role": "a",
    "slow": true,
    "key": "8dfbebf1"
+  },
+  {
+   "text": "Un kilo de jitomates, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "b6ff7899"
+  },
+  {
+   "text": "Tengo una reservación para dos noches.",
+   "role": "a",
+   "slow": true,
+   "key": "15da6321"
   },
   {
    "text": "Trabajo en una oficina.",
@@ -2341,6 +4741,36 @@
    "role": "a",
    "slow": false,
    "key": "c1db214f"
+  },
+  {
+   "text": "Buenas tardes, bienvenida. ¿Tiene reservación?",
+   "role": "b",
+   "slow": true,
+   "key": "4e23d1c3"
+  },
+  {
+   "text": "Soy alérgica a la penicilina.",
+   "role": "a",
+   "slow": true,
+   "key": "9b55e938"
+  },
+  {
+   "text": "Es que estoy muy cansada.",
+   "role": "a",
+   "slow": true,
+   "key": "54be60be"
+  },
+  {
+   "text": "Tranquila, te espero.",
+   "role": "b",
+   "slow": true,
+   "key": "76a56b03"
+  },
+  {
+   "text": "Cuando era niña, jugaba mucho fútbol.",
+   "role": "a",
+   "slow": true,
+   "key": "d222912b"
   },
   {
    "text": "Soy ingeniera.",
@@ -3155,6 +5585,1182 @@
    "key": "f48c5f2b"
   },
   {
+   "text": "O que deseja?",
+   "role": "b",
+   "slow": true,
+   "key": "99a9bc50"
+  },
+  {
+   "text": "Quanto custa?",
+   "role": "a",
+   "slow": true,
+   "key": "2cc9442c"
+  },
+  {
+   "text": "A quanto estão os tomates?",
+   "role": "a",
+   "slow": true,
+   "key": "615a5a2e"
+  },
+  {
+   "text": "Dois euros o quilo.",
+   "role": "b",
+   "slow": true,
+   "key": "0e4c306b"
+  },
+  {
+   "text": "Queria um quilo, se faz favor.",
+   "role": "a",
+   "slow": true,
+   "key": "8ebf9105"
+  },
+  {
+   "text": "E meio quilo de morangos.",
+   "role": "a",
+   "slow": true,
+   "key": "3dab2e97"
+  },
+  {
+   "text": "Posso provar um?",
+   "role": "a",
+   "slow": true,
+   "key": "63eb835a"
+  },
+  {
+   "text": "Claro, prove.",
+   "role": "b",
+   "slow": true,
+   "key": "d1a45fce"
+  },
+  {
+   "text": "Deseja mais alguma coisa?",
+   "role": "b",
+   "slow": true,
+   "key": "62b1f7d8"
+  },
+  {
+   "text": "É só isso, obrigado.",
+   "role": "a",
+   "slow": true,
+   "key": "db04231d"
+  },
+  {
+   "text": "São três euros e cinquenta.",
+   "role": "b",
+   "slow": true,
+   "key": "c9c24e9e"
+  },
+  {
+   "text": "Precisa de ajuda?",
+   "role": "b",
+   "slow": true,
+   "key": "0ba012cd"
+  },
+  {
+   "text": "Não, obrigado, estou só a ver.",
+   "role": "a",
+   "slow": true,
+   "key": "9629d458"
+  },
+  {
+   "text": "Tem esta t-shirt noutra cor?",
+   "role": "a",
+   "slow": true,
+   "key": "f3748251"
+  },
+  {
+   "text": "Sim, temos em azul e em preto.",
+   "role": "b",
+   "slow": true,
+   "key": "1ea200db"
+  },
+  {
+   "text": "Posso experimentar?",
+   "role": "a",
+   "slow": true,
+   "key": "a783f0ce"
+  },
+  {
+   "text": "Os provadores são ao fundo.",
+   "role": "b",
+   "slow": true,
+   "key": "432989ff"
+  },
+  {
+   "text": "Está-me pequena.",
+   "role": "a",
+   "slow": true,
+   "key": "afc295d8"
+  },
+  {
+   "text": "Tem num tamanho maior?",
+   "role": "a",
+   "slow": true,
+   "key": "1496c36e"
+  },
+  {
+   "text": "Esta está em saldos.",
+   "role": "b",
+   "slow": true,
+   "key": "e5825b49"
+  },
+  {
+   "text": "Levo esta.",
+   "role": "a",
+   "slow": true,
+   "key": "08bdf0f6"
+  },
+  {
+   "text": "Quer saco?",
+   "role": "b",
+   "slow": true,
+   "key": "307c7d77"
+  },
+  {
+   "text": "Não é preciso, tenho saco.",
+   "role": "a",
+   "slow": true,
+   "key": "70ab43f3"
+  },
+  {
+   "text": "Pode dar-me um saco, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "c96f0077"
+  },
+  {
+   "text": "Aceitam cartão?",
+   "role": "a",
+   "slow": true,
+   "key": "76897aee"
+  },
+  {
+   "text": "Só aceitamos dinheiro.",
+   "role": "b",
+   "slow": true,
+   "key": "99ae4d0b"
+  },
+  {
+   "text": "Há um multibanco aqui perto?",
+   "role": "a",
+   "slow": true,
+   "key": "28979933"
+  },
+  {
+   "text": "Não tem trocos?",
+   "role": "b",
+   "slow": true,
+   "key": "c002b172"
+  },
+  {
+   "text": "Desculpe, só tenho esta nota.",
+   "role": "a",
+   "slow": true,
+   "key": "993dbf5f"
+  },
+  {
+   "text": "Não faz mal.",
+   "role": "b",
+   "slow": true,
+   "key": "c9a3c02e"
+  },
+  {
+   "text": "Quer fatura com contribuinte?",
+   "role": "b",
+   "slow": true,
+   "key": "ac09ed83"
+  },
+  {
+   "text": "Queria trocar isto.",
+   "role": "a",
+   "slow": true,
+   "key": "a4d28b9c"
+  },
+  {
+   "text": "Um bilhete para Coimbra, se faz favor.",
+   "role": "a",
+   "slow": true,
+   "key": "c8a9c0b6"
+  },
+  {
+   "text": "Só ida ou ida e volta?",
+   "role": "b",
+   "slow": true,
+   "key": "e8b7022d"
+  },
+  {
+   "text": "Ida e volta, se faz favor.",
+   "role": "a",
+   "slow": true,
+   "key": "c6be2337"
+  },
+  {
+   "text": "A que horas sai o próximo comboio?",
+   "role": "a",
+   "slow": true,
+   "key": "91171021"
+  },
+  {
+   "text": "Sai às dez e um quarto.",
+   "role": "b",
+   "slow": true,
+   "key": "5de0380f"
+  },
+  {
+   "text": "Quanto tempo demora a viagem?",
+   "role": "a",
+   "slow": true,
+   "key": "0bcf1f3f"
+  },
+  {
+   "text": "Cerca de duas horas.",
+   "role": "b",
+   "slow": true,
+   "key": "4907cdc4"
+  },
+  {
+   "text": "De que linha sai?",
+   "role": "a",
+   "slow": true,
+   "key": "e50c93b1"
+  },
+  {
+   "text": "Da linha quatro.",
+   "role": "b",
+   "slow": true,
+   "key": "d0fdb350"
+  },
+  {
+   "text": "O comboio está atrasado dez minutos.",
+   "role": "b",
+   "slow": true,
+   "key": "457d7482"
+  },
+  {
+   "text": "Que autocarro vai para o centro?",
+   "role": "a",
+   "slow": true,
+   "key": "eeefb317"
+  },
+  {
+   "text": "O vinte e sete.",
+   "role": "b",
+   "slow": true,
+   "key": "ee9f7034"
+  },
+  {
+   "text": "Onde é a paragem?",
+   "role": "a",
+   "slow": true,
+   "key": "1cb0b7fb"
+  },
+  {
+   "text": "É em frente ao banco.",
+   "role": "b",
+   "slow": true,
+   "key": "b1753cdd"
+  },
+  {
+   "text": "Este autocarro passa pela estação?",
+   "role": "a",
+   "slow": true,
+   "key": "c0c716a9"
+  },
+  {
+   "text": "Onde tenho de sair?",
+   "role": "a",
+   "slow": true,
+   "key": "bdbb4968"
+  },
+  {
+   "text": "Na terceira paragem.",
+   "role": "b",
+   "slow": true,
+   "key": "aa81d0e8"
+  },
+  {
+   "text": "Pode avisar-me quando chegarmos?",
+   "role": "a",
+   "slow": true,
+   "key": "a2f6126c"
+  },
+  {
+   "text": "Onde posso comprar um cartão para o metro?",
+   "role": "a",
+   "slow": true,
+   "key": "45ff4a6e"
+  },
+  {
+   "text": "Na máquina, ao lado da entrada.",
+   "role": "b",
+   "slow": true,
+   "key": "15d1f7da"
+  },
+  {
+   "text": "Este lugar está livre?",
+   "role": "a",
+   "slow": true,
+   "key": "e4997c67"
+  },
+  {
+   "text": "Está livre, sente-se.",
+   "role": "b",
+   "slow": true,
+   "key": "2d0bb5ba"
+  },
+  {
+   "text": "Para onde vai?",
+   "role": "b",
+   "slow": true,
+   "key": "7bf03f04"
+  },
+  {
+   "text": "Para esta morada, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "4bae4d6d"
+  },
+  {
+   "text": "Quanto custa mais ou menos até ao aeroporto?",
+   "role": "a",
+   "slow": true,
+   "key": "42ec47cf"
+  },
+  {
+   "text": "Uns vinte euros.",
+   "role": "b",
+   "slow": true,
+   "key": "d9479b7b"
+  },
+  {
+   "text": "Pode chamar-me um táxi?",
+   "role": "a",
+   "slow": true,
+   "key": "7cd8256f"
+  },
+  {
+   "text": "Pode parar aqui, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "5e46db4b"
+  },
+  {
+   "text": "Agora há muito trânsito.",
+   "role": "b",
+   "slow": true,
+   "key": "44770abd"
+  },
+  {
+   "text": "Quanto lhe devo?",
+   "role": "a",
+   "slow": true,
+   "key": "9995bb17"
+  },
+  {
+   "text": "São dezoito euros.",
+   "role": "b",
+   "slow": true,
+   "key": "4527ff4a"
+  },
+  {
+   "text": "Pode dar-me um recibo?",
+   "role": "a",
+   "slow": true,
+   "key": "ce9adfc6"
+  },
+  {
+   "text": "Boa tarde, bem-vindo. Tem reserva?",
+   "role": "b",
+   "slow": true,
+   "key": "1759a3d7"
+  },
+  {
+   "text": "Sim, tenho uma reserva para duas noites.",
+   "role": "a",
+   "slow": true,
+   "key": "babeca6a"
+  },
+  {
+   "text": "Pode dar-me o seu passaporte, por favor?",
+   "role": "b",
+   "slow": true,
+   "key": "49ce996d"
+  },
+  {
+   "text": "Sim, aqui está.",
+   "role": "a",
+   "slow": true,
+   "key": "c538128f"
+  },
+  {
+   "text": "O seu quarto é o duzentos e quatro, no segundo andar.",
+   "role": "b",
+   "slow": true,
+   "key": "d770f6d2"
+  },
+  {
+   "text": "O pequeno-almoço é das sete às dez.",
+   "role": "b",
+   "slow": true,
+   "key": "33b2f077"
+  },
+  {
+   "text": "Onde é o elevador?",
+   "role": "a",
+   "slow": true,
+   "key": "9f3e3196"
+  },
+  {
+   "text": "Qual é a palavra-passe do wi-fi?",
+   "role": "a",
+   "slow": true,
+   "key": "7e913a38"
+  },
+  {
+   "text": "A que horas tenho de deixar o quarto?",
+   "role": "a",
+   "slow": true,
+   "key": "207d2462"
+  },
+  {
+   "text": "Até ao meio-dia.",
+   "role": "b",
+   "slow": true,
+   "key": "c907229c"
+  },
+  {
+   "text": "Pode recomendar-me um restaurante aqui perto?",
+   "role": "a",
+   "slow": true,
+   "key": "e619f761"
+  },
+  {
+   "text": "Há um muito bom nesta rua.",
+   "role": "b",
+   "slow": true,
+   "key": "b913656b"
+  },
+  {
+   "text": "Onde se pode estacionar?",
+   "role": "a",
+   "slow": true,
+   "key": "e1e53ac3"
+  },
+  {
+   "text": "Há um parque de estacionamento aqui ao lado.",
+   "role": "b",
+   "slow": true,
+   "key": "f5c5d703"
+  },
+  {
+   "text": "O quarto tem ar condicionado?",
+   "role": "a",
+   "slow": true,
+   "key": "1301c616"
+  },
+  {
+   "text": "A que horas fecha a receção?",
+   "role": "a",
+   "slow": true,
+   "key": "ba7a596f"
+  },
+  {
+   "text": "Está aberta vinte e quatro horas.",
+   "role": "b",
+   "slow": true,
+   "key": "12ef2eb5"
+  },
+  {
+   "text": "Pode dar-me mais uma toalha?",
+   "role": "a",
+   "slow": true,
+   "key": "18797f44"
+  },
+  {
+   "text": "Posso deixar a mala aqui?",
+   "role": "a",
+   "slow": true,
+   "key": "e1925585"
+  },
+  {
+   "text": "Claro, nós guardamos.",
+   "role": "b",
+   "slow": true,
+   "key": "b5cf2e5f"
+  },
+  {
+   "text": "Desculpe, há um problema com o quarto.",
+   "role": "a",
+   "slow": true,
+   "key": "f1eed127"
+  },
+  {
+   "text": "O chuveiro não funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "352bb7e0"
+  },
+  {
+   "text": "Não há água quente.",
+   "role": "a",
+   "slow": true,
+   "key": "a0b7af9c"
+  },
+  {
+   "text": "O ar condicionado não funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "b777d51c"
+  },
+  {
+   "text": "Há muito barulho à noite.",
+   "role": "a",
+   "slow": true,
+   "key": "ca8fd450"
+  },
+  {
+   "text": "Pode trazer-me outra almofada?",
+   "role": "a",
+   "slow": true,
+   "key": "a7c89221"
+  },
+  {
+   "text": "Peço imensa desculpa. Vou já mandar alguém.",
+   "role": "b",
+   "slow": true,
+   "key": "7fe981f7"
+  },
+  {
+   "text": "Quer mudar de quarto?",
+   "role": "b",
+   "slow": true,
+   "key": "08fbc541"
+  },
+  {
+   "text": "Sim, por favor, se for possível.",
+   "role": "a",
+   "slow": true,
+   "key": "7173dfcb"
+  },
+  {
+   "text": "O cartão da porta não funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "4330b340"
+  },
+  {
+   "text": "O que tens? Estás com má cara.",
+   "role": "b",
+   "slow": true,
+   "key": "185c4a7e"
+  },
+  {
+   "text": "Sinto-me mal.",
+   "role": "a",
+   "slow": true,
+   "key": "a1d623e7"
+  },
+  {
+   "text": "Dói-me a cabeça.",
+   "role": "a",
+   "slow": true,
+   "key": "e8d98e36"
+  },
+  {
+   "text": "Dói-me a garganta.",
+   "role": "a",
+   "slow": true,
+   "key": "b78a0ae8"
+  },
+  {
+   "text": "Doem-me os pés.",
+   "role": "a",
+   "slow": true,
+   "key": "5108c757"
+  },
+  {
+   "text": "Tenho febre.",
+   "role": "a",
+   "slow": true,
+   "key": "68fc7ba1"
+  },
+  {
+   "text": "Estou constipado.",
+   "role": "a",
+   "slow": true,
+   "key": "e3048de1"
+  },
+  {
+   "text": "Desde quando?",
+   "role": "b",
+   "slow": true,
+   "key": "497104a1"
+  },
+  {
+   "text": "Há dois dias.",
+   "role": "a",
+   "slow": true,
+   "key": "1a22d5d4"
+  },
+  {
+   "text": "Cortei o dedo.",
+   "role": "a",
+   "slow": true,
+   "key": "c1680d2e"
+  },
+  {
+   "text": "Sou alérgico à penicilina.",
+   "role": "a",
+   "slow": true,
+   "key": "013acedc"
+  },
+  {
+   "text": "Devias ir ao médico.",
+   "role": "b",
+   "slow": true,
+   "key": "fb6814fd"
+  },
+  {
+   "text": "Tem alguma coisa para as dores de cabeça?",
+   "role": "a",
+   "slow": true,
+   "key": "5369eb97"
+  },
+  {
+   "text": "É para si?",
+   "role": "b",
+   "slow": true,
+   "key": "0ba1fbc7"
+  },
+  {
+   "text": "Sim, é para mim.",
+   "role": "a",
+   "slow": true,
+   "key": "13300754"
+  },
+  {
+   "text": "Preciso de receita?",
+   "role": "a",
+   "slow": true,
+   "key": "3ba8dd95"
+  },
+  {
+   "text": "Não, este vende-se sem receita.",
+   "role": "b",
+   "slow": true,
+   "key": "1f5e4085"
+  },
+  {
+   "text": "Tome um comprimido de oito em oito horas.",
+   "role": "b",
+   "slow": true,
+   "key": "38da1a57"
+  },
+  {
+   "text": "Tem alguma coisa para a tosse?",
+   "role": "a",
+   "slow": true,
+   "key": "38b69f0d"
+  },
+  {
+   "text": "Este xarope é muito bom.",
+   "role": "b",
+   "slow": true,
+   "key": "7980ca0e"
+  },
+  {
+   "text": "Quantas vezes por dia?",
+   "role": "a",
+   "slow": true,
+   "key": "e0ab0ee3"
+  },
+  {
+   "text": "Três vezes por dia, depois das refeições.",
+   "role": "b",
+   "slow": true,
+   "key": "a872ec8f"
+  },
+  {
+   "text": "Onde há uma farmácia de serviço?",
+   "role": "a",
+   "slow": true,
+   "key": "4fe0c66c"
+  },
+  {
+   "text": "Preciso de ir ao médico.",
+   "role": "a",
+   "slow": true,
+   "key": "233cc431"
+  },
+  {
+   "text": "Queria marcar uma consulta.",
+   "role": "a",
+   "slow": true,
+   "key": "f1eda022"
+  },
+  {
+   "text": "O que é que sente?",
+   "role": "b",
+   "slow": true,
+   "key": "f9184a99"
+  },
+  {
+   "text": "Tem seguro de saúde?",
+   "role": "b",
+   "slow": true,
+   "key": "060d131b"
+  },
+  {
+   "text": "Sim, tenho o cartão europeu de seguro de doença.",
+   "role": "a",
+   "slow": true,
+   "key": "47ff9805"
+  },
+  {
+   "text": "Abra a boca, por favor.",
+   "role": "b",
+   "slow": true,
+   "key": "6f9b67ca"
+  },
+  {
+   "text": "Não é nada grave.",
+   "role": "b",
+   "slow": true,
+   "key": "c91130a3"
+  },
+  {
+   "text": "Vou receitar-lhe um antibiótico.",
+   "role": "b",
+   "slow": true,
+   "key": "67829197"
+  },
+  {
+   "text": "Então receito-lhe outro.",
+   "role": "b",
+   "slow": true,
+   "key": "3da0251e"
+  },
+  {
+   "text": "Beba muita água e descanse.",
+   "role": "b",
+   "slow": true,
+   "key": "7814208c"
+  },
+  {
+   "text": "Tenho de voltar?",
+   "role": "a",
+   "slow": true,
+   "key": "f6fc67c5"
+  },
+  {
+   "text": "Se não melhorar em três dias, volte.",
+   "role": "b",
+   "slow": true,
+   "key": "13f66e2f"
+  },
+  {
+   "text": "Chame uma ambulância, por favor!",
+   "role": "a",
+   "slow": true,
+   "key": "1874827e"
+  },
+  {
+   "text": "Apetece-te ir tomar um café?",
+   "role": "a",
+   "slow": true,
+   "key": "56515364"
+  },
+  {
+   "text": "Boa, alinho!",
+   "role": "b",
+   "slow": true,
+   "key": "b8686e91"
+  },
+  {
+   "text": "Encontramo-nos amanhã?",
+   "role": "a",
+   "slow": true,
+   "key": "be730e9b"
+  },
+  {
+   "text": "Que tal sábado à tarde?",
+   "role": "a",
+   "slow": true,
+   "key": "998090f2"
+  },
+  {
+   "text": "Sábado não posso, tenho de trabalhar.",
+   "role": "b",
+   "slow": true,
+   "key": "eaea8e67"
+  },
+  {
+   "text": "E no domingo?",
+   "role": "b",
+   "slow": true,
+   "key": "fc114333"
+  },
+  {
+   "text": "Perfeito, domingo dá-me jeito.",
+   "role": "a",
+   "slow": true,
+   "key": "cad7da0f"
+  },
+  {
+   "text": "A que horas nos encontramos?",
+   "role": "a",
+   "slow": true,
+   "key": "58ee1edc"
+  },
+  {
+   "text": "Às sete, na praça?",
+   "role": "b",
+   "slow": true,
+   "key": "f426688c"
+  },
+  {
+   "text": "Combinado, até domingo!",
+   "role": "a",
+   "slow": true,
+   "key": "85525b4b"
+  },
+  {
+   "text": "Desculpa, hoje não posso.",
+   "role": "a",
+   "slow": true,
+   "key": "bf146e88"
+  },
+  {
+   "text": "É que estou muito cansado.",
+   "role": "a",
+   "slow": true,
+   "key": "c108bc38"
+  },
+  {
+   "text": "Podemos deixar para outro dia?",
+   "role": "a",
+   "slow": true,
+   "key": "7d96d115"
+  },
+  {
+   "text": "Não faz mal. Quinta dá-te jeito?",
+   "role": "b",
+   "slow": true,
+   "key": "f2eabaf9"
+  },
+  {
+   "text": "Prefiro sexta.",
+   "role": "a",
+   "slow": true,
+   "key": "a2a7c873"
+  },
+  {
+   "text": "Vou chegar um bocadinho atrasado.",
+   "role": "a",
+   "slow": true,
+   "key": "527e91d1"
+  },
+  {
+   "text": "Sem stress, eu espero por ti.",
+   "role": "b",
+   "slow": true,
+   "key": "f5dcaf20"
+  },
+  {
+   "text": "Depois mando-te mensagem.",
+   "role": "a",
+   "slow": true,
+   "key": "f95f81d5"
+  },
+  {
+   "text": "Já cheguei. Onde estás?",
+   "role": "a",
+   "slow": true,
+   "key": "bf1d3c25"
+  },
+  {
+   "text": "Estou à porta, ao lado do bar.",
+   "role": "b",
+   "slow": true,
+   "key": "df895c7f"
+  },
+  {
+   "text": "O que vais fazer no fim de semana?",
+   "role": "a",
+   "slow": true,
+   "key": "b64573f8"
+  },
+  {
+   "text": "Vou à praia com uns amigos.",
+   "role": "b",
+   "slow": true,
+   "key": "7a713875"
+  },
+  {
+   "text": "Queres vir?",
+   "role": "b",
+   "slow": true,
+   "key": "2ae24f96"
+  },
+  {
+   "text": "Adorava!",
+   "role": "a",
+   "slow": true,
+   "key": "e2695bb4"
+  },
+  {
+   "text": "Vamos ao cinema hoje à noite?",
+   "role": "a",
+   "slow": true,
+   "key": "bedb2638"
+  },
+  {
+   "text": "Prefiro ir a um concerto.",
+   "role": "a",
+   "slow": true,
+   "key": "306d317d"
+  },
+  {
+   "text": "Há um concerto grátis no parque.",
+   "role": "b",
+   "slow": true,
+   "key": "068b26ae"
+  },
+  {
+   "text": "Quanto custam os bilhetes?",
+   "role": "a",
+   "slow": true,
+   "key": "573be961"
+  },
+  {
+   "text": "Jantamos antes?",
+   "role": "a",
+   "slow": true,
+   "key": "8d09f230"
+  },
+  {
+   "text": "Boa ideia. Conheço um sítio ótimo.",
+   "role": "b",
+   "slow": true,
+   "key": "f432253c"
+  },
+  {
+   "text": "Mandas-me a localização?",
+   "role": "a",
+   "slow": true,
+   "key": "9390a064"
+  },
+  {
+   "text": "Já te mando.",
+   "role": "b",
+   "slow": true,
+   "key": "38e1d4bc"
+  },
+  {
+   "text": "O que fizeste no fim de semana?",
+   "role": "b",
+   "slow": true,
+   "key": "6efd3fd3"
+  },
+  {
+   "text": "Levantei-me muito tarde.",
+   "role": "a",
+   "slow": true,
+   "key": "e3f61472"
+  },
+  {
+   "text": "No sábado vi um filme.",
+   "role": "a",
+   "slow": true,
+   "key": "20fe12cc"
+  },
+  {
+   "text": "No domingo fui à praia.",
+   "role": "a",
+   "slow": true,
+   "key": "d3e10976"
+  },
+  {
+   "text": "Com quem foste?",
+   "role": "b",
+   "slow": true,
+   "key": "d16bafa6"
+  },
+  {
+   "text": "Com uns amigos do trabalho.",
+   "role": "a",
+   "slow": true,
+   "key": "bfa7a182"
+  },
+  {
+   "text": "Ontem jantei num restaurante muito bom.",
+   "role": "a",
+   "slow": true,
+   "key": "bb78ec33"
+  },
+  {
+   "text": "Comi bacalhau com a minha família.",
+   "role": "a",
+   "slow": true,
+   "key": "7a979c7c"
+  },
+  {
+   "text": "Então, como foi?",
+   "role": "b",
+   "slow": true,
+   "key": "6bab8bed"
+  },
+  {
+   "text": "Foi ótimo.",
+   "role": "a",
+   "slow": true,
+   "key": "2e34610f"
+  },
+  {
+   "text": "Foi um bocado aborrecido.",
+   "role": "a",
+   "slow": true,
+   "key": "699002c9"
+  },
+  {
+   "text": "Como correu o teu dia?",
+   "role": "b",
+   "slow": true,
+   "key": "cdca1549"
+  },
+  {
+   "text": "Hoje trabalhei muito.",
+   "role": "a",
+   "slow": true,
+   "key": "9d099967"
+  },
+  {
+   "text": "Esta manhã fui ao mercado.",
+   "role": "a",
+   "slow": true,
+   "key": "c3d421ba"
+  },
+  {
+   "text": "Ainda não almocei.",
+   "role": "a",
+   "slow": true,
+   "key": "aeeff5be"
+  },
+  {
+   "text": "Já acabaste?",
+   "role": "b",
+   "slow": true,
+   "key": "71b496b5"
+  },
+  {
+   "text": "Sim, já acabei.",
+   "role": "a",
+   "slow": true,
+   "key": "563a3c10"
+  },
+  {
+   "text": "Esta semana aprendi muitas palavras novas.",
+   "role": "a",
+   "slow": true,
+   "key": "6dbcbf20"
+  },
+  {
+   "text": "Já estiveste no Porto?",
+   "role": "b",
+   "slow": true,
+   "key": "39fedc84"
+  },
+  {
+   "text": "Não, nunca estive lá.",
+   "role": "a",
+   "slow": true,
+   "key": "35abcd01"
+  },
+  {
+   "text": "Sim, estive lá no ano passado.",
+   "role": "a",
+   "slow": true,
+   "key": "2a366b95"
+  },
+  {
+   "text": "Tens de ir!",
+   "role": "b",
+   "slow": true,
+   "key": "1122905a"
+  },
+  {
+   "text": "Estava imenso calor.",
+   "role": "a",
+   "slow": true,
+   "key": "37d55ca7"
+  },
+  {
+   "text": "Havia muita gente.",
+   "role": "a",
+   "slow": true,
+   "key": "9516e821"
+  },
+  {
+   "text": "O hotel era muito bonito.",
+   "role": "a",
+   "slow": true,
+   "key": "5df28e0d"
+  },
+  {
+   "text": "Quando era pequeno, jogava muito futebol.",
+   "role": "a",
+   "slow": true,
+   "key": "5024600d"
+  },
+  {
+   "text": "E depois, o que aconteceu?",
+   "role": "b",
+   "slow": true,
+   "key": "3f187544"
+  },
+  {
+   "text": "Enquanto esperava, começou a chover.",
+   "role": "a",
+   "slow": true,
+   "key": "4eee28a4"
+  },
+  {
+   "text": "No fim, perdi o comboio.",
+   "role": "a",
+   "slow": true,
+   "key": "4f28c089"
+  },
+  {
+   "text": "Cheguei a casa às três da manhã.",
+   "role": "a",
+   "slow": true,
+   "key": "848d29e2"
+  },
+  {
+   "text": "Que bom!",
+   "role": "b",
+   "slow": true,
+   "key": "0e83ff3f"
+  },
+  {
+   "text": "Que pena!",
+   "role": "b",
+   "slow": true,
+   "key": "87f924db"
+  },
+  {
+   "text": "A sério?",
+   "role": "b",
+   "slow": true,
+   "key": "d81c608f"
+  },
+  {
+   "text": "Diverti-me imenso.",
+   "role": "a",
+   "slow": true,
+   "key": "f23c00ba"
+  },
+  {
    "text": "Chamo-me Ana.",
    "role": "a",
    "slow": true,
@@ -3171,6 +6777,24 @@
    "role": "a",
    "slow": true,
    "key": "1c30a09d"
+  },
+  {
+   "text": "Meio quilo de morangos, se faz favor.",
+   "role": "a",
+   "slow": true,
+   "key": "7acf2a97"
+  },
+  {
+   "text": "Um bilhete para Coimbra.",
+   "role": "a",
+   "slow": true,
+   "key": "6b832ab9"
+  },
+  {
+   "text": "Tenho uma reserva para duas noites.",
+   "role": "a",
+   "slow": true,
+   "key": "a3915529"
   },
   {
    "text": "Trabalho num escritório.",
@@ -3459,6 +7083,54 @@
    "role": "a",
    "slow": true,
    "key": "47867c83"
+  },
+  {
+   "text": "É só isso, obrigada.",
+   "role": "a",
+   "slow": true,
+   "key": "daf51893"
+  },
+  {
+   "text": "Não, obrigada, estou só a ver.",
+   "role": "a",
+   "slow": true,
+   "key": "53b525ae"
+  },
+  {
+   "text": "Boa tarde, bem-vinda. Tem reserva?",
+   "role": "b",
+   "slow": true,
+   "key": "dec4f3d5"
+  },
+  {
+   "text": "Estou constipada.",
+   "role": "a",
+   "slow": true,
+   "key": "e3090b0f"
+  },
+  {
+   "text": "Sou alérgica à penicilina.",
+   "role": "a",
+   "slow": true,
+   "key": "25e383c2"
+  },
+  {
+   "text": "É que estou muito cansada.",
+   "role": "a",
+   "slow": true,
+   "key": "41218a9e"
+  },
+  {
+   "text": "Vou chegar um bocadinho atrasada.",
+   "role": "a",
+   "slow": true,
+   "key": "d283d87f"
+  },
+  {
+   "text": "Quando era pequena, jogava muito futebol.",
+   "role": "a",
+   "slow": true,
+   "key": "4116e3df"
   },
   {
    "text": "Sou engenheira.",
@@ -4267,6 +7939,1182 @@
    "key": "21dccb69"
   },
   {
+   "text": "Pois não?",
+   "role": "b",
+   "slow": true,
+   "key": "eee8f351"
+  },
+  {
+   "text": "Quanto custa?",
+   "role": "a",
+   "slow": true,
+   "key": "2cc9442c"
+  },
+  {
+   "text": "Quanto está o quilo do tomate?",
+   "role": "a",
+   "slow": true,
+   "key": "0d17b21f"
+  },
+  {
+   "text": "Oito reais o quilo.",
+   "role": "b",
+   "slow": true,
+   "key": "c6fc8acd"
+  },
+  {
+   "text": "Me vê um quilo, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "c536d880"
+  },
+  {
+   "text": "E meio quilo de morangos.",
+   "role": "a",
+   "slow": true,
+   "key": "3dab2e97"
+  },
+  {
+   "text": "Posso provar um?",
+   "role": "a",
+   "slow": true,
+   "key": "63eb835a"
+  },
+  {
+   "text": "Claro, pode provar.",
+   "role": "b",
+   "slow": true,
+   "key": "9f6d052e"
+  },
+  {
+   "text": "Vai querer mais alguma coisa?",
+   "role": "b",
+   "slow": true,
+   "key": "1fc61628"
+  },
+  {
+   "text": "É só isso, obrigado.",
+   "role": "a",
+   "slow": true,
+   "key": "db04231d"
+  },
+  {
+   "text": "Deu vinte e cinco reais.",
+   "role": "b",
+   "slow": true,
+   "key": "34da328a"
+  },
+  {
+   "text": "Posso ajudar?",
+   "role": "b",
+   "slow": true,
+   "key": "f4af72cd"
+  },
+  {
+   "text": "Não, obrigado, só estou olhando.",
+   "role": "a",
+   "slow": true,
+   "key": "842e6c53"
+  },
+  {
+   "text": "Tem essa camiseta em outra cor?",
+   "role": "a",
+   "slow": true,
+   "key": "1c3cd8bc"
+  },
+  {
+   "text": "Sim, temos em azul e em preto.",
+   "role": "b",
+   "slow": true,
+   "key": "1ea200db"
+  },
+  {
+   "text": "Posso experimentar?",
+   "role": "a",
+   "slow": true,
+   "key": "a783f0ce"
+  },
+  {
+   "text": "O provador fica lá no fundo.",
+   "role": "b",
+   "slow": true,
+   "key": "d6c8c536"
+  },
+  {
+   "text": "Ficou pequena.",
+   "role": "a",
+   "slow": true,
+   "key": "28e7d0e2"
+  },
+  {
+   "text": "Tem num tamanho maior?",
+   "role": "a",
+   "slow": true,
+   "key": "1496c36e"
+  },
+  {
+   "text": "Essa está em promoção.",
+   "role": "b",
+   "slow": true,
+   "key": "9c9f9ea6"
+  },
+  {
+   "text": "Vou levar essa.",
+   "role": "a",
+   "slow": true,
+   "key": "1a73cb0b"
+  },
+  {
+   "text": "Vai querer sacola?",
+   "role": "b",
+   "slow": true,
+   "key": "ee4fd08d"
+  },
+  {
+   "text": "Não precisa, tenho sacola.",
+   "role": "a",
+   "slow": true,
+   "key": "cf7978c5"
+  },
+  {
+   "text": "Pode me dar uma sacola, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "39f28318"
+  },
+  {
+   "text": "Aceitam cartão?",
+   "role": "a",
+   "slow": true,
+   "key": "76897aee"
+  },
+  {
+   "text": "Só dinheiro ou Pix.",
+   "role": "b",
+   "slow": true,
+   "key": "5b81c974"
+  },
+  {
+   "text": "Tem um caixa eletrônico aqui perto?",
+   "role": "a",
+   "slow": true,
+   "key": "5281e2b5"
+  },
+  {
+   "text": "Não tem trocado?",
+   "role": "b",
+   "slow": true,
+   "key": "fbbc3150"
+  },
+  {
+   "text": "Desculpa, só tenho essa nota.",
+   "role": "a",
+   "slow": true,
+   "key": "0ea48124"
+  },
+  {
+   "text": "Sem problema.",
+   "role": "b",
+   "slow": true,
+   "key": "ca3f5e5c"
+  },
+  {
+   "text": "CPF na nota?",
+   "role": "b",
+   "slow": true,
+   "key": "1f77faf0"
+  },
+  {
+   "text": "Queria trocar isso.",
+   "role": "a",
+   "slow": true,
+   "key": "930be5ad"
+  },
+  {
+   "text": "Uma passagem para Paraty, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "01549563"
+  },
+  {
+   "text": "Só ida ou ida e volta?",
+   "role": "b",
+   "slow": true,
+   "key": "e8b7022d"
+  },
+  {
+   "text": "Ida e volta, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "9353b2a7"
+  },
+  {
+   "text": "A que horas sai o próximo ônibus?",
+   "role": "a",
+   "slow": true,
+   "key": "d52a22bc"
+  },
+  {
+   "text": "Sai às dez e quinze.",
+   "role": "b",
+   "slow": true,
+   "key": "40f41847"
+  },
+  {
+   "text": "Quanto tempo demora a viagem?",
+   "role": "a",
+   "slow": true,
+   "key": "0bcf1f3f"
+  },
+  {
+   "text": "Umas duas horas.",
+   "role": "b",
+   "slow": true,
+   "key": "c727ccd7"
+  },
+  {
+   "text": "De que plataforma sai?",
+   "role": "a",
+   "slow": true,
+   "key": "a11b3828"
+  },
+  {
+   "text": "Da plataforma quatro.",
+   "role": "b",
+   "slow": true,
+   "key": "4aac6bc1"
+  },
+  {
+   "text": "O ônibus está atrasado.",
+   "role": "b",
+   "slow": true,
+   "key": "79a3eefb"
+  },
+  {
+   "text": "Qual ônibus vai para o centro?",
+   "role": "a",
+   "slow": true,
+   "key": "3f4ba84c"
+  },
+  {
+   "text": "O vinte e sete.",
+   "role": "b",
+   "slow": true,
+   "key": "ee9f7034"
+  },
+  {
+   "text": "Onde fica o ponto de ônibus?",
+   "role": "a",
+   "slow": true,
+   "key": "785c374e"
+  },
+  {
+   "text": "Fica em frente ao banco.",
+   "role": "b",
+   "slow": true,
+   "key": "171e4929"
+  },
+  {
+   "text": "Esse ônibus passa na rodoviária?",
+   "role": "a",
+   "slow": true,
+   "key": "1fcf71d4"
+  },
+  {
+   "text": "Onde eu tenho que descer?",
+   "role": "a",
+   "slow": true,
+   "key": "f5b1b1b7"
+  },
+  {
+   "text": "No terceiro ponto.",
+   "role": "b",
+   "slow": true,
+   "key": "5a9894ff"
+  },
+  {
+   "text": "Pode me avisar quando a gente chegar?",
+   "role": "a",
+   "slow": true,
+   "key": "07679188"
+  },
+  {
+   "text": "Onde posso recarregar o cartão do metrô?",
+   "role": "a",
+   "slow": true,
+   "key": "9885eb7c"
+  },
+  {
+   "text": "Na bilheteria, do lado da entrada.",
+   "role": "b",
+   "slow": true,
+   "key": "f0176c00"
+  },
+  {
+   "text": "Esse lugar está ocupado?",
+   "role": "a",
+   "slow": true,
+   "key": "a41f33ff"
+  },
+  {
+   "text": "Não, pode sentar.",
+   "role": "b",
+   "slow": true,
+   "key": "802816a4"
+  },
+  {
+   "text": "Pra onde vamos?",
+   "role": "b",
+   "slow": true,
+   "key": "b8b88cb7"
+  },
+  {
+   "text": "Para este endereço, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "e6919160"
+  },
+  {
+   "text": "Quanto fica mais ou menos até o aeroporto?",
+   "role": "a",
+   "slow": true,
+   "key": "888c9e99"
+  },
+  {
+   "text": "Uns oitenta reais.",
+   "role": "b",
+   "slow": true,
+   "key": "b7467963"
+  },
+  {
+   "text": "Pode chamar um táxi pra mim?",
+   "role": "a",
+   "slow": true,
+   "key": "fe832ab6"
+  },
+  {
+   "text": "Pode parar aqui, por favor?",
+   "role": "a",
+   "slow": true,
+   "key": "5e46db4b"
+  },
+  {
+   "text": "Agora tem muito trânsito.",
+   "role": "b",
+   "slow": true,
+   "key": "0d88483a"
+  },
+  {
+   "text": "Quanto deu?",
+   "role": "a",
+   "slow": true,
+   "key": "52b6f558"
+  },
+  {
+   "text": "Deu setenta e cinco reais.",
+   "role": "b",
+   "slow": true,
+   "key": "fab89a78"
+  },
+  {
+   "text": "Pode me dar um recibo?",
+   "role": "a",
+   "slow": true,
+   "key": "5a0a94bd"
+  },
+  {
+   "text": "Boa tarde, bem-vindo. Tem reserva?",
+   "role": "b",
+   "slow": true,
+   "key": "1759a3d7"
+  },
+  {
+   "text": "Sim, tenho uma reserva para duas noites.",
+   "role": "a",
+   "slow": true,
+   "key": "babeca6a"
+  },
+  {
+   "text": "Pode me dar seu passaporte, por favor?",
+   "role": "b",
+   "slow": true,
+   "key": "9636c361"
+  },
+  {
+   "text": "Claro, aqui está.",
+   "role": "a",
+   "slow": true,
+   "key": "e073558d"
+  },
+  {
+   "text": "Seu quarto é o duzentos e quatro, no segundo andar.",
+   "role": "b",
+   "slow": true,
+   "key": "9f955ba7"
+  },
+  {
+   "text": "O café da manhã é das sete às dez.",
+   "role": "b",
+   "slow": true,
+   "key": "5ead1933"
+  },
+  {
+   "text": "Onde fica o elevador?",
+   "role": "a",
+   "slow": true,
+   "key": "1a879b4a"
+  },
+  {
+   "text": "Qual é a senha do wi-fi?",
+   "role": "a",
+   "slow": true,
+   "key": "81373cf3"
+  },
+  {
+   "text": "Até que horas eu tenho que sair do quarto?",
+   "role": "a",
+   "slow": true,
+   "key": "c2b980d9"
+  },
+  {
+   "text": "Até o meio-dia.",
+   "role": "b",
+   "slow": true,
+   "key": "ca3b6ff7"
+  },
+  {
+   "text": "Você pode me recomendar um restaurante aqui perto?",
+   "role": "a",
+   "slow": true,
+   "key": "e8baf344"
+  },
+  {
+   "text": "Tem um muito bom nessa rua.",
+   "role": "b",
+   "slow": true,
+   "key": "2fc89c4d"
+  },
+  {
+   "text": "Onde dá para estacionar?",
+   "role": "a",
+   "slow": true,
+   "key": "a5688156"
+  },
+  {
+   "text": "Tem um estacionamento aqui do lado.",
+   "role": "b",
+   "slow": true,
+   "key": "86f19a30"
+  },
+  {
+   "text": "O quarto tem ar condicionado?",
+   "role": "a",
+   "slow": true,
+   "key": "1301c616"
+  },
+  {
+   "text": "Que horas fecha a recepção?",
+   "role": "a",
+   "slow": true,
+   "key": "a58548de"
+  },
+  {
+   "text": "Funciona vinte e quatro horas.",
+   "role": "b",
+   "slow": true,
+   "key": "c087a22a"
+  },
+  {
+   "text": "Pode me dar mais uma toalha?",
+   "role": "a",
+   "slow": true,
+   "key": "8a852bdf"
+  },
+  {
+   "text": "Posso deixar a mala aqui?",
+   "role": "a",
+   "slow": true,
+   "key": "e1925585"
+  },
+  {
+   "text": "Claro, a gente guarda pra você.",
+   "role": "b",
+   "slow": true,
+   "key": "70d69255"
+  },
+  {
+   "text": "Com licença, tem um problema no quarto.",
+   "role": "a",
+   "slow": true,
+   "key": "89a61c1e"
+  },
+  {
+   "text": "O chuveiro não funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "352bb7e0"
+  },
+  {
+   "text": "Não tem água quente.",
+   "role": "a",
+   "slow": true,
+   "key": "ea8d08cd"
+  },
+  {
+   "text": "O ar condicionado não funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "b777d51c"
+  },
+  {
+   "text": "Tem muito barulho à noite.",
+   "role": "a",
+   "slow": true,
+   "key": "e85f81f9"
+  },
+  {
+   "text": "Pode me trazer outro travesseiro?",
+   "role": "a",
+   "slow": true,
+   "key": "02800ddc"
+  },
+  {
+   "text": "Mil desculpas. Vou mandar alguém agora mesmo.",
+   "role": "b",
+   "slow": true,
+   "key": "c23fd668"
+  },
+  {
+   "text": "Quer trocar de quarto?",
+   "role": "b",
+   "slow": true,
+   "key": "9242fbcb"
+  },
+  {
+   "text": "Sim, por favor, se for possível.",
+   "role": "a",
+   "slow": true,
+   "key": "7173dfcb"
+  },
+  {
+   "text": "O cartão da porta não funciona.",
+   "role": "a",
+   "slow": true,
+   "key": "4330b340"
+  },
+  {
+   "text": "Tudo bem? Você está pálido.",
+   "role": "b",
+   "slow": true,
+   "key": "144bbfa0"
+  },
+  {
+   "text": "Estou me sentindo mal.",
+   "role": "a",
+   "slow": true,
+   "key": "5b3bcf17"
+  },
+  {
+   "text": "Estou com dor de cabeça.",
+   "role": "a",
+   "slow": true,
+   "key": "30c28167"
+  },
+  {
+   "text": "Estou com dor de garganta.",
+   "role": "a",
+   "slow": true,
+   "key": "f90f965d"
+  },
+  {
+   "text": "Meus pés estão doendo.",
+   "role": "a",
+   "slow": true,
+   "key": "36c9f992"
+  },
+  {
+   "text": "Estou com febre.",
+   "role": "a",
+   "slow": true,
+   "key": "9de06454"
+  },
+  {
+   "text": "Estou resfriado.",
+   "role": "a",
+   "slow": true,
+   "key": "0bb1b1e4"
+  },
+  {
+   "text": "Desde quando?",
+   "role": "b",
+   "slow": true,
+   "key": "497104a1"
+  },
+  {
+   "text": "Faz dois dias.",
+   "role": "a",
+   "slow": true,
+   "key": "56587530"
+  },
+  {
+   "text": "Cortei o dedo.",
+   "role": "a",
+   "slow": true,
+   "key": "c1680d2e"
+  },
+  {
+   "text": "Tenho alergia à penicilina.",
+   "role": "a",
+   "slow": true,
+   "key": "e35f7346"
+  },
+  {
+   "text": "Você devia ir ao médico.",
+   "role": "b",
+   "slow": true,
+   "key": "608b1a9c"
+  },
+  {
+   "text": "Você tem alguma coisa para dor de cabeça?",
+   "role": "a",
+   "slow": true,
+   "key": "1cf70209"
+  },
+  {
+   "text": "É para você?",
+   "role": "b",
+   "slow": true,
+   "key": "d368bf5d"
+  },
+  {
+   "text": "Sim, é pra mim.",
+   "role": "a",
+   "slow": true,
+   "key": "5b0df69f"
+  },
+  {
+   "text": "Precisa de receita?",
+   "role": "a",
+   "slow": true,
+   "key": "9151800b"
+  },
+  {
+   "text": "Não, esse não precisa de receita.",
+   "role": "b",
+   "slow": true,
+   "key": "2a39f8f0"
+  },
+  {
+   "text": "Tome um comprimido de oito em oito horas.",
+   "role": "b",
+   "slow": true,
+   "key": "38da1a57"
+  },
+  {
+   "text": "Tem alguma coisa para tosse?",
+   "role": "a",
+   "slow": true,
+   "key": "eb9a6784"
+  },
+  {
+   "text": "Esse xarope é muito bom.",
+   "role": "b",
+   "slow": true,
+   "key": "8f4f257d"
+  },
+  {
+   "text": "Quantas vezes por dia?",
+   "role": "a",
+   "slow": true,
+   "key": "e0ab0ee3"
+  },
+  {
+   "text": "Três vezes por dia, depois de comer.",
+   "role": "b",
+   "slow": true,
+   "key": "14fdaf3d"
+  },
+  {
+   "text": "Onde tem uma farmácia vinte e quatro horas?",
+   "role": "a",
+   "slow": true,
+   "key": "490f9f1d"
+  },
+  {
+   "text": "Preciso ir ao médico.",
+   "role": "a",
+   "slow": true,
+   "key": "e6a0544e"
+  },
+  {
+   "text": "Queria marcar uma consulta.",
+   "role": "a",
+   "slow": true,
+   "key": "f1eda022"
+  },
+  {
+   "text": "O que você está sentindo?",
+   "role": "b",
+   "slow": true,
+   "key": "ce09b3b3"
+  },
+  {
+   "text": "Você tem plano de saúde?",
+   "role": "b",
+   "slow": true,
+   "key": "53bb6302"
+  },
+  {
+   "text": "Sim, tenho seguro viagem.",
+   "role": "a",
+   "slow": true,
+   "key": "25199caa"
+  },
+  {
+   "text": "Abra a boca, por favor.",
+   "role": "b",
+   "slow": true,
+   "key": "6f9b67ca"
+  },
+  {
+   "text": "Não é nada grave.",
+   "role": "b",
+   "slow": true,
+   "key": "c91130a3"
+  },
+  {
+   "text": "Vou receitar um antibiótico para você.",
+   "role": "b",
+   "slow": true,
+   "key": "d7014759"
+  },
+  {
+   "text": "Então vou receitar outro.",
+   "role": "b",
+   "slow": true,
+   "key": "a515e3f0"
+  },
+  {
+   "text": "Tome bastante água e descanse.",
+   "role": "b",
+   "slow": true,
+   "key": "307102bd"
+  },
+  {
+   "text": "Tenho que voltar?",
+   "role": "a",
+   "slow": true,
+   "key": "9f74d411"
+  },
+  {
+   "text": "Se não melhorar em três dias, volte.",
+   "role": "b",
+   "slow": true,
+   "key": "13f66e2f"
+  },
+  {
+   "text": "Chame uma ambulância, por favor!",
+   "role": "a",
+   "slow": true,
+   "key": "1874827e"
+  },
+  {
+   "text": "Você está a fim de tomar alguma coisa?",
+   "role": "a",
+   "slow": true,
+   "key": "2929a280"
+  },
+  {
+   "text": "Bora!",
+   "role": "b",
+   "slow": true,
+   "key": "92a6453a"
+  },
+  {
+   "text": "A gente se vê amanhã?",
+   "role": "a",
+   "slow": true,
+   "key": "42bbde40"
+  },
+  {
+   "text": "Que tal sábado à tarde?",
+   "role": "a",
+   "slow": true,
+   "key": "998090f2"
+  },
+  {
+   "text": "Sábado não dá, tenho que trabalhar.",
+   "role": "b",
+   "slow": true,
+   "key": "8f575fc2"
+  },
+  {
+   "text": "E no domingo?",
+   "role": "b",
+   "slow": true,
+   "key": "fc114333"
+  },
+  {
+   "text": "Perfeito, domingo é bom pra mim.",
+   "role": "a",
+   "slow": true,
+   "key": "829f0f7f"
+  },
+  {
+   "text": "Que horas a gente se encontra?",
+   "role": "a",
+   "slow": true,
+   "key": "0b6e6b1c"
+  },
+  {
+   "text": "Às sete, na praça?",
+   "role": "b",
+   "slow": true,
+   "key": "f426688c"
+  },
+  {
+   "text": "Fechado, até domingo!",
+   "role": "a",
+   "slow": true,
+   "key": "1ac4059f"
+  },
+  {
+   "text": "Foi mal, hoje não dá.",
+   "role": "a",
+   "slow": true,
+   "key": "d0f5ed14"
+  },
+  {
+   "text": "É que estou muito cansado.",
+   "role": "a",
+   "slow": true,
+   "key": "c108bc38"
+  },
+  {
+   "text": "Vamos deixar pra outro dia?",
+   "role": "a",
+   "slow": true,
+   "key": "880658d7"
+  },
+  {
+   "text": "Sem problema. Quinta é bom pra você?",
+   "role": "b",
+   "slow": true,
+   "key": "26c9ece5"
+  },
+  {
+   "text": "Melhor sexta.",
+   "role": "a",
+   "slow": true,
+   "key": "610e86fd"
+  },
+  {
+   "text": "Vou chegar um pouco atrasado.",
+   "role": "a",
+   "slow": true,
+   "key": "e294200c"
+  },
+  {
+   "text": "Tranquilo, eu te espero.",
+   "role": "b",
+   "slow": true,
+   "key": "ae7a969b"
+  },
+  {
+   "text": "Depois te mando mensagem.",
+   "role": "a",
+   "slow": true,
+   "key": "d7588e2c"
+  },
+  {
+   "text": "Já cheguei. Cadê você?",
+   "role": "a",
+   "slow": true,
+   "key": "0d4e1d83"
+  },
+  {
+   "text": "Estou na porta, do lado do bar.",
+   "role": "b",
+   "slow": true,
+   "key": "0942b7f9"
+  },
+  {
+   "text": "O que você vai fazer no fim de semana?",
+   "role": "a",
+   "slow": true,
+   "key": "95f3ae83"
+  },
+  {
+   "text": "Vou pra praia com uns amigos.",
+   "role": "b",
+   "slow": true,
+   "key": "29c390b8"
+  },
+  {
+   "text": "Quer vir junto?",
+   "role": "b",
+   "slow": true,
+   "key": "0aa51bde"
+  },
+  {
+   "text": "Adoraria!",
+   "role": "a",
+   "slow": true,
+   "key": "15c0183b"
+  },
+  {
+   "text": "Vamos ao cinema hoje à noite?",
+   "role": "a",
+   "slow": true,
+   "key": "bedb2638"
+  },
+  {
+   "text": "Prefiro ir a um show.",
+   "role": "a",
+   "slow": true,
+   "key": "d909630f"
+  },
+  {
+   "text": "Tem um show de graça no parque.",
+   "role": "b",
+   "slow": true,
+   "key": "63b535a2"
+  },
+  {
+   "text": "Quanto custa o ingresso?",
+   "role": "a",
+   "slow": true,
+   "key": "80f302c3"
+  },
+  {
+   "text": "Vamos jantar antes?",
+   "role": "a",
+   "slow": true,
+   "key": "6bcbcea3"
+  },
+  {
+   "text": "Boa ideia. Conheço um lugar ótimo.",
+   "role": "b",
+   "slow": true,
+   "key": "551be325"
+  },
+  {
+   "text": "Me manda a localização?",
+   "role": "a",
+   "slow": true,
+   "key": "3e830e32"
+  },
+  {
+   "text": "Já te mando.",
+   "role": "b",
+   "slow": true,
+   "key": "38e1d4bc"
+  },
+  {
+   "text": "O que você fez no fim de semana?",
+   "role": "b",
+   "slow": true,
+   "key": "eedc9dbc"
+  },
+  {
+   "text": "Acordei muito tarde.",
+   "role": "a",
+   "slow": true,
+   "key": "742a2594"
+  },
+  {
+   "text": "Sábado vi um filme.",
+   "role": "a",
+   "slow": true,
+   "key": "654e5d91"
+  },
+  {
+   "text": "Domingo fui pra praia.",
+   "role": "a",
+   "slow": true,
+   "key": "ddd729fa"
+  },
+  {
+   "text": "Você foi com quem?",
+   "role": "b",
+   "slow": true,
+   "key": "c847dc49"
+  },
+  {
+   "text": "Com uns amigos do trabalho.",
+   "role": "a",
+   "slow": true,
+   "key": "bfa7a182"
+  },
+  {
+   "text": "Ontem jantei num restaurante muito bom.",
+   "role": "a",
+   "slow": true,
+   "key": "bb78ec33"
+  },
+  {
+   "text": "Comi feijoada com minha família.",
+   "role": "a",
+   "slow": true,
+   "key": "a7a1a7ef"
+  },
+  {
+   "text": "E aí, como foi?",
+   "role": "b",
+   "slow": true,
+   "key": "26d2bb27"
+  },
+  {
+   "text": "Foi muito legal.",
+   "role": "a",
+   "slow": true,
+   "key": "4b59f0e6"
+  },
+  {
+   "text": "Foi meio chato.",
+   "role": "a",
+   "slow": true,
+   "key": "ab164e00"
+  },
+  {
+   "text": "Como foi o seu dia?",
+   "role": "b",
+   "slow": true,
+   "key": "802ecdb2"
+  },
+  {
+   "text": "Hoje trabalhei muito.",
+   "role": "a",
+   "slow": true,
+   "key": "9d099967"
+  },
+  {
+   "text": "Hoje de manhã fui à feira.",
+   "role": "a",
+   "slow": true,
+   "key": "1a99a0ee"
+  },
+  {
+   "text": "Ainda não almocei.",
+   "role": "a",
+   "slow": true,
+   "key": "aeeff5be"
+  },
+  {
+   "text": "Já terminou?",
+   "role": "b",
+   "slow": true,
+   "key": "ec3267ae"
+  },
+  {
+   "text": "Sim, já terminei.",
+   "role": "a",
+   "slow": true,
+   "key": "80a263d2"
+  },
+  {
+   "text": "Esta semana aprendi muitas palavras novas.",
+   "role": "a",
+   "slow": true,
+   "key": "6dbcbf20"
+  },
+  {
+   "text": "Você já foi a Salvador?",
+   "role": "b",
+   "slow": true,
+   "key": "c22ff77e"
+  },
+  {
+   "text": "Não, nunca fui.",
+   "role": "a",
+   "slow": true,
+   "key": "7af4b5ba"
+  },
+  {
+   "text": "Sim, fui no ano passado.",
+   "role": "a",
+   "slow": true,
+   "key": "9ceb8d48"
+  },
+  {
+   "text": "Você tem que ir!",
+   "role": "b",
+   "slow": true,
+   "key": "55919b2a"
+  },
+  {
+   "text": "Estava muito calor.",
+   "role": "a",
+   "slow": true,
+   "key": "a0870640"
+  },
+  {
+   "text": "Tinha muita gente.",
+   "role": "a",
+   "slow": true,
+   "key": "af58d8da"
+  },
+  {
+   "text": "O hotel era lindo.",
+   "role": "a",
+   "slow": true,
+   "key": "4e5c0f3e"
+  },
+  {
+   "text": "Quando eu era criança, jogava muito futebol.",
+   "role": "a",
+   "slow": true,
+   "key": "9bc16561"
+  },
+  {
+   "text": "E depois, o que aconteceu?",
+   "role": "b",
+   "slow": true,
+   "key": "3f187544"
+  },
+  {
+   "text": "Enquanto esperava, começou a chover.",
+   "role": "a",
+   "slow": true,
+   "key": "4eee28a4"
+  },
+  {
+   "text": "No final, perdi o ônibus.",
+   "role": "a",
+   "slow": true,
+   "key": "3938d69e"
+  },
+  {
+   "text": "Cheguei em casa às três da manhã.",
+   "role": "a",
+   "slow": true,
+   "key": "db5d152f"
+  },
+  {
+   "text": "Que bom!",
+   "role": "b",
+   "slow": true,
+   "key": "0e83ff3f"
+  },
+  {
+   "text": "Que pena!",
+   "role": "b",
+   "slow": true,
+   "key": "87f924db"
+  },
+  {
+   "text": "Sério?",
+   "role": "b",
+   "slow": true,
+   "key": "cb69c616"
+  },
+  {
+   "text": "Me diverti muito.",
+   "role": "a",
+   "slow": true,
+   "key": "22267ede"
+  },
+  {
    "text": "Me chamo Ana.",
    "role": "a",
    "slow": true,
@@ -4283,6 +9131,24 @@
    "role": "a",
    "slow": true,
    "key": "1c30a09d"
+  },
+  {
+   "text": "Meio quilo de morangos, por favor.",
+   "role": "a",
+   "slow": true,
+   "key": "10843507"
+  },
+  {
+   "text": "Uma passagem para Paraty.",
+   "role": "a",
+   "slow": true,
+   "key": "6c74006c"
+  },
+  {
+   "text": "Tenho uma reserva para duas noites.",
+   "role": "a",
+   "slow": true,
+   "key": "a3915529"
   },
   {
    "text": "Trabalho em um escritório.",
@@ -4565,6 +9431,48 @@
    "role": "a",
    "slow": true,
    "key": "47867c83"
+  },
+  {
+   "text": "É só isso, obrigada.",
+   "role": "a",
+   "slow": true,
+   "key": "daf51893"
+  },
+  {
+   "text": "Não, obrigada, só estou olhando.",
+   "role": "a",
+   "slow": true,
+   "key": "78df7235"
+  },
+  {
+   "text": "Boa tarde, bem-vinda. Tem reserva?",
+   "role": "b",
+   "slow": true,
+   "key": "dec4f3d5"
+  },
+  {
+   "text": "Tudo bem? Você está pálida.",
+   "role": "b",
+   "slow": true,
+   "key": "343ce776"
+  },
+  {
+   "text": "Estou resfriada.",
+   "role": "a",
+   "slow": true,
+   "key": "8bb6f892"
+  },
+  {
+   "text": "É que estou muito cansada.",
+   "role": "a",
+   "slow": true,
+   "key": "41218a9e"
+  },
+  {
+   "text": "Vou chegar um pouco atrasada.",
+   "role": "a",
+   "slow": true,
+   "key": "e2718dca"
   },
   {
    "text": "Sou engenheira.",
@@ -5391,6 +10299,1182 @@
    "key": "9741369c"
   },
   {
+   "text": "Was darf es sein?",
+   "role": "a",
+   "slow": false,
+   "key": "2aadc31f"
+  },
+  {
+   "text": "Wie viel kostet das?",
+   "role": "a",
+   "slow": false,
+   "key": "cfe0fded"
+  },
+  {
+   "text": "Was kosten die Tomaten?",
+   "role": "a",
+   "slow": false,
+   "key": "ba7b1cb1"
+  },
+  {
+   "text": "Zwei Euro das Kilo.",
+   "role": "a",
+   "slow": false,
+   "key": "72e4e7b4"
+  },
+  {
+   "text": "Geben Sie mir bitte ein Kilo.",
+   "role": "a",
+   "slow": false,
+   "key": "07d972ec"
+  },
+  {
+   "text": "Und ein halbes Kilo Erdbeeren.",
+   "role": "a",
+   "slow": false,
+   "key": "51195ed6"
+  },
+  {
+   "text": "Darf ich eine probieren?",
+   "role": "a",
+   "slow": false,
+   "key": "a1153480"
+  },
+  {
+   "text": "Klar, probieren Sie.",
+   "role": "a",
+   "slow": false,
+   "key": "aa8a2db8"
+  },
+  {
+   "text": "Was darf es noch sein?",
+   "role": "a",
+   "slow": false,
+   "key": "e254c0fd"
+  },
+  {
+   "text": "Das ist alles, danke.",
+   "role": "a",
+   "slow": false,
+   "key": "2f9cdf03"
+  },
+  {
+   "text": "Das macht drei Euro fünfzig.",
+   "role": "a",
+   "slow": false,
+   "key": "cf8071b9"
+  },
+  {
+   "text": "Brauchen Sie Hilfe?",
+   "role": "a",
+   "slow": false,
+   "key": "d8013e29"
+  },
+  {
+   "text": "Nein danke, ich schaue nur.",
+   "role": "a",
+   "slow": false,
+   "key": "ea06a19c"
+  },
+  {
+   "text": "Haben Sie dieses T-Shirt in einer anderen Farbe?",
+   "role": "a",
+   "slow": false,
+   "key": "ce5610bc"
+  },
+  {
+   "text": "Ja, wir haben es in Blau und in Schwarz.",
+   "role": "a",
+   "slow": false,
+   "key": "84c248d7"
+  },
+  {
+   "text": "Kann ich es anprobieren?",
+   "role": "a",
+   "slow": false,
+   "key": "57f6fd89"
+  },
+  {
+   "text": "Die Umkleiden sind hinten.",
+   "role": "a",
+   "slow": false,
+   "key": "31a187df"
+  },
+  {
+   "text": "Es ist mir zu klein.",
+   "role": "a",
+   "slow": false,
+   "key": "dc91e48f"
+  },
+  {
+   "text": "Haben Sie es eine Größe größer?",
+   "role": "a",
+   "slow": false,
+   "key": "881d6d48"
+  },
+  {
+   "text": "Das hier ist reduziert.",
+   "role": "a",
+   "slow": false,
+   "key": "ab452be5"
+  },
+  {
+   "text": "Ich nehme es.",
+   "role": "a",
+   "slow": false,
+   "key": "e97acd50"
+  },
+  {
+   "text": "Möchten Sie eine Tüte?",
+   "role": "a",
+   "slow": false,
+   "key": "cf510a8e"
+  },
+  {
+   "text": "Nein danke, ich habe eine Tasche dabei.",
+   "role": "a",
+   "slow": false,
+   "key": "08bf430e"
+  },
+  {
+   "text": "Können Sie mir bitte eine Tüte geben?",
+   "role": "a",
+   "slow": false,
+   "key": "5398b010"
+  },
+  {
+   "text": "Nehmen Sie Karte?",
+   "role": "a",
+   "slow": false,
+   "key": "e7fb337f"
+  },
+  {
+   "text": "Nur bar.",
+   "role": "a",
+   "slow": false,
+   "key": "ec60043b"
+  },
+  {
+   "text": "Gibt es hier einen Geldautomaten?",
+   "role": "a",
+   "slow": false,
+   "key": "12452bd5"
+  },
+  {
+   "text": "Haben Sie es nicht kleiner?",
+   "role": "a",
+   "slow": false,
+   "key": "0d93f751"
+  },
+  {
+   "text": "Tut mir leid, ich habe nur diesen Schein.",
+   "role": "a",
+   "slow": false,
+   "key": "2d37cad9"
+  },
+  {
+   "text": "Kein Problem.",
+   "role": "a",
+   "slow": false,
+   "key": "4ea61c3d"
+  },
+  {
+   "text": "Kann ich bitte den Kassenbon haben?",
+   "role": "a",
+   "slow": false,
+   "key": "84a5834b"
+  },
+  {
+   "text": "Ich möchte das umtauschen.",
+   "role": "a",
+   "slow": false,
+   "key": "7ca6670b"
+  },
+  {
+   "text": "Eine Fahrkarte nach Sevilla, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "01a497b6"
+  },
+  {
+   "text": "Nur hin oder hin und zurück?",
+   "role": "a",
+   "slow": false,
+   "key": "7d5bf5c3"
+  },
+  {
+   "text": "Hin und zurück, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "f23d3080"
+  },
+  {
+   "text": "Wann fährt der nächste Zug?",
+   "role": "a",
+   "slow": false,
+   "key": "0acd801a"
+  },
+  {
+   "text": "Er fährt um Viertel nach zehn.",
+   "role": "a",
+   "slow": false,
+   "key": "6240605c"
+  },
+  {
+   "text": "Wie lange dauert die Fahrt?",
+   "role": "a",
+   "slow": false,
+   "key": "b9dfe0da"
+  },
+  {
+   "text": "Ungefähr zwei Stunden.",
+   "role": "a",
+   "slow": false,
+   "key": "b2cdce92"
+  },
+  {
+   "text": "Von welchem Gleis fährt er?",
+   "role": "a",
+   "slow": false,
+   "key": "975c20cf"
+  },
+  {
+   "text": "Von Gleis vier.",
+   "role": "a",
+   "slow": false,
+   "key": "d46232da"
+  },
+  {
+   "text": "Der Zug hat zehn Minuten Verspätung.",
+   "role": "a",
+   "slow": false,
+   "key": "67283d8c"
+  },
+  {
+   "text": "Welcher Bus fährt ins Zentrum?",
+   "role": "a",
+   "slow": false,
+   "key": "26cb86d9"
+  },
+  {
+   "text": "Der Siebenundzwanziger.",
+   "role": "a",
+   "slow": false,
+   "key": "51061210"
+  },
+  {
+   "text": "Wo ist die Haltestelle?",
+   "role": "a",
+   "slow": false,
+   "key": "fba406bb"
+  },
+  {
+   "text": "Sie ist gegenüber der Bank.",
+   "role": "a",
+   "slow": false,
+   "key": "2e240148"
+  },
+  {
+   "text": "Hält dieser Bus am Bahnhof?",
+   "role": "a",
+   "slow": false,
+   "key": "bb502e5e"
+  },
+  {
+   "text": "Wo muss ich aussteigen?",
+   "role": "a",
+   "slow": false,
+   "key": "ac154250"
+  },
+  {
+   "text": "An der dritten Haltestelle.",
+   "role": "a",
+   "slow": false,
+   "key": "93c45c86"
+  },
+  {
+   "text": "Sagen Sie mir Bescheid, wenn wir da sind?",
+   "role": "a",
+   "slow": false,
+   "key": "43383197"
+  },
+  {
+   "text": "Wo kann ich eine Karte für die Metro kaufen?",
+   "role": "a",
+   "slow": false,
+   "key": "59a47b3f"
+  },
+  {
+   "text": "Am Automaten neben dem Eingang.",
+   "role": "a",
+   "slow": false,
+   "key": "af0105d6"
+  },
+  {
+   "text": "Ist dieser Platz frei?",
+   "role": "a",
+   "slow": false,
+   "key": "34ba194b"
+  },
+  {
+   "text": "Ja, setzen Sie sich.",
+   "role": "a",
+   "slow": false,
+   "key": "435b97d9"
+  },
+  {
+   "text": "Wohin fahren Sie?",
+   "role": "a",
+   "slow": false,
+   "key": "570d647a"
+  },
+  {
+   "text": "Zu dieser Adresse, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "79d6dca3"
+  },
+  {
+   "text": "Wie viel kostet es ungefähr bis zum Flughafen?",
+   "role": "a",
+   "slow": false,
+   "key": "59a0c740"
+  },
+  {
+   "text": "Ungefähr dreißig Euro.",
+   "role": "a",
+   "slow": false,
+   "key": "409ca126"
+  },
+  {
+   "text": "Können Sie mir ein Taxi rufen?",
+   "role": "a",
+   "slow": false,
+   "key": "6145530f"
+  },
+  {
+   "text": "Können Sie bitte hier halten?",
+   "role": "a",
+   "slow": false,
+   "key": "31ca7c59"
+  },
+  {
+   "text": "Gerade ist viel Verkehr.",
+   "role": "a",
+   "slow": false,
+   "key": "07596e68"
+  },
+  {
+   "text": "Was schulde ich Ihnen?",
+   "role": "a",
+   "slow": false,
+   "key": "40b42be5"
+  },
+  {
+   "text": "Das macht fünfundzwanzig Euro.",
+   "role": "a",
+   "slow": false,
+   "key": "5231b522"
+  },
+  {
+   "text": "Stimmt so.",
+   "role": "a",
+   "slow": false,
+   "key": "c066fcc5"
+  },
+  {
+   "text": "Guten Tag, willkommen. Haben Sie eine Reservierung?",
+   "role": "a",
+   "slow": false,
+   "key": "de5bcee9"
+  },
+  {
+   "text": "Ja, ich habe eine Reservierung für zwei Nächte.",
+   "role": "a",
+   "slow": false,
+   "key": "65fab0f7"
+  },
+  {
+   "text": "Darf ich bitte Ihren Pass haben?",
+   "role": "a",
+   "slow": false,
+   "key": "1de28d42"
+  },
+  {
+   "text": "Ja, bitte schön.",
+   "role": "a",
+   "slow": false,
+   "key": "9089e3f8"
+  },
+  {
+   "text": "Ihr Zimmer ist die 204, im zweiten Stock.",
+   "role": "a",
+   "slow": false,
+   "key": "184fb5e0"
+  },
+  {
+   "text": "Frühstück gibt es von sieben bis zehn.",
+   "role": "a",
+   "slow": false,
+   "key": "0909a266"
+  },
+  {
+   "text": "Wo ist der Aufzug?",
+   "role": "a",
+   "slow": false,
+   "key": "7dbcba83"
+  },
+  {
+   "text": "Wie lautet das WLAN-Passwort?",
+   "role": "a",
+   "slow": false,
+   "key": "5a27590e"
+  },
+  {
+   "text": "Bis wann muss man das Zimmer räumen?",
+   "role": "a",
+   "slow": false,
+   "key": "68cdc223"
+  },
+  {
+   "text": "Vor zwölf Uhr.",
+   "role": "a",
+   "slow": false,
+   "key": "14a41ada"
+  },
+  {
+   "text": "Können Sie mir ein Restaurant in der Nähe empfehlen?",
+   "role": "a",
+   "slow": false,
+   "key": "6987c7ef"
+  },
+  {
+   "text": "In dieser Straße gibt es ein sehr gutes.",
+   "role": "a",
+   "slow": false,
+   "key": "4ba6a5a2"
+  },
+  {
+   "text": "Wo kann man parken?",
+   "role": "a",
+   "slow": false,
+   "key": "2e1fbd5d"
+  },
+  {
+   "text": "Gleich nebenan gibt es ein Parkhaus.",
+   "role": "a",
+   "slow": false,
+   "key": "0283ffd3"
+  },
+  {
+   "text": "Hat das Zimmer eine Klimaanlage?",
+   "role": "a",
+   "slow": false,
+   "key": "c54818c6"
+  },
+  {
+   "text": "Wann schließt die Rezeption?",
+   "role": "a",
+   "slow": false,
+   "key": "354d630d"
+  },
+  {
+   "text": "Sie ist rund um die Uhr geöffnet.",
+   "role": "a",
+   "slow": false,
+   "key": "be6742b5"
+  },
+  {
+   "text": "Können Sie mir noch ein Handtuch geben?",
+   "role": "a",
+   "slow": false,
+   "key": "d675e735"
+  },
+  {
+   "text": "Kann ich den Koffer hier lassen?",
+   "role": "a",
+   "slow": false,
+   "key": "fecf83fe"
+  },
+  {
+   "text": "Ja, klar, wir bewahren ihn für Sie auf.",
+   "role": "a",
+   "slow": false,
+   "key": "3022d93a"
+  },
+  {
+   "text": "Entschuldigung, es gibt ein Problem mit dem Zimmer.",
+   "role": "a",
+   "slow": false,
+   "key": "775942f0"
+  },
+  {
+   "text": "Die Dusche funktioniert nicht.",
+   "role": "a",
+   "slow": false,
+   "key": "ee73a57d"
+  },
+  {
+   "text": "Es gibt kein warmes Wasser.",
+   "role": "a",
+   "slow": false,
+   "key": "8c106a8c"
+  },
+  {
+   "text": "Die Klimaanlage funktioniert nicht.",
+   "role": "a",
+   "slow": false,
+   "key": "19fdc2c1"
+  },
+  {
+   "text": "Nachts ist es sehr laut.",
+   "role": "a",
+   "slow": false,
+   "key": "10e02014"
+  },
+  {
+   "text": "Können Sie mir noch ein Kissen bringen?",
+   "role": "a",
+   "slow": false,
+   "key": "3a2a2203"
+  },
+  {
+   "text": "Das tut mir sehr leid. Ich schicke sofort jemanden.",
+   "role": "a",
+   "slow": false,
+   "key": "a735d501"
+  },
+  {
+   "text": "Möchten Sie das Zimmer wechseln?",
+   "role": "a",
+   "slow": false,
+   "key": "a072164b"
+  },
+  {
+   "text": "Ja, bitte, wenn es möglich ist.",
+   "role": "a",
+   "slow": false,
+   "key": "62ea7f72"
+  },
+  {
+   "text": "Die Türkarte funktioniert nicht.",
+   "role": "a",
+   "slow": false,
+   "key": "92737c48"
+  },
+  {
+   "text": "Was ist los? Du siehst schlecht aus.",
+   "role": "a",
+   "slow": false,
+   "key": "6696b4db"
+  },
+  {
+   "text": "Ich fühle mich schlecht.",
+   "role": "a",
+   "slow": false,
+   "key": "116068a3"
+  },
+  {
+   "text": "Ich habe Kopfschmerzen.",
+   "role": "a",
+   "slow": false,
+   "key": "7b737722"
+  },
+  {
+   "text": "Ich habe Halsschmerzen.",
+   "role": "a",
+   "slow": false,
+   "key": "3642e7ac"
+  },
+  {
+   "text": "Mir tun die Füße weh.",
+   "role": "a",
+   "slow": false,
+   "key": "8b1cd6ea"
+  },
+  {
+   "text": "Ich habe Fieber.",
+   "role": "a",
+   "slow": false,
+   "key": "6a378e6e"
+  },
+  {
+   "text": "Ich bin erkältet.",
+   "role": "a",
+   "slow": false,
+   "key": "f56657bf"
+  },
+  {
+   "text": "Seit wann?",
+   "role": "a",
+   "slow": false,
+   "key": "58df99c5"
+  },
+  {
+   "text": "Seit zwei Tagen.",
+   "role": "a",
+   "slow": false,
+   "key": "6b872230"
+  },
+  {
+   "text": "Ich habe mich in den Finger geschnitten.",
+   "role": "a",
+   "slow": false,
+   "key": "da22def1"
+  },
+  {
+   "text": "Ich bin allergisch gegen Penicillin.",
+   "role": "a",
+   "slow": false,
+   "key": "0c27c2db"
+  },
+  {
+   "text": "Du solltest zum Arzt gehen.",
+   "role": "a",
+   "slow": false,
+   "key": "aca422bc"
+  },
+  {
+   "text": "Haben Sie etwas gegen Kopfschmerzen?",
+   "role": "a",
+   "slow": false,
+   "key": "884166ac"
+  },
+  {
+   "text": "Ist es für Sie?",
+   "role": "a",
+   "slow": false,
+   "key": "b461d92b"
+  },
+  {
+   "text": "Ja, das ist für mich.",
+   "role": "a",
+   "slow": false,
+   "key": "df0d84ed"
+  },
+  {
+   "text": "Brauche ich ein Rezept?",
+   "role": "a",
+   "slow": false,
+   "key": "b97e150e"
+  },
+  {
+   "text": "Nein, das gibt es ohne Rezept.",
+   "role": "a",
+   "slow": false,
+   "key": "46b64181"
+  },
+  {
+   "text": "Nehmen Sie alle acht Stunden eine Tablette.",
+   "role": "a",
+   "slow": false,
+   "key": "9820233a"
+  },
+  {
+   "text": "Haben Sie etwas gegen Husten?",
+   "role": "a",
+   "slow": false,
+   "key": "9bccec28"
+  },
+  {
+   "text": "Dieser Sirup hilft sehr gut.",
+   "role": "a",
+   "slow": false,
+   "key": "09e5fda5"
+  },
+  {
+   "text": "Wie oft am Tag?",
+   "role": "a",
+   "slow": false,
+   "key": "3bd09400"
+  },
+  {
+   "text": "Dreimal am Tag, nach dem Essen.",
+   "role": "a",
+   "slow": false,
+   "key": "36e72a6f"
+  },
+  {
+   "text": "Wo gibt es eine Notdienst-Apotheke?",
+   "role": "a",
+   "slow": false,
+   "key": "b1c4e945"
+  },
+  {
+   "text": "Ich brauche einen Arzt.",
+   "role": "a",
+   "slow": false,
+   "key": "5e651881"
+  },
+  {
+   "text": "Ich möchte einen Termin vereinbaren.",
+   "role": "a",
+   "slow": false,
+   "key": "80cf4475"
+  },
+  {
+   "text": "Was fehlt Ihnen?",
+   "role": "a",
+   "slow": false,
+   "key": "d6a07b2c"
+  },
+  {
+   "text": "Haben Sie eine Krankenversicherung?",
+   "role": "a",
+   "slow": false,
+   "key": "5cdc90c5"
+  },
+  {
+   "text": "Ja, ich habe die Europäische Krankenversicherungskarte.",
+   "role": "a",
+   "slow": false,
+   "key": "f320dc16"
+  },
+  {
+   "text": "Öffnen Sie bitte den Mund.",
+   "role": "a",
+   "slow": false,
+   "key": "2fd7e2fc"
+  },
+  {
+   "text": "Es ist nichts Schlimmes.",
+   "role": "a",
+   "slow": false,
+   "key": "289dacc3"
+  },
+  {
+   "text": "Ich werde Ihnen ein Antibiotikum verschreiben.",
+   "role": "a",
+   "slow": false,
+   "key": "bc70aa56"
+  },
+  {
+   "text": "Dann verschreibe ich Ihnen ein anderes.",
+   "role": "a",
+   "slow": false,
+   "key": "3cca0f92"
+  },
+  {
+   "text": "Trinken Sie viel Wasser und ruhen Sie sich aus.",
+   "role": "a",
+   "slow": false,
+   "key": "a813c014"
+  },
+  {
+   "text": "Muss ich wiederkommen?",
+   "role": "a",
+   "slow": false,
+   "key": "d02f6aff"
+  },
+  {
+   "text": "Wenn es in drei Tagen nicht besser ist, kommen Sie wieder.",
+   "role": "a",
+   "slow": false,
+   "key": "74ddce75"
+  },
+  {
+   "text": "Rufen Sie bitte einen Krankenwagen.",
+   "role": "a",
+   "slow": false,
+   "key": "c8cf43bd"
+  },
+  {
+   "text": "Hast du Lust, etwas trinken zu gehen?",
+   "role": "a",
+   "slow": false,
+   "key": "b40e6e68"
+  },
+  {
+   "text": "Klar, ich bin dabei!",
+   "role": "a",
+   "slow": false,
+   "key": "17ca2492"
+  },
+  {
+   "text": "Treffen wir uns morgen?",
+   "role": "a",
+   "slow": false,
+   "key": "f4615ef6"
+  },
+  {
+   "text": "Wie wäre es mit Samstagnachmittag?",
+   "role": "a",
+   "slow": false,
+   "key": "f7036229"
+  },
+  {
+   "text": "Samstag kann ich nicht, ich muss arbeiten.",
+   "role": "a",
+   "slow": false,
+   "key": "f87ffd1d"
+  },
+  {
+   "text": "Und am Sonntag?",
+   "role": "a",
+   "slow": false,
+   "key": "f6d249f3"
+  },
+  {
+   "text": "Perfekt, Sonntag passt mir gut.",
+   "role": "a",
+   "slow": false,
+   "key": "17f443d7"
+  },
+  {
+   "text": "Um wie viel Uhr treffen wir uns?",
+   "role": "a",
+   "slow": false,
+   "key": "4ab289d6"
+  },
+  {
+   "text": "Um sieben auf dem Platz?",
+   "role": "a",
+   "slow": false,
+   "key": "5bbdb73b"
+  },
+  {
+   "text": "Super, bis Sonntag!",
+   "role": "a",
+   "slow": false,
+   "key": "d208487f"
+  },
+  {
+   "text": "Tut mir leid, heute kann ich nicht.",
+   "role": "a",
+   "slow": false,
+   "key": "be564439"
+  },
+  {
+   "text": "Ich bin nämlich sehr müde.",
+   "role": "a",
+   "slow": false,
+   "key": "812b6877"
+  },
+  {
+   "text": "Verschieben wir es auf einen anderen Tag?",
+   "role": "a",
+   "slow": false,
+   "key": "ff5f162e"
+  },
+  {
+   "text": "Kein Problem. Passt dir Donnerstag?",
+   "role": "a",
+   "slow": false,
+   "key": "24a5002b"
+  },
+  {
+   "text": "Lieber am Freitag.",
+   "role": "a",
+   "slow": false,
+   "key": "897a6a8c"
+  },
+  {
+   "text": "Ich komme ein bisschen später.",
+   "role": "a",
+   "slow": false,
+   "key": "80f18f89"
+  },
+  {
+   "text": "Keine Sorge, ich warte auf dich.",
+   "role": "a",
+   "slow": false,
+   "key": "65ebc6b0"
+  },
+  {
+   "text": "Ich schreibe dir später.",
+   "role": "a",
+   "slow": false,
+   "key": "353ba1a3"
+  },
+  {
+   "text": "Ich bin schon da. Wo bist du?",
+   "role": "a",
+   "slow": false,
+   "key": "58310892"
+  },
+  {
+   "text": "Ich bin am Eingang, neben der Bar.",
+   "role": "a",
+   "slow": false,
+   "key": "e4347ddd"
+  },
+  {
+   "text": "Was machst du dieses Wochenende?",
+   "role": "a",
+   "slow": false,
+   "key": "9340da71"
+  },
+  {
+   "text": "Ich fahre mit ein paar Freunden an den Strand.",
+   "role": "a",
+   "slow": false,
+   "key": "ebef08aa"
+  },
+  {
+   "text": "Willst du mitkommen?",
+   "role": "a",
+   "slow": false,
+   "key": "dba5e3b9"
+  },
+  {
+   "text": "Sehr gern!",
+   "role": "a",
+   "slow": false,
+   "key": "9de5206c"
+  },
+  {
+   "text": "Gehen wir heute Abend ins Kino?",
+   "role": "a",
+   "slow": false,
+   "key": "bbddcaeb"
+  },
+  {
+   "text": "Ich gehe lieber auf ein Konzert.",
+   "role": "a",
+   "slow": false,
+   "key": "76439814"
+  },
+  {
+   "text": "Im Park gibt es ein kostenloses Konzert.",
+   "role": "a",
+   "slow": false,
+   "key": "625a7846"
+  },
+  {
+   "text": "Wie viel kosten die Eintrittskarten?",
+   "role": "a",
+   "slow": false,
+   "key": "f92434ac"
+  },
+  {
+   "text": "Essen wir vorher etwas zu Abend?",
+   "role": "a",
+   "slow": false,
+   "key": "c8c4f8fb"
+  },
+  {
+   "text": "Gute Idee. Ich kenne ein sehr gutes Lokal.",
+   "role": "a",
+   "slow": false,
+   "key": "c2a34353"
+  },
+  {
+   "text": "Schickst du mir den Standort?",
+   "role": "a",
+   "slow": false,
+   "key": "f461fc0f"
+  },
+  {
+   "text": "Ich schicke ihn dir gleich.",
+   "role": "a",
+   "slow": false,
+   "key": "ab86b5fb"
+  },
+  {
+   "text": "Was hast du am Wochenende gemacht?",
+   "role": "a",
+   "slow": false,
+   "key": "8d98029b"
+  },
+  {
+   "text": "Ich bin sehr spät aufgestanden.",
+   "role": "a",
+   "slow": false,
+   "key": "46dcaa68"
+  },
+  {
+   "text": "Am Samstag habe ich einen Film gesehen.",
+   "role": "a",
+   "slow": false,
+   "key": "4304b59d"
+  },
+  {
+   "text": "Am Sonntag war ich am Strand.",
+   "role": "a",
+   "slow": false,
+   "key": "570afa21"
+  },
+  {
+   "text": "Mit wem warst du da?",
+   "role": "a",
+   "slow": false,
+   "key": "fa1415be"
+  },
+  {
+   "text": "Mit ein paar Freunden von der Arbeit.",
+   "role": "a",
+   "slow": false,
+   "key": "5373fea5"
+  },
+  {
+   "text": "Gestern habe ich in einem sehr guten Restaurant zu Abend gegessen.",
+   "role": "a",
+   "slow": false,
+   "key": "b5ef98ee"
+  },
+  {
+   "text": "Ich habe mit meiner Familie Paella gegessen.",
+   "role": "a",
+   "slow": false,
+   "key": "1643b632"
+  },
+  {
+   "text": "Und wie war es?",
+   "role": "a",
+   "slow": false,
+   "key": "3b7518a2"
+  },
+  {
+   "text": "Es war super.",
+   "role": "a",
+   "slow": false,
+   "key": "090e9cae"
+  },
+  {
+   "text": "Es war ein bisschen langweilig.",
+   "role": "a",
+   "slow": false,
+   "key": "71d02b0b"
+  },
+  {
+   "text": "Was hast du heute gemacht?",
+   "role": "a",
+   "slow": false,
+   "key": "a7ca2d0c"
+  },
+  {
+   "text": "Heute habe ich viel gearbeitet.",
+   "role": "a",
+   "slow": false,
+   "key": "be714768"
+  },
+  {
+   "text": "Heute Morgen war ich auf dem Markt.",
+   "role": "a",
+   "slow": false,
+   "key": "eaa3c2a1"
+  },
+  {
+   "text": "Ich habe noch nichts gegessen.",
+   "role": "a",
+   "slow": false,
+   "key": "d428950d"
+  },
+  {
+   "text": "Bist du schon fertig?",
+   "role": "a",
+   "slow": false,
+   "key": "8dda14c1"
+  },
+  {
+   "text": "Ja, ich bin schon fertig.",
+   "role": "a",
+   "slow": false,
+   "key": "c296d285"
+  },
+  {
+   "text": "Diese Woche habe ich viele neue Wörter gelernt.",
+   "role": "a",
+   "slow": false,
+   "key": "5e709640"
+  },
+  {
+   "text": "Warst du schon mal in Granada?",
+   "role": "a",
+   "slow": false,
+   "key": "fb859556"
+  },
+  {
+   "text": "Nein, da war ich noch nie.",
+   "role": "a",
+   "slow": false,
+   "key": "3b11326c"
+  },
+  {
+   "text": "Ja, ich war letztes Jahr dort.",
+   "role": "a",
+   "slow": false,
+   "key": "382916e7"
+  },
+  {
+   "text": "Da musst du hin!",
+   "role": "a",
+   "slow": false,
+   "key": "3d91253d"
+  },
+  {
+   "text": "Es war sehr heiß.",
+   "role": "a",
+   "slow": false,
+   "key": "3ab6c540"
+  },
+  {
+   "text": "Es waren viele Leute da.",
+   "role": "a",
+   "slow": false,
+   "key": "5a3899f9"
+  },
+  {
+   "text": "Das Hotel war sehr schön.",
+   "role": "a",
+   "slow": false,
+   "key": "fb7325d9"
+  },
+  {
+   "text": "Als Kind habe ich viel Fußball gespielt.",
+   "role": "a",
+   "slow": false,
+   "key": "a5c0aab5"
+  },
+  {
+   "text": "Und was ist dann passiert?",
+   "role": "a",
+   "slow": false,
+   "key": "6d94aac0"
+  },
+  {
+   "text": "Während ich wartete, fing es an zu regnen.",
+   "role": "a",
+   "slow": false,
+   "key": "bef11814"
+  },
+  {
+   "text": "Am Ende habe ich den Zug verpasst.",
+   "role": "a",
+   "slow": false,
+   "key": "a74b564e"
+  },
+  {
+   "text": "Ich bin um drei Uhr morgens nach Hause gekommen.",
+   "role": "a",
+   "slow": false,
+   "key": "41482327"
+  },
+  {
+   "text": "Wie schön!",
+   "role": "a",
+   "slow": false,
+   "key": "076165fd"
+  },
+  {
+   "text": "Wie schade!",
+   "role": "a",
+   "slow": false,
+   "key": "690f95cd"
+  },
+  {
+   "text": "Im Ernst?",
+   "role": "a",
+   "slow": false,
+   "key": "3c05874c"
+  },
+  {
+   "text": "Ich hatte viel Spaß.",
+   "role": "a",
+   "slow": false,
+   "key": "c0fab348"
+  },
+  {
    "text": "Ich arbeite in einem Büro.",
    "role": "a",
    "slow": false,
@@ -5799,6 +11883,186 @@
    "key": "685e1d3c"
   },
   {
+   "text": "Was nehmen Sie?",
+   "role": "a",
+   "slow": false,
+   "key": "95d3fb9d"
+  },
+  {
+   "text": "Dreißig Pesos das Kilo.",
+   "role": "a",
+   "slow": false,
+   "key": "0fb8342d"
+  },
+  {
+   "text": "Das macht fünfundsechzig Pesos.",
+   "role": "a",
+   "slow": false,
+   "key": "4f721f3a"
+  },
+  {
+   "text": "Kann ich Ihnen irgendwie helfen?",
+   "role": "a",
+   "slow": false,
+   "key": "f501e448"
+  },
+  {
+   "text": "Das hier ist im Angebot.",
+   "role": "a",
+   "slow": false,
+   "key": "3f96b065"
+  },
+  {
+   "text": "Eine Fahrkarte nach Puebla, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "aeb72285"
+  },
+  {
+   "text": "Wann fährt der nächste Bus?",
+   "role": "a",
+   "slow": false,
+   "key": "28e4c55e"
+  },
+  {
+   "text": "Von welchem Bussteig fährt er?",
+   "role": "a",
+   "slow": false,
+   "key": "d4e15caf"
+  },
+  {
+   "text": "Vom Bussteig vier.",
+   "role": "a",
+   "slow": false,
+   "key": "5e31c26b"
+  },
+  {
+   "text": "Der Bus hat Verspätung.",
+   "role": "a",
+   "slow": false,
+   "key": "0b69030b"
+  },
+  {
+   "text": "Der, auf dem Centro steht.",
+   "role": "a",
+   "slow": false,
+   "key": "fc65645d"
+  },
+  {
+   "text": "Hält dieser Bus am Markt?",
+   "role": "a",
+   "slow": false,
+   "key": "b6233973"
+  },
+  {
+   "text": "Wo kann ich die Metrokarte aufladen?",
+   "role": "a",
+   "slow": false,
+   "key": "d1a49a4c"
+  },
+  {
+   "text": "Am Schalter neben dem Eingang.",
+   "role": "a",
+   "slow": false,
+   "key": "9d4a8ec6"
+  },
+  {
+   "text": "Ist dieser Platz besetzt?",
+   "role": "a",
+   "slow": false,
+   "key": "85b71036"
+  },
+  {
+   "text": "Nein, bitte schön.",
+   "role": "a",
+   "slow": false,
+   "key": "34d96f5b"
+  },
+  {
+   "text": "Wie viel verlangen Sie bis zum Flughafen?",
+   "role": "a",
+   "slow": false,
+   "key": "02df3086"
+  },
+  {
+   "text": "Zweihundert Pesos.",
+   "role": "a",
+   "slow": false,
+   "key": "5dbdd2aa"
+  },
+  {
+   "text": "Das macht hundertachtzig Pesos.",
+   "role": "a",
+   "slow": false,
+   "key": "00d5c60c"
+  },
+  {
+   "text": "Gleich daneben gibt es einen Parkplatz.",
+   "role": "a",
+   "slow": false,
+   "key": "73ecd236"
+  },
+  {
+   "text": "Ich habe eine Erkältung.",
+   "role": "a",
+   "slow": false,
+   "key": "ae84d404"
+  },
+  {
+   "text": "Dieser Sirup ist sehr gut.",
+   "role": "a",
+   "slow": false,
+   "key": "a43c84ba"
+  },
+  {
+   "text": "Wo gibt es eine Apotheke, die rund um die Uhr offen hat?",
+   "role": "a",
+   "slow": false,
+   "key": "60499743"
+  },
+  {
+   "text": "Ja, ich habe eine Reiseversicherung.",
+   "role": "a",
+   "slow": false,
+   "key": "6615e4d0"
+  },
+  {
+   "text": "Ja, passt!",
+   "role": "a",
+   "slow": false,
+   "key": "93af851a"
+  },
+  {
+   "text": "Um sieben auf dem Hauptplatz?",
+   "role": "a",
+   "slow": false,
+   "key": "a655bc67"
+  },
+  {
+   "text": "Ich bin angekommen. Wo bist du?",
+   "role": "a",
+   "slow": false,
+   "key": "aa061f8c"
+  },
+  {
+   "text": "Ich habe mit meiner Familie Tacos gegessen.",
+   "role": "a",
+   "slow": false,
+   "key": "273a07b9"
+  },
+  {
+   "text": "Warst du schon mal in Oaxaca?",
+   "role": "a",
+   "slow": false,
+   "key": "92b541a3"
+  },
+  {
+   "text": "Am Ende habe ich den Bus verpasst.",
+   "role": "a",
+   "slow": false,
+   "key": "fbd0eda2"
+  },
+  {
    "text": "Wie viele sind Sie?",
    "role": "a",
    "slow": false,
@@ -5815,12 +12079,6 @@
    "role": "a",
    "slow": false,
    "key": "2475fa6d"
-  },
-  {
-   "text": "Was darf es sein?",
-   "role": "a",
-   "slow": false,
-   "key": "2aadc31f"
   },
   {
    "text": "Ich hätte gern ein kleines Bier vom Fass.",
@@ -5863,12 +12121,6 @@
    "role": "a",
    "slow": false,
    "key": "e43b8969"
-  },
-  {
-   "text": "Stimmt so.",
-   "role": "a",
-   "slow": false,
-   "key": "c066fcc5"
   },
   {
    "text": "Es war alles köstlich.",
@@ -5959,6 +12211,234 @@
    "role": "a",
    "slow": false,
    "key": "35e3ce6c"
+  },
+  {
+   "text": "Ich hätte gern ein Kilo, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "b1282fe7"
+  },
+  {
+   "text": "Darf ich einen probieren?",
+   "role": "a",
+   "slow": false,
+   "key": "9335aacc"
+  },
+  {
+   "text": "Darf es noch etwas sein?",
+   "role": "a",
+   "slow": false,
+   "key": "fe8a56a0"
+  },
+  {
+   "text": "Sie ist mir zu klein.",
+   "role": "a",
+   "slow": false,
+   "key": "80bcec12"
+  },
+  {
+   "text": "Ich nehme das.",
+   "role": "a",
+   "slow": false,
+   "key": "fedcdaa4"
+  },
+  {
+   "text": "Nicht nötig, ich habe eine Tasche.",
+   "role": "a",
+   "slow": false,
+   "key": "2c1bb55e"
+  },
+  {
+   "text": "Wir nehmen nur Bargeld.",
+   "role": "a",
+   "slow": false,
+   "key": "19ad3c6c"
+  },
+  {
+   "text": "Gibt es hier in der Nähe einen Geldautomaten?",
+   "role": "a",
+   "slow": false,
+   "key": "4dcd7e6a"
+  },
+  {
+   "text": "Macht nichts.",
+   "role": "a",
+   "slow": false,
+   "key": "f76ac6ab"
+  },
+  {
+   "text": "Möchten Sie eine Rechnung mit Steuernummer?",
+   "role": "a",
+   "slow": false,
+   "key": "37440b93"
+  },
+  {
+   "text": "Eine Fahrkarte nach Coimbra, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "404a647d"
+  },
+  {
+   "text": "Fährt dieser Bus am Bahnhof vorbei?",
+   "role": "a",
+   "slow": false,
+   "key": "3191c1bd"
+  },
+  {
+   "text": "Er ist frei, setzen Sie sich.",
+   "role": "a",
+   "slow": false,
+   "key": "00045ec1"
+  },
+  {
+   "text": "Ungefähr zwanzig Euro.",
+   "role": "a",
+   "slow": false,
+   "key": "83d680c1"
+  },
+  {
+   "text": "Das macht achtzehn Euro.",
+   "role": "a",
+   "slow": false,
+   "key": "06d1fda2"
+  },
+  {
+   "text": "Können Sie mir eine Quittung geben?",
+   "role": "a",
+   "slow": false,
+   "key": "1ddb3cb4"
+  },
+  {
+   "text": "Bis wann muss ich das Zimmer räumen?",
+   "role": "a",
+   "slow": false,
+   "key": "448bd913"
+  },
+  {
+   "text": "Bis zwölf Uhr mittags.",
+   "role": "a",
+   "slow": false,
+   "key": "d9ae4c54"
+  },
+  {
+   "text": "Klar, wir bewahren ihn auf.",
+   "role": "a",
+   "slow": false,
+   "key": "fb114994"
+  },
+  {
+   "text": "Was hast du? Du siehst schlecht aus.",
+   "role": "a",
+   "slow": false,
+   "key": "ab5cc1a0"
+  },
+  {
+   "text": "Ich habe mir in den Finger geschnitten.",
+   "role": "a",
+   "slow": false,
+   "key": "668eef1c"
+  },
+  {
+   "text": "Dreimal am Tag, nach den Mahlzeiten.",
+   "role": "a",
+   "slow": false,
+   "key": "86e4a6f9"
+  },
+  {
+   "text": "Ich muss zum Arzt.",
+   "role": "a",
+   "slow": false,
+   "key": "323660c4"
+  },
+  {
+   "text": "Rufen Sie bitte einen Krankenwagen!",
+   "role": "a",
+   "slow": false,
+   "key": "b9cf2c20"
+  },
+  {
+   "text": "Hast du Lust, einen Kaffee trinken zu gehen?",
+   "role": "a",
+   "slow": false,
+   "key": "a1b19551"
+  },
+  {
+   "text": "Super, ich bin dabei!",
+   "role": "a",
+   "slow": false,
+   "key": "3a36b4b7"
+  },
+  {
+   "text": "Um sieben, auf dem Platz?",
+   "role": "a",
+   "slow": false,
+   "key": "2d847c91"
+  },
+  {
+   "text": "Abgemacht, bis Sonntag!",
+   "role": "a",
+   "slow": false,
+   "key": "e4fb8c2e"
+  },
+  {
+   "text": "Können wir es auf einen anderen Tag verschieben?",
+   "role": "a",
+   "slow": false,
+   "key": "78137c5a"
+  },
+  {
+   "text": "Macht nichts. Passt dir Donnerstag?",
+   "role": "a",
+   "slow": false,
+   "key": "6b11e981"
+  },
+  {
+   "text": "Was machst du am Wochenende?",
+   "role": "a",
+   "slow": false,
+   "key": "2ed5e10c"
+  },
+  {
+   "text": "Essen wir vorher zu Abend?",
+   "role": "a",
+   "slow": false,
+   "key": "71243d19"
+  },
+  {
+   "text": "Gute Idee. Ich kenne ein tolles Lokal.",
+   "role": "a",
+   "slow": false,
+   "key": "a43c35ea"
+  },
+  {
+   "text": "Ich habe mit meiner Familie Stockfisch gegessen.",
+   "role": "a",
+   "slow": false,
+   "key": "5ec6ca68"
+  },
+  {
+   "text": "Und, wie war es?",
+   "role": "a",
+   "slow": false,
+   "key": "ecfd0c8a"
+  },
+  {
+   "text": "Wie ist dein Tag gelaufen?",
+   "role": "a",
+   "slow": false,
+   "key": "7b77e690"
+  },
+  {
+   "text": "Ich habe noch nicht zu Mittag gegessen.",
+   "role": "a",
+   "slow": false,
+   "key": "9057199b"
+  },
+  {
+   "text": "Warst du schon mal in Porto?",
+   "role": "a",
+   "slow": false,
+   "key": "92f9ed2c"
   },
   {
    "text": "Ich bin in einer Beziehung.",
@@ -6217,6 +12697,222 @@
    "role": "a",
    "slow": false,
    "key": "82f02fb8"
+  },
+  {
+   "text": "Bitte schön, was darf es sein?",
+   "role": "a",
+   "slow": false,
+   "key": "2693150b"
+  },
+  {
+   "text": "Was kostet das Kilo Tomaten?",
+   "role": "a",
+   "slow": false,
+   "key": "627a2d52"
+  },
+  {
+   "text": "Acht Reais das Kilo.",
+   "role": "a",
+   "slow": false,
+   "key": "c10be474"
+  },
+  {
+   "text": "Das macht fünfundzwanzig Reais.",
+   "role": "a",
+   "slow": false,
+   "key": "d3e5805b"
+  },
+  {
+   "text": "Kann ich helfen?",
+   "role": "a",
+   "slow": false,
+   "key": "de5a5fce"
+  },
+  {
+   "text": "Die Umkleide ist ganz hinten.",
+   "role": "a",
+   "slow": false,
+   "key": "05c10ff9"
+  },
+  {
+   "text": "Nur bar oder Pix.",
+   "role": "a",
+   "slow": false,
+   "key": "06f7030a"
+  },
+  {
+   "text": "Ihre Steuernummer auf den Beleg?",
+   "role": "a",
+   "slow": false,
+   "key": "9d6c79a2"
+  },
+  {
+   "text": "Eine Fahrkarte nach Paraty, bitte.",
+   "role": "a",
+   "slow": false,
+   "key": "089031cf"
+  },
+  {
+   "text": "Er fährt um zehn Uhr fünfzehn.",
+   "role": "a",
+   "slow": false,
+   "key": "da48db8f"
+  },
+  {
+   "text": "Hält dieser Bus am Busbahnhof?",
+   "role": "a",
+   "slow": false,
+   "key": "45fc7a1e"
+  },
+  {
+   "text": "Nein, Sie können sich setzen.",
+   "role": "a",
+   "slow": false,
+   "key": "a41d7902"
+  },
+  {
+   "text": "Wohin fahren wir?",
+   "role": "a",
+   "slow": false,
+   "key": "7da8116d"
+  },
+  {
+   "text": "Ungefähr achtzig Reais.",
+   "role": "a",
+   "slow": false,
+   "key": "865a2d3a"
+  },
+  {
+   "text": "Wie viel macht das?",
+   "role": "a",
+   "slow": false,
+   "key": "34df4340"
+  },
+  {
+   "text": "Das macht fünfundsiebzig Reais.",
+   "role": "a",
+   "slow": false,
+   "key": "f449930c"
+  },
+  {
+   "text": "Klar, bitte schön.",
+   "role": "a",
+   "slow": false,
+   "key": "d4de0a11"
+  },
+  {
+   "text": "Gleich nebenan gibt es einen Parkplatz.",
+   "role": "a",
+   "slow": false,
+   "key": "194bc230"
+  },
+  {
+   "text": "Sie hat rund um die Uhr geöffnet.",
+   "role": "a",
+   "slow": false,
+   "key": "2ef7946c"
+  },
+  {
+   "text": "Klar, wir bewahren ihn für Sie auf.",
+   "role": "a",
+   "slow": false,
+   "key": "daa192ad"
+  },
+  {
+   "text": "Alles in Ordnung? Du bist blass.",
+   "role": "a",
+   "slow": false,
+   "key": "e4c40e9f"
+  },
+  {
+   "text": "Ich habe eine Penicillinallergie.",
+   "role": "a",
+   "slow": false,
+   "key": "020fb1a6"
+  },
+  {
+   "text": "Braucht man ein Rezept?",
+   "role": "a",
+   "slow": false,
+   "key": "5e08a249"
+  },
+  {
+   "text": "Nein, dafür braucht man kein Rezept.",
+   "role": "a",
+   "slow": false,
+   "key": "474542a8"
+  },
+  {
+   "text": "Dann verschreibe ich ein anderes.",
+   "role": "a",
+   "slow": false,
+   "key": "70458ca0"
+  },
+  {
+   "text": "Klar, los geht’s!",
+   "role": "a",
+   "slow": false,
+   "key": "3ce76ae2"
+  },
+  {
+   "text": "Samstag geht nicht, ich muss arbeiten.",
+   "role": "a",
+   "slow": false,
+   "key": "f0390495"
+  },
+  {
+   "text": "Sorry, heute geht’s nicht.",
+   "role": "a",
+   "slow": false,
+   "key": "8d216f0b"
+  },
+  {
+   "text": "Wie viel kostet der Eintritt?",
+   "role": "a",
+   "slow": false,
+   "key": "1d9ea0c5"
+  },
+  {
+   "text": "Ich bin sehr spät aufgewacht.",
+   "role": "a",
+   "slow": false,
+   "key": "23d2005e"
+  },
+  {
+   "text": "Ich habe mit meiner Familie Feijoada gegessen.",
+   "role": "a",
+   "slow": false,
+   "key": "086edb06"
+  },
+  {
+   "text": "Es war richtig cool.",
+   "role": "a",
+   "slow": false,
+   "key": "eb759af4"
+  },
+  {
+   "text": "Wie war dein Tag?",
+   "role": "a",
+   "slow": false,
+   "key": "54bda5a3"
+  },
+  {
+   "text": "Warst du schon mal in Salvador?",
+   "role": "a",
+   "slow": false,
+   "key": "0947fd44"
+  },
+  {
+   "text": "Ja, ich war letztes Jahr da.",
+   "role": "a",
+   "slow": false,
+   "key": "013da7df"
+  },
+  {
+   "text": "Das Hotel war wunderschön.",
+   "role": "a",
+   "slow": false,
+   "key": "0a3a5f64"
   }
  ]
 }

@@ -1,0 +1,408 @@
+{
+  "id": "compras",
+  "title": "Einkaufen: Markt und Laden",
+  "icon": "🛍️",
+  "level": "A1",
+  "claude": {
+    "topic": "Einkaufen auf dem Markt und im Laden: Preise, Mengen, Größen, Farben, bezahlen",
+    "roleplay": "Du bist Verkäuferin an einem Obst- und Gemüsestand im Mercado Central in Valencia. Ich kaufe bei dir ein. Nenn Preise pro Kilo, frag ¿Qué le pongo? und ¿Algo más?, und biete mir an, etwas zu probieren.",
+    "roleplayMx": "Du bist Verkäuferin an einem Obst- und Gemüsestand auf einem Markt in Oaxaca. Ich kaufe bei dir ein. Nenn Preise pro Kilo in Pesos, frag ¿Qué va a llevar? und ¿Algo más?, und biete mir an, etwas zu probieren (pruébele)."
+  },
+  "lessons": [
+    {
+      "id": "com-l1",
+      "title": "Auf dem Markt: Preis und Menge",
+      "tip": {
+        "example": "Un kilo de tomates, por favor.",
+        "exampleMx": "Un kilo de jitomates, por favor.",
+        "de": "Ein Kilo Tomaten, bitte.",
+        "highlight": "de",
+        "text": "Zwischen Menge und Ware steht immer *de*: un kilo *de* tomates, medio kilo *de* fresas, una botella *de* agua. Im Deutschen fehlt dieses Wort, deshalb vergisst man es leicht.",
+        "textMx": "Zwischen Menge und Ware steht immer *de*: un kilo *de* jitomates, medio kilo *de* fresas, una botella *de* agua. Im Deutschen fehlt dieses Wort, deshalb vergisst man es leicht.",
+        "bridge": "Den Preis fragst du mit *¿Cuánto cuesta?* (ein Ding) oder *¿Cuánto cuestan?* (mehrere). Auf dem Markt hörst du oft *¿A cuánto están …?*, weil sich der Kilopreis täglich ändert.",
+        "bridgeMx": "Den Preis fragst du mit *¿Cuánto cuesta?* (ein Ding) oder *¿Cuánto cuestan?* (mehrere). Auf dem Markt fragt man *¿A cómo …?*: ¿A cómo están las fresas? = Was kosten die Erdbeeren?"
+      },
+      "sentences": ["com-12", "com-01", "com-02", "com-03", "com-04", "com-05", "com-10", "com-11", "com-06", "com-07", "com-08"]
+    },
+    {
+      "id": "com-l2",
+      "title": "Im Laden: Größe und Farbe",
+      "tip": {
+        "example": "Me la llevo.",
+        "de": "Ich nehme es.",
+        "highlight": "la",
+        "text": "*la* und *lo* ersetzen das Ding, das ihr gerade anschaut, und stehen vor dem Verb: la camiseta → *me la llevo*, el pantalón → *me lo llevo*. Wörtlich: „Ich nehme sie mir mit“.",
+        "textMx": "*la* und *lo* ersetzen das Ding, das ihr gerade anschaut, und stehen vor dem Verb: la playera → *me la llevo*, el pantalón → *me lo llevo*. Wörtlich: „Ich nehme sie mir mit“.",
+        "bridge": "Passt etwas nicht, sagst du *me queda* und das Problem: me queda pequeña (zu klein), me queda grande (zu groß), me queda bien (passt).",
+        "bridgeMx": "Passt etwas nicht, sagst du *me queda* und das Problem: me queda chica (zu klein), me queda grande (zu groß), me queda bien (passt)."
+      },
+      "sentences": ["com-13", "com-14", "com-15", "com-31", "com-17", "com-18", "com-19", "com-16", "com-21", "com-20"]
+    },
+    {
+      "id": "com-l3",
+      "title": "An der Kasse",
+      "tip": {
+        "example": "¿Aceptan tarjeta?",
+        "de": "Nehmen Sie Karte?",
+        "highlight": "Aceptan",
+        "text": "Sprichst du das Geschäft als Ganzes an, nimmst du die *-an/-en*-Form: ¿*Aceptan* tarjeta? (Nehmen Sie hier Karte?), ¿*Tienen* bolsas? (Haben Sie Tüten?).",
+        "bridge": "Bargeld heißt *efectivo*, Kleingeld *suelto*. Hörst du ¿No tendrá suelto?, möchte die Kassiererin, dass du passend zahlst.",
+        "bridgeMx": "Bargeld heißt *efectivo*, Kleingeld *cambio*. Hörst du ¿No tiene cambio?, möchte die Kassiererin, dass du passend zahlst."
+      },
+      "sentences": ["com-22", "com-23", "com-09", "com-24", "com-25", "com-26", "com-27", "com-28", "com-32", "com-29", "com-30"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "com-01", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Cuánto cuesta?",
+      "de": "Wie viel kostet das?",
+      "verbs": ["costar"],
+      "note": "Für mehrere Dinge: ¿Cuánto cuestan? (Wie viel kosten sie?). Das o im Stamm wird zu ue: costar → cuesta.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "com-02", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿A cuánto están los tomates?",
+      "mx": "¿A cómo están los jitomates?",
+      "de": "Was kosten die Tomaten?",
+      "verbs": ["estar"],
+      "tip": "„Was kosten …?“ heißt auf dem Markt ¿A cuánto están …?",
+      "tipMx": "„Was kosten …?“ heißt auf dem Markt ¿A cómo están …?",
+      "note": "Mit ¿A cuánto están …? fragst du nach dem Tagespreis pro Kilo.",
+      "noteMx": "Rote Tomaten heißen in Mexiko jitomates. „tomate“ ist dort meist die grüne Tomatillo für Salsa."
+    },
+    {
+      "id": "com-03", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "A dos euros el kilo.",
+      "mx": "A treinta pesos el kilo.",
+      "de": "Zwei Euro das Kilo.",
+      "deMx": "Dreißig Pesos das Kilo.",
+      "note": "Preis pro Menge: a + Preis + el kilo. Genauso: a un euro la pieza (ein Euro das Stück).",
+      "noteMx": "Preis pro Menge: a + Preis + el kilo. Genauso: a diez pesos la pieza (zehn Pesos das Stück)."
+    },
+    {
+      "id": "com-04", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "Póngame un kilo, por favor.",
+      "mx": "Deme un kilo, por favor.",
+      "de": "Geben Sie mir bitte ein Kilo.",
+      "verbs": ["poner"],
+      "verbsMx": ["dar"],
+      "note": "Póngame heißt wörtlich „Stellen Sie mir hin“. In Spanien sagt man das beim Einkaufen ständig: Póngame medio kilo.",
+      "noteMx": "Deme heißt „Geben Sie mir“. Auf mexikanischen Märkten die übliche Form: Deme medio kilo."
+    },
+    {
+      "id": "com-05", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Y medio kilo de fresas.",
+      "de": "Und ein halbes Kilo Erdbeeren.",
+      "tip": "„ein halbes Kilo“ heißt medio kilo",
+      "note": "Halb heißt medio, ohne un davor: medio kilo, media hora. Zwischen Menge und Ware steht de: medio kilo de fresas.",
+      "traps": ["fehlendes-wort", "artikel"]
+    },
+    {
+      "id": "com-06", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "¿Qué más le pongo?",
+      "mx": "¿Qué más le doy?",
+      "de": "Was darf es noch sein?",
+      "verbs": ["poner"],
+      "verbsMx": ["dar"]
+    },
+    {
+      "id": "com-07", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Eso es todo, gracias.",
+      "de": "Das ist alles, danke.",
+      "verbs": ["ser"]
+    },
+    {
+      "id": "com-08", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "Son tres con cincuenta.",
+      "mx": "Son sesenta y cinco pesos.",
+      "de": "Das macht drei Euro fünfzig.",
+      "deMx": "Das macht fünfundsechzig Pesos.",
+      "verbs": ["ser"],
+      "note": "Bei Euro-Preisen kommen die Cent nach con: tres con cincuenta = 3,50 €. Das Wort euros lässt man meist weg.",
+      "noteMx": "Preise sagt man in Mexiko mit pesos am Ende: sesenta y cinco pesos. Zehner und Einer verbindet y: sesenta y cinco."
+    },
+    {
+      "id": "com-09", "who": "ich", "reg": "formell", "prio": 2,
+      "es": "¿Me da una bolsa, por favor?",
+      "de": "Können Sie mir bitte eine Tüte geben?",
+      "verbs": ["dar"],
+      "note": "Tüten kosten in Spanien meist ein paar Cent. An der Kasse fragt man dich oft: ¿Quiere bolsa?",
+      "noteMx": "In Mexiko-Stadt sind Plastiktüten im Handel verboten. Nimm am besten eine eigene Tasche mit."
+    },
+    {
+      "id": "com-10", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Puedo probar una?",
+      "de": "Darf ich eine probieren?",
+      "verbs": ["poder", "probar"],
+      "note": "probar heißt probieren (eine Erdbeere) und anprobieren (ein T-Shirt). Nach puedo folgt die Grundform: puedo probar.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "com-11", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Claro, pruebe.",
+      "mx": "Claro, pruébele.",
+      "de": "Klar, probieren Sie.",
+      "verbs": ["probar"],
+      "noteMx": "Das angehängte -le (pruébele, pásele) klingt in Mexiko freundlich und einladend. Auf Märkten hörst du es ständig."
+    },
+    {
+      "id": "com-12", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "¿Qué le pongo?",
+      "mx": "¿Qué va a llevar?",
+      "de": "Was darf es sein?",
+      "deMx": "Was nehmen Sie?",
+      "verbs": ["poner"],
+      "verbsMx": ["ir", "llevar"],
+      "noteMx": "Wörtlich „Was werden Sie mitnehmen?“. So begrüßen dich Verkäufer auf mexikanischen Märkten."
+    },
+    {
+      "id": "com-13", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "¿Necesita ayuda?",
+      "mx": "¿Le puedo ayudar en algo?",
+      "de": "Brauchen Sie Hilfe?",
+      "deMx": "Kann ich Ihnen irgendwie helfen?",
+      "verbs": ["necesitar"],
+      "verbsMx": ["poder"]
+    },
+    {
+      "id": "com-14", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "No, gracias, solo estoy mirando.",
+      "mx": "No, gracias, nada más estoy viendo.",
+      "de": "Nein danke, ich schaue nur.",
+      "verbs": ["estar", "mirar"],
+      "verbsMx": ["estar", "ver"],
+      "tip": "„ich schaue nur“ heißt solo estoy mirando",
+      "tipMx": "„ich schaue nur“ heißt nada más estoy viendo",
+      "note": "estoy mirando ist die Verlaufsform: „ich bin gerade am Schauen“. estar + Verb mit -ando/-iendo.",
+      "noteMx": "nada más heißt hier „nur“. estoy viendo ist die Verlaufsform: „ich bin gerade am Schauen“."
+    },
+    {
+      "id": "com-15", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Tiene esta camiseta en otro color?",
+      "mx": "¿Tiene esta playera en otro color?",
+      "de": "Haben Sie dieses T-Shirt in einer anderen Farbe?",
+      "verbs": ["tener"],
+      "note": "„eine andere Farbe“ heißt otro color, ohne un davor. Genauso: otra talla (eine andere Größe).",
+      "noteMx": "Ein T-Shirt heißt in Mexiko la playera, in Spanien la camiseta. „eine andere“ heißt otro/otra, ohne un davor.",
+      "traps": ["artikel"]
+    },
+    {
+      "id": "com-16", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿La tiene en una talla más grande?",
+      "de": "Haben Sie es eine Größe größer?",
+      "verbs": ["tener"],
+      "tip": "„Größe“ heißt la talla",
+      "note": "la steht für la camiseta. Bei einem männlichen Wort wie el pantalón: ¿Lo tiene en una talla más grande? Bei Schuhen heißt die Größe el número.",
+      "noteMx": "la steht für la playera. Bei einem männlichen Wort wie el pantalón: ¿Lo tiene en una talla más grande? Bei Schuhen heißt die Größe el número.",
+      "traps": ["artikel", "wortstellung"]
+    },
+    {
+      "id": "com-17", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Me la puedo probar?",
+      "de": "Kann ich es anprobieren?",
+      "verbs": ["poder", "probar"],
+      "note": "me la heißt „mir sie“ (la camiseta). Beide kleinen Wörter stehen vor puedo: ¿Me la puedo probar?",
+      "noteMx": "me la heißt „mir sie“ (la playera). Beide kleinen Wörter stehen vor puedo: ¿Me la puedo probar?",
+      "traps": ["reflexiv", "wortstellung"]
+    },
+    {
+      "id": "com-18", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Los probadores están al fondo.",
+      "mx": "Los probadores están allá al fondo.",
+      "de": "Die Umkleiden sind hinten.",
+      "verbs": ["estar"],
+      "note": "al fondo heißt „hinten, ganz am Ende“. Du hörst es auch bei Toiletten: El baño está al fondo.",
+      "traps": ["al-del"]
+    },
+    {
+      "id": "com-19", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me queda pequeña.",
+      "mx": "Me queda chica.",
+      "de": "Es ist mir zu klein.",
+      "verbs": ["quedar"],
+      "note": "quedar heißt hier „sitzen, passen“: me queda bien (passt gut), me queda grande (zu groß). Die Endung richtet sich nach dem Ding: la camiseta → pequeña, el pantalón → pequeño.",
+      "noteMx": "Klein heißt in Mexiko meist chico/chica. quedar heißt hier „sitzen, passen“: me queda bien (passt gut), me queda grande (zu groß).",
+      "traps": ["genus-endung"]
+    },
+    {
+      "id": "com-20", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me la llevo.",
+      "de": "Ich nehme es.",
+      "verbs": ["llevar"],
+      "note": "Das sagst du, wenn du dich entschieden hast. Bei einem männlichen Wort: Me lo llevo.",
+      "traps": ["artikel", "reflexiv"]
+    },
+    {
+      "id": "com-21", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Esta está rebajada.",
+      "mx": "Esta está en oferta.",
+      "de": "Das hier ist reduziert.",
+      "deMx": "Das hier ist im Angebot.",
+      "verbs": ["estar"],
+      "note": "Schlussverkauf heißt las rebajas. In Spanien beginnt er meist Anfang Januar und Anfang Juli.",
+      "noteMx": "Im Angebot heißt en oferta. Große Rabatte gibt es in Mexiko im November beim Buen Fin."
+    },
+    {
+      "id": "com-22", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "¿Quiere bolsa?",
+      "mx": "¿Gusta bolsa?",
+      "de": "Möchten Sie eine Tüte?",
+      "verbs": ["querer"],
+      "verbsMx": ["gustar"],
+      "noteMx": "¿Gusta …? ist eine sehr höfliche mexikanische Form von „Möchten Sie …?“. Du hörst sie an jeder Kasse."
+    },
+    {
+      "id": "com-23", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "No, gracias, llevo bolsa.",
+      "mx": "No, gracias, traigo bolsa.",
+      "de": "Nein danke, ich habe eine Tasche dabei.",
+      "verbs": ["llevar"],
+      "verbsMx": ["traer"],
+      "note": "„dabeihaben“ heißt in Spanien llevar: llevo bolsa, llevo efectivo.",
+      "noteMx": "„dabeihaben“ heißt in Mexiko traer: traigo bolsa, traigo efectivo."
+    },
+    {
+      "id": "com-24", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Aceptan tarjeta?",
+      "de": "Nehmen Sie Karte?",
+      "verbs": ["aceptar"],
+      "note": "Mit aceptan sprichst du das ganze Geschäft an. Auf Märkten zahlt man oft bar.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "com-25", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "Solo en efectivo.",
+      "mx": "Nada más en efectivo.",
+      "de": "Nur bar.",
+      "note": "efectivo heißt Bargeld. Das Gegenteil: con tarjeta (mit Karte)."
+    },
+    {
+      "id": "com-26", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Hay un cajero por aquí?",
+      "de": "Gibt es hier einen Geldautomaten?",
+      "verbs": ["haber"],
+      "note": "Der Geldautomat heißt el cajero. La cajera ist die Frau an der Kasse."
+    },
+    {
+      "id": "com-27", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "¿No tendrá suelto?",
+      "mx": "¿No tiene cambio?",
+      "de": "Haben Sie es nicht kleiner?",
+      "verbs": ["tener"],
+      "tense": "futuro",
+      "note": "suelto heißt Kleingeld. Die Frage kommt, wenn du mit einem großen Schein zahlst. tendrá klingt nur höflicher, gemeint ist tiene.",
+      "noteMx": "cambio heißt hier Kleingeld. Die Frage kommt, wenn du mit einem großen Schein zahlst."
+    },
+    {
+      "id": "com-28", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Lo siento, solo tengo este billete.",
+      "mx": "Lo siento, nada más traigo este billete.",
+      "de": "Tut mir leid, ich habe nur diesen Schein.",
+      "verbs": ["tener"],
+      "verbsMx": ["traer"],
+      "note": "Schein heißt el billete, Münze la moneda."
+    },
+    {
+      "id": "com-29", "who": "ich", "reg": "formell", "prio": 2,
+      "es": "¿Me da el ticket, por favor?",
+      "de": "Kann ich bitte den Kassenbon haben?",
+      "verbs": ["dar"],
+      "note": "Ohne Kassenbon (el ticket) kannst du meist nichts umtauschen."
+    },
+    {
+      "id": "com-30", "who": "ich", "reg": "formell", "prio": 3,
+      "es": "Quería cambiar esto.",
+      "mx": "Quisiera cambiar esto.",
+      "de": "Ich möchte das umtauschen.",
+      "verbs": ["querer", "cambiar"],
+      "tense": "pasado",
+      "tenseMx": "presente",
+      "note": "Quería (wörtlich: ich wollte) klingt beim Einkaufen höflicher als quiero. Danach folgt die Grundform: cambiar.",
+      "noteMx": "Quisiera (ich hätte gern) klingt in Mexiko höflicher als quiero. Danach folgt die Grundform: cambiar.",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "com-31", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Sí, la tenemos en azul y en negro.",
+      "de": "Ja, wir haben es in Blau und in Schwarz.",
+      "verbs": ["tener"],
+      "note": "Farben stehen mit en: en azul (in Blau), en rojo (in Rot)."
+    },
+    {
+      "id": "com-32", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "No pasa nada.",
+      "mx": "No hay problema.",
+      "de": "Kein Problem.",
+      "verbs": ["pasar"],
+      "verbsMx": ["haber"]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "com-d1",
+      "title": "Am Obststand",
+      "lesson": "com-l1",
+      "turns": [
+        { "lokal": "com-12" },
+        { "ich": "com-02", "wrong": ["com-14", "com-26"] },
+        { "lokal": "com-03" },
+        { "ich": "com-10", "wrong": ["com-17", "com-24"] },
+        { "lokal": "com-11" },
+        { "ich": "com-04", "wrong": ["com-19", "com-28"] },
+        { "lokal": "com-06" },
+        { "ich": "com-05", "wrong": ["com-20", "com-15"] },
+        { "lokal": "com-06" },
+        { "ich": "com-07", "wrong": ["com-16", "com-30"] },
+        { "lokal": "com-08" }
+      ]
+    },
+    {
+      "id": "com-d2",
+      "title": "Im Kleiderladen",
+      "lesson": "com-l2",
+      "turns": [
+        { "lokal": "com-13" },
+        { "ich": "com-14", "wrong": ["com-20", "com-04"] },
+        { "info": "Du hast ein T-Shirt gefunden und gehst zur Verkäuferin." },
+        { "ich": "com-15", "wrong": ["com-26", "com-07"] },
+        { "lokal": "com-31" },
+        { "ich": "com-17", "wrong": ["com-23", "com-02"] },
+        { "lokal": "com-18" },
+        { "info": "Du kommst aus der Umkleide." },
+        { "ich": "com-19", "wrong": ["com-20", "com-07"] },
+        { "ich": "com-16", "wrong": ["com-24", "com-10"] },
+        { "lokal": "com-21" },
+        { "ich": "com-20", "wrong": ["com-14", "com-29"] }
+      ]
+    },
+    {
+      "id": "com-d3",
+      "title": "An der Kasse",
+      "lesson": "com-l3",
+      "turns": [
+        { "lokal": "com-22" },
+        { "ich": "com-23", "wrong": ["com-20", "com-05"] },
+        { "ich": "com-24", "wrong": ["com-26", "com-15"] },
+        { "lokal": "com-25" },
+        { "info": "Du zahlst mit einem großen Schein." },
+        { "lokal": "com-27" },
+        { "ich": "com-28", "wrong": ["com-07", "com-17"] },
+        { "lokal": "com-32" },
+        { "ich": "com-29", "wrong": ["com-02", "com-16"] }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist im Mercado Central in Valencia und kaufst Obst für ein Picknick. Claude spielt die Verkäuferin am Stand.",
+    "situationMx": "Du bist auf dem Markt in Oaxaca und kaufst Obst für ein Picknick. Claude spielt die Verkäuferin am Stand.",
+    "goals": [
+      "Nach dem Preis fragen",
+      "Eine Menge bestellen (ein Kilo, ein halbes Kilo)",
+      "Etwas probieren",
+      "Bezahlen und nach einer Tüte fragen"
+    ],
+    "phrases": ["com-02", "com-04", "com-05", "com-10", "com-07", "com-09"]
+  }
+}

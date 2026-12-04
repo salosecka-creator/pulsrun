@@ -4,6 +4,12 @@
 import restaurante from '../../../content/es/szenarien/restaurante.json';
 import camino from '../../../content/es/szenarien/camino.json';
 import smalltalk from '../../../content/es/szenarien/smalltalk.json';
+import compras from '../../../content/es/szenarien/compras.json';
+import transporte from '../../../content/es/szenarien/transporte.json';
+import alojamiento from '../../../content/es/szenarien/alojamiento.json';
+import salud from '../../../content/es/szenarien/salud.json';
+import planes from '../../../content/es/szenarien/planes.json';
+import contar from '../../../content/es/szenarien/contar.json';
 import perfil from '../../../content/es/perfil.json';
 import glosario from '../../../content/es/glosario.json';
 import stolpersteine from '../../../content/es/stolpersteine.json';
@@ -88,7 +94,7 @@ export const es: LanguagePack = {
   ],
   keys: { main: 'es', alt: 'mx', suffix: 'Mx' },
   idPrefix: '',
-  scenarios: [restaurante as RawScenario, camino as RawScenario, smalltalk as RawScenario],
+  scenarios: [restaurante, camino, smalltalk, compras, transporte, alojamiento, salud, planes, contar] as RawScenario[],
   profileQuestions: perfil.questions as (ProfileQuestion & { useOptionsOf?: string })[],
   glossary: glosario.words as Record<string, string>,
   traps: stolpersteine.traps,

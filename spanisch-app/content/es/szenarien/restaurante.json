@@ -3,6 +3,7 @@
   "title": "Restaurant & Tapas-Bar",
   "titleMx": "Restaurant & Bar",
   "icon": "🍤",
+  "level": "A1",
   "claude": {
     "topic": "Restaurant und Tapas-Bar: Tisch bekommen, Getränke und Essen bestellen, Sonderwünsche, Rechnung, Kartenzahlung",
     "roleplay": "Du bist Kellner in einer lebhaften Tapas-Bar in Madrid. Ich komme mit einem Freund herein. Sprich wie ein echter spanischer Kellner: schnell, locker, mit Rückfragen.",

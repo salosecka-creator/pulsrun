@@ -1,0 +1,878 @@
+{
+  "id": "saude",
+  "title": "Apotheke und Arzt",
+  "icon": "💊",
+  "level": "A2",
+  "claude": {
+    "topic": "Gesundheit: Beschwerden beschreiben, in der Apotheke um Rat fragen, beim Arzt",
+    "roleplay": "Du bist Apothekerin in Faro. Ich komme mit Halsschmerzen und Fieber. Frag, seit wann ich die Beschwerden habe und ob ich Allergien habe, empfiehl ein Mittel und erklär, wie oft ich es nehmen soll.",
+    "roleplayBr": "Du bist Apothekerin in Recife. Ich komme mit Halsschmerzen und Fieber. Frag, seit wann ich die Beschwerden habe und ob ich Allergien habe, empfiehl ein Mittel und erklär, wie oft ich es nehmen soll."
+  },
+  "lessons": [
+    {
+      "id": "p-sal-l1",
+      "title": "Sagen, was wehtut",
+      "tip": {
+        "example": "Dói-me a cabeça.",
+        "exampleBr": "Estou com dor de cabeça.",
+        "de": "Ich habe Kopfschmerzen.",
+        "highlight": "Dói-me",
+        "highlightBr": "Estou com",
+        "text": "*doer* funktioniert wie im Deutschen „wehtun“: Was wehtut, bestimmt die Form. *Dói-me* a cabeça (mir tut der Kopf weh), *doem-me* os pés (mir tun die Füße weh).",
+        "textBr": "In Brasilien beschreibst du Beschwerden mit *estar com*: *estou com* dor de cabeça (ich habe Kopfschmerzen), *estou com* febre (ich habe Fieber).",
+        "bridge": "Körperteile bekommen den Artikel, nicht meu/minha: dói-me *a* garganta (mein Hals tut weh).",
+        "bridgeBr": "Seit wann: *faz* + Dauer: faz dois dias (seit zwei Tagen)."
+      },
+      "sentences": [
+        "p-sal-33",
+        "p-sal-06",
+        "p-sal-01",
+        "p-sal-02",
+        "p-sal-03",
+        "p-sal-04",
+        "p-sal-05",
+        "p-sal-09",
+        "p-sal-10",
+        "p-sal-07",
+        "p-sal-08",
+        "p-sal-34"
+      ]
+    },
+    {
+      "id": "p-sal-l2",
+      "title": "In der Apotheke",
+      "tip": {
+        "example": "Tem alguma coisa para a tosse?",
+        "exampleBr": "Tem alguma coisa para tosse?",
+        "de": "Haben Sie etwas gegen Husten?",
+        "highlight": "para",
+        "text": "„gegen“ heißt bei Beschwerden *para*: alguma coisa *para* a tosse (gegen Husten), *para* as dores de cabeça (gegen Kopfschmerzen).",
+        "textBr": "„gegen“ heißt bei Beschwerden *para*: alguma coisa *para* tosse (gegen Husten), *para* dor de cabeça (gegen Kopfschmerzen).",
+        "bridge": "*de … em … horas* heißt „alle … Stunden“: de oito em oito horas (alle acht Stunden)."
+      },
+      "sentences": [
+        "p-sal-11",
+        "p-sal-12",
+        "p-sal-35",
+        "p-sal-14",
+        "p-sal-15",
+        "p-sal-13",
+        "p-sal-16",
+        "p-sal-17",
+        "p-sal-18",
+        "p-sal-19",
+        "p-sal-20"
+      ]
+    },
+    {
+      "id": "p-sal-l3",
+      "title": "Beim Arzt",
+      "tip": {
+        "example": "Vou receitar-lhe um antibiótico.",
+        "exampleBr": "Vou receitar um antibiótico para você.",
+        "de": "Ich werde Ihnen ein Antibiotikum verschreiben.",
+        "highlight": "Vou",
+        "text": "*ir* + Grundform beschreibt, was gleich passiert: *vou* receitar (ich werde verschreiben), *vamos* ver (mal sehen).",
+        "bridge": "Notruf in Portugal: *112*. Bei leichten Beschwerden hilft die Telefon-Hotline *SNS 24*.",
+        "bridgeBr": "Rettungsdienst in Brasilien: *192* (SAMU). Die Notaufnahme heißt *pronto-socorro*."
+      },
+      "sentences": [
+        "p-sal-21",
+        "p-sal-22",
+        "p-sal-23",
+        "p-sal-24",
+        "p-sal-25",
+        "p-sal-26",
+        "p-sal-27",
+        "p-sal-28",
+        "p-sal-36",
+        "p-sal-29",
+        "p-sal-30",
+        "p-sal-31",
+        "p-sal-32"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "p-sal-01",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Dói-me a cabeça.",
+      "br": "Estou com dor de cabeça.",
+      "de": "Ich habe Kopfschmerzen.",
+      "verbs": [
+        "doer"
+      ],
+      "verbsBr": [
+        "estar"
+      ],
+      "tip": "„mir tut … weh“ heißt dói-me …",
+      "tipBr": "„ich habe …schmerzen“ heißt estou com dor de …",
+      "note": "Wörtlich: Mir tut der Kopf weh. Das me hängt in Portugal hinten am Verb: dói-me.",
+      "noteBr": "In Brasilien beschreibt man Beschwerden mit estar com: estou com dor de cabeça (ich bin mit Kopfschmerz).",
+      "traps": [
+        "wortstellung",
+        "artikel"
+      ]
+    },
+    {
+      "id": "p-sal-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Dói-me a garganta.",
+      "br": "Estou com dor de garganta.",
+      "de": "Ich habe Halsschmerzen.",
+      "verbs": [
+        "doer"
+      ],
+      "verbsBr": [
+        "estar"
+      ],
+      "note": "Hals (innen) heißt a garganta. Körperteile bekommen den Artikel, nicht meu/minha.",
+      "traps": [
+        "artikel"
+      ]
+    },
+    {
+      "id": "p-sal-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Doem-me os pés.",
+      "br": "Meus pés estão doendo.",
+      "de": "Mir tun die Füße weh.",
+      "verbs": [
+        "doer"
+      ],
+      "verbsBr": [
+        "estar",
+        "doer"
+      ],
+      "note": "Bei mehreren Dingen heißt es doem: doem-me os pés.",
+      "noteBr": "estão doendo heißt „tun gerade weh“ (Verlaufsform mit -ndo).",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-sal-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Tenho febre.",
+      "br": "Estou com febre.",
+      "de": "Ich habe Fieber.",
+      "verbs": [
+        "ter"
+      ],
+      "verbsBr": [
+        "estar"
+      ],
+      "note": "Fieber steht ohne Artikel: tenho febre. Genauso: tenho tosse (ich habe Husten).",
+      "noteBr": "estar com + Beschwerde ist in Brasilien typisch: estou com febre, estou com tosse."
+    },
+    {
+      "id": "p-sal-05",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Estou [[constipado|constipada]].",
+      "br": "Estou [[resfriado|resfriada]].",
+      "de": "Ich bin erkältet.",
+      "verbs": [
+        "estar"
+      ],
+      "note": "Falscher Freund: constipado heißt in Portugal erkältet, nicht verstopft!",
+      "noteBr": "Erkältet heißt in Brasilien resfriado. constipado bedeutet dort meist verstopft.",
+      "traps": [
+        "falsche-freunde",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-sal-06",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Sinto-me mal.",
+      "br": "Estou me sentindo mal.",
+      "de": "Ich fühle mich schlecht.",
+      "verbs": [
+        "sentir-se"
+      ],
+      "note": "Das me hängt in Portugal hinten: sinto-me. Das e im Stamm wird zu i: sentir → sinto.",
+      "noteBr": "In Brasilien steht das me vorne, und man nimmt oft die Verlaufsform: estou me sentindo.",
+      "traps": [
+        "reflexiv",
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-sal-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Cortei o dedo.",
+      "de": "Ich habe mir in den Finger geschnitten.",
+      "verbs": [
+        "cortar"
+      ],
+      "tense": "pasado",
+      "note": "Portugiesisch nimmt für Abgeschlossenes, auch heute, die einfache Vergangenheit: cortei (ich schnitt).",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "p-sal-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Sou [[alérgico|alérgica]] à penicilina.",
+      "br": "Tenho alergia à penicilina.",
+      "de": "Ich bin allergisch gegen Penicillin.",
+      "deBr": "Ich habe eine Penicillinallergie.",
+      "verbs": [
+        "ser"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "allergisch gegen heißt alérgico a. à ist a + a.",
+      "noteBr": "Tenho alergia a … (ich habe eine Allergie gegen …) ist in Brasilien sehr üblich. à ist a + a.",
+      "traps": [
+        "al-del",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-sal-09",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Desde quando?",
+      "de": "Seit wann?"
+    },
+    {
+      "id": "p-sal-10",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Há dois dias.",
+      "br": "Faz dois dias.",
+      "de": "Seit zwei Tagen.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "fazer"
+      ],
+      "tip": "„seit zwei Tagen“ heißt há dois dias",
+      "tipBr": "„seit zwei Tagen“ heißt faz dois dias",
+      "note": "Zeitraum mit há: há dois dias (seit zwei Tagen, vor zwei Tagen).",
+      "noteBr": "Zeitraum mit faz: faz dois dias (seit zwei Tagen).",
+      "traps": [
+        "fehlendes-wort"
+      ]
+    },
+    {
+      "id": "p-sal-11",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Tem alguma coisa para as dores de cabeça?",
+      "br": "Você tem alguma coisa para dor de cabeça?",
+      "de": "Haben Sie etwas gegen Kopfschmerzen?",
+      "verbs": [
+        "ter"
+      ],
+      "note": "„gegen“ heißt hier para. In Portugal sagt man oft die Mehrzahl: as dores de cabeça.",
+      "noteBr": "„gegen“ heißt hier para. dor de cabeça steht in Brasilien meist ohne Artikel.",
+      "traps": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "p-sal-12",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "É para si?",
+      "br": "É para você?",
+      "de": "Ist es für Sie?",
+      "verbs": [
+        "ser"
+      ],
+      "note": "si ist in Portugal die höfliche Form von „Sie“ nach Präpositionen: para si.",
+      "noteBr": "In Brasilien sagt man für „Sie“ einfach você: para você."
+    },
+    {
+      "id": "p-sal-13",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Tome um comprimido de oito em oito horas.",
+      "de": "Nehmen Sie alle acht Stunden eine Tablette.",
+      "verbs": [
+        "tomar"
+      ],
+      "note": "Tome ist die höfliche Aufforderung von tomar. de oito em oito horas heißt alle acht Stunden."
+    },
+    {
+      "id": "p-sal-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Preciso de receita?",
+      "br": "Precisa de receita?",
+      "de": "Brauche ich ein Rezept?",
+      "deBr": "Braucht man ein Rezept?",
+      "verbs": [
+        "precisar"
+      ],
+      "note": "Nach precisar steht vor einem Ding de: preciso de receita.",
+      "noteBr": "Precisa …? (wörtlich: Braucht es …?) fragt in Brasilien ganz allgemein.",
+      "traps": [
+        "fehlendes-wort"
+      ]
+    },
+    {
+      "id": "p-sal-15",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Não, este vende-se sem receita.",
+      "br": "Não, esse não precisa de receita.",
+      "de": "Nein, das gibt es ohne Rezept.",
+      "deBr": "Nein, dafür braucht man kein Rezept.",
+      "verbs": [
+        "vender"
+      ],
+      "verbsBr": [
+        "precisar"
+      ],
+      "note": "vende-se heißt wörtlich „wird verkauft“. Das se hängt in Portugal hinten."
+    },
+    {
+      "id": "p-sal-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Tem alguma coisa para a tosse?",
+      "br": "Tem alguma coisa para tosse?",
+      "de": "Haben Sie etwas gegen Husten?",
+      "verbs": [
+        "ter"
+      ],
+      "traps": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "p-sal-17",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Este xarope é muito bom.",
+      "br": "Esse xarope é muito bom.",
+      "de": "Dieser Sirup ist sehr gut.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "o xarope ist Sirup oder Hustensaft."
+    },
+    {
+      "id": "p-sal-18",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Quantas vezes por dia?",
+      "de": "Wie oft am Tag?",
+      "note": "Wörtlich: Wie viele Male pro Tag? quantas passt sich an as vezes an.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-sal-19",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Três vezes por dia, depois das refeições.",
+      "br": "Três vezes por dia, depois de comer.",
+      "de": "Dreimal am Tag, nach den Mahlzeiten.",
+      "deBr": "Dreimal am Tag, nach dem Essen.",
+      "verbsBr": [
+        "comer"
+      ],
+      "note": "das ist de + as. a refeição heißt Mahlzeit.",
+      "noteBr": "Nach depois de folgt die Grundform: depois de comer.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-sal-20",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Onde há uma farmácia de serviço?",
+      "br": "Onde tem uma farmácia vinte e quatro horas?",
+      "de": "Wo gibt es eine Notdienst-Apotheke?",
+      "deBr": "Wo gibt es eine Apotheke, die rund um die Uhr offen hat?",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "Welche Apotheke Notdienst hat (de serviço), steht an jeder Apotheke angeschlagen.",
+      "noteBr": "Große Apothekenketten haben in Brasilien oft rund um die Uhr geöffnet."
+    },
+    {
+      "id": "p-sal-21",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Preciso de ir ao médico.",
+      "br": "Preciso ir ao médico.",
+      "de": "Ich muss zum Arzt.",
+      "verbs": [
+        "precisar",
+        "ir"
+      ],
+      "note": "In Portugal steht nach precisar auch vor der Grundform ein de: preciso de ir.",
+      "noteBr": "In Brasilien fällt das de vor der Grundform meist weg: preciso ir.",
+      "traps": [
+        "al-del",
+        "fehlendes-wort"
+      ]
+    },
+    {
+      "id": "p-sal-22",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Queria marcar uma consulta.",
+      "de": "Ich möchte einen Termin vereinbaren.",
+      "verbs": [
+        "querer",
+        "marcar"
+      ],
+      "tense": "pasado",
+      "note": "Arzttermin heißt a consulta, vereinbaren marcar. Queria klingt höflicher als quero."
+    },
+    {
+      "id": "p-sal-23",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "O que é que sente?",
+      "br": "O que você está sentindo?",
+      "de": "Was fehlt Ihnen?",
+      "verbs": [
+        "sentir"
+      ],
+      "note": "Wörtlich: Was fühlen Sie? So fragt dich der Arzt nach deinen Beschwerden.",
+      "noteBr": "Wörtlich: Was fühlst du gerade? Ärzte sagen in Brasilien oft você."
+    },
+    {
+      "id": "p-sal-24",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Tem seguro de saúde?",
+      "br": "Você tem plano de saúde?",
+      "de": "Haben Sie eine Krankenversicherung?",
+      "verbs": [
+        "ter"
+      ],
+      "noteBr": "o plano de saúde ist in Brasilien die private Krankenversicherung."
+    },
+    {
+      "id": "p-sal-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Sim, tenho o cartão europeu de seguro de doença.",
+      "br": "Sim, tenho seguro viagem.",
+      "de": "Ja, ich habe die Europäische Krankenversicherungskarte.",
+      "deBr": "Ja, ich habe eine Reiseversicherung.",
+      "verbs": [
+        "ter"
+      ],
+      "note": "So heißt die EHIC (Rückseite deiner deutschen Krankenkassenkarte) in Portugal.",
+      "noteBr": "In Brasilien gilt die deutsche Karte nicht. Notfälle behandelt aber auch das öffentliche System (SUS) kostenlos."
+    },
+    {
+      "id": "p-sal-26",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Abra a boca, por favor.",
+      "de": "Öffnen Sie bitte den Mund.",
+      "verbs": [
+        "abrir"
+      ],
+      "note": "Abra ist die höfliche Aufforderung von abrir (öffnen)."
+    },
+    {
+      "id": "p-sal-27",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Não é nada grave.",
+      "de": "Es ist nichts Schlimmes.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "Doppelte Verneinung ist normal: não é nada (wörtlich: es ist nicht nichts)."
+    },
+    {
+      "id": "p-sal-28",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Vou receitar-lhe um antibiótico.",
+      "br": "Vou receitar um antibiótico para você.",
+      "de": "Ich werde Ihnen ein Antibiotikum verschreiben.",
+      "verbs": [
+        "ir",
+        "receitar"
+      ],
+      "tense": "futuro",
+      "note": "vou + Grundform: was gleich passiert. lhe heißt Ihnen und hängt hinten: receitar-lhe.",
+      "noteBr": "vou + Grundform: was gleich passiert. para você heißt für Sie."
+    },
+    {
+      "id": "p-sal-29",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Beba muita água e descanse.",
+      "br": "Tome bastante água e descanse.",
+      "de": "Trinken Sie viel Wasser und ruhen Sie sich aus.",
+      "verbs": [
+        "beber",
+        "descansar"
+      ],
+      "verbsBr": [
+        "tomar",
+        "descansar"
+      ],
+      "note": "muita passt sich an a água an.",
+      "noteBr": "Trinken heißt in Brasilien oft tomar. bastante heißt hier viel.",
+      "traps": [
+        "muy-mucho"
+      ]
+    },
+    {
+      "id": "p-sal-30",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Tenho de voltar?",
+      "br": "Tenho que voltar?",
+      "de": "Muss ich wiederkommen?",
+      "verbs": [
+        "ter",
+        "voltar"
+      ],
+      "note": "voltar heißt zurückkommen. In Portugal: ter de, in Brasilien: ter que.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "p-sal-31",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 3,
+      "pt": "Se não melhorar em três dias, volte.",
+      "de": "Wenn es in drei Tagen nicht besser ist, kommen Sie wieder.",
+      "verbs": [
+        "melhorar",
+        "voltar"
+      ],
+      "note": "volte ist die höfliche Aufforderung von voltar. melhorar heißt besser werden."
+    },
+    {
+      "id": "p-sal-32",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Chame uma ambulância, por favor!",
+      "de": "Rufen Sie bitte einen Krankenwagen!",
+      "verbs": [
+        "chamar"
+      ],
+      "note": "Notruf in Portugal: 112. Chame ist die höfliche Aufforderung von chamar (rufen).",
+      "noteBr": "Rettungsdienst in Brasilien: 192 (SAMU). Chame ist die höfliche Aufforderung von chamar (rufen)."
+    },
+    {
+      "id": "p-sal-33",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "O que tens? Estás com má cara.",
+      "br": "Tudo bem? Você está [[pálido|pálida]].",
+      "de": "Was hast du? Du siehst schlecht aus.",
+      "deBr": "Alles in Ordnung? Du bist blass.",
+      "verbs": [
+        "ter",
+        "estar"
+      ],
+      "verbsBr": [
+        "estar"
+      ],
+      "note": "estar com má cara heißt wörtlich „ein schlechtes Gesicht haben“, also krank aussehen.",
+      "noteBr": "pálido heißt blass. Die Endung richtet sich nach dir: pálido oder pálida."
+    },
+    {
+      "id": "p-sal-34",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "pt": "Devias ir ao médico.",
+      "br": "Você devia ir ao médico.",
+      "de": "Du solltest zum Arzt gehen.",
+      "verbs": [
+        "dever",
+        "ir"
+      ],
+      "note": "devias (wörtlich: du müsstest) ist die übliche Art, einen Rat zu geben.",
+      "traps": [
+        "al-del",
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-sal-35",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Sim, é para mim.",
+      "br": "Sim, é pra mim.",
+      "de": "Ja, das ist für mich.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "Nach para heißt „mich“ mim: para mim, para ti.",
+      "noteBr": "pra ist gesprochen für para: pra mim.",
+      "traps": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "p-sal-36",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 3,
+      "pt": "Então receito-lhe outro.",
+      "br": "Então vou receitar outro.",
+      "de": "Dann verschreibe ich Ihnen ein anderes.",
+      "deBr": "Dann verschreibe ich ein anderes.",
+      "verbs": [
+        "receitar"
+      ],
+      "verbsBr": [
+        "ir",
+        "receitar"
+      ],
+      "note": "outro heißt hier „ein anderes“, ohne um davor.",
+      "traps": [
+        "artikel"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "p-sal-d1",
+      "title": "Du fühlst dich nicht gut",
+      "lesson": "p-sal-l1",
+      "turns": [
+        {
+          "lokal": "p-sal-33"
+        },
+        {
+          "ich": "p-sal-06",
+          "wrong": [
+            "p-sal-35",
+            "p-sal-14"
+          ]
+        },
+        {
+          "ich": "p-sal-01",
+          "wrong": [
+            "p-sal-18",
+            "p-sal-11"
+          ]
+        },
+        {
+          "lokal": "p-sal-09"
+        },
+        {
+          "ich": "p-sal-10",
+          "wrong": [
+            "p-sal-30",
+            "p-sal-22"
+          ]
+        },
+        {
+          "ich": "p-sal-04",
+          "wrong": [
+            "p-sal-08",
+            "p-sal-16"
+          ]
+        },
+        {
+          "lokal": "p-sal-34"
+        }
+      ]
+    },
+    {
+      "id": "p-sal-d2",
+      "title": "In der Apotheke",
+      "lesson": "p-sal-l2",
+      "turns": [
+        {
+          "ich": "p-sal-11",
+          "wrong": [
+            "p-sal-21",
+            "p-sal-30"
+          ]
+        },
+        {
+          "lokal": "p-sal-12"
+        },
+        {
+          "ich": "p-sal-35",
+          "wrong": [
+            "p-sal-06",
+            "p-sal-20"
+          ]
+        },
+        {
+          "ich": "p-sal-14",
+          "wrong": [
+            "p-sal-04",
+            "p-sal-32"
+          ]
+        },
+        {
+          "lokal": "p-sal-15"
+        },
+        {
+          "lokal": "p-sal-13"
+        },
+        {
+          "ich": "p-sal-16",
+          "wrong": [
+            "p-sal-02",
+            "p-sal-21"
+          ]
+        },
+        {
+          "lokal": "p-sal-17"
+        },
+        {
+          "ich": "p-sal-18",
+          "wrong": [
+            "p-sal-10",
+            "p-sal-14"
+          ]
+        },
+        {
+          "lokal": "p-sal-19"
+        }
+      ]
+    },
+    {
+      "id": "p-sal-d3",
+      "title": "Beim Arzt",
+      "lesson": "p-sal-l3",
+      "turns": [
+        {
+          "lokal": "p-sal-23"
+        },
+        {
+          "ich": "p-sal-02",
+          "wrong": [
+            "p-sal-35",
+            "p-sal-18"
+          ]
+        },
+        {
+          "ich": "p-sal-04",
+          "wrong": [
+            "p-sal-14",
+            "p-sal-25"
+          ]
+        },
+        {
+          "lokal": "p-sal-24"
+        },
+        {
+          "ich": "p-sal-25",
+          "wrong": [
+            "p-sal-22",
+            "p-sal-06"
+          ]
+        },
+        {
+          "lokal": "p-sal-26"
+        },
+        {
+          "lokal": "p-sal-27"
+        },
+        {
+          "lokal": "p-sal-28"
+        },
+        {
+          "ich": "p-sal-08",
+          "wrong": [
+            "p-sal-04",
+            "p-sal-21"
+          ]
+        },
+        {
+          "lokal": "p-sal-36"
+        },
+        {
+          "lokal": "p-sal-29"
+        },
+        {
+          "ich": "p-sal-30",
+          "wrong": [
+            "p-sal-14",
+            "p-sal-32"
+          ]
+        },
+        {
+          "lokal": "p-sal-31"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du bist in Faro und hast seit gestern Halsschmerzen und Fieber. Claude spielt die Apothekerin.",
+    "situationBr": "Du bist in Recife und hast seit gestern Halsschmerzen und Fieber. Claude spielt die Apothekerin.",
+    "goals": [
+      "Sagen, was dir wehtut und seit wann",
+      "Nach einem Mittel fragen",
+      "Fragen, wie oft du es nehmen sollst",
+      "Fragen, ob du ein Rezept brauchst"
+    ],
+    "phrases": [
+      "p-sal-02",
+      "p-sal-04",
+      "p-sal-10",
+      "p-sal-11",
+      "p-sal-18",
+      "p-sal-14"
+    ]
+  }
+}

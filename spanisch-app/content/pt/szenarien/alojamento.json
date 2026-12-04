@@ -1,0 +1,749 @@
+{
+  "id": "alojamento",
+  "title": "Hotel und Unterkunft",
+  "icon": "🏨",
+  "level": "A1",
+  "claude": {
+    "topic": "Im Hotel: einchecken, Fragen an der Rezeption, Probleme im Zimmer melden",
+    "roleplay": "Du arbeitest an der Rezeption eines kleinen Hotels in Lissabon. Ich checke ein. Frag nach Reservierung und Pass, nenn Zimmernummer, Stockwerk (andar) und Frühstückszeiten (pequeno-almoço). Später melde ich ein Problem im Zimmer.",
+    "roleplayBr": "Du arbeitest an der Rezeption einer Pousada in Florianópolis. Ich checke ein. Frag nach Reservierung und Pass, nenn Zimmernummer, Stockwerk (andar) und Frühstückszeiten (café da manhã). Später melde ich ein Problem im Zimmer."
+  },
+  "lessons": [
+    {
+      "id": "p-alo-l1",
+      "title": "Einchecken",
+      "tip": {
+        "example": "Tenho uma reserva para duas noites.",
+        "de": "Ich habe eine Reservierung für zwei Nächte.",
+        "highlight": "para",
+        "text": "„für“ mit einer Dauer oder Personenzahl heißt *para*: uma reserva *para* duas noites, uma mesa *para* dois.",
+        "bridge": "Stockwerke: *o rés-do-chão* ist das Erdgeschoss, *o primeiro andar* der erste Stock.",
+        "bridgeBr": "Stockwerke: *o térreo* ist das Erdgeschoss, *o primeiro andar* der erste Stock."
+      },
+      "sentences": [
+        "p-alo-01",
+        "p-alo-02",
+        "p-alo-03",
+        "p-alo-04",
+        "p-alo-05",
+        "p-alo-06",
+        "p-alo-07",
+        "p-alo-10",
+        "p-alo-08",
+        "p-alo-09"
+      ]
+    },
+    {
+      "id": "p-alo-l2",
+      "title": "Fragen an der Rezeption",
+      "tip": {
+        "example": "Onde se pode estacionar?",
+        "exampleBr": "Onde dá para estacionar?",
+        "de": "Wo kann man parken?",
+        "highlight": "se pode",
+        "highlightBr": "dá para",
+        "text": "*se pode* + Grundform heißt „man kann“: Onde *se pode* estacionar? (Wo kann man parken?) Ohne Fragewort hängt das se hinten: *Pode-se* fumar aqui? (Darf man hier rauchen?)",
+        "textBr": "*dá para* + Grundform heißt in Brasilien „man kann“: Onde *dá para* estacionar? (Wo kann man parken?), *Dá para* pagar com cartão? (Kann man mit Karte zahlen?)",
+        "bridge": "Für dich selbst bittest du mit *Pode dar-me …?*: Pode dar-me mais uma toalha?",
+        "bridgeBr": "Für dich selbst bittest du mit *Pode me dar …?*: Pode me dar mais uma toalha?"
+      },
+      "sentences": [
+        "p-alo-17",
+        "p-alo-18",
+        "p-alo-15",
+        "p-alo-16",
+        "p-alo-14",
+        "p-alo-19",
+        "p-alo-20",
+        "p-alo-13",
+        "p-alo-11",
+        "p-alo-12"
+      ]
+    },
+    {
+      "id": "p-alo-l3",
+      "title": "Probleme im Zimmer",
+      "tip": {
+        "example": "O chuveiro não funciona.",
+        "de": "Die Dusche funktioniert nicht.",
+        "highlight": "não funciona",
+        "text": "Ein Problem meldest du mit dem Ding und *não funciona*: a luz *não funciona* (das Licht geht nicht), o wi-fi *não funciona*. Das não steht immer direkt vor dem Verb.",
+        "bridge": "Wenn etwas fehlt: *Não há* água quente. Warm heißt *quente*, kalt *frio/fria*.",
+        "bridgeBr": "Wenn etwas fehlt, sagt man in Brasilien: *Não tem* água quente. Warm heißt *quente*, kalt *frio/fria*."
+      },
+      "sentences": [
+        "p-alo-21",
+        "p-alo-22",
+        "p-alo-23",
+        "p-alo-24",
+        "p-alo-25",
+        "p-alo-29",
+        "p-alo-26",
+        "p-alo-27",
+        "p-alo-28",
+        "p-alo-30"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "p-alo-01",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Boa tarde, [[bem-vindo|bem-vinda]]. Tem reserva?",
+      "de": "Guten Tag, willkommen. Haben Sie eine Reservierung?",
+      "verbs": [
+        "ter"
+      ],
+      "note": "Bei der Reservierung fällt das uma oft weg: Tem reserva?"
+    },
+    {
+      "id": "p-alo-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Sim, tenho uma reserva para duas noites.",
+      "de": "Ja, ich habe eine Reservierung für zwei Nächte.",
+      "verbs": [
+        "ter"
+      ],
+      "tip": "„für zwei Nächte“ heißt para duas noites",
+      "note": "„für“ mit einer Dauer heißt para. Vor noites heißt zwei duas (weiblich).",
+      "traps": [
+        "por-para",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-alo-03",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Pode dar-me o seu passaporte, por favor?",
+      "br": "Pode me dar seu passaporte, por favor?",
+      "de": "Darf ich bitte Ihren Pass haben?",
+      "verbs": [
+        "poder",
+        "dar"
+      ],
+      "note": "In Portugal steht vor seu meist ein Artikel: o seu passaporte. Das me hängt hinten: dar-me.",
+      "noteBr": "In Brasilien steht vor seu meist kein Artikel: seu passaporte. Das me steht vorne: me dar."
+    },
+    {
+      "id": "p-alo-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Sim, aqui está.",
+      "br": "Claro, aqui está.",
+      "de": "Ja, bitte schön.",
+      "deBr": "Klar, bitte schön.",
+      "verbs": [
+        "estar"
+      ],
+      "note": "Wörtlich: Hier ist er. Das sagst du immer, wenn du jemandem etwas gibst."
+    },
+    {
+      "id": "p-alo-05",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "O seu quarto é o duzentos e quatro, no segundo andar.",
+      "br": "Seu quarto é o duzentos e quatro, no segundo andar.",
+      "de": "Ihr Zimmer ist die 204, im zweiten Stock.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "Zimmer heißt o quarto, Stockwerk o andar. Zimmernummern sagt man als ganze Zahl."
+    },
+    {
+      "id": "p-alo-06",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "O pequeno-almoço é das sete às dez.",
+      "br": "O café da manhã é das sete às dez.",
+      "de": "Frühstück gibt es von sieben bis zehn.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "Frühstück heißt in Portugal o pequeno-almoço. von … bis heißt das … às.",
+      "noteBr": "Frühstück heißt in Brasilien o café da manhã. von … bis heißt das … às.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-alo-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Onde é o elevador?",
+      "br": "Onde fica o elevador?",
+      "de": "Wo ist der Aufzug?",
+      "verbs": [
+        "ser"
+      ],
+      "verbsBr": [
+        "ficar"
+      ]
+    },
+    {
+      "id": "p-alo-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "A que horas tenho de deixar o quarto?",
+      "br": "Até que horas eu tenho que sair do quarto?",
+      "de": "Bis wann muss ich das Zimmer räumen?",
+      "verbs": [
+        "ter",
+        "deixar"
+      ],
+      "verbsBr": [
+        "ter",
+        "sair"
+      ],
+      "note": "ter de + Grundform heißt müssen. deixar heißt verlassen, lassen.",
+      "noteBr": "ter que + Grundform heißt müssen. sair do quarto heißt das Zimmer verlassen.",
+      "traps": [
+        "tener-que"
+      ]
+    },
+    {
+      "id": "p-alo-09",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Até ao meio-dia.",
+      "br": "Até o meio-dia.",
+      "de": "Bis zwölf Uhr mittags.",
+      "note": "o meio-dia ist zwölf Uhr mittags. In Portugal sagt man até ao, in Brasilien até o.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-alo-10",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Qual é a palavra-passe do wi-fi?",
+      "br": "Qual é a senha do wi-fi?",
+      "de": "Wie lautet das WLAN-Passwort?",
+      "verbs": [
+        "ser"
+      ],
+      "note": "Passwort heißt in Portugal a palavra-passe.",
+      "noteBr": "Passwort heißt in Brasilien a senha.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-alo-11",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Posso deixar a mala aqui?",
+      "de": "Kann ich den Koffer hier lassen?",
+      "verbs": [
+        "poder",
+        "deixar"
+      ],
+      "note": "Das fragst du am Abreisetag, wenn dein Zug erst später fährt.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-alo-12",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Claro, nós guardamos.",
+      "br": "Claro, a gente guarda pra você.",
+      "de": "Klar, wir bewahren ihn auf.",
+      "deBr": "Klar, wir bewahren ihn für Sie auf.",
+      "verbs": [
+        "guardar"
+      ],
+      "noteBr": "a gente heißt „wir“ und steht mit der er-Form: a gente guarda."
+    },
+    {
+      "id": "p-alo-13",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Pode dar-me mais uma toalha?",
+      "br": "Pode me dar mais uma toalha?",
+      "de": "Können Sie mir noch ein Handtuch geben?",
+      "verbs": [
+        "poder",
+        "dar"
+      ],
+      "note": "„noch ein“ heißt mais um/uma. Das me hängt in Portugal hinten: dar-me.",
+      "noteBr": "„noch ein“ heißt mais um/uma. Das me steht in Brasilien vorne: me dar.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-alo-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "O quarto tem ar condicionado?",
+      "de": "Hat das Zimmer eine Klimaanlage?",
+      "verbs": [
+        "ter"
+      ]
+    },
+    {
+      "id": "p-alo-15",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Onde se pode estacionar?",
+      "br": "Onde dá para estacionar?",
+      "de": "Wo kann man parken?",
+      "verbs": [
+        "poder",
+        "estacionar"
+      ],
+      "verbsBr": [
+        "dar",
+        "estacionar"
+      ],
+      "note": "se pode + Grundform heißt „man kann“.",
+      "noteBr": "dá para + Grundform heißt in Brasilien „man kann“."
+    },
+    {
+      "id": "p-alo-16",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Há um parque de estacionamento aqui ao lado.",
+      "br": "Tem um estacionamento aqui do lado.",
+      "de": "Gleich nebenan gibt es ein Parkhaus.",
+      "deBr": "Gleich nebenan gibt es einen Parkplatz.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "aqui ao lado heißt gleich nebenan.",
+      "noteBr": "aqui do lado heißt gleich nebenan."
+    },
+    {
+      "id": "p-alo-17",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Pode recomendar-me um restaurante aqui perto?",
+      "br": "Você pode me recomendar um restaurante aqui perto?",
+      "de": "Können Sie mir ein Restaurant in der Nähe empfehlen?",
+      "verbs": [
+        "poder",
+        "recomendar"
+      ],
+      "note": "Das me hängt in Portugal hinten: recomendar-me.",
+      "noteBr": "Das me steht in Brasilien vor dem Verb: me recomendar.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-alo-18",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Há um muito bom nesta rua.",
+      "br": "Tem um muito bom nessa rua.",
+      "de": "In dieser Straße gibt es ein sehr gutes.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "nesta ist em + esta.",
+      "noteBr": "nessa ist em + essa.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "p-alo-19",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "A que horas fecha a receção?",
+      "br": "Que horas fecha a recepção?",
+      "de": "Wann schließt die Rezeption?",
+      "verbs": [
+        "fechar"
+      ],
+      "note": "Rezeption schreibt man in Portugal receção, in Brasilien recepção."
+    },
+    {
+      "id": "p-alo-20",
+      "who": "lokal",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Está aberta vinte e quatro horas.",
+      "br": "Funciona vinte e quatro horas.",
+      "de": "Sie ist rund um die Uhr geöffnet.",
+      "deBr": "Sie hat rund um die Uhr geöffnet.",
+      "verbs": [
+        "estar"
+      ],
+      "verbsBr": [
+        "funcionar"
+      ],
+      "note": "aberta endet auf -a, weil a receção weiblich ist.",
+      "traps": [
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "p-alo-21",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 1,
+      "pt": "Desculpe, há um problema com o quarto.",
+      "br": "Com licença, tem um problema no quarto.",
+      "de": "Entschuldigung, es gibt ein Problem mit dem Zimmer.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "noteBr": "Com licença ist in Brasilien die höfliche Art, jemanden anzusprechen."
+    },
+    {
+      "id": "p-alo-22",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "O chuveiro não funciona.",
+      "de": "Die Dusche funktioniert nicht.",
+      "verbs": [
+        "funcionar"
+      ]
+    },
+    {
+      "id": "p-alo-23",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "Não há água quente.",
+      "br": "Não tem água quente.",
+      "de": "Es gibt kein warmes Wasser.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "quente heißt warm oder heiß. Kalt heißt fria: água fria."
+    },
+    {
+      "id": "p-alo-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "pt": "O ar condicionado não funciona.",
+      "de": "Die Klimaanlage funktioniert nicht.",
+      "verbs": [
+        "funcionar"
+      ]
+    },
+    {
+      "id": "p-alo-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Há muito barulho à noite.",
+      "br": "Tem muito barulho à noite.",
+      "de": "Nachts ist es sehr laut.",
+      "verbs": [
+        "haver"
+      ],
+      "verbsBr": [
+        "ter"
+      ],
+      "note": "Wörtlich: Es gibt viel Lärm in der Nacht. à noite heißt nachts, abends.",
+      "traps": [
+        "muy-mucho"
+      ]
+    },
+    {
+      "id": "p-alo-26",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Peço imensa desculpa. Vou já mandar alguém.",
+      "br": "Mil desculpas. Vou mandar alguém agora mesmo.",
+      "de": "Das tut mir sehr leid. Ich schicke sofort jemanden.",
+      "verbs": [
+        "pedir",
+        "ir",
+        "mandar"
+      ],
+      "verbsBr": [
+        "ir",
+        "mandar"
+      ],
+      "note": "imenso heißt in Portugal „sehr viel“ und ist sehr häufig. já heißt hier sofort.",
+      "noteBr": "Mil desculpas (tausend Entschuldigungen) ist in Brasilien eine übliche Entschuldigung."
+    },
+    {
+      "id": "p-alo-27",
+      "who": "lokal",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Quer mudar de quarto?",
+      "br": "Quer trocar de quarto?",
+      "de": "Möchten Sie das Zimmer wechseln?",
+      "verbs": [
+        "querer",
+        "mudar"
+      ],
+      "verbsBr": [
+        "querer",
+        "trocar"
+      ],
+      "note": "mudar de + Ding heißt etwas wechseln, ohne Artikel: mudar de quarto.",
+      "noteBr": "trocar de + Ding heißt etwas wechseln, ohne Artikel: trocar de quarto.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "p-alo-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "Sim, por favor, se for possível.",
+      "de": "Ja, bitte, wenn es möglich ist.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "for ist nach se eine Sonderform von ser. Lern es als festen Ausdruck."
+    },
+    {
+      "id": "p-alo-29",
+      "who": "ich",
+      "reg": "formell",
+      "prio": 2,
+      "pt": "Pode trazer-me outra almofada?",
+      "br": "Pode me trazer outro travesseiro?",
+      "de": "Können Sie mir noch ein Kissen bringen?",
+      "verbs": [
+        "poder",
+        "trazer"
+      ],
+      "note": "Kopfkissen heißt in Portugal a almofada.",
+      "noteBr": "Kopfkissen heißt in Brasilien o travesseiro. almofada ist dort ein Sofakissen.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "p-alo-30",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "pt": "O cartão da porta não funciona.",
+      "de": "Die Türkarte funktioniert nicht.",
+      "verbs": [
+        "funcionar"
+      ],
+      "note": "Wörtlich: die Karte der Tür. Ein Schlüssel heißt a chave."
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "p-alo-d1",
+      "title": "An der Rezeption",
+      "lesson": "p-alo-l1",
+      "turns": [
+        {
+          "lokal": "p-alo-01"
+        },
+        {
+          "ich": "p-alo-02",
+          "wrong": [
+            "p-alo-23",
+            "p-alo-15"
+          ]
+        },
+        {
+          "lokal": "p-alo-03"
+        },
+        {
+          "ich": "p-alo-04",
+          "wrong": [
+            "p-alo-28",
+            "p-alo-21"
+          ]
+        },
+        {
+          "lokal": "p-alo-05"
+        },
+        {
+          "ich": "p-alo-07",
+          "wrong": [
+            "p-alo-22",
+            "p-alo-13"
+          ]
+        },
+        {
+          "lokal": "p-alo-06"
+        },
+        {
+          "ich": "p-alo-10",
+          "wrong": [
+            "p-alo-19",
+            "p-alo-25"
+          ]
+        },
+        {
+          "ich": "p-alo-08",
+          "wrong": [
+            "p-alo-24",
+            "p-alo-17"
+          ]
+        },
+        {
+          "lokal": "p-alo-09"
+        }
+      ]
+    },
+    {
+      "id": "p-alo-d2",
+      "title": "Fragen an der Rezeption",
+      "lesson": "p-alo-l2",
+      "turns": [
+        {
+          "ich": "p-alo-17",
+          "wrong": [
+            "p-alo-22",
+            "p-alo-04"
+          ]
+        },
+        {
+          "lokal": "p-alo-18"
+        },
+        {
+          "ich": "p-alo-15",
+          "wrong": [
+            "p-alo-02",
+            "p-alo-23"
+          ]
+        },
+        {
+          "lokal": "p-alo-16"
+        },
+        {
+          "ich": "p-alo-19",
+          "wrong": [
+            "p-alo-28",
+            "p-alo-24"
+          ]
+        },
+        {
+          "lokal": "p-alo-20"
+        },
+        {
+          "info": "Am Abreisetag. Dein Zug fährt erst am Abend."
+        },
+        {
+          "ich": "p-alo-11",
+          "wrong": [
+            "p-alo-25",
+            "p-alo-07"
+          ]
+        },
+        {
+          "lokal": "p-alo-12"
+        }
+      ]
+    },
+    {
+      "id": "p-alo-d3",
+      "title": "Ärger im Zimmer",
+      "lesson": "p-alo-l3",
+      "turns": [
+        {
+          "info": "Du rufst an der Rezeption an."
+        },
+        {
+          "ich": "p-alo-21",
+          "wrong": [
+            "p-alo-04",
+            "p-alo-10"
+          ]
+        },
+        {
+          "ich": "p-alo-22",
+          "wrong": [
+            "p-alo-17",
+            "p-alo-02"
+          ]
+        },
+        {
+          "ich": "p-alo-23",
+          "wrong": [
+            "p-alo-11",
+            "p-alo-07"
+          ]
+        },
+        {
+          "lokal": "p-alo-26"
+        },
+        {
+          "info": "Eine Stunde später rufst du noch einmal an."
+        },
+        {
+          "ich": "p-alo-25",
+          "wrong": [
+            "p-alo-14",
+            "p-alo-15"
+          ]
+        },
+        {
+          "lokal": "p-alo-27"
+        },
+        {
+          "ich": "p-alo-28",
+          "wrong": [
+            "p-alo-13",
+            "p-alo-08"
+          ]
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Du kommst abends in deinem Hotel in Lissabon an und checkst ein. Später stellst du fest, dass die Klimaanlage im Zimmer nicht funktioniert. Claude spielt die Rezeptionistin.",
+    "situationBr": "Du kommst abends in deiner Pousada (Gasthaus) in Florianópolis an und checkst ein. Später stellst du fest, dass die Klimaanlage im Zimmer nicht funktioniert. Claude spielt die Rezeptionistin.",
+    "goals": [
+      "Mit deiner Reservierung einchecken",
+      "Nach Frühstück oder WLAN fragen",
+      "Ein Problem im Zimmer melden",
+      "Nach einem Restaurant in der Nähe fragen"
+    ],
+    "phrases": [
+      "p-alo-02",
+      "p-alo-04",
+      "p-alo-10",
+      "p-alo-24",
+      "p-alo-17"
+    ]
+  }
+}
