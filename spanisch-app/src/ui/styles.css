@@ -579,8 +579,11 @@ details > summary::-webkit-details-marker { display: none; }
 /* Auswahl, Listen */
 .choices { display: flex; gap: 10px; margin: 10px 0; }
 .choices.wrap { flex-wrap: wrap; }
+/* Sprachwahl untereinander: passt auch bei mehr Sprachen auf schmale Bildschirme */
+.choices.stack { flex-direction: column; }
+.choices.stack .chip.big { text-align: left; }
 .chip { font: inherit; font-weight: 700; padding: 10px 15px; border-radius: 999px; border: 2px solid var(--line); background: var(--card-2); color: var(--text); cursor: pointer; }
-.chip.big { padding: 15px 16px; font-size: 1.02rem; flex: 1; border-radius: 16px; box-shadow: 0 3px 0 var(--line); }
+.chip.big { padding: 15px 16px; font-size: 1.02rem; flex: 1; min-width: 0; border-radius: 16px; box-shadow: 0 3px 0 var(--line); }
 .chip.on { border-color: var(--coral); background: rgba(255, 127, 95, 0.14); color: var(--coral); }
 .chip.big.on { box-shadow: 0 3px 0 var(--coral-d); }
 .card .chip { font-size: 0.92rem; padding: 9px 12px; }

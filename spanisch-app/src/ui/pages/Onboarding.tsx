@@ -54,17 +54,25 @@ export function Onboarding() {
         <h1>Willkommen bei Charla!</h1>
         <p>Hier lernst du nur Sätze, die du im Urlaub und Alltag wirklich brauchst. Sprechen und Verstehen stehen im Mittelpunkt.</p>
         <p>Welche Sprache möchtest du lernen? (Später jederzeit umstellbar.)</p>
-        <div className="choices">
+        <div className="choices stack">
           {LANG_ORDER.map((id) => (
             <button key={id} className={`chip big ${app.settings.language === id ? 'on' : ''}`} onClick={() => switchLanguage(id)}>{PACKS[id].flag} {PACKS[id].ui.name}</button>
           ))}
         </div>
-        <p>Welche Variante?</p>
-        <div className="choices">
-          {L.regions.map((r) => (
-            <button key={r.id} className={`chip big ${region === r.id ? 'on' : ''}`} onClick={async () => { await switchLanguage(L.id, r.id); sayEs(L.ui.sample); }}>{r.flag} {r.label}</button>
-          ))}
-        </div>
+        {L.regions.length > 1 ? (
+          <>
+            <p>Welche Variante?</p>
+            <div className="choices">
+              {L.regions.map((r) => (
+                <button key={r.id} className={`chip big ${region === r.id ? 'on' : ''}`} onClick={async () => { await switchLanguage(L.id, r.id); sayEs(L.ui.sample); }}>{r.flag} {r.label}</button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="choices">
+            <button className="chip big" onClick={() => sayEs(L.ui.sample)}>🔊 Hörprobe {L.ui.name}</button>
+          </div>
+        )}
         <p className="muted">Antippen spielt eine Hörprobe ab. Kein Ton? Stummschalter am iPhone prüfen.</p>
       </>
     );
@@ -74,7 +82,7 @@ export function Onboarding() {
         <h1>Über dich</h1>
         <label>Vorname<input value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} placeholder="z. B. Tom" /></label>
         <label>Wohnort<input value={p.ciudad} onChange={(e) => setP({ ...p, ciudad: e.target.value })} placeholder="z. B. Hamburg" /></label>
-        <p className="muted small">Einfach den deutschen Namen eintragen. Manche Städte haben eigene Namen (Spanisch: Múnich, Colonia; Portugiesisch: Munique, Colónia).</p>
+        <p className="muted small">Einfach den deutschen Namen eintragen. Manche Städte haben eigene Namen (Spanisch: Múnich, Colonia; Portugiesisch: Munique, Colónia; Italienisch: Monaco di Baviera, Colonia).</p>
         <label>Alter (optional)<input inputMode="numeric" value={p.edad} onChange={(e) => setP({ ...p, edad: e.target.value.replace(/\D/g, '') })} /></label>
         <div className="field">
           <span>Deine Ich-Sätze in der Form für</span>

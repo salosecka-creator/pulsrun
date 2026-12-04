@@ -1,0 +1,94 @@
+{
+  "traps": [
+    {
+      "id": "verbendung",
+      "title": "Verbendung (ich, du, er, wir, sie)",
+      "text": "Die Endung zeigt, wer etwas tut: parlo (ich spreche), parli (du sprichst), parla (er/sie spricht, Sie sprechen), parliamo (wir sprechen), parlano (sie sprechen). Die höfliche Anrede Lei hat dieselbe Form wie er/sie: Lei parla."
+    },
+    {
+      "id": "infinitiv",
+      "title": "Grundform oder konjugiert?",
+      "text": "Nach posso (ich kann), voglio (ich will), devo (ich muss) und vorrei (ich möchte) bleibt das zweite Verb in der Grundform: Posso pagare? Vorrei prenotare. Steht das Verb allein, bekommt es eine Endung: Io pago, nicht io pagare."
+    },
+    {
+      "id": "tener-que",
+      "title": "dovere (müssen)",
+      "text": "„Müssen“ heißt dovere + Grundform: Devo andare = Ich muss gehen. Deve cambiare a Bologna = Sie müssen in Bologna umsteigen. Ein „zu“ wie im Deutschen gibt es nicht."
+    },
+    {
+      "id": "reflexiv",
+      "title": "mi, ti, si",
+      "text": "mi, ti, si heißen mich, dich, sich und stehen vor dem Verb: Mi chiamo Tom (ich heiße Tom), Come ti chiami? (wie heißt du?). Auch „mir“ heißt mi: Mi piace, Mi serve."
+    },
+    {
+      "id": "artikel",
+      "title": "Genus und Artikel",
+      "text": "il und un vor männlichen Wörtern (il conto, un caffè), la und una vor weiblichen (la camera, una birra). Vor Vokal wird daraus l' (l'acqua, l'albergo), vor s + Konsonant und z lo/uno (lo zucchero, uno spritz). Mehrzahl: i, gli, le."
+    },
+    {
+      "id": "al-del",
+      "title": "al, del, nel, alla …",
+      "text": "a, di, in, da und su verschmelzen mit dem Artikel: a + il = al (al bar), di + la = della (della casa), in + il = nel (nel centro), a + la = alla (alla stazione)."
+    },
+    {
+      "id": "a-en",
+      "title": "a oder in?",
+      "text": "Vor Städten steht a: Vado a Roma, abito a Berlino. Vor Ländern, Regionen und vielen Orten steht in: in Italia, in Toscana, in centro, in banca. Wohin und wo heißen gleich."
+    },
+    {
+      "id": "por-para",
+      "title": "di oder da?",
+      "text": "di heißt „von, aus“ bei Herkunft und Zugehörigkeit: Sono di Amburgo (ich bin aus Hamburg), il treno delle otto. da heißt „von … her, seit, bei“: Vengo da Milano, aspetto da venti minuti, vado dal medico."
+    },
+    {
+      "id": "ser-estar",
+      "title": "essere, stare oder avere?",
+      "text": "essere für das, was jemand oder etwas ist: Sono tedesco, è lontano. stare für das Befinden: Come stai? Sto bene. Alter mit avere: Ho 38 anni. In der Vergangenheit nehmen Bewegungsverben essere: Sono andato, die meisten anderen avere: Ho mangiato."
+    },
+    {
+      "id": "muy-mucho",
+      "title": "molto",
+      "text": "molto vor Eigenschaften bleibt immer gleich: molto buono, molto bella. Vor Dingen passt es sich an: molti turisti, molta gente. Allein heißt es „sehr“ oder „viel“: Grazie mille, mi piace molto."
+    },
+    {
+      "id": "wortstellung",
+      "title": "Wortstellung",
+      "text": "Beschreibende Wörter stehen meist hinter dem Ding: vino rosso (Rotwein), la fermata più vicina (die nächste Haltestelle). Verneinung: non steht direkt vor dem Verb: Non funziona."
+    },
+    {
+      "id": "genus-endung",
+      "title": "Endung -o oder -a",
+      "text": "Manche Wörter passen sich an dich an: als Mann stanco, tedesco, sono stato, als Frau stanca, tedesca, sono stata. Auch Farben und Größen richten sich nach dem Ding: la camera piccola, il letto piccolo."
+    },
+    {
+      "id": "gustar",
+      "title": "mi piace",
+      "text": "„Ich mag“ heißt mi piace, wörtlich „mir gefällt“: Mi piace il mare. Bei mehreren Dingen: Mi piacciono i gelati. Nach einem Verb bleibt es piace: Mi piace viaggiare. Ich auch = Anche a me."
+    },
+    {
+      "id": "falsche-freunde",
+      "title": "Falsche Freunde",
+      "text": "caldo = warm, heiß (nicht kalt!): acqua calda = warmes Wasser. burro = Butter (Büro heißt ufficio). camera = Zimmer (Kamera heißt macchina fotografica). firma = Unterschrift (Firma heißt ditta oder azienda)."
+    },
+    {
+      "id": "doppie",
+      "title": "Doppelte Konsonanten",
+      "text": "Doppelte Konsonanten spricht man hörbar länger: pala (Schaufel) und palla (Ball), sete (Durst) und sette (sieben), nono (neunter) und nonno (Opa). Bei tt, pp, cc kurz innehalten: TUT-to, PIT-za."
+    },
+    {
+      "id": "betonung",
+      "title": "Betonung",
+      "text": "Meist ist die vorletzte Silbe betont: graZIE ist falsch, richtig ist GRAzie. Ein Akzent am Wortende zeigt die Betonung dort: città, perché, caffè. Manche Wörter betont man drittletzt: CAmera, TAvolo, NUmero."
+    },
+    {
+      "id": "fehlendes-wort",
+      "title": "Fehlendes Wort",
+      "text": "Ein Wort hat gefehlt, oft ein kleines wie di, a, il oder ci. Hör dir den Satz langsam an und achte auf die kleinen Wörter."
+    },
+    {
+      "id": "wortschatz",
+      "title": "Wortschatz",
+      "text": "Ein anderes Wort war gemeint. Hör dir den Satz langsam an und sprich ihn nach."
+    }
+  ]
+}

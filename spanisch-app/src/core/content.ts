@@ -37,15 +37,15 @@ export function profileQuestions(): ProfileQuestion[] {
   return pqCache.get(p.id)!;
 }
 
-/** Reiseziele sind je Sprache verschieden: eigene Antwort-Schlüssel (ziel:pt) außer bei Spanisch */
+/** Reiseziele sind je Sprache verschieden: eigene Antwort-Schlüssel (ziel:pt, ziel:it) außer bei Spanisch */
 export function answerKey(questionId: string): string {
   const id = pack().id;
   return (questionId === 'ziel' || questionId === 'zuletzt') && id !== 'es' ? `${questionId}:${id}` : questionId;
 }
 
-/** Ist die Region die Zweitvariante (Mexiko, Brasilien)? */
+/** Ist die Region die Zweitvariante (Mexiko, Brasilien)? Sprachen mit nur einer Variante haben keine. */
 export function isAltRegion(region: Region): boolean {
-  return region === pack().regions[1].id;
+  return region === pack().regions[1]?.id;
 }
 
 /** Feld in der passenden Variante lesen (z. B. note bzw. noteMx) */
@@ -273,9 +273,16 @@ export function buildVocab(): Set<string> {
 /** Wort nachschlagen: knappe deutsche Bedeutung oder null. */
 export function lookupWord(word: string): string | null {
   const g = pack().glossary;
-  const w = word.toLowerCase().replace(/[¿?¡!.,;:"“”„«»()…]/g, '');
+  const w = word.toLowerCase().replace(/’/g, "'").replace(/[¿?¡!.,;:"“”„«»()…]/g, '');
   if (g[w]) return g[w];
   const s = stripAccents(w);
   const hit = Object.keys(g).find((k) => stripAccents(k) === s);
-  return hit ? g[hit] : null;
+  if (hit) return g[hit];
+  // Apostroph-Verbindungen (italienisch l'acqua, dell'hotel): beide Teile nachschlagen
+  const cut = w.indexOf("'");
+  if (cut > 0 && cut < w.length - 1) {
+    const head = g[w.slice(0, cut + 1)], rest = lookupWord(w.slice(cut + 1));
+    if (head && rest) return `${head} + ${rest}`;
+  }
+  return null;
 }

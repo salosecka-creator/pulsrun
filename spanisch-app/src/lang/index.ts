@@ -5,9 +5,10 @@
 import type { LangId, LanguagePack } from './types';
 import { es } from './es';
 import { pt } from './pt';
+import { it } from './it';
 
-export const PACKS: Record<LangId, LanguagePack> = { es, pt };
-export const LANG_ORDER: LangId[] = ['es', 'pt'];
+export const PACKS: Record<LangId, LanguagePack> = { es, pt, it };
+export const LANG_ORDER: LangId[] = ['es', 'pt', 'it'];
 
 let active: LanguagePack = es;
 

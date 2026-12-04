@@ -118,7 +118,7 @@ export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
         <ol className="steps">
           <li><span>Unten auf <b>„Mission kopieren und Claude öffnen“</b> tippen.</span></li>
           <li><span>In Claude ins Textfeld tippen, <b>„Einsetzen“</b> wählen und senden.</span></li>
-          <li><span>Rechts unten den <b>Sprachmodus</b> starten (Symbol mit den Linien). Claude erklärt kurz auf Deutsch, worum es geht, und fragt „{pack().claude.letsStart}“. Sag „Sí“.</span></li>
+          <li><span>Rechts unten den <b>Sprachmodus</b> starten (Symbol mit den Linien). Claude erklärt kurz auf Deutsch, worum es geht, und fragt „{pack().claude.letsStart}“. Sag „{pack().claude.yes}“.</span></li>
           <li><span>Jetzt auf {pack().ui.name} sprechen. Nach jeder Frage bekommst du einen Antwortanfang als Hilfe („{pack().claude.hintWord}“).</span></li>
           <li><span>Am Ende <b>„Fertig“</b> sagen. Claude schreibt dir Merksätze und Fehler. Diese Nachricht kopieren und unten einfügen.</span></li>
         </ol>

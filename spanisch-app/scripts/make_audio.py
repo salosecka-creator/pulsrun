@@ -23,6 +23,7 @@ VOICES = {
     'es-mx': ('es-MX-DaliaNeural', 'es-MX-JorgeNeural'),
     'pt-pt': ('pt-PT-RaquelNeural', 'pt-PT-DuarteNeural'),
     'pt-br': ('pt-BR-FranciscaNeural', 'pt-BR-AntonioNeural'),
+    'it-it': ('it-IT-ElsaNeural', 'it-IT-DiegoNeural'),
     # Deutsche Übersetzungen und Ansagen (Freihand, „Deutsch vorlesen“)
     'de-de': ('de-DE-KatjaNeural', 'de-DE-ConradNeural'),
 }

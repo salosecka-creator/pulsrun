@@ -1,0 +1,995 @@
+{
+  "questions": [
+    {
+      "id": "beruf",
+      "question": "Was machst du beruflich?",
+      "multi": false,
+      "options": [
+        {
+          "id": "controller",
+          "label": "Projektcontroller",
+          "sentences": [
+            {
+              "id": "i-pf-ctrl-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Lavoro nel controllo dei progetti.",
+              "de": "Ich arbeite im Projektcontrolling.",
+              "alt": [
+                "Faccio il controller."
+              ],
+              "verbs": [
+                "lavorare"
+              ],
+              "note": "Viele sagen einfach: Faccio il controller. dei ist di + i."
+            },
+            {
+              "id": "i-pf-ctrl-2",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Controllo i costi e le scadenze dei progetti.",
+              "de": "Ich überwache Kosten und Termine der Projekte.",
+              "verbs": [
+                "controllare"
+              ],
+              "note": "la scadenza heißt Frist oder Termin. dei ist di + i (der, Mehrzahl).",
+              "traps": [
+                "al-del"
+              ]
+            },
+            {
+              "id": "i-pf-ctrl-3",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Lavoro in ufficio, con tanti numeri.",
+              "de": "Ich arbeite im Büro, mit vielen Zahlen.",
+              "verbs": [
+                "lavorare"
+              ],
+              "note": "in ufficio steht ohne Artikel, genauso in banca, in palestra."
+            }
+          ]
+        },
+        {
+          "id": "buero",
+          "label": "Büro / Verwaltung",
+          "sentences": [
+            {
+              "id": "i-pf-buero-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Lavoro in un ufficio.",
+              "de": "Ich arbeite in einem Büro.",
+              "verbs": [
+                "lavorare"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingenieur",
+          "label": "Ingenieur/in",
+          "sentences": [
+            {
+              "id": "i-pf-ing-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Sono [[ingegnere|ingegnera]].",
+              "de": "Ich bin [[Ingenieur|Ingenieurin]].",
+              "verbs": [
+                "essere"
+              ],
+              "note": "Beim Beruf fällt das „ein“ weg: Sono ingegnere, nicht sono un ingegnere."
+            }
+          ]
+        },
+        {
+          "id": "it",
+          "label": "IT / Software",
+          "sentences": [
+            {
+              "id": "i-pf-it-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Lavoro nell'informatica.",
+              "de": "Ich arbeite in der IT.",
+              "verbs": [
+                "lavorare"
+              ],
+              "note": "nell' ist in + l'."
+            }
+          ]
+        },
+        {
+          "id": "lehrer",
+          "label": "Lehrer/in",
+          "sentences": [
+            {
+              "id": "i-pf-leh-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Sono insegnante.",
+              "de": "Ich bin [[Lehrer|Lehrerin]].",
+              "verbs": [
+                "essere"
+              ],
+              "note": "insegnante ist für Männer und Frauen gleich."
+            }
+          ]
+        },
+        {
+          "id": "gesundheit",
+          "label": "Gesundheit / Pflege",
+          "sentences": [
+            {
+              "id": "i-pf-ges-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Lavoro in ospedale.",
+              "de": "Ich arbeite im Krankenhaus.",
+              "verbs": [
+                "lavorare"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verkauf",
+          "label": "Verkauf / Handel",
+          "sentences": [
+            {
+              "id": "i-pf-ver-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Lavoro in un negozio.",
+              "de": "Ich arbeite in einem Geschäft.",
+              "verbs": [
+                "lavorare"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "selbststaendig",
+          "label": "Selbstständig",
+          "sentences": [
+            {
+              "id": "i-pf-sel-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Lavoro in proprio.",
+              "de": "Ich bin selbstständig.",
+              "verbs": [
+                "lavorare"
+              ],
+              "note": "Wörtlich: Ich arbeite auf eigene Rechnung."
+            }
+          ]
+        },
+        {
+          "id": "studium",
+          "label": "Studium / Ausbildung",
+          "sentences": [
+            {
+              "id": "i-pf-stu-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Sono [[studente|studentessa]].",
+              "de": "Ich bin [[Student|Studentin]].",
+              "verbs": [
+                "essere"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rente",
+          "label": "Im Ruhestand",
+          "sentences": [
+            {
+              "id": "i-pf-ren-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Sono in pensione.",
+              "de": "Ich bin in Rente.",
+              "verbs": [
+                "essere"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitsort",
+      "question": "Wo arbeitest du meistens?",
+      "multi": false,
+      "options": [
+        {
+          "id": "buero",
+          "label": "Im Büro",
+          "sentences": [
+            {
+              "id": "i-pf-ort-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Vado in ufficio tutti i giorni.",
+              "de": "Ich gehe jeden Tag ins Büro.",
+              "verbs": [
+                "andare"
+              ],
+              "note": "tutti i giorni heißt „jeden Tag“, wörtlich „alle Tage“."
+            }
+          ]
+        },
+        {
+          "id": "mix",
+          "label": "Teils Büro, teils Homeoffice",
+          "sentences": [
+            {
+              "id": "i-pf-ort-2",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Lavoro da casa due giorni alla settimana.",
+              "de": "Ich arbeite zwei Tage pro Woche von zu Hause.",
+              "verbs": [
+                "lavorare"
+              ],
+              "note": "da casa heißt „von zu Hause“. Homeoffice nennt man in Italien meist smart working."
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "label": "Homeoffice",
+          "sentences": [
+            {
+              "id": "i-pf-ort-3",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Lavoro da casa.",
+              "de": "Ich arbeite von zu Hause.",
+              "verbs": [
+                "lavorare"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unterwegs",
+          "label": "Viel unterwegs",
+          "sentences": [
+            {
+              "id": "i-pf-ort-4",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Viaggio molto per lavoro.",
+              "de": "Ich reise beruflich viel.",
+              "verbs": [
+                "viaggiare"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aufstehen",
+      "question": "Wann stehst du an Arbeitstagen auf?",
+      "multi": false,
+      "options": [
+        {
+          "id": "5",
+          "label": "Um 5 Uhr",
+          "sentences": [
+            {
+              "id": "i-pf-auf-5",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Mi alzo alle cinque.",
+              "de": "Ich stehe um fünf Uhr auf.",
+              "verbs": [
+                "alzarsi"
+              ],
+              "note": "alle cinque heißt „um fünf“ (a + le). Uhrzeiten haben einen Artikel: sono le cinque = es ist fünf Uhr.",
+              "traps": [
+                "reflexiv",
+                "al-del"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "label": "Um 6 Uhr",
+          "sentences": [
+            {
+              "id": "i-pf-auf-6",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Mi alzo alle sei.",
+              "de": "Ich stehe um sechs Uhr auf.",
+              "verbs": [
+                "alzarsi"
+              ],
+              "traps": [
+                "reflexiv",
+                "al-del"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "label": "Um 7 Uhr",
+          "sentences": [
+            {
+              "id": "i-pf-auf-7",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Mi alzo alle sette.",
+              "de": "Ich stehe um sieben Uhr auf.",
+              "verbs": [
+                "alzarsi"
+              ],
+              "traps": [
+                "reflexiv",
+                "al-del"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "label": "Um 8 Uhr",
+          "sentences": [
+            {
+              "id": "i-pf-auf-8",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Mi alzo alle otto.",
+              "de": "Ich stehe um acht Uhr auf.",
+              "verbs": [
+                "alzarsi"
+              ],
+              "traps": [
+                "reflexiv",
+                "al-del"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "label": "Um 9 Uhr oder später",
+          "sentences": [
+            {
+              "id": "i-pf-auf-9",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Mi alzo tardi, alle nove.",
+              "de": "Ich stehe spät auf, um neun.",
+              "verbs": [
+                "alzarsi"
+              ],
+              "traps": [
+                "reflexiv"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hobbys",
+      "question": "Was machst du gern in deiner Freizeit?",
+      "multi": true,
+      "options": [
+        {
+          "id": "gym",
+          "label": "Fitnessstudio",
+          "sentences": [
+            {
+              "id": "i-pf-gym-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Vado in palestra quasi tutti i giorni.",
+              "de": "Ich gehe fast jeden Tag ins Fitnessstudio.",
+              "verbs": [
+                "andare"
+              ],
+              "note": "Fitnessstudio heißt la palestra. Man sagt vado in palestra, ohne Artikel."
+            },
+            {
+              "id": "i-pf-gym-2",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Dopo il lavoro vado in palestra.",
+              "de": "Nach der Arbeit gehe ich ins Fitnessstudio.",
+              "verbs": [
+                "andare"
+              ]
+            },
+            {
+              "id": "i-pf-gym-3",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "C'è una palestra vicino all'albergo?",
+              "de": "Gibt es ein Fitnessstudio in der Nähe des Hotels?",
+              "verbs": [
+                "esserci"
+              ],
+              "note": "vicino a heißt „in der Nähe von“. all' ist a + l'.",
+              "traps": [
+                "al-del"
+              ]
+            },
+            {
+              "id": "i-pf-gym-4",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Ieri sono [[andato|andata]] in palestra.",
+              "de": "Gestern war ich im Fitnessstudio.",
+              "verbs": [
+                "andare"
+              ],
+              "tense": "pasado",
+              "note": "sono andato heißt „ich bin gegangen“. Bewegungsverben bilden die Vergangenheit mit essere, als Frau: sono andata.",
+              "traps": [
+                "ser-estar",
+                "genus-endung"
+              ]
+            },
+            {
+              "id": "i-pf-gym-5",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Domani vado ad allenarmi.",
+              "de": "Morgen gehe ich trainieren.",
+              "verbs": [
+                "andare",
+                "allenarsi"
+              ],
+              "tense": "futuro",
+              "note": "Vor Vokal wird a oft zu ad: vado ad allenarmi. mi hängt hinten an: allenarmi.",
+              "traps": [
+                "reflexiv"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reisen",
+          "label": "Reisen",
+          "sentences": [
+            {
+              "id": "i-pf-via-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Adoro viaggiare.",
+              "de": "Ich reise total gern.",
+              "verbs": [
+                "adorare",
+                "viaggiare"
+              ]
+            },
+            {
+              "id": "i-pf-via-2",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Viaggio due o tre volte all'anno.",
+              "de": "Ich verreise zwei- bis dreimal im Jahr.",
+              "verbs": [
+                "viaggiare"
+              ],
+              "note": "all'anno heißt „im Jahr, pro Jahr“."
+            }
+          ]
+        },
+        {
+          "id": "feiern",
+          "label": "Feiern gehen",
+          "sentences": [
+            {
+              "id": "i-pf-fes-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Mi piace uscire la sera.",
+              "de": "Ich gehe gern abends weg.",
+              "verbs": [
+                "piacere",
+                "uscire"
+              ],
+              "traps": [
+                "gustar"
+              ]
+            },
+            {
+              "id": "i-pf-fes-2",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Dove si esce la sera qui?",
+              "de": "Wo kann man hier abends weggehen?",
+              "verbs": [
+                "uscire"
+              ],
+              "note": "si esce heißt „man geht aus“."
+            },
+            {
+              "id": "i-pf-fes-3",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Mi piace molto la musica techno.",
+              "de": "Ich mag Techno sehr.",
+              "verbs": [
+                "piacere"
+              ],
+              "note": "Das Beschreibende steht hinten: musica techno. Mit Ding steht der Artikel: mi piace la musica.",
+              "traps": [
+                "gustar",
+                "wortstellung"
+              ]
+            },
+            {
+              "id": "i-pf-fes-4",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "A che ora apre la discoteca?",
+              "de": "Wann macht der Club auf?",
+              "verbs": [
+                "aprire"
+              ],
+              "note": "In Italien geht man selten vor Mitternacht in die Disco."
+            },
+            {
+              "id": "i-pf-fes-5",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Ieri sera sono [[uscito|uscita]] fino alle cinque.",
+              "de": "Gestern Abend war ich bis fünf Uhr unterwegs.",
+              "verbs": [
+                "uscire"
+              ],
+              "tense": "pasado",
+              "note": "sono uscito heißt „ich bin ausgegangen“, als Frau sono uscita.",
+              "traps": [
+                "genus-endung"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "laufen",
+          "label": "Joggen",
+          "sentences": [
+            {
+              "id": "i-pf-run-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Vado a correre la mattina.",
+              "de": "Ich gehe morgens joggen.",
+              "verbs": [
+                "andare",
+                "correre"
+              ],
+              "note": "la mattina heißt „morgens“, la sera „abends“."
+            }
+          ]
+        },
+        {
+          "id": "fussball",
+          "label": "Fußball",
+          "sentences": [
+            {
+              "id": "i-pf-cal-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Mi piace molto il calcio.",
+              "de": "Ich mag Fußball sehr.",
+              "verbs": [
+                "piacere"
+              ],
+              "traps": [
+                "gustar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kochen",
+          "label": "Kochen",
+          "sentences": [
+            {
+              "id": "i-pf-cuc-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Mi piace cucinare.",
+              "de": "Ich koche gern.",
+              "verbs": [
+                "piacere",
+                "cucinare"
+              ],
+              "traps": [
+                "gustar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "musik",
+          "label": "Musik hören",
+          "sentences": [
+            {
+              "id": "i-pf-mus-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Mi piace ascoltare la musica.",
+              "de": "Ich höre gern Musik.",
+              "verbs": [
+                "piacere",
+                "ascoltare"
+              ],
+              "traps": [
+                "gustar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lesen",
+          "label": "Lesen",
+          "sentences": [
+            {
+              "id": "i-pf-let-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Mi piace leggere.",
+              "de": "Ich lese gern.",
+              "verbs": [
+                "piacere",
+                "leggere"
+              ],
+              "traps": [
+                "gustar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "strand",
+          "label": "Strand",
+          "sentences": [
+            {
+              "id": "i-pf-mar-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 1,
+              "it": "Adoro andare al mare.",
+              "de": "Ich gehe total gern an den Strand.",
+              "verbs": [
+                "adorare",
+                "andare"
+              ],
+              "note": "andare al mare heißt „ans Meer fahren“, also an den Strand."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "familie",
+      "question": "Beziehung",
+      "multi": false,
+      "options": [
+        {
+          "id": "single",
+          "label": "Single",
+          "sentences": [
+            {
+              "id": "i-pf-fam-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Sono single.",
+              "de": "Ich bin Single.",
+              "verbs": [
+                "essere"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "partner",
+          "label": "In einer Beziehung",
+          "sentences": [
+            {
+              "id": "i-pf-fam-2",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Sono [[fidanzato|fidanzata]].",
+              "de": "Ich bin in einer Beziehung.",
+              "verbs": [
+                "essere"
+              ],
+              "note": "fidanzato heißt eigentlich „verlobt“, im Alltag aber einfach „in festen Händen“. Als Frau: fidanzata.",
+              "traps": [
+                "genus-endung"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verheiratet",
+          "label": "Verheiratet",
+          "sentences": [
+            {
+              "id": "i-pf-fam-3",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Sono [[sposato|sposata]].",
+              "de": "Ich bin verheiratet.",
+              "verbs": [
+                "essere"
+              ],
+              "traps": [
+                "genus-endung"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keine-angabe",
+          "label": "Möchte ich nicht üben"
+        }
+      ]
+    },
+    {
+      "id": "kinder",
+      "question": "Kinder",
+      "multi": false,
+      "options": [
+        {
+          "id": "keine",
+          "label": "Keine Kinder",
+          "sentences": [
+            {
+              "id": "i-pf-kid-0",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "No, non ho figli.",
+              "de": "Nein, ich habe keine Kinder.",
+              "verbs": [
+                "avere"
+              ],
+              "note": "no antwortet auf die Frage, non verneint das Verb."
+            }
+          ]
+        },
+        {
+          "id": "sohn",
+          "label": "Einen Sohn",
+          "sentences": [
+            {
+              "id": "i-pf-kid-1",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Sì, ho un figlio.",
+              "de": "Ja, ich habe einen Sohn.",
+              "verbs": [
+                "avere"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tochter",
+          "label": "Eine Tochter",
+          "sentences": [
+            {
+              "id": "i-pf-kid-2",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Sì, ho una figlia.",
+              "de": "Ja, ich habe eine Tochter.",
+              "verbs": [
+                "avere"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zwei",
+          "label": "Zwei Kinder",
+          "sentences": [
+            {
+              "id": "i-pf-kid-3",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Sì, ho due figli.",
+              "de": "Ja, ich habe zwei Kinder.",
+              "verbs": [
+                "avere"
+              ],
+              "note": "figli heißt Söhne oder Kinder allgemein."
+            }
+          ]
+        },
+        {
+          "id": "drei",
+          "label": "Drei oder mehr",
+          "sentences": [
+            {
+              "id": "i-pf-kid-4",
+              "who": "ich",
+              "reg": "neutral",
+              "prio": 2,
+              "it": "Sì, ho tre figli.",
+              "de": "Ja, ich habe drei Kinder.",
+              "verbs": [
+                "avere"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keine-angabe",
+          "label": "Möchte ich nicht üben"
+        }
+      ]
+    },
+    {
+      "id": "ziel",
+      "question": "Wohin willst du als Nächstes reisen?",
+      "multi": false,
+      "options": [
+        {
+          "id": "italia",
+          "label": "Italien",
+          "it": "l'Italia",
+          "em": "in Italia",
+          "deNach": "nach Italien",
+          "deIn": "in Italien"
+        },
+        {
+          "id": "roma",
+          "label": "Rom",
+          "it": "Roma",
+          "em": "a Roma",
+          "deNach": "nach Rom",
+          "deIn": "in Rom"
+        },
+        {
+          "id": "milano",
+          "label": "Mailand",
+          "it": "Milano",
+          "em": "a Milano",
+          "deNach": "nach Mailand",
+          "deIn": "in Mailand"
+        },
+        {
+          "id": "firenze",
+          "label": "Florenz",
+          "it": "Firenze",
+          "em": "a Firenze",
+          "deNach": "nach Florenz",
+          "deIn": "in Florenz"
+        },
+        {
+          "id": "venezia",
+          "label": "Venedig",
+          "it": "Venezia",
+          "em": "a Venezia",
+          "deNach": "nach Venedig",
+          "deIn": "in Venedig"
+        },
+        {
+          "id": "napoli",
+          "label": "Neapel",
+          "it": "Napoli",
+          "em": "a Napoli",
+          "deNach": "nach Neapel",
+          "deIn": "in Neapel"
+        },
+        {
+          "id": "sicilia",
+          "label": "Sizilien",
+          "it": "la Sicilia",
+          "em": "in Sicilia",
+          "deNach": "nach Sizilien",
+          "deIn": "auf Sizilien"
+        },
+        {
+          "id": "sardegna",
+          "label": "Sardinien",
+          "it": "la Sardegna",
+          "em": "in Sardegna",
+          "deNach": "nach Sardinien",
+          "deIn": "auf Sardinien"
+        },
+        {
+          "id": "toscana",
+          "label": "Toskana",
+          "it": "la Toscana",
+          "em": "in Toscana",
+          "deNach": "in die Toskana",
+          "deIn": "in der Toskana"
+        },
+        {
+          "id": "puglia",
+          "label": "Apulien",
+          "it": "la Puglia",
+          "em": "in Puglia",
+          "deNach": "nach Apulien",
+          "deIn": "in Apulien"
+        },
+        {
+          "id": "garda",
+          "label": "Gardasee",
+          "it": "il Lago di Garda",
+          "em": "sul Lago di Garda",
+          "deNach": "an den Gardasee",
+          "deIn": "am Gardasee"
+        },
+        {
+          "id": "amalfi",
+          "label": "Amalfiküste",
+          "it": "la Costiera Amalfitana",
+          "em": "in Costiera Amalfitana",
+          "deNach": "an die Amalfiküste",
+          "deIn": "an der Amalfiküste"
+        }
+      ]
+    },
+    {
+      "id": "zuletzt",
+      "question": "Wo warst du zuletzt im Urlaub?",
+      "multi": false,
+      "options": [],
+      "useOptionsOf": "ziel"
+    }
+  ]
+}

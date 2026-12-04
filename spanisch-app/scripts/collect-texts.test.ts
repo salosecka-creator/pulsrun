@@ -49,6 +49,9 @@ it('texte sammeln', () => {
           for (const sc of c.scenarios) for (const l of sc.lessons) add(l.tip.example, 'a', true);
         }
       }
+      // Hörproben (Start und Einstellungen)
+      add(PACKS[lang].ui.sample, 'a', false);
+      add(PACKS[lang].ui.settingsSample, 'a', false);
       out[`${lang}-${region}`] = [...map.values()].map((x) => ({ ...x, key: clipKey(x.text) }));
     }
   }

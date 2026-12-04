@@ -174,5 +174,6 @@ export const es: LanguagePack = {
     doYouMean: '¿Quieres decir…?',
     almost: 'Casi',
     doneWord: 'terminado',
+    yes: 'Sí',
   },
 };
