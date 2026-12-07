@@ -237,7 +237,7 @@ export interface Settings {
   dailyGoal: number;
   /** Töne bei richtig/falsch und am Ende einer Einheit (Standard: an) */
   sounds?: boolean;
-  /** Lautschrift unter den Sätzen anzeigen (Standard: an) */
+  /** Lautschrift unter den Sätzen anzeigen (Standard: aus) */
   showAus?: boolean;
 }
 

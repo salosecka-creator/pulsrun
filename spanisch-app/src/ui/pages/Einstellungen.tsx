@@ -121,7 +121,7 @@ export function Einstellungen() {
         <label>Tagesziel: {s.dailyGoal} Punkte (etwa {Math.max(1, Math.round(s.dailyGoal / 50))} {Math.round(s.dailyGoal / 50) > 1 ? 'Einheiten' : 'Einheit'})
           <input type="range" min={20} max={200} step={10} value={s.dailyGoal} onChange={(e) => saveSettings({ dailyGoal: parseInt(e.target.value, 10) })} />
         </label>
-        <Toggle on={s.showAus !== false} onChange={(v) => saveSettings({ showAus: v })} title="Lautschrift anzeigen" sub="Aussprache in deutscher Schreibweise unter jedem Satz" />
+        <Toggle on={s.showAus === true} onChange={(v) => saveSettings({ showAus: v })} title="Lautschrift anzeigen" sub="Aussprache in deutscher Schreibweise unter jedem Satz" />
         <div className="field">Antworten am liebsten per</div>
         <div className="choices wrap">
           {([['mikro', 'Sprechen'], ['diktat', 'Tippen / Diktieren'], ['selbst', 'Selbst vergleichen']] as [AnswerMode, string][]).map(([m, label]) => (
