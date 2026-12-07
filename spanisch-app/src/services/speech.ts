@@ -11,7 +11,7 @@
  */
 import type { Region } from '../core/types';
 import { pack } from '../lang';
-import { stopClip, unlockClips } from './clips';
+import { audioSessionType, setAudioSession, stopClip, unlockClips } from './clips';
 
 export const LANG = { de: 'de-DE' } as const;
 
@@ -126,7 +126,7 @@ export function speak(text: string, opts: SpeakOptions): Promise<void> {
     // Sicherheitsnetz: manche Browser melden das Ende nicht
     setTimeout(finish, 2500 + (text.length * 110) / (opts.rate ?? 1));
     // kleiner Abstand nach cancel(), sonst verschluckt Safari den Anfang
-    setTimeout(() => { if (token === speakToken) speechSynthesis.speak(u); else finish(); }, 60);
+    setTimeout(() => { if (token === speakToken) { setAudioSession('playback'); speechSynthesis.speak(u); } else finish(); }, 60);
   });
 }
 
@@ -224,7 +224,7 @@ export class Listener {
     this.stopping = false;
     this.doneSent = false;
     this.t0 = Date.now();
-    this.log(`Start (${this.lang}${this.ios ? ', iPhone' : ''}${isStandalone() ? ', Homescreen-App' : ''})`);
+    this.log(`Start (${this.lang}${this.ios ? ', iPhone' : ''}${isStandalone() ? ', Homescreen-App' : ''}, Audio-Sitzung vorher: ${audioSessionType()})`);
     this.launch();
   }
 
@@ -243,6 +243,8 @@ export class Listener {
   }
 
   private launch() {
+    // Aufnahme wie bisher von Safari einrichten lassen (Wiedergabe setzt danach wieder „playback“)
+    setAudioSession('auto');
     const rec = new this.Ctor!();
     this.rec = rec;
     rec.lang = this.lang;

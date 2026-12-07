@@ -35,8 +35,26 @@ export function audioCtx(): AudioContext | null {
   return ctx;
 }
 
+/**
+ * iPhone-Stummschalter: Web Audio läuft auf iOS standardmäßig als „ambient“ und ist im Stummmodus
+ * nicht zu hören. Mit dem Typ „playback“ (Audio-Session-Schnittstelle, Safari ab iOS 16.4) spielt
+ * die App wie ein Video auch bei Stummschalter. Für die Spracherkennung wird wieder „auto“ gesetzt,
+ * damit Safari die Aufnahme wie bisher selbst einrichtet. Andere Browser kennen das nicht (kein Effekt).
+ */
+type SessionType = 'auto' | 'playback';
+export function setAudioSession(type: SessionType): void {
+  const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+  if (!s || s.type === type) return;
+  try { s.type = type; } catch { /* nicht unterstützt */ }
+}
+
+export function audioSessionType(): string {
+  return (navigator as unknown as { audioSession?: { type: string } }).audioSession?.type ?? 'nicht verfügbar';
+}
+
 /** Muss in einem Tipp-Ereignis laufen (iOS gibt Ton sonst nicht frei). */
 export function unlockClips(): void {
+  setAudioSession('playback');
   const c = audioCtx();
   if (c && c.state !== 'running') c.resume().catch(() => {});
 }
@@ -95,6 +113,7 @@ export async function playClip(variant: string, text: string, slow: boolean, onS
   const c = audioCtx();
   if (!buf || !c) return false;
   stopClip();
+  setAudioSession('playback');
   if (c.state !== 'running') await c.resume().catch(() => {});
   return new Promise<boolean>((resolve) => {
     const src = c.createBufferSource();
