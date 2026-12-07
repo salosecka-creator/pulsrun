@@ -85,7 +85,7 @@ export function ResultView({ ids, content, stats, onConversation, onMore, onEnd 
 }
 
 function Confetti() {
-  const colors = ['#ff7f5f', '#3cc8b4', '#ffcb62', '#9b8cff'];
+  const colors = ['#dd7d5c', '#f3f0ea', '#c9a27e', '#8fbf9a'];
   const pieces = useMemo(() => Array.from({ length: 44 }, (_, i) => ({
     left: Math.random() * 100, delay: Math.random() * 0.8, color: colors[i % colors.length], rot: Math.random() * 360,
   })), []);

@@ -99,7 +99,7 @@ export function Home() {
             <div key={l.id} className={`path-node ${done ? 'done' : ''} ${current ? 'current' : ''} ${started ? 'started' : ''}`} style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
               {current && <div className="start-bubble">{started ? 'WEITER' : 'START'}</div>}
               <button className={`node tone-${tone}`} onClick={() => setSel(l.id)} aria-label={`Lektion ${i + 1}: ${l.title}`}>
-                <Ring value={learned} max={l.sentenceIds.length} size={92} stroke={6} tone={done ? 'sun' : 'teal'} />
+                <Ring value={learned} max={l.sentenceIds.length} size={92} stroke={4} tone={done ? 'sun' : 'teal'} />
                 <span className="node-face">{done ? <Icon name="check" size={34} /> : current ? <Icon name="play" size={30} /> : <b>{i + 1}</b>}</span>
               </button>
               <div className="node-label">{l.title}</div>

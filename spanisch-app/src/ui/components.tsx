@@ -207,10 +207,10 @@ export function TappableText({ text, onLookup, className = '' }: { text: string;
 
 /* ---------- Satzkarte ---------- */
 
-/** Lautschrift (falls eingeschaltet) */
+/** Lautschrift (nur wenn ausdrücklich eingeschaltet; Standard: aus, man hört die Aufnahme) */
 export function Aus({ text }: { text: string }) {
   const { settings } = useApp();
-  if (settings.showAus === false || !text) return null;
+  if (settings.showAus !== true || !text) return null;
   return <div className="aus" title="Aussprache in deutscher Lautschrift, betonte Silbe groß">{text}</div>;
 }
 
@@ -265,8 +265,8 @@ export function MoreMenu({ s }: { s: Sentence }) {
       <button className="more-btn" aria-label="Mehr" onClick={() => setOpen(!open)}><Icon name="more" size={22} /></button>
       {open && (
         <div className="menu">
-          <button onClick={() => { saveSettings({ showAus: settings.showAus === false }); setOpen(false); }}>
-            {settings.showAus === false ? 'Lautschrift einblenden' : 'Lautschrift ausblenden'}
+          <button onClick={() => { saveSettings({ showAus: settings.showAus !== true }); setOpen(false); }}>
+            {settings.showAus === true ? 'Lautschrift ausblenden' : 'Lautschrift einblenden'}
           </button>
           <button onClick={() => { setReport(true); setOpen(false); }}><Icon name="flag" size={16} />Satz melden</button>
         </div>

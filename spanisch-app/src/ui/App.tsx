@@ -37,7 +37,7 @@ export function App() {
     const root = document.documentElement;
     const dark = app.settings.theme === 'dunkel' || (app.settings.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     root.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1b1f2e' : '#f6f3ef');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131315' : '#f6f4f0');
   }, [app.settings.theme]);
 
   if (!app.loaded) return <div className="page center">Lädt …</div>;
