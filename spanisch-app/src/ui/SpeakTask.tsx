@@ -9,6 +9,7 @@ import type { Sentence } from '../core/types';
 import { compareAnswer, isNear, resolveDoubts, spellingHints, type MatchResult } from '../core/match';
 import { errorLabel } from '../core/errors';
 import { traps } from '../core/content';
+import { diffHint, personHint, sentenceTip } from '../core/hints';
 import type { Verdict } from '../core/srs';
 import { AnswerInput, type Answer } from './AnswerInput';
 import { AudioButtons, Aus, Btn, NoteToggle, Rich, sayEs, Sheet, TappableText } from './components';
@@ -24,12 +25,7 @@ export interface SpeakOutcome {
 }
 
 export function hintText(s: Sentence, level: number): string | null {
-  if (level === 1) {
-    if (s.tip) return s.tip;
-    const trap = traps().find((t) => t.id === s.traps[0]);
-    if (trap) return `*${trap.title}:* ${trap.text}`;
-    return `Der Satz hat ${s.text.split(/\s+/).length} Wörter.`;
-  }
+  if (level === 1) return sentenceTip(s);
   if (level === 2) return `So fängt der Satz an: *${s.start}*`;
   return null;
 }
@@ -98,7 +94,6 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
   const hintLine = hintText(s, Math.min(hint, 2));
   const isOk = result?.verdict === 'richtig' || secondOk;
   const firstDiff = firstTry?.diffs[0];
-  const firstTrap = firstDiff && firstDiff.type !== 'wortschatz' && firstDiff.type !== 'fehlendes-wort' ? traps().find((t) => t.id === firstDiff.type) : undefined;
 
   return (
     <div className="speak-task">
@@ -138,8 +133,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       {phase === 'retry' && firstTry && (
         <Sheet ok={false} title="Fast richtig!">
           <div className="said">Verstanden: „{said}“</div>
-          {firstDiff && <p>Ein Wort stimmt noch nicht: <b>{errorLabel(firstDiff.type)}</b>.</p>}
-          {firstTrap && <div className="trap">{firstTrap.text}</div>}
+          {firstDiff && <p>{diffHint(firstDiff, s, false, said)}</p>}
           <Btn big onClick={() => { setAttempt((n) => n + 1); setPhase('ask'); }}>Nochmal versuchen</Btn>
           <button className="link muted" onClick={() => showFeedback({ ...firstTry, verdict: 'falsch' })}>Lösung zeigen</button>
         </Sheet>
@@ -159,7 +153,8 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
                       : !d.said && d.expected ? <>Es fehlt: „<b>{d.expected}</b>“</>
                       : <>„<s>{d.said}</s>“ gehört hier nicht hin</>}
                     <span className="diff-type">{errorLabel(d.type)}</span>
-                    {trap && d.type !== 'wortschatz' && d.type !== 'fehlendes-wort' && <div className="trap">{trap.text}</div>}
+                    {d.type === 'verbendung' && d.said && d.expected && <Explain text={personHint(d.said, d.expected, s, said)} />}
+                    {trap && d.type !== 'wortschatz' && d.type !== 'fehlendes-wort' && <RuleToggle text={trap.text} />}
                   </li>
                 );
               })}
@@ -206,6 +201,16 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       )}
     </div>
   );
+}
+
+function Explain({ text }: { text: string | null }) {
+  return text ? <div className="trap">{text}</div> : null;
+}
+
+/** Allgemeine Regel nur auf Wunsch (sonst zu viel Text) */
+function RuleToggle({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  return open ? <div className="trap">{text}</div> : <button className="link small rule-link" onClick={() => setOpen(true)}>Regel dazu</button>;
 }
 
 function praise(r: MatchResult): string {

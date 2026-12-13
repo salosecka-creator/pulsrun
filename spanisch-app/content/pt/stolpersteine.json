@@ -1,6 +1,6 @@
 {
   "traps": [
-    { "id": "verbendung", "title": "Verbendung (ich, du, er, wir, sie)", "text": "Die Endung zeigt, wer etwas tut: falo (ich spreche), falas (du sprichst), fala (Sie sprechen, er/sie spricht, você fala), falamos (wir sprechen), falam (sie sprechen). Hör aufs Ende des Verbs." },
+    { "id": "verbendung", "title": "Endung des Verbs (ich, du, er, wir, sie)", "text": "Die Endung zeigt, wer etwas tut: falo (ich spreche), falas (du sprichst), fala (Sie sprechen, er/sie spricht, você fala), falamos (wir sprechen), falam (sie sprechen). Hör aufs Ende des Verbs." },
     { "id": "infinitiv", "title": "Grundform oder konjugiert?", "text": "Nach posso (ich kann), quero (ich will), vou (ich werde) und dá para (man kann) bleibt das zweite Verb in der Grundform: Posso pagar. Steht das Verb allein, bekommt es eine Endung: Eu falo, nicht eu falar." },
     { "id": "tener-que", "title": "ter de (müssen)", "text": "„Müssen“ heißt ter de + Grundform (Portugal) oder ter que (Brasilien): Tenho de ir = Ich muss gehen. Das „de“ oder „que“ gehört immer dazu." },
     { "id": "reflexiv", "title": "me, te, se", "text": "me, te, se heißen mich, dich, sich. In Portugal hängen sie meist hinten am Verb (chamo-me), in Brasilien stehen sie davor (me chamo). Beides heißt „ich heiße“." },

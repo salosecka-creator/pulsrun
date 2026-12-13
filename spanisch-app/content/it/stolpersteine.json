@@ -2,7 +2,7 @@
   "traps": [
     {
       "id": "verbendung",
-      "title": "Verbendung (ich, du, er, wir, sie)",
+      "title": "Endung des Verbs (ich, du, er, wir, sie)",
       "text": "Die Endung zeigt, wer etwas tut: parlo (ich spreche), parli (du sprichst), parla (er/sie spricht, Sie sprechen), parliamo (wir sprechen), parlano (sie sprechen). Die höfliche Anrede Lei hat dieselbe Form wie er/sie: Lei parla."
     },
     {
