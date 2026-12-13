@@ -47,20 +47,20 @@ describe('„Fast richtig“: konkreter Hinweis ohne Fachbegriff', () => {
     const r = compareAnswer('Que me recomiendas', [s.text, ...s.alt], content.vocab);
     expect(r.verdict).toBe('fast');
     const hint = diffHint(r.diffs[0], s, false, 'Que me recomiendas');
-    expect(hint).toBe('„recomiendas“ ist die du-Form. Hier siezt du: gleiche Form wie bei er/sie, also ohne \u2011s.');
+    expect(hint).toBe('„recomiendas“ ist die du-Form. Hier siezt du: gleiche Form wie bei er/sie, also ohne\u00a0\u2011s.');
     expect(hint).not.toMatch(/Verbendung/);
   });
 
   it('du-Form verlangt, Sie-Form gesagt', () => {
     setLanguage('es');
     const s = { text: '¿Hablas inglés?', reg: 'locker' } as Sentence;
-    expect(personHint('habla', 'hablas', s)).toMatch(/Hier duzt du, also mit \u2011s/);
+    expect(personHint('habla', 'hablas', s)).toMatch(/Hier duzt du, also mit\u00a0\u2011s/);
   });
 
   it('ich-Form', () => {
     setLanguage('es');
     const s = { text: 'Quiero pagar.', reg: 'neutral' } as Sentence;
-    expect(personHint('quiere', 'quiero', s)).toMatch(/ich-Form endet auf \u2011o/);
+    expect(personHint('quiere', 'quiero', s)).toMatch(/ich-Form endet auf\u00a0\u2011o/);
   });
 
   it('Vergangenheit und Nomen werden nicht als du/Sie gedeutet', () => {
@@ -77,7 +77,7 @@ describe('„Fast richtig“: konkreter Hinweis ohne Fachbegriff', () => {
     setLanguage('it');
     const it2 = buildContent('it', null);
     const si = it2.sentences.get('i-ris-22')!;
-    expect(personHint('consigli', 'consiglia', si)).toMatch(/du-Form.*\u2011a oder \u2011e/);
+    expect(personHint('consigli', 'consiglia', si)).toMatch(/du-Form.*\u2011a oder\u00a0\u2011e/);
   });
 
   it('andere Fälle: Wort fehlt, Reihenfolge, falsches Wort', () => {

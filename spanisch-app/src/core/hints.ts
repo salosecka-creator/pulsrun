@@ -113,17 +113,17 @@ export function personHint(said: string, expected: string, s: Sentence, saidRaw 
   if (!isVerbForm(said) || !isVerbForm(expected)) return null;
   const sieForm = s.reg === 'formell' ? 'Hier siezt du: gleiche Form wie bei er/sie' : 'Hier passt die Form für er, sie oder Sie';
   if (pack().id !== 'it') {
-    if (said === expected + 's') return `„${sr}“ ist die du-Form. ${sieForm}, also ohne \u2011s.`;
-    if (expected === said + 's') return `„${sr}“ ist die Form für er, sie oder Sie. Hier duzt du, also mit \u2011s.`;
+    if (said === expected + 's') return `„${sr}“ ist die du-Form. ${sieForm}, also ohne\u00a0\u2011s.`;
+    if (expected === said + 's') return `„${sr}“ ist die Form für er, sie oder Sie. Hier duzt du, also mit\u00a0\u2011s.`;
   } else {
     // Italienisch: du-Form auf -i (parli, prendi), Sie- und er/sie-Form auf -a oder -e (parla, prende)
     const duOf = (x: string) => { const st = x.slice(0, -1); return [st + 'i', st + 'hi', st.endsWith('i') ? st : '']; };
-    if (/[ae]$/.test(expected) && duOf(expected).includes(said)) return `„${sr}“ ist die du-Form. ${sieForm}, also auf \u2011a oder \u2011e.`;
-    if (/[ae]$/.test(said) && duOf(said).includes(expected)) return `„${sr}“ ist die Form für er, sie oder Sie. Hier duzt du, also auf \u2011i.`;
+    if (/[ae]$/.test(expected) && duOf(expected).includes(said)) return `„${sr}“ ist die du-Form. ${sieForm}, also auf\u00a0\u2011a oder\u00a0\u2011e.`;
+    if (/[ae]$/.test(said) && duOf(said).includes(expected)) return `„${sr}“ ist die Form für er, sie oder Sie. Hier duzt du, also auf\u00a0\u2011i.`;
   }
   const stem = expected.slice(0, -1);
   if (expected.endsWith('o') && said.startsWith(stem) && /^(a|e|as|es|i)$/.test(said.slice(stem.length))) {
-    return 'Hier sprichst du von dir selbst. Die ich-Form endet auf \u2011o.';
+    return 'Hier sprichst du von dir selbst. Die ich-Form endet auf\u00a0\u2011o.';
   }
   const sStem = said.slice(0, -1);
   if (said.endsWith('o') && expected.startsWith(sStem) && /^(a|e)$/.test(expected.slice(sStem.length))) {
@@ -151,7 +151,7 @@ export function diffHint(d: Diff, s: Sentence, reveal: boolean, saidText = ''): 
         ? `Hier bleibt das Verb in der Grundform, so wie es im Wörterbuch steht.`
         : `Hier braucht das Verb eine Endung, die zeigt, wer es tut.`;
     case 'genus-endung':
-      return `Bei „${shown}“ passt die Endung noch nicht (\u2011o oder \u2011a).`;
+      return `Bei „${shown}“ passt die Endung noch nicht (\u2011o oder\u00a0\u2011a).`;
     case 'artikel':
       return `„${shown}“ ist hier nicht der richtige Artikel.`;
     case 'falsche-freunde':
