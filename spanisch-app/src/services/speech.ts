@@ -177,6 +177,11 @@ export interface ListenerCallbacks {
   onSilence?: (text: string) => void;
   /** Protokoll für die Fehlersuche (Einstellungen › Spracherkennung testen) */
   onLog?: (line: string) => void;
+  /**
+   * Wählt unter mehreren Erkennungs-Kandidaten einen aus (z. B. den, der zur erwarteten Antwort passt).
+   * Ohne pick zählt immer der erste Kandidat. Liefert der Browser nur einen, ändert sich nichts.
+   */
+  pick?: (alternatives: string[]) => string;
 }
 
 /**
@@ -250,7 +255,7 @@ export class Listener {
     rec.lang = this.lang;
     rec.continuous = true;
     rec.interimResults = true;
-    rec.maxAlternatives = 1;
+    rec.maxAlternatives = this.cb.pick ? 5 : 1;
     const r2 = rec as unknown as { onaudiostart: (() => void) | null; onspeechstart: (() => void) | null };
     r2.onaudiostart = () => { this.log('Mikrofon an'); this.cb.onListening?.(true); };
     r2.onspeechstart = () => this.log('Sprache erkannt');
@@ -260,8 +265,9 @@ export class Listener {
       let fin = '', interim = '';
       for (let i = 0; i < e.results.length; i++) {
         const r = e.results[i];
-        if (r.isFinal) fin += ' ' + r[0].transcript;
-        else interim += ' ' + r[0].transcript;
+        const t = this.choose(r);
+        if (r.isFinal) fin += ' ' + t;
+        else interim += ' ' + t;
       }
       this.sessionFinal = fin;
       this.interim = (this.sessionFinal + ' ' + interim).trim();
@@ -307,6 +313,16 @@ export class Listener {
   }
 
   private sessionFinal = '';
+
+  /** Kandidat eines Ergebnisses: der erste, oder per pick der passendste */
+  private choose(r: ArrayLike<{ transcript: string }>): string {
+    const alts: string[] = [];
+    for (let k = 0; k < r.length; k++) if (r[k]?.transcript) alts.push(r[k].transcript);
+    if (alts.length <= 1 || !this.cb.pick) return alts[0] ?? '';
+    const chosen = this.cb.pick(alts);
+    if (chosen !== alts[0]) this.log(`Kandidaten: ${alts.map((a) => `„${a}“`).join(', ')}, gewählt: „${chosen}“`);
+    return chosen;
+  }
 
   /** Beendet das Zuhören. onDone kommt, sobald die letzten Ergebnisse da sind. */
   stop(): void {

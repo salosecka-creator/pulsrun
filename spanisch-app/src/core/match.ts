@@ -290,3 +290,23 @@ export function spellingHints(said: string, target: string): string[] {
   }
   return hints.slice(0, 3);
 }
+
+/**
+ * Unter mehreren Kandidaten der Spracherkennung den nehmen, der am besten zur erwarteten Antwort passt.
+ * Hilft, wenn die Erkennung eine Form bevorzugt (recomiendas statt recomienda), obwohl die richtige als
+ * Kandidat dabei ist. Ein anderer als der erste Kandidat zählt nur, wenn er wirklich besser passt.
+ */
+export function bestAlternative(alternatives: string[], solution: string): string {
+  const target = tokenize(solution);
+  const score = (a: string) => {
+    const words = tokenize(a);
+    return words.filter((w) => target.includes(w)).length - words.filter((w) => !target.includes(w)).length * 0.5;
+  };
+  let best = alternatives[0] ?? '';
+  let bestScore = score(best);
+  for (const a of alternatives.slice(1)) {
+    const sc = score(a);
+    if (sc > bestScore) { best = a; bestScore = sc; }
+  }
+  return best;
+}
