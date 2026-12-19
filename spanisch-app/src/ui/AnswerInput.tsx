@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AnswerMode } from '../core/types';
 import type { Verdict } from '../core/srs';
-import { detectCommand } from '../core/match';
+import { bestAlternative, detectCommand } from '../core/match';
 import { keepAudioSessionAlive, speechLangFor, Listener, recognitionSupported, stopSpeaking } from '../services/speech';
 import { BottomBar, sayEs } from './components';
 import { Icon } from './icons';
@@ -20,98 +20,127 @@ let preferDictation = false;
 
 export type Answer = { text: string; self?: undefined } | { self: Verdict; text?: undefined };
 
+type RecState = 'aus' | 'hoert' | 'pause' | 'auswerten' | 'leer';
+
 /**
  * Antwortbereich. Im Sprechmodus sitzt das Mikrofon fest unten am Bildschirmrand (immer sichtbar),
  * daneben zwei kleine Knöpfe zum Wechseln auf Tippen oder Selbst-Vergleichen.
+ *
+ * Sprechen und Tippen lassen sich mischen: Während der Aufnahme holt „Korrigieren“ den erkannten Text
+ * in ein Textfeld. Dort lassen sich einzelne Buchstaben ändern, und das Mikrofon am Textfeld spricht
+ * an der Stelle des Cursors weiter. initialText öffnet direkt das Textfeld (z. B. „Falsch verstanden?“).
  */
-export function AnswerInput({ solution, onAnswer, label = 'Antworten' }: { solution: string; onAnswer: (a: Answer) => void; label?: string }) {
+export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialText }: {
+  solution: string; onAnswer: (a: Answer) => void; label?: string; initialText?: string;
+}) {
   const { settings, micStatus } = useApp();
   const micPossible = recognitionSupported() && micStatus !== 'nein';
-  const initial: AnswerMode = settings.answerMode === 'mikro' && (!micPossible || preferDictation) ? 'diktat' : settings.answerMode;
+  const initial: AnswerMode = initialText !== undefined ? 'diktat'
+    : settings.answerMode === 'mikro' && (!micPossible || preferDictation) ? 'diktat' : settings.answerMode;
   const [mode, setMode] = useState<AnswerMode>(initial);
-  const toMic = () => { preferDictation = false; emptyStreak = 0; setMode('mikro'); };
+  /** Text im Textfeld (getippt oder aus der Spracherkennung übernommen) */
+  const [draft, setDraft] = useState(initialText ?? '');
+  /** Textfeld nach dem Sprechen geöffnet: Fokus setzen, Hinweis zeigen */
+  const [fromSpeech, setFromSpeech] = useState(initialText !== undefined);
 
-  if (mode === 'mikro') {
-    return <MicInput onAnswer={onAnswer} onFail={() => setMode('diktat')} onDictate={() => { preferDictation = true; setMode('diktat'); }} onSelf={() => setMode('selbst')} label={label} />;
-  }
-  return (
-    <div className="answer">
-      <div className="answer-switch">
-        {micPossible && <button className="link small" onClick={toMic}><Icon name="mic" size={16} />Lieber sprechen</button>}
-        {mode === 'diktat' && <button className="link small muted" onClick={() => setMode('selbst')}><Icon name="ear" size={16} />Selbst vergleichen</button>}
-        {mode === 'selbst' && <button className="link small muted" onClick={() => setMode('diktat')}><Icon name="keyboard" size={16} />Tippen</button>}
-      </div>
-      {mode === 'diktat' && <TypeInput onAnswer={onAnswer} autoFocus={preferDictation} />}
-      {mode === 'selbst' && <SelfCheck solution={solution} onAnswer={onAnswer} />}
-    </div>
-  );
-}
-
-function MicInput({ onAnswer, onFail, onDictate, onSelf, label }: { onAnswer: (a: Answer) => void; onFail: () => void; onDictate: () => void; onSelf: () => void; label: string }) {
-  /** aus: Startknopf · hoert: Aufnahme läuft · pause: iPhone hat pausiert · auswerten: warte auf letzte Ergebnisse · leer: nichts verstanden */
-  const [state, setState] = useState<'aus' | 'hoert' | 'pause' | 'auswerten' | 'leer'>('aus');
-  const [text, setText] = useState('');
+  const [rec, setRec] = useState<RecState>('aus');
+  const [live, setLive] = useState('');
   const [micOn, setMicOn] = useState(false);
   const [problem, setProblem] = useState('');
   const listener = useRef<Listener | null>(null);
   const finished = useRef(false);
+  /** Text vor und nach dem Cursor, wenn aus dem Textfeld heraus weitergesprochen wird */
+  const base = useRef({ before: '', after: '' });
+  /** Aufnahme endet nicht mit Prüfen, sondern im Textfeld */
+  const toEditor = useRef(false);
 
   useEffect(() => () => listener.current?.abort(), []);
 
-  /** Endgültiger Text ist da: auswerten oder „nichts verstanden“ zeigen (wird nie als Fehler gewertet). */
+  const join = (spoken: string) => [base.current.before, spoken, base.current.after].map((x) => x.trim()).filter(Boolean).join(' ');
+
+  const openEditor = (text: string) => {
+    listener.current = null;
+    setRec('aus');
+    setLive('');
+    setDraft(text);
+    setFromSpeech(true);
+    setMode('diktat');
+  };
+
+  /** Endgültiger Text ist da: auswerten, ins Textfeld übernehmen oder „nichts verstanden“ zeigen (nie ein Fehler). */
   const deliver = (raw: string) => {
     if (finished.current) return;
     const { rest } = detectCommand(raw);
+    const full = join(rest);
+    if (toEditor.current) { toEditor.current = false; openEditor(full); return; }
     if (!rest.trim()) {
+      // Aus dem Textfeld heraus nichts dazugesprochen: zurück zum Textfeld, nichts geht verloren
+      if (full) { openEditor(full); return; }
       emptyStreak++;
-      setState('leer');
+      setRec('leer');
       // Zweimal hintereinander nichts: sehr wahrscheinlich der iPhone-Fehler -> Tastatur-Diktat
-      if (emptyStreak >= 2) setTimeout(onDictate, 2200);
+      if (emptyStreak >= 2) setTimeout(() => { preferDictation = true; setMode('diktat'); }, 2200);
       return;
     }
     emptyStreak = 0;
     finished.current = true;
     if (getState().micStatus !== 'ok') setMicStatus('ok');
-    onAnswer({ text: rest });
+    onAnswer({ text: full });
   };
 
   const done = () => {
     if (!listener.current) return;
-    setState('auswerten');
+    setRec('auswerten');
     listener.current.stop();
   };
 
-  const start = () => {
+  /** Erkannten Text ins Textfeld holen (Aufnahme endet, nichts wird geprüft) */
+  const edit = () => {
+    if (!listener.current) { openEditor(join(live)); return; }
+    toEditor.current = true;
+    setRec('auswerten');
+    listener.current.stop();
+  };
+
+  /** Aufnahme starten; muss direkt aus einem Antippen kommen (iPhone). */
+  const listen = (before = '', after = '') => {
     keepAudioSessionAlive();
     stopSpeaking();
     finished.current = false;
-    setText('');
+    toEditor.current = false;
+    base.current = { before, after };
+    setLive('');
     setProblem('');
     setMicOn(false);
+    setMode('mikro');
     const l = new Listener(speechLangFor(getState().settings.region), {
       onText: (t) => {
-        setText(t);
+        setLive(t);
         if (detectCommand(t).command === 'listo') done();
       },
       onListening: setMicOn,
-      onPause: (t) => { setText(t); setState('pause'); },
+      onPause: (t) => { setLive(t); setRec('pause'); },
       onDone: (t) => deliver(t),
       onUnavailable: (reason) => {
-        setState('aus');
+        setRec('aus');
         setProblem(`${reason} Du kannst stattdessen tippen oder mit der Tastatur diktieren.`);
         setMicStatus('nein');
-        setTimeout(onFail, 3000);
+        setTimeout(() => { if (before || after) setDraft(join('')); setMode('diktat'); }, 3000);
       },
+      pick: (alts) => bestAlternative(alts, solution),
     });
     listener.current = l;
-    setState('hoert');
+    setRec('hoert');
     l.start();
   };
 
-  if (state === 'aus' || state === 'leer') {
+  const reset = () => { listener.current?.abort(); listener.current = null; base.current = { before: '', after: '' }; setRec('aus'); setLive(''); };
+  const toMic = () => { preferDictation = false; emptyStreak = 0; reset(); setMode('mikro'); };
+
+  if (mode === 'mikro' && (rec === 'aus' || rec === 'leer')) {
     return (
       <BottomBar>
-        {state === 'leer' && (
+        {rec === 'leer' && (
           <div className="warn small">
             {emptyStreak >= 2
               ? <>Das Mikrofon nimmt gerade nichts auf. Das ist ein bekannter iPhone-Fehler, nicht deine Aussprache. Ich wechsle zum Diktieren mit der Tastatur.</>
@@ -120,37 +149,76 @@ function MicInput({ onAnswer, onFail, onDictate, onSelf, label }: { onAnswer: (a
         )}
         {problem && <div className="warn small">{problem}</div>}
         <div className="mic-dock">
-          <button className="side-btn" onClick={onDictate} aria-label="Tippen oder diktieren"><Icon name="keyboard" size={22} /><span>Tippen</span></button>
-          <button className="mic" onClick={start} aria-label={label}><Icon name="mic" size={40} /></button>
-          <button className="side-btn" onClick={onSelf} aria-label="Selbst vergleichen"><Icon name="ear" size={22} /><span>Vergleichen</span></button>
+          <button className="side-btn" onClick={() => { preferDictation = true; setDraft(''); setFromSpeech(false); setMode('diktat'); }} aria-label="Tippen oder diktieren"><Icon name="keyboard" size={22} /><span>Tippen</span></button>
+          <button className="mic" onClick={() => listen()} aria-label={label}><Icon name="mic" size={40} /></button>
+          <button className="side-btn" onClick={() => setMode('selbst')} aria-label="Selbst vergleichen"><Icon name="ear" size={22} /><span>Vergleichen</span></button>
         </div>
         <div className="hint">Antippen und sprechen</div>
       </BottomBar>
     );
   }
+  if (mode === 'mikro') {
+    const shown = join(live);
+    return (
+      <BottomBar>
+        <div className="mic-status">
+          {rec === 'hoert' && (micOn ? <><span className="rec-dot" />Ich höre zu</> : 'Mikrofon startet …')}
+          {rec === 'pause' && 'Aufnahme pausiert'}
+          {rec === 'auswerten' && 'Einen Moment …'}
+        </div>
+        <button className={`live ${rec === 'hoert' ? '' : 'still'}`} onClick={edit} disabled={rec === 'auswerten'} aria-label="Erkannten Text korrigieren">
+          {shown ? <>„{shown}“</> : <span className="muted">{rec === 'hoert' ? `Sprich jetzt. Danach „Fertig“ tippen oder „${pack().ui.doneWord}“ sagen.` : 'Noch nichts erkannt.'}</span>}
+        </button>
+        {rec === 'pause' && <button className="btn btn-secondary btn-big" onClick={() => { setRec('hoert'); listener.current?.resume(); }}><Icon name="mic" />Weitersprechen</button>}
+        <div className="row nowrap rec-actions">
+          <button className="btn btn-ghost" onClick={reset}>Neu</button>
+          <button className="btn btn-ghost" disabled={rec === 'auswerten'} onClick={edit}><Icon name="pencil" size={18} />Korrigieren</button>
+          <button className="btn btn-primary btn-big mic-done" disabled={rec === 'auswerten'} onClick={done}>Fertig</button>
+        </div>
+      </BottomBar>
+    );
+  }
   return (
-    <BottomBar>
-      <div className="mic-status">
-        {state === 'hoert' && (micOn ? <><span className="rec-dot" />Ich höre zu</> : 'Mikrofon startet …')}
-        {state === 'pause' && 'Aufnahme pausiert'}
-        {state === 'auswerten' && 'Werte aus …'}
+    <div className="answer">
+      <div className="answer-switch">
+        {micPossible && !fromSpeech && <button className="link small" onClick={toMic}><Icon name="mic" size={16} />Lieber sprechen</button>}
+        {mode === 'diktat' && !fromSpeech && <button className="link small muted" onClick={() => setMode('selbst')}><Icon name="ear" size={16} />Selbst vergleichen</button>}
+        {mode === 'selbst' && <button className="link small muted" onClick={() => setMode('diktat')}><Icon name="keyboard" size={16} />Tippen</button>}
       </div>
-      <div className={`live ${state === 'hoert' ? '' : 'still'}`}>
-        {text ? <>„{text}“</> : <span className="muted">{state === 'hoert' ? `Sprich jetzt. Danach „Fertig“ tippen oder „${pack().ui.doneWord}“ sagen.` : 'Noch nichts erkannt.'}</span>}
-      </div>
-      {state === 'pause' && <button className="btn btn-secondary btn-big" onClick={() => { setState('hoert'); listener.current?.resume(); }}><Icon name="mic" />Weitersprechen</button>}
-      <div className="row nowrap">
-        <button className="btn btn-ghost" onClick={() => { listener.current?.abort(); setState('aus'); setText(''); }}>Neu</button>
-        <button className="btn btn-primary btn-big mic-done" disabled={state === 'auswerten'} onClick={done}>Fertig</button>
-      </div>
-    </BottomBar>
+      {mode === 'diktat' && (
+        <TypeInput
+          text={draft}
+          onChange={setDraft}
+          onAnswer={onAnswer}
+          autoFocus={preferDictation || fromSpeech}
+          fromSpeech={fromSpeech}
+          onSpeak={micPossible ? (before, after) => listen(before, after) : undefined}
+        />
+      )}
+      {mode === 'selbst' && <SelfCheck solution={solution} onAnswer={onAnswer} />}
+    </div>
   );
 }
 
-function TypeInput({ onAnswer, autoFocus }: { onAnswer: (a: Answer) => void; autoFocus?: boolean }) {
-  const [text, setText] = useState('');
+/**
+ * Textfeld zum Tippen und Korrigieren. Das Mikrofon daneben spricht an der Cursorstelle weiter
+ * (erst tippen, dann sprechen oder umgekehrt).
+ */
+function TypeInput({ text, onChange, onAnswer, autoFocus, fromSpeech, onSpeak }: {
+  text: string; onChange: (t: string) => void; onAnswer: (a: Answer) => void; autoFocus?: boolean; fromSpeech?: boolean;
+  onSpeak?: (before: string, after: string) => void;
+}) {
   const ref = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => { if (autoFocus) ref.current?.focus(); }, []);
+  /** Letzte Cursorstelle (beim Antippen des Mikrofons verliert das Feld den Fokus) */
+  const cursor = useRef(text.length);
+  useEffect(() => {
+    const el = ref.current;
+    if (!autoFocus || !el) return;
+    el.focus();
+    el.setSelectionRange(el.value.length, el.value.length);
+  }, []);
+  const remember = () => { if (ref.current) cursor.current = ref.current.selectionStart ?? ref.current.value.length; };
+  const submit = () => { if (text.trim()) onAnswer({ text }); };
   return (
     <div className="type-area">
       <textarea
@@ -162,15 +230,29 @@ function TypeInput({ onAnswer, autoFocus }: { onAnswer: (a: Answer) => void; aut
         rows={2}
         value={text}
         placeholder="Hier tippen oder diktieren"
-        onChange={(e) => setText(e.target.value)}
-        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (text.trim()) onAnswer({ text }); } }}
+        onChange={(e) => { onChange(e.target.value); cursor.current = e.target.selectionStart ?? e.target.value.length; }}
+        onSelect={remember}
+        onKeyUp={remember}
+        onClick={remember}
+        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } }}
       />
-      <button className="btn btn-primary btn-big" disabled={!text.trim()} onClick={() => onAnswer({ text })}>Prüfen</button>
-      <details className="help-details">
-        <summary>So diktierst du mit der Tastatur</summary>
-        <p>Ins Feld tippen, dann auf der Tastatur das Mikrofon antippen und sprechen. Danach „Prüfen“.</p>
-        <p>Damit das iPhone {pack().ui.name} versteht: einmalig die {pack().ui.adjective} Tastatur hinzufügen (Einstellungen › Allgemein › Tastatur › Tastaturen) und vor dem Diktieren mit der Weltkugel umschalten.</p>
-      </details>
+      {fromSpeech && <div className="hint left">Tipp in den Text, um etwas zu ändern. Mit dem Mikrofon sprichst du an der Stelle weiter.</div>}
+      <div className="row nowrap type-actions">
+        {onSpeak && (
+          <button className="mic mic-small" aria-label="An der Cursorstelle weitersprechen" onClick={() => {
+            const pos = Math.min(cursor.current, text.length);
+            onSpeak(text.slice(0, pos), text.slice(pos));
+          }}><Icon name="mic" size={24} /></button>
+        )}
+        <button className="btn btn-primary btn-big" disabled={!text.trim()} onClick={submit}>Prüfen</button>
+      </div>
+      {!fromSpeech && (
+        <details className="help-details">
+          <summary>So diktierst du mit der Tastatur</summary>
+          <p>Ins Feld tippen, dann auf der Tastatur das Mikrofon antippen und sprechen. Danach „Prüfen“.</p>
+          <p>Damit das iPhone {pack().ui.name} versteht: einmalig die {pack().ui.adjective} Tastatur hinzufügen (Einstellungen › Allgemein › Tastatur › Tastaturen) und vor dem Diktieren mit der Weltkugel umschalten.</p>
+        </details>
+      )}
     </div>
   );
 }
