@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildContent } from '../src/core/content';
-import { buildSession, findSentenceWithWord, isFresh, nextLesson, pickMerksaetze } from '../src/core/session';
+import { buildSession, findSentenceWithWord, freshForSession, isFresh, nextLesson, pickMerksaetze } from '../src/core/session';
 import { buildPlacement, knownLessons } from '../src/core/placement';
 import { markKnown, newCardState, Rating, reviewCard, type CardState } from '../src/core/srs';
 import { computeStreak, dayKey, estimateLevel, lastDays } from '../src/core/progress';
@@ -12,21 +12,62 @@ const rng = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647
 const t0 = new Date('2026-03-01T10:00:00Z').getTime();
 
 describe('Einheit zusammenstellen', () => {
-  it('erste Einheit: Thema, neue Sätze, Abfrage, Rollenspiel, Merksätze (ohne Aufwärmen)', () => {
+  it('erste Einheit: Thema, neue Sätze, Abfrage, Merksätze (ohne Aufwärmen, Rollenspiel nur als Extra)', () => {
     const s = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'restaurante', now: t0, rng });
     const kinds = s.steps.map((x) => x.kind);
     expect(s.steps[0]).toMatchObject({ kind: 'section', phase: 'thema' });
     expect(kinds[1]).toBe('tip');
-    expect(kinds.filter((k) => k === 'repeat').length).toBe(6);
+    // Lektion 1 hat 10 Sätze: zwei kurze Einheiten mit je 5 neuen Sätzen
+    expect(kinds.filter((k) => k === 'repeat').length).toBe(5);
     expect(kinds).not.toContain('build');
-    // Jeder neue Satz wird danach noch einmal ganz selbst gesagt (abgefragt)
-    const recalled = new Set(s.steps.filter((x) => x.kind === 'recall' || x.kind === 'assemble').map((x) => ('sid' in x ? x.sid : '')));
-    expect(s.newIds.filter((id) => recalled.has(id)).length).toBeGreaterThan(0);
-    expect(kinds).toContain('dialog');
+    // Jeder neue Satz wird danach genau einmal ganz selbst gesagt (abgefragt)
+    const recalled = s.steps.filter((x) => x.kind === 'recall' || x.kind === 'assemble' || x.kind === 'listen').map((x) => ('sid' in x ? x.sid : ''));
+    expect([...recalled].sort()).toEqual([...s.newIds].sort());
+    expect(kinds).not.toContain('dialog');
     expect(kinds[kinds.length - 1]).toBe('merksaetze');
     expect(s.steps.some((x) => x.kind === 'section' && x.phase === 'aufwaermen')).toBe(false);
-    expect(s.newIds).toHaveLength(6);
+    expect(s.newIds).toHaveLength(5);
     expect(s.lessonId).toBe('res-l1');
+    expect(s.dialogId).toBeUndefined();
+  });
+
+  it('Rollenspiel der Lektion: erst als freiwilliges Extra, wenn die Lektion mit dieser Einheit fertig ist', () => {
+    const first = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: 'res-l3', now: t0, rng });
+    expect(first.dialogId).toBeUndefined();
+    const cards = new Map<string, CardState>();
+    for (const id of first.newIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    const second = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: 'res-l3', now: t0, rng });
+    expect(second.dialogId).toBe('res-d1');
+    expect(second.steps.some((x) => x.kind === 'dialog')).toBe(false);
+  });
+
+  it('neue Sätze gleichmäßig verteilen: 3 bis 5 pro Einheit', () => {
+    const ids = (n: number) => Array.from({ length: n }, (_, i) => `x${i}`);
+    expect(freshForSession(ids(10), 5)).toHaveLength(5);
+    expect(freshForSession(ids(8), 5)).toHaveLength(4);
+    expect(freshForSession(ids(13), 5)).toHaveLength(5);
+    expect(freshForSession(ids(11), 5)).toHaveLength(4);
+    expect(freshForSession(ids(6), 5)).toHaveLength(3);
+    expect(freshForSession(ids(2), 5)).toHaveLength(2);
+    expect(freshForSession([], 5)).toHaveLength(0);
+  });
+
+  it('kurze Einheit: höchstens 16 Übungen, jeder Satz höchstens zweimal, auch mit vielen fälligen Sätzen und Fehlern', () => {
+    const later = t0 + 30 * 86_400_000;
+    const cards = new Map<string, CardState>();
+    for (const sc of content.scenarios.slice(0, 3)) for (const l of sc.lessons.slice(0, 2)) for (const id of l.sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    const errors: ErrorEntry[] = [...cards.keys()].slice(0, 6).map((id, i) => ({ id: `e${i}`, sentenceId: id, said: 'x', expected: 'y', type: 'wortschatz', source: 'uebung', firstAt: t0, lastAt: t0 + i, count: 1, fixedStreak: 0, resolved: false }));
+    for (const sc of content.scenarios) {
+      const s = buildSession({ content, cards, errors, merksaetze: [...cards.keys()].slice(10, 13), scenarioId: sc.id, now: later, rng });
+      const practice = s.steps.filter((x) => x.kind !== 'section' && x.kind !== 'tip' && x.kind !== 'merksaetze');
+      expect(practice.length).toBeLessThanOrEqual(16);
+      const count = new Map<string, number>();
+      for (const x of practice) if ('sid' in x) count.set(x.sid, (count.get(x.sid) ?? 0) + 1);
+      expect(Math.max(...count.values())).toBeLessThanOrEqual(2);
+      const warm = s.steps.filter((x) => 'sid' in x && !s.newIds.includes(x.sid)).length;
+      expect(warm).toBeGreaterThanOrEqual(2);
+      expect(warm).toBeLessThanOrEqual(6);
+    }
   });
 
   it('beginnt mit eigenen Fehlern und Merksätzen', () => {
@@ -62,8 +103,8 @@ describe('Einheit zusammenstellen', () => {
   });
 
   it('Hörverstehen hat 3 verschiedene Antworten mit genau einer richtigen', () => {
-    const s = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'camino', now: t0, rng });
-    const listens = s.steps.filter((x) => x.kind === 'listen');
+    const camino = content.scenarios.find((x) => x.id === 'camino')!;
+    const listens = camino.lessons.flatMap((l) => buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'camino', lessonId: l.id, now: t0, rng }).steps).filter((x) => x.kind === 'listen');
     expect(listens.length).toBeGreaterThan(0);
     for (const l of listens) {
       if (l.kind !== 'listen') continue;

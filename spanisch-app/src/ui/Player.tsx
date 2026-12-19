@@ -32,8 +32,8 @@ export function Player() {
   const [results, setResults] = useState<StepResult[]>([]);
   const [merk, setMerk] = useState<string[] | null>(null);
   const [confirmExit, setConfirmExit] = useState(false);
-  /** Sätze, die schon einmal zur Wiederholung ans Ende gestellt wurden (nur einmal pro Einheit) */
-  const requeued = useRef(new Set<string>());
+  /** Freiwilliges Rollenspiel nach der Einheit: läuft gerade / schon gemacht */
+  const [bonus, setBonus] = useState<'aus' | 'laeuft' | 'fertig'>('aus');
   /** Punkte zu Beginn der Einheit (für die Ergebnisanzeige) */
   const xpStart = useRef(app.xp);
   /** Heute schon gelernt, bevor diese Einheit begann? Sonst gibt es am Ende den Serien-Bildschirm. */
@@ -66,22 +66,9 @@ export function Player() {
     );
   }
 
+  // Was nicht saß, kommt nicht am Ende noch einmal, sondern in der nächsten Einheit (Fehler und Wiederholungsplan).
   const next = (r: StepResult[] = []) => {
     if (r.length) setResults((x) => [...x, ...r]);
-    // Falsche Antworten kommen am Ende der Einheit noch einmal dran (je Satz einmal)
-    const wrong = r.filter((x) => !x.ok && step && step.kind !== 'dialog' && !requeued.current.has(x.sid));
-    wrong.forEach((w) => requeued.current.add(w.sid));
-    if (wrong.length) {
-      setSteps((list) => {
-        const end = list.findIndex((x) => x.kind === 'merksaetze');
-        const already = new Set(list.slice(idx + 1).filter((x): x is Extract<Step, { sid: string }> => 'sid' in x).map((x) => x.sid));
-        const extra = wrong.filter((w) => !already.has(w.sid) && content.sentences.has(w.sid)).map((w) => practiceStep(content.sentences.get(w.sid)!, content));
-        if (!extra.length || end < 0) return list;
-        const hasRetrySection = list.some((x) => x.kind === 'section' && x.title.startsWith('Nochmal'));
-        const head = hasRetrySection ? [] : [{ kind: 'section', phase: 'wiederholen', title: 'Nochmal: was vorhin nicht saß' } as Step];
-        return [...list.slice(0, end), ...head, ...extra, ...list.slice(end)];
-      });
-    }
     stopSpeaking();
     setIdx((i) => i + 1);
   };
@@ -113,7 +100,9 @@ export function Player() {
   else if (step.kind === 'listen') body = <ListenStep key={idx} step={step} {...props} />;
   else if (step.kind === 'assemble') body = <AssembleStep key={idx} step={step} {...props} />;
   else if (step.kind === 'dialog') body = <DialogStep key={idx} dialogId={step.dialogId} {...props} />;
-  else if (step.kind === 'merksaetze') {
+  else if (step.kind === 'merksaetze' && bonus === 'laeuft' && session.dialogId) {
+    body = <DialogStep key="bonus" dialogId={session.dialogId} content={content} onLookup={onLookup} onComplete={() => { stopSpeaking(); setBonus('fertig'); }} />;
+  } else if (step.kind === 'merksaetze') {
     const graded = results;
     const showStreak = !learnedTodayBefore.current && !streakShown;
     body = merk && showStreak ? <StreakView streak={computeStreak(app.dayLog)} onNext={() => setStreakShown(true)} /> : merk ? (
@@ -121,12 +110,14 @@ export function Player() {
         ids={merk}
         content={content}
         stats={{ correct: graded.filter((r) => r.ok).length, total: graded.length, fresh: session.newIds.length, xp: app.xp - xpStart.current }}
+        dialogTitle={session.dialogId && bonus === 'aus' ? dialogTitle(content, session.dialogId) : undefined}
+        onDialog={() => setBonus('laeuft')}
         onConversation={() => go(`/gespraech/${session.scenarioId || app.lastScenario}`)}
         onMore={() => {
           const st = getState();
           const sc = session.scenarioId || st.lastScenario;
           const s2 = buildSession({ content, cards: st.cards, errors: st.errors, merksaetze: [], scenarioId: sc });
-          setSession(s2); setLocal(s2); setSteps(s2.steps); setIdx(0); setResults([]); setMerk(null); requeued.current.clear(); xpStart.current = st.xp;
+          setSession(s2); setLocal(s2); setSteps(s2.steps); setIdx(0); setResults([]); setMerk(null); setBonus('aus'); xpStart.current = st.xp;
           learnedTodayBefore.current = true;
         }}
         onEnd={() => go('/')}
@@ -136,27 +127,32 @@ export function Player() {
 
   return (
     <div className="page player">
-      {step?.kind !== 'merksaetze' && (
+      {(step?.kind !== 'merksaetze' || bonus === 'laeuft') && (
         <div className="player-top">
           <button className="close" aria-label="Einheit beenden" onClick={() => setConfirmExit(true)}><Icon name="x" size={26} /></button>
           <div className="player-progress">
-            {section && <div className={`phase-label phase-${section.phase as Phase}`}>{section.title}</div>}
-            <ProgressBar value={doneCount} max={practiceCount} />
+            {bonus === 'laeuft' ? <div className="phase-label">Rollenspiel (Extra)</div>
+              : section && <div className={`phase-label phase-${section.phase as Phase}`}>{section.title}</div>}
+            <ProgressBar value={bonus === 'laeuft' ? practiceCount : doneCount} max={practiceCount} />
           </div>
         </div>
       )}
       {confirmExit && (
         <div className="confirm">
-          <p>Einheit beenden? Alles bisher Geübte ist gespeichert.</p>
+          <p>{bonus === 'laeuft' ? 'Rollenspiel beenden? Die Einheit ist schon geschafft.' : 'Einheit beenden? Alles bisher Geübte ist gespeichert.'}</p>
           <div className="row">
             <Btn kind="ghost" onClick={() => setConfirmExit(false)}>Weiterlernen</Btn>
-            <Btn kind="secondary" onClick={() => { stopSpeaking(); go('/'); }}>Beenden</Btn>
+            <Btn kind="secondary" onClick={() => { stopSpeaking(); if (bonus === 'laeuft') { setBonus('fertig'); setConfirmExit(false); } else go('/'); }}>Beenden</Btn>
           </div>
         </div>
       )}
       {body}
     </div>
   );
+}
+
+function dialogTitle(content: ReturnType<typeof buildContent>, id: string): string | undefined {
+  return content.scenarios.flatMap((s) => s.dialogs).find((d) => d.id === id)?.title;
 }
 
 /** Freie Wiederholungseinheit starten (fällige Sätze oder Fehler). */

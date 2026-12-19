@@ -404,6 +404,7 @@ details > summary::-webkit-details-marker { display: none; }
 .diffs s, .error-list s, .said s { color: var(--coral); text-decoration-thickness: 2px; }
 .diff-type { display: inline-block; margin-left: 8px; font-size: 0.72rem; font-weight: 700; background: rgba(255, 255, 255, 0.1); padding: 2px 8px; border-radius: 99px; }
 .trap { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+.rule-link { display: block; margin-top: 4px; padding: 2px 0; }
 
 /* Erklärkarte „Beispiel zuerst“ */
 .tip-example { background: var(--card); border: 1px solid var(--line-2); border-radius: 20px; padding: 20px 18px 16px; margin: 14px 0 18px; box-shadow: var(--shadow); }

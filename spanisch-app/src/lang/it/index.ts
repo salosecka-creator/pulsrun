@@ -122,7 +122,7 @@ export const it: LanguagePack = {
     verbEndings: ['iamo', 'ete', 'ate', 'ite', 'ano', 'ono', 'ato', 'uto', 'ito', 'ava', 'eva', 'iva', 'avo', 'evo', 'ivo', 'are', 'ere', 'ire', 'o', 'i', 'a', 'e'],
   },
   errorLabels: {
-    verbendung: 'Verbendung',
+    verbendung: 'Endung des Verbs',
     infinitiv: 'Grundform oder konjugiert',
     'tener-que': 'dovere (müssen)',
     reflexiv: 'mi / ti / si',

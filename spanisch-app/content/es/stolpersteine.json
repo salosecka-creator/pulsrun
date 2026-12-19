@@ -1,6 +1,6 @@
 {
   "traps": [
-    { "id": "verbendung", "title": "Verbendung (ich, du, er, wir, sie)", "text": "Die Endung zeigt, wer etwas tut: hablo (ich spreche), hablas (du sprichst), habla (Sie sprechen, er/sie spricht), hablamos (wir sprechen), hablan (sie sprechen). Hör aufs Ende des Verbs." },
+    { "id": "verbendung", "title": "Endung des Verbs (ich, du, er, wir, sie)", "text": "Die Endung zeigt, wer etwas tut: hablo (ich spreche), hablas (du sprichst), habla (Sie sprechen, er/sie spricht), hablamos (wir sprechen), hablan (sie sprechen). Hör aufs Ende des Verbs." },
     { "id": "infinitiv", "title": "Grundform oder konjugiert?", "text": "Nach puedo (ich kann), quiero (ich will), voy a (ich werde) und hay que (man muss) bleibt das zweite Verb in der Grundform: Puedo pagar. Steht das Verb allein, bekommt es eine Endung: Yo hablo, nicht yo hablar." },
     { "id": "tener-que", "title": "tener que (müssen)", "text": "„Müssen“ heißt tener que + Grundform: Tengo que ir = Ich muss gehen. Das „que“ wird oft vergessen, gehört aber immer dazu." },
     { "id": "reflexiv", "title": "me, te, se, nos", "text": "me, te, se heißen mich, dich, sich und stehen vor dem Verb: me llamo (ich nenne mich), me quedo (ich bleibe). Im Deutschen fehlt so ein Wort oft, im Spanischen nicht." },

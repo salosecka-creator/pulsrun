@@ -33,8 +33,10 @@ export function StreakView({ streak, onNext }: { streak: number; onNext: () => v
   );
 }
 
-export function ResultView({ ids, content, stats, onConversation, onMore, onEnd }: {
+export function ResultView({ ids, content, stats, dialogTitle, onDialog, onConversation, onMore, onEnd }: {
   ids: string[]; content: Content; stats: { correct: number; total: number; fresh: number; xp: number };
+  /** Titel des freiwilligen Rollenspiels (nur wenn es eins gibt und es noch nicht gespielt wurde) */
+  dialogTitle?: string; onDialog: () => void;
   onConversation: () => void; onMore: () => void; onEnd: () => void;
 }) {
   const app = useApp();
@@ -63,7 +65,7 @@ export function ResultView({ ids, content, stats, onConversation, onMore, onEnd 
         </div>
       </Card>
       <h3 className="section-h">Deine 3 Merksätze</h3>
-      <p className="muted small">Sie kommen beim nächsten Mal im Aufwärmen wieder.</p>
+      <p className="muted small">Sie kommen in den nächsten Einheiten im Aufwärmen wieder.</p>
       {ids.map((id) => {
         const s = content.sentences.get(id);
         if (!s) return null;
@@ -77,6 +79,7 @@ export function ResultView({ ids, content, stats, onConversation, onMore, onEnd 
       })}
       <div className="stack">
         <Btn big onClick={onMore}>Nächste Einheit</Btn>
+        {dialogTitle && <Btn big kind="secondary" onClick={onDialog}><Icon name="play" />Extra: Rollenspiel</Btn>}
         <Btn big kind="secondary" onClick={onConversation}><Icon name="chat" />Frei sprechen mit Claude</Btn>
         <Btn kind="ghost" onClick={onEnd}>Fertig für jetzt</Btn>
       </div>

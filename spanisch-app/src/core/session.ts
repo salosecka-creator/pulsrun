@@ -1,9 +1,9 @@
 /**
- * Baut eine Lerneinheit nach dem festen Ablauf:
- * 1. Aufwärmen mit eigenen Fehlern und den Merksätzen vom letzten Mal
- * 2. Thema des Tages (kurze Erklärung mit Eselsbrücke)
- * 3. Anwenden: neue Sätze aufbauen und sprechen, Hörverstehen, Satzbau, Wiederholungen, Rollenspiel
- * 4. Abschluss mit 3 Merksätzen
+ * Baut eine kurze Lerneinheit (etwa 5 Minuten):
+ * 1. Aufwärmen mit eigenen Fehlern, fälligen Sätzen und den Merksätzen vom letzten Mal
+ * 2. Thema des Tages (kurzer Tipp)
+ * 3. Neue Sätze hören und nachsprechen, danach selbst sagen
+ * 4. Abschluss mit 3 Merksätzen, danach freiwillig das Rollenspiel
  */
 import type { Content } from './content';
 import type { ErrorEntry, Sentence } from './types';
@@ -29,6 +29,8 @@ export interface Session {
   steps: Step[];
   /** IDs der Sätze, die in dieser Einheit neu eingeführt werden */
   newIds: string[];
+  /** Rollenspiel zur Lektion, freiwillig nach der Einheit */
+  dialogId?: string;
 }
 
 export interface SessionInput {
@@ -99,79 +101,73 @@ export function nextLesson(content: Content, scenarioId: string, cards: Map<stri
   return [...sc.lessons].sort((a, b) => weakness(a) - weakness(b))[0];
 }
 
+/** Neue Sätze einer Lektion gleichmäßig auf kurze Einheiten verteilen (höchstens maxNew pro Einheit). */
+export function freshForSession(open: string[], maxNew: number): string[] {
+  if (!open.length) return [];
+  const parts = Math.ceil(open.length / Math.max(1, maxNew));
+  return open.slice(0, Math.ceil(open.length / parts));
+}
+
+/**
+ * Eine Einheit dauert etwa 5 Minuten:
+ * kurzes Aufwärmen (Fehler, fällige Sätze, Merksätze), Tipp, 3 bis 5 neue Sätze (hören und nachsprechen,
+ * danach selbst sagen). Jeder Satz kommt in einer Einheit höchstens zweimal dran; was nicht saß,
+ * kommt in der nächsten Einheit wieder. Das Rollenspiel ist ein freiwilliges Extra am Ende.
+ */
 export function buildSession(input: SessionInput): Session {
   const { content, cards, errors, merksaetze, scenarioId } = input;
   const rng = input.rng ?? Math.random;
   const now = input.now ?? Date.now();
-  const newPer = input.newPerSession ?? 6;
-  const maxReviews = input.maxReviews ?? 6;
+  const maxNew = input.newPerSession ?? 5;
   const steps: Step[] = [];
-  const used = new Set<string>();
   const get = (id: string) => content.sentences.get(id);
 
-  // 1. Aufwärmen
+  // Thema der Einheit: nächste offene Lektion (oder die gewählte)
+  const sc = content.scenarios.find((x) => x.id === scenarioId)!;
+  const lesson = (input.lessonId && sc.lessons.find((l) => l.id === input.lessonId)) || nextLesson(content, scenarioId, cards)!;
+  const open = lesson.sentenceIds.filter((id) => isFresh(cards, id) && content.sentences.has(id));
+  const deepen = open.length === 0;
+  const fresh = deepen
+    ? shuffle(lesson.sentenceIds.filter((id) => content.sentences.has(id)), rng).slice(0, 6)
+    : freshForSession(open, maxNew);
+  const freshS = fresh.map(get).filter((s): s is Sentence => !!s);
+  const used = new Set<string>(fresh);
+
+  // 1. Aufwärmen: wenige Sätze von früher, je weniger neue Sätze, desto mehr Wiederholung
+  const budget = input.maxReviews ?? (deepen ? 3 : Math.min(5, Math.max(2, 11 - 2 * freshS.length)));
   const warm: Sentence[] = [];
-  const openErrors = errors.filter((e) => !e.resolved).sort((a, b) => b.lastAt - a.lastAt);
-  for (const e of openErrors) {
-    const s = get(e.sentenceId);
-    if (s && !used.has(s.id) && warm.length < 4) { warm.push(s); used.add(s.id); }
-  }
-  for (const id of merksaetze) {
+  const take = (id: string) => {
     const s = get(id);
-    if (s && !used.has(s.id) && warm.length < 7) { warm.push(s); used.add(s.id); }
-  }
+    if (s && !used.has(s.id) && warm.length < budget) { warm.push(s); used.add(s.id); }
+  };
+  const openErrors = errors.filter((e) => !e.resolved).sort((a, b) => b.lastAt - a.lastAt);
+  for (const e of openErrors.slice(0, 2)) take(e.sentenceId);
+  for (const c of dueCards([...cards.values()], now)) take(c.id);
+  for (const id of merksaetze) take(id);
   if (warm.length) {
-    steps.push({ kind: 'section', phase: 'aufwaermen', title: 'Aufwärmen', text: 'Zum Start die Sätze, die beim letzten Mal noch nicht saßen, und deine Merksätze.' });
+    steps.push({ kind: 'section', phase: 'aufwaermen', title: 'Aufwärmen', text: 'Zum Start ein paar Sätze von früher.' });
     for (const s of warm) steps.push(practiceStep(s, content, rng));
   }
 
-  // 2. Thema des Tages
-  const sc = content.scenarios.find((x) => x.id === scenarioId)!;
-  const lesson = (input.lessonId && sc.lessons.find((l) => l.id === input.lessonId)) || nextLesson(content, scenarioId, cards)!;
-
-  // 3. Anwenden: neue Sätze (oder Vertiefung, wenn alles bekannt ist)
-  let fresh = lesson.sentenceIds.filter((id) => isFresh(cards, id) && !used.has(id)).slice(0, newPer);
-  const deepen = fresh.length === 0;
-  if (deepen) {
-    fresh = shuffle(lesson.sentenceIds.filter((id) => !used.has(id)), rng).slice(0, newPer);
-  }
-  const freshS = fresh.map(get).filter((s): s is Sentence => !!s);
+  // 2. Thema und neue Sätze (oder Vertiefung, wenn alles bekannt ist)
   steps.push({ kind: 'section', phase: 'thema', title: deepen ? 'Vertiefen' : 'Neue Sätze', text: deepen ? 'Diese Sätze kennst du schon. Jetzt festigen wir sie.' : `${freshS.length} Sätze: erst hören und nachsprechen, dann selbst sagen.` });
   steps.push({ kind: 'tip', lessonId: lesson.id });
-  // Immer ganze Sätze: hören und nachsprechen, danach (gemischt) selbst sagen
-  for (const s of freshS) {
-    used.add(s.id);
-    steps.push(deepen ? practiceStep(s, content, rng) : { kind: 'repeat', sid: s.id });
-  }
+  for (const s of freshS) steps.push(deepen ? practiceStep(s, content, rng) : { kind: 'repeat', sid: s.id });
+
+  // 3. Selbst sagen: jeder neue Satz genau einmal, gemischt
   if (!deepen) {
     steps.push({ kind: 'section', phase: 'anwenden', title: 'Selbst sagen', text: 'Jetzt ohne Vorlage.' });
-    // Abfrage der neuen Sätze in gemischter Reihenfolge
     const quiz = shuffle(freshS, rng);
     const assembleCandidate = quiz.find((s) => s.who === 'ich' && s.text.split(/\s+/).length >= 4);
-    for (const s of quiz) {
-      if (s === assembleCandidate) steps.push(assembleStep(s, content, rng));
-      else steps.push(practiceStep(s, content, rng));
-    }
-  }
-
-  // Fällige Wiederholungen aus allen Szenarien
-  const due = dueCards([...cards.values()], now).filter((c) => !used.has(c.id) && content.sentences.has(c.id)).slice(0, maxReviews);
-  const dueS = due.map((c) => get(c.id)).filter((s): s is Sentence => !!s);
-  if (dueS.length) {
-    steps.push({ kind: 'section', phase: 'wiederholen', title: 'Wiederholen', text: 'Sätze aus früheren Einheiten, kurz bevor du sie vergessen würdest.' });
-    for (const s of shuffle(dueS, rng)) { used.add(s.id); steps.push(practiceStep(s, content, rng)); }
-  }
-
-  // Rollenspiel der Lektion (oder des Szenarios)
-  const dialog = sc.dialogs.find((d) => d.lesson === lesson.id);
-  if (dialog && dialog.turns.length) {
-    steps.push({ kind: 'section', phase: 'abschluss', title: 'Rollenspiel', text: `${dialog.title}. Jetzt wendest du die Sätze im Gespräch an.` });
-    steps.push({ kind: 'dialog', dialogId: dialog.id });
+    for (const s of quiz) steps.push(s === assembleCandidate ? assembleStep(s, content, rng) : practiceStep(s, content, rng));
   }
 
   // 4. Abschluss
   steps.push({ kind: 'merksaetze' });
-  return { scenarioId, lessonId: lesson.id, title: `${sc.title}: ${lesson.title}`, steps, newIds: deepen ? [] : fresh };
+  // Rollenspiel als Extra erst, wenn mit dieser Einheit alle Sätze der Lektion eingeführt sind
+  const lessonDone = deepen || open.length <= fresh.length;
+  const dialog = lessonDone ? sc.dialogs.find((d) => d.lesson === lesson.id && d.turns.length) : undefined;
+  return { scenarioId, lessonId: lesson.id, title: `${sc.title}: ${lesson.title}`, steps, newIds: deepen ? [] : fresh, dialogId: dialog?.id };
 }
 
 /** Sitzung nur aus fälligen Wiederholungen (oder gezielt aus Fehlern eines Typs). */

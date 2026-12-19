@@ -130,7 +130,7 @@ export const es: LanguagePack = {
     verbEndings: ['amos', 'emos', 'imos', 'ais', 'eis', 'aba', 'ia', 'as', 'es', 'an', 'en', 'o', 'a', 'e', 'i'],
   },
   errorLabels: {
-    verbendung: 'Verbendung',
+    verbendung: 'Endung des Verbs',
     infinitiv: 'Grundform oder konjugiert',
     'tener-que': 'tener que',
     reflexiv: 'me / te / se',
