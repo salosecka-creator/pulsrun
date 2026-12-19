@@ -49,6 +49,8 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
   const [firstTry, setFirstTry] = useState<MatchResult | null>(null);
   const [secondOk, setSecondOk] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  /** Erkannter Text zum Korrigieren („Falsch verstanden?“): öffnet das Textfeld statt des Mikrofons */
+  const [prefill, setPrefill] = useState<string | undefined>(undefined);
   const played = useRef(false);
   const solutions = useMemo(() => [s.text, ...s.alt], [s]);
 
@@ -70,7 +72,17 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
     playOnce(r.verdict === 'richtig' ? r.target : s.text);
   };
 
+  /** Die Erkennung hat sich verhört: Text korrigieren und neu prüfen. Zählt wie der erste Versuch. */
+  const correct = () => {
+    setPrefill(said);
+    setFirstTry(null);
+    setResult(null);
+    setAttempt((n) => n + 1);
+    setPhase('ask');
+  };
+
   const onAnswer = (a: Answer) => {
+    setPrefill(undefined);
     if (a.self) {
       setSelfVerdict(a.self);
       if (a.self === 'richtig') { onDone({ verdict: 'richtig', hintLevel: hint, self: true }); return; }
@@ -109,7 +121,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
               <div className="muted small">Jetzt selbst sagen.</div>
             </div>
           )}
-          {phase === 'ask' && <AnswerInput key={attempt} solution={s.text} onAnswer={onAnswer} />}
+          {phase === 'ask' && <AnswerInput key={attempt} solution={s.text} onAnswer={onAnswer} initialText={prefill} />}
           {phase === 'ask' && allowHints && hint < 3 && (
             <button className="link hint-btn" onClick={() => { const n = hint + 1; setHint(n); if (n >= 3) playOnce(s.text); }}>
               <Icon name="bulb" size={18} />{hint === 0 ? 'Tipp zeigen' : hint === 1 ? 'Satzanfang zeigen' : 'Lösung zeigen'}
@@ -127,6 +139,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
             <Btn kind="ok" onClick={() => showFeedback(resolveDoubts(result, true))}>Ja, meinte ich</Btn>
             <Btn kind="ghost" onClick={() => showFeedback(resolveDoubts(result, false))}>Nein</Btn>
           </div>
+          <CorrectLink onClick={correct} />
         </Sheet>
       )}
 
@@ -134,6 +147,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
         <Sheet ok={false} title="Fast richtig!">
           <div className="said">Verstanden: „{said}“</div>
           {firstDiff && <p>{diffHint(firstDiff, s, false, said)}</p>}
+          <CorrectLink onClick={correct} />
           <Btn big onClick={() => { setAttempt((n) => n + 1); setPhase('ask'); }}>Nochmal versuchen</Btn>
           <button className="link muted" onClick={() => showFeedback({ ...firstTry, verdict: 'falsch' })}>Lösung zeigen</button>
         </Sheet>
@@ -201,6 +215,11 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       )}
     </div>
   );
+}
+
+/** Spracherkennung hat sich verhört: erkannten Text per Hand korrigieren */
+function CorrectLink({ onClick }: { onClick: () => void }) {
+  return <button className="link small correct-link" onClick={onClick}><Icon name="pencil" size={16} />Falsch verstanden? Text korrigieren</button>;
 }
 
 function Explain({ text }: { text: string | null }) {

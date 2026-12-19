@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareAnswer, detectCommand, resolveDoubts } from '../src/core/match';
+import { compareAnswer, detectCommand, resolveDoubts, bestAlternative } from '../src/core/match';
 import { buildVocab } from '../src/core/content';
 
 const vocab = buildVocab();
@@ -125,5 +125,16 @@ describe('Rückfragen nur bei sonst richtiger Antwort', () => {
     const r = compareAnswer('patata frita', ['Lá fora, se der.'], vocab);
     expect(r.verdict).toBe('falsch');
     expect(r.doubts).toEqual([]);
+  });
+});
+
+describe('Kandidaten der Spracherkennung', () => {
+  it('nimmt den Kandidaten, der zur erwarteten Antwort passt', () => {
+    expect(bestAlternative(['Que me recomiendas', 'Qué me recomienda'], '¿Qué me recomienda?')).toBe('Qué me recomienda');
+  });
+  it('bleibt beim ersten Kandidaten, wenn kein anderer besser passt', () => {
+    expect(bestAlternative(['Una mesa para dos', 'una mesa para dos'], '¿Tienen mesa para dos?')).toBe('Una mesa para dos');
+    expect(bestAlternative(['hola'], '¿Qué me recomienda?')).toBe('hola');
+    expect(bestAlternative(['qué me recomienda', 'qué me recomienda usted mucho'], '¿Qué me recomienda?')).toBe('qué me recomienda');
   });
 });
