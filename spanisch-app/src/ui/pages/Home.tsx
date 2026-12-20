@@ -4,11 +4,11 @@
  * Antippen einer Station öffnet ein Feld mit Start, Kurztest und Spickzettel.
  */
 import { useState } from 'react';
-import { buildReviewSession, isFresh, nextLesson } from '../../core/session';
+import { buildReviewSession, isFresh, lessonStatus, nextLesson, type LessonStatus } from '../../core/session';
 import { dueCards, isLearned } from '../../core/srs';
 import { computeStreak, dayKey } from '../../core/progress';
 import type { Lesson, Level } from '../../core/types';
-import { Btn, go, ProgressBar, Ring, useCenterActive } from '../components';
+import { Btn, go, MEDAL, ProgressBar, Ring, Stars, useCenterActive } from '../components';
 import { Icon } from '../icons';
 import { LANG_ORDER, pack, PACKS } from '../../lang';
 import { startCustom, startLesson } from '../Player';
@@ -18,7 +18,7 @@ import { setLastScenario, switchLanguage, useApp, useContent } from '../store';
 const OFFSETS = [0, 44, 68, 44, 0, -44, -68, -44];
 const TONES = ['coral', 'teal', 'violet', 'sun'] as const;
 /** Kurzbeschreibung der Niveaus nach dem Europäischen Referenzrahmen */
-const LEVEL_NAME: Record<Level, string> = { A1: 'Einstieg', A2: 'Aufbau' };
+export const LEVEL_NAME: Record<Level, string> = { A1: 'Einstieg', A2: 'Aufbau', B1: 'Mittelstufe' };
 
 export function Home() {
   const app = useApp();
@@ -75,7 +75,7 @@ export function Home() {
         <div className="ub-text">
           <div className="ub-kicker">{pack().ui.hello}{name ? `, ${name}` : ''}!<span className="ub-level">{sc.level} · {LEVEL_NAME[sc.level]}</span></div>
           <div className="ub-title">{sc.title}</div>
-          <div className="ub-sub">{learnedTotal} von {total} Sätzen gelernt</div>
+          <div className="ub-sub">{learnedTotal} von {total} Sätzen geschafft</div>
           <ProgressBar value={learnedTotal} max={total} tone="white" />
         </div>
         <button className="ub-btn" onClick={() => go(`/spick/${sc.id}`)} aria-label="Spickzettel dieser Situation"><Icon name="book" size={24} /></button>
@@ -91,16 +91,22 @@ export function Home() {
 
       <div className="path">
         {sc.lessons.map((l, i) => {
-          const learned = learnedIn(l.sentenceIds);
-          const done = learned >= l.sentenceIds.length;
-          const current = next?.id === l.id && !done;
+          const st = lessonStatus(l.sentenceIds, app.cards);
+          const current = next?.id === l.id && !st.done;
           const started = l.sentenceIds.some((id) => !isFresh(app.cards, id));
+          // Alles eingeführt, aber einzelne Sätze haben noch nie geklappt
+          const open = !st.done && !st.fresh.length && st.pending.length > 0;
           return (
-            <div key={l.id} className={`path-node ${done ? 'done' : ''} ${current ? 'current' : ''} ${started ? 'started' : ''}`} style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
+            <div key={l.id} className={`path-node ${st.done ? `done medal-${st.stars}` : ''} ${current ? 'current' : ''} ${started ? 'started' : ''} ${open ? 'open' : ''}`} style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
               {current && <div className="start-bubble">{started ? 'WEITER' : 'START'}</div>}
               <button className={`node tone-${tone}`} onClick={() => setSel(l.id)} aria-label={`Lektion ${i + 1}: ${l.title}`}>
-                <Ring value={learned} max={l.sentenceIds.length} size={92} stroke={4} tone={done ? 'sun' : 'teal'} />
-                <span className="node-face">{done ? <Icon name="check" size={34} /> : current ? <Icon name="play" size={30} /> : <b>{i + 1}</b>}</span>
+                <Ring value={st.learned} max={st.total} size={92} stroke={4} tone="teal" />
+                <span className="node-face">
+                  {st.done ? <Stars n={st.stars} size={17} />
+                    : current ? <Icon name="play" size={30} />
+                    : open ? <span className="face-stack"><b>{st.pending.length}</b><small>offen</small></span>
+                    : <span className="face-stack"><small>Lektion</small><b>{i + 1}</b></span>}
+                </span>
               </button>
               <div className="node-label">{l.title}</div>
             </div>
@@ -122,24 +128,43 @@ export function Home() {
         </button>
       )}
 
-      {selLesson && <LessonPanel lesson={selLesson} index={sc.lessons.indexOf(selLesson)} scenarioId={sc.id} learned={learnedIn(selLesson.sentenceIds)} onClose={() => setSel(null)} />}
+      {selLesson && <LessonPanel lesson={selLesson} index={sc.lessons.indexOf(selLesson)} scenarioId={sc.id} status={lessonStatus(selLesson.sentenceIds, app.cards)} onClose={() => setSel(null)} />}
     </div>
   );
 }
 
-function LessonPanel({ lesson, index, scenarioId, learned, onClose }: { lesson: Lesson; index: number; scenarioId: string; learned: number; onClose: () => void }) {
-  const app = useApp();
-  const total = lesson.sentenceIds.length;
-  const started = lesson.sentenceIds.some((id) => !isFresh(app.cards, id));
-  const done = learned >= total;
+function LessonPanel({ lesson, index, scenarioId, status, onClose }: { lesson: Lesson; index: number; scenarioId: string; status: LessonStatus; onClose: () => void }) {
+  const content = useContent();
+  const { total, learned, twice, stable, fresh, pending, done, stars } = status;
+  const started = learned > 0 || pending.length > 0 || fresh.length < total;
+  const onlyOpen = !done && !fresh.length && pending.length > 0;
+  let info: string;
+  if (done) info = stars === 3 ? 'Gold: Alle Sätze sitzen sicher.' : `${MEDAL[stars]} geschafft. ${stars === 1 ? 'Für Silber jeden Satz noch ein zweites Mal richtig sagen.' : 'Gold gibt es, wenn alle Sätze sicher sitzen: mehrmals mit ein paar Tagen Abstand gekonnt.'}`;
+  else if (onlyOpen) info = `${learned} von ${total} Sätzen geschafft. ${pending.length === 1 ? 'Ein Satz hat' : `${pending.length} Sätze haben`} noch nicht geklappt:`;
+  else if (started) info = `${learned} von ${total} Sätzen geschafft, ${fresh.length} ${fresh.length === 1 ? 'ist' : 'sind'} noch neu.`;
+  else info = `${total} neue Sätze, in kurzen Einheiten von etwa 5 Minuten.`;
   return (
     <div className="panel-backdrop" onClick={onClose}>
       <div className="lesson-panel" onClick={(e) => e.stopPropagation()}>
         <div className="kicker">Lektion {index + 1}</div>
         <h2>{lesson.title}</h2>
-        <ProgressBar value={learned} max={total} tone="teal" />
-        <p className="muted small">{learned} von {total} Sätzen gelernt{done ? '. Antippen zum Vertiefen.' : '.'}</p>
-        <Btn big onClick={() => startLesson(scenarioId, lesson.id)}>{done ? 'Vertiefen' : started ? 'Weiterlernen' : 'Lektion starten'}</Btn>
+        {done ? (
+          <ul className={`star-steps medal-${stars}`}>
+            {([[1, 'Jeden Satz einmal richtig gesagt', learned], [2, 'Jeden Satz zweimal richtig gesagt', twice], [3, 'Alle Sätze sitzen sicher', stable]] as const).map(([n, text, have]) => (
+              <li key={n} className={stars >= n ? 'got' : ''}><span><Stars n={stars >= n ? n : 0} of={n} size={13} /></span>{text}<small>{Math.min(have, total)}/{total}</small></li>
+            ))}
+          </ul>
+        ) : <ProgressBar value={learned} max={total} tone="teal" />}
+        <p className="muted small">{info}</p>
+        {onlyOpen && (
+          <ul className="open-list">
+            {pending.slice(0, 4).map((id) => { const s = content.sentences.get(id); return s ? <li key={id}><b>{s.text}</b><span>{s.de}</span></li> : null; })}
+          </ul>
+        )}
+        {onlyOpen && <p className="muted small">{pending.length === 1 ? 'Sobald er einmal klappt, ist die Lektion geschafft. Er kommt auch von selbst im Aufwärmen dran.' : 'Sobald jeder einmal klappt, ist die Lektion geschafft. Sie kommen auch von selbst im Aufwärmen dran.'}</p>}
+        <Btn big onClick={() => startLesson(scenarioId, lesson.id)}>
+          {done ? 'Vertiefen' : onlyOpen ? (pending.length === 1 ? 'Offenen Satz üben' : `Die ${pending.length} offenen Sätze üben`) : started ? 'Weiterlernen' : 'Lektion starten'}
+        </Btn>
         {!started && (
           <Btn big kind="ghost" onClick={() => go(`/einstufung/${scenarioId}/${lesson.id}`)}>Kann ich schon: kurz testen</Btn>
         )}

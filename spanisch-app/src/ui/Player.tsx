@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buildContent } from '../core/content';
-import { buildSession, findSentenceWithWord, pickMerksaetze, practiceStep, type Phase, type Session, type Step } from '../core/session';
+import { buildSession, findSentenceWithWord, lessonStatus, pickMerksaetze, practiceStep, type Phase, type Session, type Step } from '../core/session';
 import { computeStreak, dayKey } from '../core/progress';
 import { stopSpeaking } from '../services/speech';
 import { Btn, go, ProgressBar } from './components';
@@ -110,6 +110,7 @@ export function Player() {
         ids={merk}
         content={content}
         stats={{ correct: graded.filter((r) => r.ok).length, total: graded.length, fresh: session.newIds.length, xp: app.xp - xpStart.current }}
+        lesson={lessonInfo(content, session, app.cards)}
         dialogTitle={session.dialogId && bonus === 'aus' ? dialogTitle(content, session.dialogId) : undefined}
         onDialog={() => setBonus('laeuft')}
         onConversation={() => go(`/gespraech/${session.scenarioId || app.lastScenario}`)}
@@ -159,4 +160,13 @@ function dialogTitle(content: ReturnType<typeof buildContent>, id: string): stri
 export function startCustom(session: Session) {
   setSession(session);
   go(`/lernen/${Date.now()}`);
+}
+
+/** Stand der Lektion dieser Einheit für die Ergebnisanzeige */
+function lessonInfo(content: ReturnType<typeof buildContent>, session: Session, cards: ReturnType<typeof getState>['cards']) {
+  const sc = content.scenarios.find((x) => x.id === session.scenarioId);
+  const i = sc?.lessons.findIndex((l) => l.id === session.lessonId) ?? -1;
+  if (!sc || i < 0) return undefined;
+  const l = sc.lessons[i];
+  return { number: i + 1, title: l.title, status: lessonStatus(l.sentenceIds, cards) };
 }

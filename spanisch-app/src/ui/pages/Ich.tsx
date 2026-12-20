@@ -8,12 +8,13 @@ import { Icon } from '../icons';
 import { pack } from '../../lang';
 import { useApp, useContent } from '../store';
 import { Row } from './Ueben';
+import { selfLevelOf } from '../../core/level';
 
 export function Ich() {
   const app = useApp();
   const content = useContent();
   const cards = [...app.cards.values()].filter((c) => content.sentences.has(c.id));
-  const level = estimateLevel(cards);
+  const level = estimateLevel(cards, Date.now(), selfLevelOf(app.settings.selfLevel?.[pack().id]));
   const name = app.profile?.name?.trim() || 'Du';
   const L = pack();
   const region = L.regions.find((r) => r.id === app.settings.region) ?? L.regions[0];

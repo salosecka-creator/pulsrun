@@ -52,6 +52,13 @@ const IRREGULAR: string[] = [
   'sé', 'sabes', 'sabe', 'conozco',
   'muestro', 'muestra', 'cuento', 'cuesta', 'cuestan', 'pienso', 'juego', 'juegas', 'juega', 'pruebo', 'empiezo', 'vuelvo', 'duermo', 'prefiero', 'siento',
   'pica', 'pican', 'llamo', 'llamas', 'llama', 'quedo', 'quedas', 'queda',
+  // B1: Imperfekt (ich/du/wir/sie), Subjuntivo und Würde-Form der Themen „Früher und heute“ und „Meinung“
+  'iba', 'ibas', 'íbamos', 'iban', 'veía', 'veías', 'vivías', 'vivíamos', 'vivían', 'trabajabas', 'trabajaban', 'jugabas', 'jugábamos',
+  'solía', 'solías', 'suelo', 'sueles', 'suele', 'tenías', 'teníamos', 'eras', 'éramos', 'estabas', 'estábamos',
+  'creo', 'crees', 'cree', 'creen', 'parece', 'parecen', 'opino', 'opinas', 'opina', 'depende', 'dependen',
+  'sea', 'seas', 'sean', 'tengas', 'tengan', 'haya', 'hagas', 'vayas', 'pienses', 'piense', 'sientas', 'sienta', 'estés', 'puedas',
+  'haría', 'harías', 'hablaría', 'hablarías', 'iría', 'irías', 'gustaría', 'debería', 'deberías', 'podría', 'podrías', 'tendría', 'tendrías',
+  'ayudaste', 'ayudado', 'cambiaste', 'cambiado', 'empecé', 'pierdo', 'pierdes', 'pierde',
 ];
 
 /** Kleine Funktionswörter und sehr häufige Wörter */

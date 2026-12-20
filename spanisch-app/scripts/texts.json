@@ -1963,6 +1963,426 @@
    "key": "c59981ba"
   },
   {
+   "text": "¿Dónde vivías de pequeño?",
+   "role": "b",
+   "slow": true,
+   "key": "8d5cdacc"
+  },
+  {
+   "text": "Cuando era niño, vivía en un pueblo pequeño.",
+   "role": "a",
+   "slow": true,
+   "key": "0b309202"
+  },
+  {
+   "text": "Vivíamos cerca del mar.",
+   "role": "a",
+   "slow": true,
+   "key": "85d2c1b4"
+  },
+  {
+   "text": "Todos los veranos íbamos a la playa.",
+   "role": "a",
+   "slow": true,
+   "key": "2bb8abe4"
+  },
+  {
+   "text": "Jugaba al fútbol todos los días.",
+   "role": "a",
+   "slow": true,
+   "key": "d82ab69f"
+  },
+  {
+   "text": "¿Y qué te gustaba hacer?",
+   "role": "b",
+   "slow": true,
+   "key": "bbce0804"
+  },
+  {
+   "text": "Me encantaba leer cómics.",
+   "role": "a",
+   "slow": true,
+   "key": "a21c7a3e"
+  },
+  {
+   "text": "Mis padres trabajaban mucho.",
+   "role": "a",
+   "slow": true,
+   "key": "6be0a6f7"
+  },
+  {
+   "text": "Tenía un perro que se llamaba Max.",
+   "role": "a",
+   "slow": true,
+   "key": "b23b085c"
+  },
+  {
+   "text": "¿Eras un niño tranquilo?",
+   "role": "b",
+   "slow": true,
+   "key": "ce1eff43"
+  },
+  {
+   "text": "No, era bastante travieso.",
+   "role": "a",
+   "slow": true,
+   "key": "f989088f"
+  },
+  {
+   "text": "¿Has cambiado mucho?",
+   "role": "b",
+   "slow": true,
+   "key": "db0f10c9"
+  },
+  {
+   "text": "Antes era muy tímido.",
+   "role": "a",
+   "slow": true,
+   "key": "99841e5b"
+  },
+  {
+   "text": "Ahora hablo con todo el mundo.",
+   "role": "a",
+   "slow": true,
+   "key": "a4965be0"
+  },
+  {
+   "text": "Ya no vivo con mis padres.",
+   "role": "a",
+   "slow": true,
+   "key": "ae76d40e"
+  },
+  {
+   "text": "Todavía hablo con mis amigos del colegio.",
+   "role": "a",
+   "slow": true,
+   "key": "eda4e177"
+  },
+  {
+   "text": "Solía salir todos los fines de semana.",
+   "role": "a",
+   "slow": true,
+   "key": "e15ec86a"
+  },
+  {
+   "text": "Ahora prefiero quedarme en casa.",
+   "role": "a",
+   "slow": true,
+   "key": "cb88cbcf"
+  },
+  {
+   "text": "¿Cuánto tiempo hace que vives aquí?",
+   "role": "b",
+   "slow": true,
+   "key": "32a8ea56"
+  },
+  {
+   "text": "Vivo aquí desde hace cinco años.",
+   "role": "a",
+   "slow": true,
+   "key": "4f1f0d17"
+  },
+  {
+   "text": "Hace cinco años que vivo aquí.",
+   "role": "a",
+   "slow": false,
+   "key": "29b0713d"
+  },
+  {
+   "text": "Llevo cinco años viviendo aquí.",
+   "role": "a",
+   "slow": false,
+   "key": "5819f24b"
+  },
+  {
+   "text": "Antes no me gustaba nada la verdura.",
+   "role": "a",
+   "slow": true,
+   "key": "ea33c746"
+  },
+  {
+   "text": "La ciudad ha cambiado mucho.",
+   "role": "a",
+   "slow": true,
+   "key": "7bcdde41"
+  },
+  {
+   "text": "¿Te ha pasado algo gracioso?",
+   "role": "b",
+   "slow": true,
+   "key": "92aba149"
+  },
+  {
+   "text": "Una vez estaba en un bar con unos amigos.",
+   "role": "a",
+   "slow": true,
+   "key": "ef4673f8"
+  },
+  {
+   "text": "Era tarde y no había nadie en la calle.",
+   "role": "a",
+   "slow": true,
+   "key": "a06335c6"
+  },
+  {
+   "text": "De repente, alguien me llamó por mi nombre.",
+   "role": "a",
+   "slow": true,
+   "key": "7ba5a65f"
+  },
+  {
+   "text": "Era un compañero del colegio.",
+   "role": "a",
+   "slow": true,
+   "key": "2c451b32"
+  },
+  {
+   "text": "¡No me digas! ¿Y qué hiciste?",
+   "role": "b",
+   "slow": true,
+   "key": "abf8faf5"
+  },
+  {
+   "text": "Hacía diez años que no lo veía.",
+   "role": "a",
+   "slow": true,
+   "key": "c9c4d20b"
+  },
+  {
+   "text": "Hacía diez años que no le veía.",
+   "role": "a",
+   "slow": false,
+   "key": "fc0bef29"
+  },
+  {
+   "text": "Nos quedamos hablando hasta las tres.",
+   "role": "a",
+   "slow": true,
+   "key": "50a6287e"
+  },
+  {
+   "text": "Al final, perdí el último autobús.",
+   "role": "a",
+   "slow": true,
+   "key": "b28dd030"
+  },
+  {
+   "text": "¡Qué casualidad!",
+   "role": "b",
+   "slow": true,
+   "key": "0aa0fafd"
+  },
+  {
+   "text": "Mientras esperaba, empecé a hablar con el camarero.",
+   "role": "a",
+   "slow": true,
+   "key": "138e6dd6"
+  },
+  {
+   "text": "¿Qué opinas de trabajar desde casa?",
+   "role": "b",
+   "slow": true,
+   "key": "1a7b116b"
+  },
+  {
+   "text": "Creo que tiene ventajas y desventajas.",
+   "role": "a",
+   "slow": true,
+   "key": "6fc67d6d"
+  },
+  {
+   "text": "Para mí, es más cómodo.",
+   "role": "a",
+   "slow": true,
+   "key": "80347f43"
+  },
+  {
+   "text": "Me parece que se trabaja mejor en la oficina.",
+   "role": "a",
+   "slow": true,
+   "key": "f9d52b05"
+  },
+  {
+   "text": "¿Y a ti qué te parece?",
+   "role": "b",
+   "slow": true,
+   "key": "35e35754"
+  },
+  {
+   "text": "En mi opinión, es demasiado caro.",
+   "role": "a",
+   "slow": true,
+   "key": "6b9cff34"
+  },
+  {
+   "text": "Me parece fatal.",
+   "role": "a",
+   "slow": true,
+   "key": "83b1a7f1"
+  },
+  {
+   "text": "Depende de la situación.",
+   "role": "a",
+   "slow": true,
+   "key": "6e1e6bb7"
+  },
+  {
+   "text": "La verdad es que no lo sé.",
+   "role": "a",
+   "slow": true,
+   "key": "8ff67af7"
+  },
+  {
+   "text": "Lo bueno es que no pierdo tiempo en el tráfico.",
+   "role": "a",
+   "slow": true,
+   "key": "9698fec4"
+  },
+  {
+   "text": "Lo malo es que estoy solo todo el día.",
+   "role": "a",
+   "slow": true,
+   "key": "866fcada"
+  },
+  {
+   "text": "Estoy de acuerdo contigo.",
+   "role": "a",
+   "slow": true,
+   "key": "07d09044"
+  },
+  {
+   "text": "Tienes toda la razón.",
+   "role": "a",
+   "slow": true,
+   "key": "63a35cf6"
+  },
+  {
+   "text": "Yo no lo veo así.",
+   "role": "b",
+   "slow": true,
+   "key": "a4ba9666"
+  },
+  {
+   "text": "No estoy del todo de acuerdo.",
+   "role": "a",
+   "slow": true,
+   "key": "39ff1451"
+  },
+  {
+   "text": "No estoy de acuerdo del todo.",
+   "role": "a",
+   "slow": false,
+   "key": "e807b64f"
+  },
+  {
+   "text": "No creo que sea tan fácil.",
+   "role": "a",
+   "slow": true,
+   "key": "1fc7dccd"
+  },
+  {
+   "text": "No creo que tengan razón.",
+   "role": "a",
+   "slow": true,
+   "key": "807338e9"
+  },
+  {
+   "text": "Puede que tengas razón.",
+   "role": "b",
+   "slow": true,
+   "key": "01cada91"
+  },
+  {
+   "text": "Sí, pero hay que tener en cuenta el precio.",
+   "role": "a",
+   "slow": true,
+   "key": "bf4bc54c"
+  },
+  {
+   "text": "Bueno, eso es otra cosa.",
+   "role": "a",
+   "slow": true,
+   "key": "b9b665df"
+  },
+  {
+   "text": "¿Tú crees?",
+   "role": "a",
+   "slow": true,
+   "key": "c9dbd941"
+  },
+  {
+   "text": "Ahí tienes razón.",
+   "role": "b",
+   "slow": true,
+   "key": "556e5bd9"
+  },
+  {
+   "text": "No sé qué hacer con mi trabajo.",
+   "role": "b",
+   "slow": true,
+   "key": "1a104529"
+  },
+  {
+   "text": "¿Tú qué harías?",
+   "role": "b",
+   "slow": true,
+   "key": "e2f53966"
+  },
+  {
+   "text": "Yo que tú, hablaría con tu jefe.",
+   "role": "a",
+   "slow": true,
+   "key": "ae374eab"
+  },
+  {
+   "text": "Deberías descansar más.",
+   "role": "a",
+   "slow": true,
+   "key": "40ed45c5"
+  },
+  {
+   "text": "¿Por qué no buscas otro trabajo?",
+   "role": "a",
+   "slow": true,
+   "key": "54893598"
+  },
+  {
+   "text": "Te recomiendo que lo pienses bien.",
+   "role": "a",
+   "slow": true,
+   "key": "39983780"
+  },
+  {
+   "text": "Lo importante es que te sientas bien.",
+   "role": "a",
+   "slow": true,
+   "key": "8ea70fcc"
+  },
+  {
+   "text": "Me gustaría vivir un tiempo en el extranjero.",
+   "role": "a",
+   "slow": true,
+   "key": "976a48d0"
+  },
+  {
+   "text": "Ojalá tengas suerte.",
+   "role": "a",
+   "slow": true,
+   "key": "899ef512"
+  },
+  {
+   "text": "Gracias, me has ayudado mucho.",
+   "role": "b",
+   "slow": true,
+   "key": "e56f29f2"
+  },
+  {
+   "text": "Si quieres, lo hablamos otro día.",
+   "role": "a",
+   "slow": true,
+   "key": "481b162b"
+  },
+  {
    "text": "¿Me pone una caña?",
    "role": "a",
    "slow": true,
@@ -2009,6 +2429,24 @@
    "role": "a",
    "slow": true,
    "key": "0d9c3cae"
+  },
+  {
+   "text": "Antes vivía en un pueblo.",
+   "role": "a",
+   "slow": true,
+   "key": "6be70f22"
+  },
+  {
+   "text": "Estaba en un bar cuando alguien me llamó.",
+   "role": "a",
+   "slow": true,
+   "key": "edd6b2b0"
+  },
+  {
+   "text": "Creo que es una buena idea.",
+   "role": "a",
+   "slow": true,
+   "key": "9aeae51f"
   },
   {
    "text": "Trabajo en una oficina.",
@@ -2369,6 +2807,42 @@
    "role": "a",
    "slow": true,
    "key": "a79a212a"
+  },
+  {
+   "text": "¿Dónde vivías de pequeña?",
+   "role": "b",
+   "slow": true,
+   "key": "8d585d9e"
+  },
+  {
+   "text": "Cuando era niña, vivía en un pueblo pequeño.",
+   "role": "a",
+   "slow": true,
+   "key": "df0ce324"
+  },
+  {
+   "text": "¿Eras una niña tranquila?",
+   "role": "b",
+   "slow": true,
+   "key": "a809fcdc"
+  },
+  {
+   "text": "No, era bastante traviesa.",
+   "role": "a",
+   "slow": true,
+   "key": "f9848b61"
+  },
+  {
+   "text": "Antes era muy tímida.",
+   "role": "a",
+   "slow": true,
+   "key": "196b4ff5"
+  },
+  {
+   "text": "Lo malo es que estoy sola todo el día.",
+   "role": "a",
+   "slow": true,
+   "key": "eda29d94"
   },
   {
    "text": "Soy ingeniera.",
@@ -4377,6 +4851,426 @@
    "key": "44027a90"
   },
   {
+   "text": "¿Dónde vivías de niño?",
+   "role": "b",
+   "slow": true,
+   "key": "1b724985"
+  },
+  {
+   "text": "Cuando era niño, vivía en un pueblo pequeño.",
+   "role": "a",
+   "slow": true,
+   "key": "0b309202"
+  },
+  {
+   "text": "Vivíamos cerca del mar.",
+   "role": "a",
+   "slow": true,
+   "key": "85d2c1b4"
+  },
+  {
+   "text": "Todos los veranos íbamos a la playa.",
+   "role": "a",
+   "slow": true,
+   "key": "2bb8abe4"
+  },
+  {
+   "text": "Jugaba al fútbol todos los días.",
+   "role": "a",
+   "slow": true,
+   "key": "d82ab69f"
+  },
+  {
+   "text": "Jugaba fútbol todos los días.",
+   "role": "a",
+   "slow": false,
+   "key": "f5f171be"
+  },
+  {
+   "text": "¿Y qué te gustaba hacer?",
+   "role": "b",
+   "slow": true,
+   "key": "bbce0804"
+  },
+  {
+   "text": "Me encantaba leer cómics.",
+   "role": "a",
+   "slow": true,
+   "key": "a21c7a3e"
+  },
+  {
+   "text": "Mis padres trabajaban mucho.",
+   "role": "a",
+   "slow": true,
+   "key": "6be0a6f7"
+  },
+  {
+   "text": "Tenía un perro que se llamaba Max.",
+   "role": "a",
+   "slow": true,
+   "key": "b23b085c"
+  },
+  {
+   "text": "¿Eras un niño tranquilo?",
+   "role": "b",
+   "slow": true,
+   "key": "ce1eff43"
+  },
+  {
+   "text": "No, era bastante travieso.",
+   "role": "a",
+   "slow": true,
+   "key": "f989088f"
+  },
+  {
+   "text": "¿Cambiaste mucho?",
+   "role": "b",
+   "slow": true,
+   "key": "9a6bb872"
+  },
+  {
+   "text": "Antes era muy tímido.",
+   "role": "a",
+   "slow": true,
+   "key": "99841e5b"
+  },
+  {
+   "text": "Ahora hablo con todo el mundo.",
+   "role": "a",
+   "slow": true,
+   "key": "a4965be0"
+  },
+  {
+   "text": "Ya no vivo con mis padres.",
+   "role": "a",
+   "slow": true,
+   "key": "ae76d40e"
+  },
+  {
+   "text": "Todavía hablo con mis amigos de la escuela.",
+   "role": "a",
+   "slow": true,
+   "key": "7127c72c"
+  },
+  {
+   "text": "Solía salir todos los fines de semana.",
+   "role": "a",
+   "slow": true,
+   "key": "e15ec86a"
+  },
+  {
+   "text": "Ahora prefiero quedarme en casa.",
+   "role": "a",
+   "slow": true,
+   "key": "cb88cbcf"
+  },
+  {
+   "text": "¿Hace cuánto que vives aquí?",
+   "role": "b",
+   "slow": true,
+   "key": "1b809928"
+  },
+  {
+   "text": "Vivo aquí desde hace cinco años.",
+   "role": "a",
+   "slow": true,
+   "key": "4f1f0d17"
+  },
+  {
+   "text": "Hace cinco años que vivo aquí.",
+   "role": "a",
+   "slow": false,
+   "key": "29b0713d"
+  },
+  {
+   "text": "Llevo cinco años viviendo aquí.",
+   "role": "a",
+   "slow": false,
+   "key": "5819f24b"
+  },
+  {
+   "text": "Antes no me gustaban nada las verduras.",
+   "role": "a",
+   "slow": true,
+   "key": "c9178980"
+  },
+  {
+   "text": "La ciudad cambió mucho.",
+   "role": "a",
+   "slow": true,
+   "key": "ff4832cb"
+  },
+  {
+   "text": "¿Te pasó algo chistoso?",
+   "role": "b",
+   "slow": true,
+   "key": "05409f68"
+  },
+  {
+   "text": "Una vez estaba en un bar con unos amigos.",
+   "role": "a",
+   "slow": true,
+   "key": "ef4673f8"
+  },
+  {
+   "text": "Era tarde y no había nadie en la calle.",
+   "role": "a",
+   "slow": true,
+   "key": "a06335c6"
+  },
+  {
+   "text": "De repente, alguien me llamó por mi nombre.",
+   "role": "a",
+   "slow": true,
+   "key": "7ba5a65f"
+  },
+  {
+   "text": "Era un compañero de la escuela.",
+   "role": "a",
+   "slow": true,
+   "key": "b80913dd"
+  },
+  {
+   "text": "¡No me digas! ¿Y qué hiciste?",
+   "role": "b",
+   "slow": true,
+   "key": "abf8faf5"
+  },
+  {
+   "text": "Hacía diez años que no lo veía.",
+   "role": "a",
+   "slow": true,
+   "key": "c9c4d20b"
+  },
+  {
+   "text": "Nos quedamos hablando hasta las tres.",
+   "role": "a",
+   "slow": true,
+   "key": "50a6287e"
+  },
+  {
+   "text": "Al final, perdí el último camión.",
+   "role": "a",
+   "slow": true,
+   "key": "05ec6c95"
+  },
+  {
+   "text": "¡Qué casualidad!",
+   "role": "b",
+   "slow": true,
+   "key": "0aa0fafd"
+  },
+  {
+   "text": "Mientras esperaba, empecé a hablar con el mesero.",
+   "role": "a",
+   "slow": true,
+   "key": "649fd061"
+  },
+  {
+   "text": "¿Qué opinas de trabajar desde casa?",
+   "role": "b",
+   "slow": true,
+   "key": "1a7b116b"
+  },
+  {
+   "text": "Creo que tiene ventajas y desventajas.",
+   "role": "a",
+   "slow": true,
+   "key": "6fc67d6d"
+  },
+  {
+   "text": "Para mí, es más cómodo.",
+   "role": "a",
+   "slow": true,
+   "key": "80347f43"
+  },
+  {
+   "text": "Me parece que se trabaja mejor en la oficina.",
+   "role": "a",
+   "slow": true,
+   "key": "f9d52b05"
+  },
+  {
+   "text": "¿Y a ti qué te parece?",
+   "role": "b",
+   "slow": true,
+   "key": "35e35754"
+  },
+  {
+   "text": "En mi opinión, es demasiado caro.",
+   "role": "a",
+   "slow": true,
+   "key": "6b9cff34"
+  },
+  {
+   "text": "Me parece horrible.",
+   "role": "a",
+   "slow": true,
+   "key": "18ecdd02"
+  },
+  {
+   "text": "Depende de la situación.",
+   "role": "a",
+   "slow": true,
+   "key": "6e1e6bb7"
+  },
+  {
+   "text": "La verdad es que no lo sé.",
+   "role": "a",
+   "slow": true,
+   "key": "8ff67af7"
+  },
+  {
+   "text": "Lo bueno es que no pierdo tiempo en el tráfico.",
+   "role": "a",
+   "slow": true,
+   "key": "9698fec4"
+  },
+  {
+   "text": "Lo malo es que estoy solo todo el día.",
+   "role": "a",
+   "slow": true,
+   "key": "866fcada"
+  },
+  {
+   "text": "Estoy de acuerdo contigo.",
+   "role": "a",
+   "slow": true,
+   "key": "07d09044"
+  },
+  {
+   "text": "Tienes toda la razón.",
+   "role": "a",
+   "slow": true,
+   "key": "63a35cf6"
+  },
+  {
+   "text": "Yo no lo veo así.",
+   "role": "b",
+   "slow": true,
+   "key": "a4ba9666"
+  },
+  {
+   "text": "No estoy del todo de acuerdo.",
+   "role": "a",
+   "slow": true,
+   "key": "39ff1451"
+  },
+  {
+   "text": "No estoy de acuerdo del todo.",
+   "role": "a",
+   "slow": false,
+   "key": "e807b64f"
+  },
+  {
+   "text": "No creo que sea tan fácil.",
+   "role": "a",
+   "slow": true,
+   "key": "1fc7dccd"
+  },
+  {
+   "text": "No creo que tengan razón.",
+   "role": "a",
+   "slow": true,
+   "key": "807338e9"
+  },
+  {
+   "text": "Puede que tengas razón.",
+   "role": "b",
+   "slow": true,
+   "key": "01cada91"
+  },
+  {
+   "text": "Sí, pero hay que tener en cuenta el precio.",
+   "role": "a",
+   "slow": true,
+   "key": "bf4bc54c"
+  },
+  {
+   "text": "Bueno, eso es otra cosa.",
+   "role": "a",
+   "slow": true,
+   "key": "b9b665df"
+  },
+  {
+   "text": "¿Tú crees?",
+   "role": "a",
+   "slow": true,
+   "key": "c9dbd941"
+  },
+  {
+   "text": "Ahí tienes razón.",
+   "role": "b",
+   "slow": true,
+   "key": "556e5bd9"
+  },
+  {
+   "text": "No sé qué hacer con mi trabajo.",
+   "role": "b",
+   "slow": true,
+   "key": "1a104529"
+  },
+  {
+   "text": "¿Tú qué harías?",
+   "role": "b",
+   "slow": true,
+   "key": "e2f53966"
+  },
+  {
+   "text": "Yo que tú, hablaría con tu jefe.",
+   "role": "a",
+   "slow": true,
+   "key": "ae374eab"
+  },
+  {
+   "text": "Deberías descansar más.",
+   "role": "a",
+   "slow": true,
+   "key": "40ed45c5"
+  },
+  {
+   "text": "¿Por qué no buscas otro trabajo?",
+   "role": "a",
+   "slow": true,
+   "key": "54893598"
+  },
+  {
+   "text": "Te recomiendo que lo pienses bien.",
+   "role": "a",
+   "slow": true,
+   "key": "39983780"
+  },
+  {
+   "text": "Lo importante es que te sientas bien.",
+   "role": "a",
+   "slow": true,
+   "key": "8ea70fcc"
+  },
+  {
+   "text": "Me gustaría vivir un tiempo en el extranjero.",
+   "role": "a",
+   "slow": true,
+   "key": "976a48d0"
+  },
+  {
+   "text": "Ojalá tengas suerte.",
+   "role": "a",
+   "slow": true,
+   "key": "899ef512"
+  },
+  {
+   "text": "Gracias, me ayudaste mucho.",
+   "role": "b",
+   "slow": true,
+   "key": "0c9811a5"
+  },
+  {
+   "text": "Si quieres, lo hablamos otro día.",
+   "role": "a",
+   "slow": true,
+   "key": "481b162b"
+  },
+  {
    "text": "¿Me da una cerveza?",
    "role": "a",
    "slow": true,
@@ -4423,6 +5317,24 @@
    "role": "a",
    "slow": true,
    "key": "15da6321"
+  },
+  {
+   "text": "Antes vivía en un pueblo.",
+   "role": "a",
+   "slow": true,
+   "key": "6be70f22"
+  },
+  {
+   "text": "Estaba en un bar cuando alguien me llamó.",
+   "role": "a",
+   "slow": true,
+   "key": "edd6b2b0"
+  },
+  {
+   "text": "Creo que es una buena idea.",
+   "role": "a",
+   "slow": true,
+   "key": "9aeae51f"
   },
   {
    "text": "Trabajo en una oficina.",
@@ -4777,6 +5689,42 @@
    "role": "a",
    "slow": true,
    "key": "d222912b"
+  },
+  {
+   "text": "¿Dónde vivías de niña?",
+   "role": "b",
+   "slow": true,
+   "key": "1b6dcc57"
+  },
+  {
+   "text": "Cuando era niña, vivía en un pueblo pequeño.",
+   "role": "a",
+   "slow": true,
+   "key": "df0ce324"
+  },
+  {
+   "text": "¿Eras una niña tranquila?",
+   "role": "b",
+   "slow": true,
+   "key": "a809fcdc"
+  },
+  {
+   "text": "No, era bastante traviesa.",
+   "role": "a",
+   "slow": true,
+   "key": "f9848b61"
+  },
+  {
+   "text": "Antes era muy tímida.",
+   "role": "a",
+   "slow": true,
+   "key": "196b4ff5"
+  },
+  {
+   "text": "Lo malo es que estoy sola todo el día.",
+   "role": "a",
+   "slow": true,
+   "key": "eda29d94"
   },
   {
    "text": "Soy ingeniera.",
@@ -13311,6 +14259,402 @@
    "role": "a",
    "slow": false,
    "key": "c0fab348"
+  },
+  {
+   "text": "Wo hast du als Kind gewohnt?",
+   "role": "a",
+   "slow": false,
+   "key": "fa0fb7f5"
+  },
+  {
+   "text": "Als Kind habe ich in einem kleinen Dorf gewohnt.",
+   "role": "a",
+   "slow": false,
+   "key": "7bc333a9"
+  },
+  {
+   "text": "Wir haben in der Nähe vom Meer gewohnt.",
+   "role": "a",
+   "slow": false,
+   "key": "50c4f31f"
+  },
+  {
+   "text": "Jeden Sommer sind wir an den Strand gefahren.",
+   "role": "a",
+   "slow": false,
+   "key": "e28a4edc"
+  },
+  {
+   "text": "Ich habe jeden Tag Fußball gespielt.",
+   "role": "a",
+   "slow": false,
+   "key": "b4a638d9"
+  },
+  {
+   "text": "Und was hast du gern gemacht?",
+   "role": "a",
+   "slow": false,
+   "key": "b20e6c74"
+  },
+  {
+   "text": "Ich habe total gern Comics gelesen.",
+   "role": "a",
+   "slow": false,
+   "key": "14460982"
+  },
+  {
+   "text": "Meine Eltern haben viel gearbeitet.",
+   "role": "a",
+   "slow": false,
+   "key": "1379dbf1"
+  },
+  {
+   "text": "Ich hatte einen Hund, der Max hieß.",
+   "role": "a",
+   "slow": false,
+   "key": "f76f1fdb"
+  },
+  {
+   "text": "Warst du ein ruhiges Kind?",
+   "role": "a",
+   "slow": false,
+   "key": "f24e3e7d"
+  },
+  {
+   "text": "Nein, ich war ziemlich frech.",
+   "role": "a",
+   "slow": false,
+   "key": "b0eddae4"
+  },
+  {
+   "text": "Hast du dich sehr verändert?",
+   "role": "a",
+   "slow": false,
+   "key": "56ef4669"
+  },
+  {
+   "text": "Früher war ich sehr schüchtern.",
+   "role": "a",
+   "slow": false,
+   "key": "987ea10a"
+  },
+  {
+   "text": "Jetzt rede ich mit allen.",
+   "role": "a",
+   "slow": false,
+   "key": "754d5634"
+  },
+  {
+   "text": "Ich wohne nicht mehr bei meinen Eltern.",
+   "role": "a",
+   "slow": false,
+   "key": "03d3f1f8"
+  },
+  {
+   "text": "Ich habe immer noch Kontakt zu meinen Schulfreunden.",
+   "role": "a",
+   "slow": false,
+   "key": "598c83d8"
+  },
+  {
+   "text": "Früher bin ich jedes Wochenende ausgegangen.",
+   "role": "a",
+   "slow": false,
+   "key": "4be11be1"
+  },
+  {
+   "text": "Jetzt bleibe ich lieber zu Hause.",
+   "role": "a",
+   "slow": false,
+   "key": "28a537b5"
+  },
+  {
+   "text": "Wie lange wohnst du schon hier?",
+   "role": "a",
+   "slow": false,
+   "key": "30204217"
+  },
+  {
+   "text": "Ich wohne seit fünf Jahren hier.",
+   "role": "a",
+   "slow": false,
+   "key": "faa73ed5"
+  },
+  {
+   "text": "Früher mochte ich überhaupt kein Gemüse.",
+   "role": "a",
+   "slow": false,
+   "key": "6b62bdc7"
+  },
+  {
+   "text": "Die Stadt hat sich sehr verändert.",
+   "role": "a",
+   "slow": false,
+   "key": "2871d78b"
+  },
+  {
+   "text": "Ist dir mal etwas Lustiges passiert?",
+   "role": "a",
+   "slow": false,
+   "key": "e27e1536"
+  },
+  {
+   "text": "Einmal war ich mit ein paar Freunden in einer Bar.",
+   "role": "a",
+   "slow": false,
+   "key": "bec12dd5"
+  },
+  {
+   "text": "Es war spät und niemand war auf der Straße.",
+   "role": "a",
+   "slow": false,
+   "key": "2235dc26"
+  },
+  {
+   "text": "Plötzlich hat mich jemand bei meinem Namen gerufen.",
+   "role": "a",
+   "slow": false,
+   "key": "f451aab4"
+  },
+  {
+   "text": "Es war ein Schulfreund von früher.",
+   "role": "a",
+   "slow": false,
+   "key": "6f9cbca0"
+  },
+  {
+   "text": "Echt jetzt? Und was hast du gemacht?",
+   "role": "a",
+   "slow": false,
+   "key": "808fc972"
+  },
+  {
+   "text": "Ich hatte ihn zehn Jahre lang nicht gesehen.",
+   "role": "a",
+   "slow": false,
+   "key": "04737a78"
+  },
+  {
+   "text": "Wir haben bis drei Uhr geredet.",
+   "role": "a",
+   "slow": false,
+   "key": "276a2f5c"
+  },
+  {
+   "text": "Am Ende habe ich den letzten Bus verpasst.",
+   "role": "a",
+   "slow": false,
+   "key": "ea3c755e"
+  },
+  {
+   "text": "Was für ein Zufall!",
+   "role": "a",
+   "slow": false,
+   "key": "8bc47be9"
+  },
+  {
+   "text": "Während ich wartete, kam ich mit dem Kellner ins Gespräch.",
+   "role": "a",
+   "slow": false,
+   "key": "abac9933"
+  },
+  {
+   "text": "Was hältst du davon, von zu Hause aus zu arbeiten?",
+   "role": "a",
+   "slow": false,
+   "key": "8a4e82b1"
+  },
+  {
+   "text": "Ich glaube, es hat Vor- und Nachteile.",
+   "role": "a",
+   "slow": false,
+   "key": "0ebc0eb6"
+  },
+  {
+   "text": "Für mich ist es bequemer.",
+   "role": "a",
+   "slow": false,
+   "key": "fa71887c"
+  },
+  {
+   "text": "Ich finde, im Büro arbeitet man besser.",
+   "role": "a",
+   "slow": false,
+   "key": "d978bd84"
+  },
+  {
+   "text": "Und was meinst du?",
+   "role": "a",
+   "slow": false,
+   "key": "a52c5273"
+  },
+  {
+   "text": "Meiner Meinung nach ist es zu teuer.",
+   "role": "a",
+   "slow": false,
+   "key": "f5b2b3e4"
+  },
+  {
+   "text": "Das finde ich furchtbar.",
+   "role": "a",
+   "slow": false,
+   "key": "74277318"
+  },
+  {
+   "text": "Das kommt auf die Situation an.",
+   "role": "a",
+   "slow": false,
+   "key": "b456e636"
+  },
+  {
+   "text": "Ehrlich gesagt weiß ich es nicht.",
+   "role": "a",
+   "slow": false,
+   "key": "f7cfe3b7"
+  },
+  {
+   "text": "Das Gute ist, dass ich keine Zeit im Verkehr verliere.",
+   "role": "a",
+   "slow": false,
+   "key": "6b921c36"
+  },
+  {
+   "text": "Das Schlechte ist, dass ich den ganzen Tag allein bin.",
+   "role": "a",
+   "slow": false,
+   "key": "61541571"
+  },
+  {
+   "text": "Ich stimme dir zu.",
+   "role": "a",
+   "slow": false,
+   "key": "49a34ac0"
+  },
+  {
+   "text": "Du hast völlig recht.",
+   "role": "a",
+   "slow": false,
+   "key": "5769619a"
+  },
+  {
+   "text": "Ich sehe das nicht so.",
+   "role": "a",
+   "slow": false,
+   "key": "6233cfe4"
+  },
+  {
+   "text": "Ich bin nicht ganz einverstanden.",
+   "role": "a",
+   "slow": false,
+   "key": "5150fa66"
+  },
+  {
+   "text": "Ich glaube nicht, dass es so einfach ist.",
+   "role": "a",
+   "slow": false,
+   "key": "731ddde4"
+  },
+  {
+   "text": "Ich glaube nicht, dass sie recht haben.",
+   "role": "a",
+   "slow": false,
+   "key": "49565b0b"
+  },
+  {
+   "text": "Kann sein, dass du recht hast.",
+   "role": "a",
+   "slow": false,
+   "key": "42e384bc"
+  },
+  {
+   "text": "Schon, aber man muss den Preis berücksichtigen.",
+   "role": "a",
+   "slow": false,
+   "key": "bb641557"
+  },
+  {
+   "text": "Na ja, das ist etwas anderes.",
+   "role": "a",
+   "slow": false,
+   "key": "2c281f1f"
+  },
+  {
+   "text": "Meinst du?",
+   "role": "a",
+   "slow": false,
+   "key": "34a0e573"
+  },
+  {
+   "text": "Da hast du recht.",
+   "role": "a",
+   "slow": false,
+   "key": "41d88413"
+  },
+  {
+   "text": "Ich weiß nicht, was ich mit meinem Job machen soll.",
+   "role": "a",
+   "slow": false,
+   "key": "024a5c0c"
+  },
+  {
+   "text": "Was würdest du machen?",
+   "role": "a",
+   "slow": false,
+   "key": "ac6b3cdf"
+  },
+  {
+   "text": "An deiner Stelle würde ich mit deinem Chef sprechen.",
+   "role": "a",
+   "slow": false,
+   "key": "2a1fbc1a"
+  },
+  {
+   "text": "Du solltest dich mehr ausruhen.",
+   "role": "a",
+   "slow": false,
+   "key": "1752bed1"
+  },
+  {
+   "text": "Warum suchst du dir nicht einen anderen Job?",
+   "role": "a",
+   "slow": false,
+   "key": "34b243ed"
+  },
+  {
+   "text": "Ich rate dir, es dir gut zu überlegen.",
+   "role": "a",
+   "slow": false,
+   "key": "9ecf908e"
+  },
+  {
+   "text": "Hauptsache, du fühlst dich wohl.",
+   "role": "a",
+   "slow": false,
+   "key": "6f072c5d"
+  },
+  {
+   "text": "Ich würde gern eine Zeit lang im Ausland leben.",
+   "role": "a",
+   "slow": false,
+   "key": "4473d1ea"
+  },
+  {
+   "text": "Hoffentlich hast du Glück.",
+   "role": "a",
+   "slow": false,
+   "key": "69cfb67d"
+  },
+  {
+   "text": "Danke, du hast mir sehr geholfen.",
+   "role": "a",
+   "slow": false,
+   "key": "1caecdbf"
+  },
+  {
+   "text": "Wenn du willst, reden wir an einem anderen Tag darüber.",
+   "role": "a",
+   "slow": false,
+   "key": "673ac31b"
   },
   {
    "text": "Ich arbeite in einem Büro.",

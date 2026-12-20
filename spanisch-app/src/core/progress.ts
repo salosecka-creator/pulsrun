@@ -44,10 +44,13 @@ export function estimateLevel(cards: CardState[], now = Date.now(), startLevel =
     if (!enoughData || perWeek < 1) return null;
     return Math.ceil((target - stable) / perWeek);
   };
-  let label = startLevel;
+  let label = 'A1';
   if (stable >= LEVEL_TARGETS.B1) label = 'B1';
   else if (stable >= LEVEL_TARGETS.A2) label = 'A2';
   else if (stable >= LEVEL_TARGETS.A2 / 2) label = 'A1 bis A2';
+  // Selbsteinschätzung als Untergrenze: Wer auf B1 einsteigt, wird nicht als A1 geführt
+  const rank = (l: string) => ['A1', 'A1 bis A2', 'A2', 'B1'].indexOf(l);
+  if (rank(startLevel) > rank(label)) label = startLevel;
   return { stable, learned, label, perWeek: Math.round(perWeek * 10) / 10, weeksToA2: weeks(LEVEL_TARGETS.A2), weeksToB1: weeks(LEVEL_TARGETS.B1), enoughData, daysActive };
 }
 

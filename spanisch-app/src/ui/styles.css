@@ -26,6 +26,9 @@
   --violet-d: #a9a59d;
   --sun: #dd7d5c;
   --sun-d: #c4684a;
+  --bronze: #c98b60;
+  --silver: #c6cbd2;
+  --gold: #e3b955;
   --ok-bg: #1b2420;
   --ok-line: #3d5845;
   --soft-bg: #261d1a;
@@ -52,6 +55,9 @@
   --violet-d: #46423d;
   --sun: #c2603f;
   --sun-d: #a9512f;
+  --bronze: #a86b3f;
+  --silver: #7f8790;
+  --gold: #b98a1e;
   --ok-bg: #edf4ee;
   --ok-line: #b9d4bf;
   --soft-bg: #fbf0eb;
@@ -268,8 +274,31 @@ details > summary::-webkit-details-marker { display: none; }
 .node:active .node-face { transform: scale(0.96); }
 .path-node.started .node-face { color: var(--text); border-color: var(--muted); }
 .path-node.current .node .node-face { background: var(--coral); border-color: var(--coral); color: #fff; }
-.path-node.done .node-face { background: color-mix(in srgb, var(--coral) 16%, transparent); border-color: color-mix(in srgb, var(--coral) 45%, transparent); color: var(--coral); }
 .path-node.mission .node-face { background: transparent; border: 1.5px dashed var(--muted); color: var(--text); }
+.path-node.current { margin-top: 22px; }
+.face-stack { display: flex; flex-direction: column; align-items: center; line-height: 1; gap: 3px; }
+.face-stack small { font-size: 0.56rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.face-stack b { font-size: 1.25rem; font-weight: 600; }
+.path-node.open .node-face { color: var(--text); border-color: var(--coral); }
+/* Sterne: Bronze, Silber, Gold */
+.medal-1 { --medal: var(--bronze); }
+.medal-2 { --medal: var(--silver); }
+.medal-3 { --medal: var(--gold); }
+.path-node.done .ring-fill, .lesson-state.done .ring-fill { stroke: var(--medal); }
+.path-node.done .node-face { background: color-mix(in srgb, var(--medal) 14%, transparent); border-color: color-mix(in srgb, var(--medal) 50%, transparent); color: var(--medal); }
+.stars { display: inline-flex; align-items: flex-end; gap: 2px; color: var(--medal, var(--sun)); }
+.stars.arc svg:nth-child(2) { transform: translateY(-4px); }
+.stars .off { opacity: 0.35; }
+.medal-name { color: var(--medal); font-weight: 600; }
+.star-steps { list-style: none; margin: 6px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.star-steps li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--muted); }
+.star-steps li.got { color: var(--text); }
+.star-steps li > span:first-child { flex: none; width: 54px; }
+.star-steps small { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.open-list { list-style: none; margin: 4px 0 10px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.open-list li { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); }
+.open-list b { font-weight: 600; }
+.open-list span { color: var(--muted); font-size: 0.86rem; }
 [data-theme='light'] .ring-track { stroke: var(--line); }
 .node-label { margin-top: 6px; font-weight: 600; font-size: 0.86rem; text-align: center; line-height: 1.25; color: var(--muted); }
 .path-node.current .node-label { color: var(--text); }
@@ -480,7 +509,9 @@ details > summary::-webkit-details-marker { display: none; }
 .kpis > div { border-radius: 16px; padding: 12px 4px; border: 1px solid var(--line-2); background: var(--card); }
 .kpis small { display: block; font-size: 0.66rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
 .kpis b { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 1.35rem; font-weight: 600; padding-top: 2px; }
-.goal-card { display: flex; align-items: center; gap: 14px; }
+.goal-card, .lesson-state { display: flex; align-items: center; gap: 14px; }
+.ls-num { font-size: 0.82rem; font-weight: 600; }
+.ls-stars { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--medal) 14%, transparent); border: 1px solid color-mix(in srgb, var(--medal) 50%, transparent); }
 .merk .es { font-size: 1.15rem; }
 .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
 .confetti i { position: absolute; top: -14px; width: 9px; height: 14px; border-radius: 2px; animation: fall 2.6s ease-in forwards; }
@@ -584,6 +615,11 @@ details > summary::-webkit-details-marker { display: none; }
 .chip { font: inherit; font-weight: 600; padding: 10px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
 .chip.big { padding: 15px 16px; font-size: 1.02rem; flex: 1; min-width: 0; border-radius: 16px; }
 .chip.on { border-color: var(--text); background: var(--card-2); color: var(--text); }
+.lp-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.lp-opt b { font-weight: 600; }
+.lp-opt small { font-weight: 400; font-size: 0.86rem; color: var(--muted); }
+.lp-start { margin-top: 12px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.lp-start b { color: var(--text); font-weight: 600; }
 .card .chip { font-size: 0.92rem; padding: 9px 12px; }
 .field { margin: 12px 0 0; font-weight: 700; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; margin: 10px 0; }

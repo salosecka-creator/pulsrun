@@ -13,7 +13,7 @@ export type Speaker = 'ich' | 'lokal';
 export type Register = 'formell' | 'locker' | 'neutral';
 export type Tense = 'presente' | 'pasado' | 'futuro';
 /** Sprachniveau nach dem Europäischen Referenzrahmen */
-export type Level = 'A1' | 'A2';
+export type Level = 'A1' | 'A2' | 'B1';
 
 /** Ein Satz, wie er in den JSON-Dateien steht. Felder mit "Mx" überschreiben für Lateinamerika. */
 export interface RawSentence {
@@ -239,6 +239,8 @@ export interface Settings {
   sounds?: boolean;
   /** Lautschrift unter den Sätzen anzeigen (Standard: aus) */
   showAus?: boolean;
+  /** Selbsteinschätzung je Sprache (bestimmt das Einstiegsthema) */
+  selfLevel?: Record<string, 'neu' | 'grundlagen' | 'verstehen' | 'unterhalten'>;
 }
 
 /** Fehlertypen des Fehler-Trackers */

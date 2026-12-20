@@ -1,0 +1,785 @@
+{
+  "id": "opinion",
+  "title": "Meinung sagen und Rat geben",
+  "icon": "💭",
+  "level": "B1",
+  "claude": {
+    "topic": "Meinungen austauschen, zustimmen und widersprechen, Ratschläge geben (creo que, no creo que + Subjuntivo, deberías, yo que tú)",
+    "roleplay": "Du bist eine Kollegin aus Madrid. Wir reden in der Kaffeepause über Alltagsthemen (von zu Hause arbeiten, Handy, Wohnen, Urlaub). Frag nach meiner Meinung, widersprich mir ab und zu freundlich und bitte mich am Ende um einen Rat, weil du mit deinem Job unzufrieden bist. Benutz creo que, no creo que + Subjuntivo und deberías.",
+    "roleplayMx": "Du bist eine Kollegin aus Ciudad de México. Wir reden in der Kaffeepause über Alltagsthemen (von zu Hause arbeiten, Handy, Wohnen, Urlaub). Frag nach meiner Meinung, widersprich mir ab und zu freundlich und bitte mich am Ende um einen Rat, weil du mit deinem Job unzufrieden bist. Benutz creo que, no creo que + Subjuntivo und deberías."
+  },
+  "lessons": [
+    {
+      "id": "opi-l1",
+      "title": "Meinung sagen",
+      "tip": {
+        "example": "Creo que es una buena idea.",
+        "de": "Ich glaube, das ist eine gute Idee.",
+        "highlight": "Creo que",
+        "text": "Deine Meinung leitest du mit *creo que* (ich glaube, dass), *me parece que* (ich finde) oder *para mí* (für mich) ein. Danach geht der Satz ganz normal weiter.",
+        "bridge": "Kurz bewerten: *Me parece* genial, bien, fatal (Finde ich super, gut, furchtbar).",
+        "bridgeMx": "Kurz bewerten: *Me parece* genial, bien, horrible (Finde ich super, gut, furchtbar)."
+      },
+      "sentences": [
+        "opi-01",
+        "opi-02",
+        "opi-03",
+        "opi-04",
+        "opi-05",
+        "opi-06",
+        "opi-07",
+        "opi-08",
+        "opi-09",
+        "opi-10",
+        "opi-11"
+      ]
+    },
+    {
+      "id": "opi-l2",
+      "title": "Zustimmen und widersprechen",
+      "tip": {
+        "example": "No creo que sea tan fácil.",
+        "de": "Ich glaube nicht, dass es so einfach ist.",
+        "highlight": "sea",
+        "text": "Nach *no creo que* (ich glaube nicht, dass) wechselt das Verb in eine eigene Form, den Subjuntivo: es → *sea*, tienes → *tengas*, hay → *haya*. Nach *creo que* bleibt alles normal.",
+        "bridge": "Faustregel: Zweifel → Subjuntivo, Überzeugung → normale Form. Creo que *es* fácil. No creo que *sea* fácil."
+      },
+      "sentences": [
+        "opi-12",
+        "opi-13",
+        "opi-14",
+        "opi-15",
+        "opi-16",
+        "opi-17",
+        "opi-18",
+        "opi-19",
+        "opi-20",
+        "opi-21",
+        "opi-22"
+      ]
+    },
+    {
+      "id": "opi-l3",
+      "title": "Rat geben und Wünsche",
+      "tip": {
+        "example": "Deberías descansar más.",
+        "de": "Du solltest dich mehr ausruhen.",
+        "highlight": "Deberías",
+        "text": "Einen Rat gibst du mit *deberías* + Grundform (du solltest) oder mit *yo que tú* (an deiner Stelle) + Würde-Form: Yo que tú, *hablaría* con él.",
+        "bridge": "Würde-Form: Grundform + *-ía*: hablar → *hablaría*. Nach *te recomiendo que* und *ojalá* kommt wieder der Subjuntivo: Ojalá *tengas* suerte."
+      },
+      "sentences": [
+        "opi-23",
+        "opi-24",
+        "opi-25",
+        "opi-26",
+        "opi-27",
+        "opi-28",
+        "opi-29",
+        "opi-30",
+        "opi-31",
+        "opi-32",
+        "opi-33"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "opi-01",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "es": "¿Qué opinas de trabajar desde casa?",
+      "de": "Was hältst du davon, von zu Hause aus zu arbeiten?",
+      "verbs": [
+        "opinar",
+        "trabajar"
+      ],
+      "note": "¿Qué opinas de …? heißt „Was hältst du von …?“. Danach kann ein Verb in der Grundform stehen."
+    },
+    {
+      "id": "opi-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Creo que tiene ventajas y desventajas.",
+      "de": "Ich glaube, es hat Vor- und Nachteile.",
+      "verbs": [
+        "creer",
+        "tener"
+      ],
+      "parts": [
+        "Creo que",
+        "tiene ventajas",
+        "y desventajas."
+      ],
+      "tip": "„ich glaube, dass“ heißt creo que",
+      "note": "creo que = ich glaube, dass. Danach geht der Satz ganz normal weiter."
+    },
+    {
+      "id": "opi-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Para mí, es más cómodo.",
+      "de": "Für mich ist es bequemer.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "más + Eigenschaft = Vergleich: más cómodo (bequemer), más barato (billiger).",
+      "traps": [
+        "por-para"
+      ]
+    },
+    {
+      "id": "opi-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Me parece que se trabaja mejor en la oficina.",
+      "de": "Ich finde, im Büro arbeitet man besser.",
+      "verbs": [
+        "parecer",
+        "trabajar"
+      ],
+      "parts": [
+        "Me parece que",
+        "se trabaja mejor",
+        "en la oficina."
+      ],
+      "note": "me parece que = mir scheint, ich finde. se trabaja = man arbeitet: Mit se sagt man allgemein „man“.",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "opi-05",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "es": "¿Y a ti qué te parece?",
+      "de": "Und was meinst du?",
+      "verbs": [
+        "parecer"
+      ],
+      "note": "parecer funktioniert wie gustar: me parece, te parece (mir scheint, dir scheint). a ti betont: und du?",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "opi-06",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "En mi opinión, es demasiado caro.",
+      "de": "Meiner Meinung nach ist es zu teuer.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "demasiado = zu (viel). muy caro hieße nur „sehr teuer“.",
+      "traps": [
+        "muy-mucho"
+      ]
+    },
+    {
+      "id": "opi-07",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "es": "Me parece fatal.",
+      "de": "Das finde ich furchtbar.",
+      "mx": "Me parece horrible.",
+      "verbs": [
+        "parecer"
+      ],
+      "note": "fatal heißt in Spanien „furchtbar, mies“, nicht tödlich.",
+      "noteMx": "horrible heißt furchtbar. Mit me parece bewertest du kurz: me parece genial, me parece bien.",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "opi-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Depende de la situación.",
+      "de": "Das kommt auf die Situation an.",
+      "verbs": [
+        "depender"
+      ],
+      "note": "depender de = abhängen von. Allein reicht auch: Depende (Kommt drauf an)."
+    },
+    {
+      "id": "opi-09",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "es": "La verdad es que no lo sé.",
+      "de": "Ehrlich gesagt weiß ich es nicht.",
+      "verbs": [
+        "ser",
+        "saber"
+      ],
+      "note": "La verdad es que … (Die Wahrheit ist, dass …) leitet eine ehrliche Antwort ein, im Gespräch sehr häufig."
+    },
+    {
+      "id": "opi-10",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Lo bueno es que no pierdo tiempo en el tráfico.",
+      "de": "Das Gute ist, dass ich keine Zeit im Verkehr verliere.",
+      "verbs": [
+        "ser",
+        "perder"
+      ],
+      "parts": [
+        "Lo bueno es que",
+        "no pierdo tiempo",
+        "en el tráfico."
+      ],
+      "note": "lo bueno = das Gute, lo malo = das Schlechte. So wägst du ab. pierdo kommt von perder (verlieren)."
+    },
+    {
+      "id": "opi-11",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Lo malo es que estoy [[solo|sola]] todo el día.",
+      "de": "Das Schlechte ist, dass ich den ganzen Tag allein bin.",
+      "verbs": [
+        "ser",
+        "estar"
+      ],
+      "note": "allein sein ist ein Zustand: estar solo (Frau: sola).",
+      "traps": [
+        "ser-estar",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "opi-12",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Estoy de acuerdo contigo.",
+      "de": "Ich stimme dir zu.",
+      "verbs": [
+        "estar"
+      ],
+      "tip": "„einverstanden sein“ heißt estar de acuerdo",
+      "note": "Zustimmen geht mit estar: estoy de acuerdo. „mit dir“ heißt contigo (nicht con tú).",
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "opi-13",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 1,
+      "es": "Tienes toda la razón.",
+      "de": "Du hast völlig recht.",
+      "verbs": [
+        "tener"
+      ],
+      "note": "Recht haben heißt tener razón. Wörtlich: Du hast den ganzen Grund."
+    },
+    {
+      "id": "opi-14",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "Yo no lo veo así.",
+      "de": "Ich sehe das nicht so.",
+      "verbs": [
+        "ver"
+      ],
+      "note": "así = so, auf diese Weise."
+    },
+    {
+      "id": "opi-15",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "No estoy del todo de acuerdo.",
+      "de": "Ich bin nicht ganz einverstanden.",
+      "verbs": [
+        "estar"
+      ],
+      "alt": [
+        "No estoy de acuerdo del todo."
+      ],
+      "note": "del todo = ganz, völlig. Höflicher als ein klares No estoy de acuerdo."
+    },
+    {
+      "id": "opi-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "No creo que sea tan fácil.",
+      "de": "Ich glaube nicht, dass es so einfach ist.",
+      "verbs": [
+        "creer",
+        "ser"
+      ],
+      "tip": "Nach no creo que kommt sea statt es",
+      "note": "Nach no creo que (ich glaube nicht, dass) wechselt das Verb in den Subjuntivo: es → sea.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "opi-17",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "No creo que tengan razón.",
+      "de": "Ich glaube nicht, dass sie recht haben.",
+      "verbs": [
+        "creer",
+        "tener"
+      ],
+      "note": "Subjuntivo nach no creo que: tienen → tengan.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "opi-18",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "Puede que tengas razón.",
+      "de": "Kann sein, dass du recht hast.",
+      "verbs": [
+        "poder",
+        "tener"
+      ],
+      "note": "Puede que … (es kann sein, dass) verlangt den Subjuntivo: tienes → tengas."
+    },
+    {
+      "id": "opi-19",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Sí, pero hay que tener en cuenta el precio.",
+      "de": "Schon, aber man muss den Preis berücksichtigen.",
+      "verbs": [
+        "haber",
+        "tener"
+      ],
+      "parts": [
+        "Sí, pero",
+        "hay que tener en cuenta",
+        "el precio."
+      ],
+      "note": "hay que + Grundform = man muss. tener en cuenta = berücksichtigen, beachten.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "opi-20",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "es": "Bueno, eso es otra cosa.",
+      "de": "Na ja, das ist etwas anderes.",
+      "verbs": [
+        "ser"
+      ],
+      "note": "otra cosa = etwas anderes, ohne un davor (nicht una otra cosa).",
+      "traps": [
+        "artikel"
+      ]
+    },
+    {
+      "id": "opi-21",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¿Tú crees?",
+      "de": "Meinst du?",
+      "verbs": [
+        "creer"
+      ],
+      "note": "Kurze, leicht zweifelnde Rückfrage. Wörtlich: Glaubst du?"
+    },
+    {
+      "id": "opi-22",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "Ahí tienes razón.",
+      "de": "Da hast du recht.",
+      "verbs": [
+        "tener"
+      ],
+      "note": "ahí = da, in diesem Punkt."
+    },
+    {
+      "id": "opi-23",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "No sé qué hacer con mi trabajo.",
+      "de": "Ich weiß nicht, was ich mit meinem Job machen soll.",
+      "verbs": [
+        "saber",
+        "hacer"
+      ],
+      "note": "Wörtlich: Ich weiß nicht, was machen mit meiner Arbeit. Nach qué kann direkt die Grundform stehen."
+    },
+    {
+      "id": "opi-24",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "es": "¿Tú qué harías?",
+      "de": "Was würdest du machen?",
+      "verbs": [
+        "hacer"
+      ],
+      "tense": "futuro",
+      "note": "harías ist die Würde-Form von hacer: haría (ich würde machen), harías (du würdest machen)."
+    },
+    {
+      "id": "opi-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Yo que tú, hablaría con tu jefe.",
+      "de": "An deiner Stelle würde ich mit deinem Chef sprechen.",
+      "verbs": [
+        "hablar"
+      ],
+      "tense": "futuro",
+      "parts": [
+        "Yo que tú,",
+        "hablaría",
+        "con tu jefe."
+      ],
+      "tip": "„an deiner Stelle“ heißt yo que tú",
+      "note": "Yo que tú + Würde-Form: hablaría (ich würde sprechen). Endung -ía an die Grundform: hablar → hablaría.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "opi-26",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Deberías descansar más.",
+      "de": "Du solltest dich mehr ausruhen.",
+      "verbs": [
+        "deber",
+        "descansar"
+      ],
+      "tip": "„du solltest“ heißt deberías",
+      "note": "deberías + Grundform = du solltest. Von deber (müssen, sollen).",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "opi-27",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¿Por qué no buscas otro trabajo?",
+      "de": "Warum suchst du dir nicht einen anderen Job?",
+      "verbs": [
+        "buscar"
+      ],
+      "note": "otro trabajo = ein anderer Job, ohne un davor.",
+      "traps": [
+        "artikel"
+      ]
+    },
+    {
+      "id": "opi-28",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Te recomiendo que lo pienses bien.",
+      "de": "Ich rate dir, es dir gut zu überlegen.",
+      "verbs": [
+        "recomendar",
+        "pensar"
+      ],
+      "parts": [
+        "Te recomiendo",
+        "que lo pienses",
+        "bien."
+      ],
+      "note": "Nach te recomiendo que kommt der Subjuntivo: piensas → pienses.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "opi-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Lo importante es que te sientas bien.",
+      "de": "Hauptsache, du fühlst dich wohl.",
+      "verbs": [
+        "ser",
+        "sentirse"
+      ],
+      "note": "Lo importante es que … (das Wichtige ist, dass) verlangt den Subjuntivo: te sientes → te sientas.",
+      "traps": [
+        "reflexiv",
+        "verbendung"
+      ]
+    },
+    {
+      "id": "opi-30",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Me gustaría vivir un tiempo en el extranjero.",
+      "de": "Ich würde gern eine Zeit lang im Ausland leben.",
+      "verbs": [
+        "gustar",
+        "vivir"
+      ],
+      "tense": "futuro",
+      "parts": [
+        "Me gustaría",
+        "vivir un tiempo",
+        "en el extranjero."
+      ],
+      "tip": "„ich würde gern“ heißt me gustaría",
+      "note": "me gustaría + Grundform = ich würde gern. el extranjero = das Ausland.",
+      "traps": [
+        "gustar",
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "opi-31",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "es": "Ojalá tengas suerte.",
+      "de": "Hoffentlich hast du Glück.",
+      "verbs": [
+        "tener"
+      ],
+      "note": "ojalá (hoffentlich) kommt aus dem Arabischen und verlangt den Subjuntivo: tienes → tengas."
+    },
+    {
+      "id": "opi-32",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "Gracias, me has ayudado mucho.",
+      "de": "Danke, du hast mir sehr geholfen.",
+      "mx": "Gracias, me ayudaste mucho.",
+      "verbs": [
+        "ayudar"
+      ],
+      "tense": "pasado",
+      "note": "ayudar = helfen. me has ayudado = du hast mir geholfen.",
+      "noteMx": "ayudar = helfen. In Mexiko meist einfache Vergangenheit: me ayudaste."
+    },
+    {
+      "id": "opi-33",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "es": "Si quieres, lo hablamos otro día.",
+      "de": "Wenn du willst, reden wir an einem anderen Tag darüber.",
+      "verbs": [
+        "querer",
+        "hablar"
+      ],
+      "note": "lo hablamos = wir besprechen es. otro día = an einem anderen Tag, ohne un.",
+      "traps": [
+        "artikel"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "opi-d1",
+      "title": "Von zu Hause arbeiten?",
+      "lesson": "opi-l1",
+      "turns": [
+        {
+          "info": "Kaffeepause. Deine Kollegin arbeitet lieber im Büro als zu Hause."
+        },
+        {
+          "lokal": "opi-05"
+        },
+        {
+          "ich": "opi-02",
+          "wrong": [
+            "opi-13",
+            "opi-26"
+          ]
+        },
+        {
+          "ich": "opi-10",
+          "wrong": [
+            "opi-25",
+            "opi-31"
+          ]
+        },
+        {
+          "ich": "opi-11",
+          "wrong": [
+            "opi-29",
+            "opi-12"
+          ]
+        },
+        {
+          "ich": "opi-04",
+          "wrong": [
+            "opi-27",
+            "opi-33"
+          ]
+        },
+        {
+          "info": "Sie fragt, ob du jeden Tag ins Büro kommen würdest."
+        },
+        {
+          "ich": "opi-08",
+          "wrong": [
+            "opi-21",
+            "opi-30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opi-d2",
+      "title": "Ganz deiner Meinung?",
+      "lesson": "opi-l2",
+      "turns": [
+        {
+          "info": "Deine Kollegin will eine teure Wohnung im Zentrum kaufen. Sie findet, das lohnt sich immer."
+        },
+        {
+          "ich": "opi-21",
+          "wrong": [
+            "opi-25",
+            "opi-33"
+          ]
+        },
+        {
+          "ich": "opi-16",
+          "wrong": [
+            "opi-03",
+            "opi-30"
+          ]
+        },
+        {
+          "lokal": "opi-14"
+        },
+        {
+          "ich": "opi-19",
+          "wrong": [
+            "opi-11",
+            "opi-28"
+          ]
+        },
+        {
+          "lokal": "opi-18"
+        },
+        {
+          "info": "Sie überlegt jetzt, erst einmal zu mieten."
+        },
+        {
+          "ich": "opi-12",
+          "wrong": [
+            "opi-17",
+            "opi-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opi-d3",
+      "title": "Ein guter Rat",
+      "lesson": "opi-l3",
+      "turns": [
+        {
+          "lokal": "opi-23"
+        },
+        {
+          "lokal": "opi-24"
+        },
+        {
+          "ich": "opi-25",
+          "wrong": [
+            "opi-13",
+            "opi-17"
+          ]
+        },
+        {
+          "ich": "opi-27",
+          "wrong": [
+            "opi-10",
+            "opi-02"
+          ]
+        },
+        {
+          "ich": "opi-28",
+          "wrong": [
+            "opi-15",
+            "opi-09"
+          ]
+        },
+        {
+          "ich": "opi-29",
+          "wrong": [
+            "opi-11",
+            "opi-06"
+          ]
+        },
+        {
+          "lokal": "opi-32"
+        },
+        {
+          "ich": "opi-31",
+          "wrong": [
+            "opi-16",
+            "opi-07"
+          ]
+        },
+        {
+          "ich": "opi-33",
+          "wrong": [
+            "opi-21",
+            "opi-19"
+          ]
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "In der Kaffeepause fragt dich eine Kollegin aus Madrid, was du vom Arbeiten zu Hause hältst. Später erzählt sie, dass sie mit ihrem Job unzufrieden ist. Sag deine Meinung, stimm zu oder widersprich und gib ihr einen Rat. Claude spielt die Kollegin.",
+    "situationMx": "In der Kaffeepause fragt dich eine Kollegin aus Ciudad de México, was du vom Arbeiten zu Hause hältst. Später erzählt sie, dass sie mit ihrem Job unzufrieden ist. Sag deine Meinung, stimm zu oder widersprich und gib ihr einen Rat. Claude spielt die Kollegin.",
+    "goals": [
+      "Deine Meinung sagen und begründen (creo que, para mí, lo bueno es que)",
+      "Zustimmen und freundlich widersprechen",
+      "Einmal no creo que + Subjuntivo benutzen",
+      "Einen Rat geben (deberías, yo que tú)"
+    ],
+    "phrases": [
+      "opi-02",
+      "opi-04",
+      "opi-12",
+      "opi-16",
+      "opi-25",
+      "opi-26"
+    ]
+  }
+}

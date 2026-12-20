@@ -11,6 +11,7 @@ import { Icon } from '../icons';
 import { pack } from '../../lang';
 import { getRecent } from '../sessionHolder';
 import { addConversationResult, useApp, useContent } from '../store';
+import { selfLevelOf } from '../../core/level';
 
 /** Claude-Link: Auf dem iPhone öffnet er bei installierter App direkt die Claude-App. */
 const CLAUDE_URL = 'https://claude.ai/new';
@@ -45,7 +46,7 @@ export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
 
   const sc = content.scenarios.find((s) => s.id === scenarioId) ?? content.scenarios[0];
   const prompt = useMemo(() => {
-    const level = estimateLevel([...app.cards.values()]);
+    const level = estimateLevel([...app.cards.values()], Date.now(), selfLevelOf(app.settings.selfLevel?.[pack().id]));
     const topErrors = app.errors.filter((e) => !e.resolved).sort((a, b) => b.count - a.count || b.lastAt - a.lastAt).slice(0, 5);
     const sentences = recent.ids.map((id) => content.sentences.get(id)).filter((s) => s && s.scenario === sc.id).map((s) => s!.text).slice(0, 8);
     return buildPrompt({

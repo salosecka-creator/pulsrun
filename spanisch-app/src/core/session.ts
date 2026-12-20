@@ -7,7 +7,7 @@
  */
 import type { Content } from './content';
 import type { ErrorEntry, Sentence } from './types';
-import { dueCards, type CardState } from './srs';
+import { dueCards, isLearned, isStable, okTimes, type CardState } from './srs';
 import { normalize } from './text';
 
 export type Phase = 'aufwaermen' | 'thema' | 'anwenden' | 'wiederholen' | 'abschluss';
@@ -89,12 +89,58 @@ export function isFresh(cards: Map<string, CardState>, id: string): boolean {
   return !c || c.reviews === 0;
 }
 
-/** Nächste Lektion eines Szenarios: die erste mit noch nicht geübten Sätzen. */
+/** Schon geübt, aber noch nie richtig gesagt (z. B. nur mit ganzer Lösung oder falsch) */
+export function isPending(cards: Map<string, CardState>, id: string): boolean {
+  const c = cards.get(id);
+  return !!c && c.reviews > 0 && !isLearned(c);
+}
+
+export interface LessonStatus {
+  total: number;
+  /** Mindestens einmal richtig gesagt */
+  learned: number;
+  /** Mindestens zweimal richtig gesagt */
+  twice: number;
+  /** Gefestigt: sitzt voraussichtlich mindestens 3 Wochen */
+  stable: number;
+  /** Noch nie selbst gesagt */
+  fresh: string[];
+  /** Geübt, aber noch nie richtig gesagt */
+  pending: string[];
+  /** Alle Sätze mindestens einmal richtig gesagt (Bronze) */
+  done: boolean;
+  /** 0 = noch nicht geschafft, 1 = Bronze, 2 = Silber, 3 = Gold */
+  stars: 0 | 1 | 2 | 3;
+}
+
+/**
+ * Stand einer Lektion. Sterne:
+ * Bronze = jeden Satz einmal richtig gesagt, Silber = jeden Satz mindestens zweimal richtig gesagt,
+ * Gold = alle Sätze gefestigt (mehrmals mit Abstand gekonnt, sitzen voraussichtlich mindestens 3 Wochen).
+ */
+export function lessonStatus(ids: string[], cards: Map<string, CardState>): LessonStatus {
+  const fresh = ids.filter((id) => isFresh(cards, id));
+  const pending = ids.filter((id) => isPending(cards, id));
+  const learned = ids.length - fresh.length - pending.length;
+  const twice = ids.filter((id) => { const c = cards.get(id); return !!c && okTimes(c) >= 2; }).length;
+  const stable = ids.filter((id) => { const c = cards.get(id); return !!c && isStable(c); }).length;
+  const n = ids.length;
+  const done = n > 0 && learned >= n;
+  const stars = !done ? 0 : stable >= n ? 3 : twice >= n ? 2 : 1;
+  return { total: n, learned, twice, stable, fresh, pending, done, stars };
+}
+
+/**
+ * Nächste Lektion eines Szenarios: die erste mit noch nicht geübten Sätzen.
+ * Offene Sätze früherer Lektionen halten den Weg nicht auf, sie kommen im Aufwärmen dran.
+ */
 export function nextLesson(content: Content, scenarioId: string, cards: Map<string, CardState>) {
   const sc = content.scenarios.find((x) => x.id === scenarioId);
   if (!sc) return undefined;
   const open = sc.lessons.find((l) => l.sentenceIds.some((id) => isFresh(cards, id)));
   if (open) return open;
+  const pending = sc.lessons.find((l) => l.sentenceIds.some((id) => isPending(cards, id)));
+  if (pending) return pending;
   // Alles eingeführt: Lektion mit den wenigsten gefestigten Sätzen vertiefen
   const weakness = (l: (typeof sc.lessons)[number]) =>
     l.sentenceIds.reduce((sum, id) => sum + (cards.get(id)?.card.stability ?? 0), 0) / Math.max(1, l.sentenceIds.length);
@@ -109,10 +155,28 @@ export function freshForSession(open: string[], maxNew: number): string[] {
 }
 
 /**
+ * Vertiefen: zuerst die Sätze, die noch zum nächsten Stern fehlen (erst die nur einmal geschafften,
+ * dann die am wenigsten gefestigten), damit jede Vertiefung sichtbar weiterbringt.
+ */
+function forNextStar(ids: string[], cards: Map<string, CardState>, rng: () => number): string[] {
+  const score = (id: string) => {
+    const c = cards.get(id);
+    if (!c) return 0;
+    return (okTimes(c) >= 2 ? 1000 : 0) + (isStable(c) ? 1000 : 0) + c.card.stability;
+  };
+  return shuffle(ids, rng).sort((a, b) => score(a) - score(b));
+}
+
+/**
  * Eine Einheit dauert etwa 5 Minuten:
- * kurzes Aufwärmen (Fehler, fällige Sätze, Merksätze), Tipp, 3 bis 5 neue Sätze (hören und nachsprechen,
- * danach selbst sagen). Jeder Satz kommt in einer Einheit höchstens zweimal dran; was nicht saß,
+ * kurzes Aufwärmen (offene Sätze, Fehler, fällige Sätze, Merksätze), Tipp, 3 bis 5 neue Sätze (hören und
+ * nachsprechen, danach selbst sagen). Jeder Satz kommt in einer Einheit höchstens zweimal dran; was nicht saß,
  * kommt in der nächsten Einheit wieder. Das Rollenspiel ist ein freiwilliges Extra am Ende.
+ *
+ * Drei Arten, je nach Stand der Lektion:
+ * - neu: es gibt noch nie gesagte Sätze
+ * - nachholen: alle Sätze eingeführt, aber einige noch nie richtig gesagt (genau diese kommen dran)
+ * - vertiefen: alles geschafft, 6 gemischte Sätze zum Festigen
  */
 export function buildSession(input: SessionInput): Session {
   const { content, cards, errors, merksaetze, scenarioId } = input;
@@ -125,21 +189,27 @@ export function buildSession(input: SessionInput): Session {
   // Thema der Einheit: nächste offene Lektion (oder die gewählte)
   const sc = content.scenarios.find((x) => x.id === scenarioId)!;
   const lesson = (input.lessonId && sc.lessons.find((l) => l.id === input.lessonId)) || nextLesson(content, scenarioId, cards)!;
-  const open = lesson.sentenceIds.filter((id) => isFresh(cards, id) && content.sentences.has(id));
-  const deepen = open.length === 0;
-  const fresh = deepen
-    ? shuffle(lesson.sentenceIds.filter((id) => content.sentences.has(id)), rng).slice(0, 6)
-    : freshForSession(open, maxNew);
+  const known = (id: string) => content.sentences.has(id);
+  const open = lesson.sentenceIds.filter((id) => isFresh(cards, id) && known(id));
+  const pendingHere = lesson.sentenceIds.filter((id) => isPending(cards, id) && known(id));
+  const mode: 'neu' | 'nachholen' | 'vertiefen' = open.length ? 'neu' : pendingHere.length ? 'nachholen' : 'vertiefen';
+  const fresh = mode === 'neu' ? freshForSession(open, maxNew)
+    : mode === 'nachholen' ? pendingHere.slice(0, maxNew)
+    : forNextStar(lesson.sentenceIds.filter(known), cards, rng).slice(0, 6);
   const freshS = fresh.map(get).filter((s): s is Sentence => !!s);
   const used = new Set<string>(fresh);
+  const deepen = mode === 'vertiefen';
 
-  // 1. Aufwärmen: wenige Sätze von früher, je weniger neue Sätze, desto mehr Wiederholung
+  // 1. Aufwärmen: wenige Sätze von früher, je weniger neue Sätze, desto mehr Wiederholung.
+  // Zuerst Sätze dieses Themas, die noch nie richtig saßen: So wird jede Lektion von selbst fertig.
   const budget = input.maxReviews ?? (deepen ? 3 : Math.min(5, Math.max(2, 11 - 2 * freshS.length)));
   const warm: Sentence[] = [];
   const take = (id: string) => {
     const s = get(id);
     if (s && !used.has(s.id) && warm.length < budget) { warm.push(s); used.add(s.id); }
   };
+  const pendingElsewhere = sc.lessons.flatMap((l) => l.sentenceIds).filter((id) => isPending(cards, id));
+  for (const id of pendingElsewhere.slice(0, 2)) take(id);
   const openErrors = errors.filter((e) => !e.resolved).sort((a, b) => b.lastAt - a.lastAt);
   for (const e of openErrors.slice(0, 2)) take(e.sentenceId);
   for (const c of dueCards([...cards.values()], now)) take(c.id);
@@ -149,8 +219,11 @@ export function buildSession(input: SessionInput): Session {
     for (const s of warm) steps.push(practiceStep(s, content, rng));
   }
 
-  // 2. Thema und neue Sätze (oder Vertiefung, wenn alles bekannt ist)
-  steps.push({ kind: 'section', phase: 'thema', title: deepen ? 'Vertiefen' : 'Neue Sätze', text: deepen ? 'Diese Sätze kennst du schon. Jetzt festigen wir sie.' : `${freshS.length} Sätze: erst hören und nachsprechen, dann selbst sagen.` });
+  // 2. Thema und neue Sätze (oder Vertiefung, wenn alles geschafft ist)
+  const sectionText = mode === 'neu' ? `${freshS.length} Sätze: erst hören und nachsprechen, dann selbst sagen.`
+    : mode === 'nachholen' ? `${freshS.length === 1 ? 'Dieser Satz hat' : `Diese ${freshS.length} Sätze haben`} noch nicht geklappt. Danach ist die Lektion geschafft.`
+    : 'Diese Sätze kennst du schon. Jetzt festigen wir sie.';
+  steps.push({ kind: 'section', phase: 'thema', title: mode === 'neu' ? 'Neue Sätze' : mode === 'nachholen' ? 'Offene Sätze' : 'Vertiefen', text: sectionText });
   steps.push({ kind: 'tip', lessonId: lesson.id });
   for (const s of freshS) steps.push(deepen ? practiceStep(s, content, rng) : { kind: 'repeat', sid: s.id });
 
@@ -158,16 +231,17 @@ export function buildSession(input: SessionInput): Session {
   if (!deepen) {
     steps.push({ kind: 'section', phase: 'anwenden', title: 'Selbst sagen', text: 'Jetzt ohne Vorlage.' });
     const quiz = shuffle(freshS, rng);
-    const assembleCandidate = quiz.find((s) => s.who === 'ich' && s.text.split(/\s+/).length >= 4);
+    // Offene Sätze selbst sagen statt zusammensetzen
+    const assembleCandidate = mode === 'neu' ? quiz.find((s) => s.who === 'ich' && s.text.split(/\s+/).length >= 4) : undefined;
     for (const s of quiz) steps.push(s === assembleCandidate ? assembleStep(s, content, rng) : practiceStep(s, content, rng));
   }
 
   // 4. Abschluss
   steps.push({ kind: 'merksaetze' });
   // Rollenspiel als Extra erst, wenn mit dieser Einheit alle Sätze der Lektion eingeführt sind
-  const lessonDone = deepen || open.length <= fresh.length;
+  const lessonDone = mode !== 'neu' || open.length <= fresh.length;
   const dialog = lessonDone ? sc.dialogs.find((d) => d.lesson === lesson.id && d.turns.length) : undefined;
-  return { scenarioId, lessonId: lesson.id, title: `${sc.title}: ${lesson.title}`, steps, newIds: deepen ? [] : fresh, dialogId: dialog?.id };
+  return { scenarioId, lessonId: lesson.id, title: `${sc.title}: ${lesson.title}`, steps, newIds: mode === 'neu' ? fresh : [], dialogId: dialog?.id };
 }
 
 /** Sitzung nur aus fälligen Wiederholungen (oder gezielt aus Fehlern eines Typs). */

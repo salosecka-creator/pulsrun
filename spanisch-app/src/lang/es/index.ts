@@ -10,6 +10,8 @@ import alojamiento from '../../../content/es/szenarien/alojamiento.json';
 import salud from '../../../content/es/szenarien/salud.json';
 import planes from '../../../content/es/szenarien/planes.json';
 import contar from '../../../content/es/szenarien/contar.json';
+import antes from '../../../content/es/szenarien/antes.json';
+import opinion from '../../../content/es/szenarien/opinion.json';
 import perfil from '../../../content/es/perfil.json';
 import glosario from '../../../content/es/glosario.json';
 import stolpersteine from '../../../content/es/stolpersteine.json';
@@ -94,7 +96,7 @@ export const es: LanguagePack = {
   ],
   keys: { main: 'es', alt: 'mx', suffix: 'Mx' },
   idPrefix: '',
-  scenarios: [restaurante, camino, smalltalk, compras, transporte, alojamiento, salud, planes, contar] as RawScenario[],
+  scenarios: [restaurante, camino, smalltalk, compras, transporte, alojamiento, salud, planes, contar, antes, opinion] as RawScenario[],
   profileQuestions: perfil.questions as (ProfileQuestion & { useOptionsOf?: string })[],
   glossary: glosario.words as Record<string, string>,
   traps: stolpersteine.traps,
