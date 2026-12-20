@@ -1,0 +1,22 @@
+# Charla-Erinnerungen (kostenloser Cloudflare-Tarif). Bereitgestellt über .github/workflows/charla-push.yml
+name = "charla-push"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+APP_URL = "https://salosecka-creator.github.io/pulsrun/spanisch/"
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "Store"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Store"]
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true

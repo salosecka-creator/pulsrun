@@ -9,6 +9,7 @@ import { dayKey, lastDays } from '../../core/progress';
 import { AudioButtons, Btn, Card, CountUp, MEDAL, Ring, sound, Stars } from '../components';
 import { Icon } from '../icons';
 import { useApp } from '../store';
+import { ReminderOffer } from '../Reminder';
 
 /** „Tag 4 in Folge“: erscheint einmal am Tag nach der ersten Einheit */
 export function StreakView({ streak, onNext }: { streak: number; onNext: () => void }) {
@@ -29,6 +30,7 @@ export function StreakView({ streak, onNext }: { streak: number; onNext: () => v
           </div>
         ))}
       </div>
+      <ReminderOffer />
       <div className="bottom-bar"><div className="bottom-bar-inner"><Btn big onClick={onNext}>Weiter</Btn></div></div>
     </div>
   );

@@ -1,15 +1,16 @@
 /**
- * Einstellungen: Region, Niveau, Stimmen, Tempo, Antwortart, Freihand, Design, Sicherung.
+ * Einstellungen: Region, Niveau, Stimmen, Tempo, Antwortart, Erinnerung, Freihand, Design, Sicherung.
  */
 import { useEffect, useRef, useState } from 'react';
 import type { AnswerMode } from '../../core/types';
 import { exportAll, validateBackup } from '../../services/db';
 import { preloadVariant } from '../../services/clips';
 import { hasExactVoice, isIOS, isStandalone, Listener, loadVoices, recognitionSupported, speechLangFor, voicesFor } from '../../services/speech';
-import { Btn, Card, go, Header, sayDe, sayEs } from '../components';
+import { Btn, Card, go, Header, sayDe, sayEs, Toggle } from '../components';
 import { deleteReport, importBackup, resetEverything, saveSettings, setMicStatus, switchLanguage, useApp } from '../store';
 import { LANG_ORDER, pack, PACKS } from '../../lang';
 import { LevelPicker } from '../LevelPicker';
+import { ReminderSettings } from '../Reminder';
 
 export function Einstellungen() {
   const app = useApp();
@@ -136,6 +137,11 @@ export function Einstellungen() {
         </div>
       </Card>
 
+      <h3 className="group-h">Erinnerung</h3>
+      <Card>
+        <ReminderSettings />
+      </Card>
+
       <h3 className="group-h">Darstellung</h3>
       <Card>
         <div className="choices">
@@ -226,17 +232,7 @@ export function Einstellungen() {
           )}
         </Card>
       </details>
-      <p className="muted small center">Charla · privat · ohne Server · Version 2</p>
+      <p className="muted small center">Charla · privat · Lernstand nur auf diesem Gerät · Version 3</p>
     </div>
-  );
-}
-
-/** Schalter mit Titel und kurzer Erklärung */
-function Toggle({ on, onChange, title, sub }: { on: boolean; onChange: (v: boolean) => void; title: string; sub?: string }) {
-  return (
-    <button className="toggle-row" role="switch" aria-checked={on} onClick={() => onChange(!on)}>
-      <span className="tr-text"><b>{title}</b>{sub && <small>{sub}</small>}</span>
-      <span className={`switch ${on ? 'on' : ''}`}><i /></span>
-    </button>
   );
 }

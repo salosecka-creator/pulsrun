@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: 'Charla: Sprachen sprechen',
         short_name: 'Charla',
-        description: 'Spanisch und Portugiesisch für Alltag und Urlaub: sprechen und verstehen',
+        description: 'Spanisch, Portugiesisch und Italienisch für Alltag und Urlaub: sprechen und verstehen',
         lang: 'de',
         start_url: './',
         scope: './',
@@ -31,6 +31,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
+        // Tägliche Erinnerung (Push-Nachrichten), siehe public/push-sw.js und Ordner push/
+        importScripts: ['push-sw.js'],
+        globIgnores: ['push-sw.js'],
         // Sprachaufnahmen nicht vorab laden (zu groß), sondern beim ersten Abspielen speichern
         runtimeCaching: [
           {
