@@ -7,11 +7,12 @@ import * as db from '../services/db';
 import { buildContent, type Content } from '../core/content';
 import type { ErrorEntry, ErrorType, Profile, Sentence, Settings } from '../core/types';
 import { gradeFromResult, markKnown, newCardState, reviewCard, reviveCard, Rating, type CardState, type Verdict } from '../core/srs';
-import { dayKey, xpFor, type DayLog } from '../core/progress';
+import { computeStreak, dayKey, xpFor, type DayLog } from '../core/progress';
 import type { Diff } from '../core/match';
 import type { ParsedResult } from '../core/claudeBridge';
 import { pack, PACKS, setLanguage, type LangId } from '../lang';
 import { clipIndex } from '../services/clips';
+import { clearBadge, DEFAULT_REMINDER, disableReminder, enableReminder, syncReminder, type ReminderInfo, type ReminderState } from '../services/reminder';
 
 /** Verzeichnis der Aufnahmen vorab laden, damit der erste Satz ohne Verzögerung klingt */
 function preloadIndex(settings: Settings) {
@@ -39,6 +40,8 @@ export interface AppState {
   coachSeen: string[];
   /** Einführung „So lernst du mit Charla“ gesehen */
   introSeen: boolean;
+  /** Tägliche Erinnerung (gilt für dieses Gerät) */
+  reminder: ReminderState;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -55,7 +58,7 @@ export const DEFAULT_SETTINGS: Settings = {
 let state: AppState = {
   loaded: false, profile: null, settings: DEFAULT_SETTINGS, cards: new Map(), errors: [], custom: [],
   merksaetze: [], dayLog: {}, xp: 0, lastScenario: 'restaurante', reports: [], micStatus: 'unbekannt',
-  coachSeen: [], introSeen: false,
+  coachSeen: [], introSeen: false, reminder: DEFAULT_REMINDER,
 };
 const listeners = new Set<() => void>();
 
@@ -98,15 +101,16 @@ export async function switchLanguage(id: LangId, region?: string) {
   set({ settings, merksaetze: merksaetze ?? [], lastScenario: lastScenario ?? PACKS[id].scenarios[0].id });
   preloadIndex(settings);
   await db.setKV('settings', settings);
+  syncReminderNow();
 }
 
 export async function init(): Promise<void> {
   const savedSettings = { ...DEFAULT_SETTINGS, ...((await db.getKV<Settings>('settings')) ?? {}) };
   setLanguage(savedSettings.language);
-  const [profile, settings, merksaetze, dayLog, xp, lastScenario, micStatus, coachSeen, introSeen] = await Promise.all([
+  const [profile, settings, merksaetze, dayLog, xp, lastScenario, micStatus, coachSeen, introSeen, reminder] = await Promise.all([
     db.getKV<Profile>('profile'), Promise.resolve(savedSettings), db.getKV<string[]>(langKey('merksaetze')),
     db.getKV<DayLog>('dayLog'), db.getKV<number>('xp'), db.getKV<string>(langKey('lastScenario')), db.getKV<AppState['micStatus']>('micStatus'),
-    db.getKV<string[]>('coachSeen'), db.getKV<boolean>('introSeen'),
+    db.getKV<string[]>('coachSeen'), db.getKV<boolean>('introSeen'), db.getKV<ReminderState>('reminder'),
   ]);
   const cards = await db.getAll<CardState>('cards');
   const errors = await db.getAll<ErrorEntry>('errors');
@@ -125,9 +129,52 @@ export async function init(): Promise<void> {
     micStatus: micStatus ?? 'unbekannt',
     coachSeen: coachSeen ?? [],
     introSeen: introSeen ?? false,
+    reminder: { ...DEFAULT_REMINDER, ...(reminder ?? {}) },
   });
   db.requestPersistence();
   preloadIndex(settings);
+  // Erinnerung: Stand melden, Zahl am App-Symbol entfernen, sobald heute geübt wurde
+  syncReminderNow();
+  if ((dayLog?.[dayKey()] ?? 0) > 0) clearBadge();
+}
+
+/** Was der Erinnerungs-Server erfährt: Sprache, letzter Übungstag, Tagesserie */
+function reminderInfo(): ReminderInfo {
+  const days = Object.keys(state.dayLog).filter((k) => state.dayLog[k] > 0).sort();
+  return { lang: state.settings.language, day: days[days.length - 1] ?? null, streak: computeStreak(state.dayLog) };
+}
+
+async function saveReminder(reminder: ReminderState) {
+  set({ reminder });
+  await db.setKV('reminder', reminder);
+}
+
+/** Erinnerung einschalten (direkt aus dem Tippen heraus aufrufen). Rückgabe: Fehlertext oder null */
+export async function turnReminderOn(time = state.reminder.time): Promise<string | null> {
+  const r = await enableReminder(state.reminder, time, reminderInfo());
+  if (typeof r === 'string') return r;
+  await saveReminder(r);
+  return null;
+}
+
+export async function turnReminderOff() {
+  await saveReminder(await disableReminder(state.reminder));
+}
+
+/** Angebot nach der ersten Einheit nicht mehr zeigen */
+export async function dismissReminderOffer() {
+  await saveReminder({ ...state.reminder, asked: true });
+}
+
+let timeSync: ReturnType<typeof setTimeout> | undefined;
+export async function setReminderTime(time: string) {
+  await saveReminder({ ...state.reminder, time });
+  clearTimeout(timeSync);
+  timeSync = setTimeout(syncReminderNow, 800);
+}
+
+function syncReminderNow() {
+  syncReminder(state.reminder, reminderInfo()).then((changed) => { if (changed) saveReminder(changed); });
 }
 
 export async function saveProfile(profile: Profile) {
@@ -170,11 +217,14 @@ export async function setMerksaetze(ids: string[]) {
 
 function addXp(points: number) {
   const key = dayKey();
+  const firstToday = (state.dayLog[key] ?? 0) === 0 && points > 0;
   const dayLog = { ...state.dayLog, [key]: (state.dayLog[key] ?? 0) + points };
   const xp = state.xp + points;
   set({ dayLog, xp });
   db.setKV('dayLog', dayLog);
   db.setKV('xp', xp);
+  // Erstes Üben heute: Erinnerung für heute abbestellen
+  if (firstToday) { syncReminderNow(); clearBadge(); }
 }
 
 export interface PracticeRecord {
@@ -325,11 +375,15 @@ export async function resolveError(id: string) {
 }
 
 export async function importBackup(b: db.BackupFile) {
+  // Die Erinnerung gehört zu diesem Gerät, nicht zur Sicherung
+  const reminder = state.reminder;
   await db.importAll(b);
+  await db.setKV('reminder', reminder);
   await init();
 }
 
 export async function resetEverything() {
+  if (state.reminder.on) await disableReminder(state.reminder);
   await db.resetAll();
   await init();
 }

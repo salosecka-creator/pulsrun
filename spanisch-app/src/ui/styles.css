@@ -661,3 +661,21 @@ details > summary::-webkit-details-marker { display: none; }
 .lesson-pick { margin: -4px 0 12px; }
 .lesson-pick .chip { font-size: 0.86rem; padding: 8px 12px; }
 .phrases-toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+
+/* Tägliche Erinnerung */
+.reminder-time { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-2); }
+.reminder-time input { width: auto; min-width: 110px; font: inherit; font-size: 1.05rem; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.reminder-offer { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin-top: 22px; }
+.reminder-offer > svg { flex: none; color: var(--coral); margin-top: 2px; }
+.reminder-offer .row { margin-top: 12px; }
+.reminder-offer .row .btn { flex: 1; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+.reminder-offer.done > svg { color: var(--teal); }
+.toggle-row:disabled { opacity: 0.6; }
+
+/* Serien-Bildschirm mit Erinnerungs-Angebot: kompakter, damit alles über dem Weiter-Knopf sichtbar ist */
+.streak-view:has(.reminder-offer) { padding-top: 8px; }
+.streak-view:has(.reminder-offer) .streak-flame { width: 92px; height: 92px; }
+.streak-view:has(.reminder-offer) .streak-flame svg { width: 56px; height: 56px; }
+.streak-view:has(.reminder-offer) .streak-num { font-size: 3.2rem; margin-top: 0; }
+.streak-view:has(.reminder-offer) h1 { font-size: 1.35rem; margin: 4px 0 2px; }
+.streak-view .reminder-offer { margin-top: 18px; }

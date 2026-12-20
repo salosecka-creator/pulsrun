@@ -35,7 +35,7 @@ export function Ich() {
       </div>
       <div className="list-cards">
         <Row icon="chart" tone="teal" title="Fortschritt" sub="Niveau, Wochenübersicht, Verben" onClick={() => go('/fortschritt')} />
-        <Row icon="settings" tone="violet" title="Einstellungen" sub="Sprache, Stimme, Töne, Tagesziel, Sicherung" onClick={() => go('/einstellungen')} />
+        <Row icon="settings" tone="violet" title="Einstellungen" sub="Sprache, Stimme, Erinnerung, Tagesziel, Sicherung" onClick={() => go('/einstellungen')} />
         <Row icon="user" tone="coral" title="Über mich bearbeiten" sub="Name, Wohnort, Beruf, Hobbys für deine eigenen Sätze" onClick={() => go('/profil')} />
         <Row icon="help" tone="sun" title="So funktioniert Charla" sub="Kurze Einführung" onClick={() => go('/einfuehrung')} />
       </div>

@@ -35,6 +35,7 @@ const P: Record<string, string> = {
   dumbbell: 'M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12',
   flag: 'M5 21V4h12l-2.5 4L17 12H5',
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  bell: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4',
   trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',
 };
 

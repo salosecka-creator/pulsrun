@@ -379,3 +379,13 @@ export function Sheet({ ok, title, children, tone }: { ok: boolean; title: strin
     </div>
   );
 }
+
+/** Schalter mit Titel und kurzer Erklärung */
+export function Toggle({ on, onChange, title, sub, disabled }: { on: boolean; onChange: (v: boolean) => void; title: string; sub?: string; disabled?: boolean }) {
+  return (
+    <button className="toggle-row" role="switch" aria-checked={on} disabled={disabled} onClick={() => onChange(!on)}>
+      <span className="tr-text"><b>{title}</b>{sub && <small>{sub}</small>}</span>
+      <span className={`switch ${on ? 'on' : ''}`}><i /></span>
+    </button>
+  );
+}

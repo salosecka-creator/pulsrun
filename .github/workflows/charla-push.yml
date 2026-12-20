@@ -1,0 +1,85 @@
+# Stellt den Erinnerungs-Server von Charla bei Cloudflare bereit (kostenloser Tarif)
+# und schreibt seine Adresse in die App (push.json). Anleitung: spanisch-app/push/README.md
+name: Charla-Erinnerungen bereitstellen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'spanisch-app/push/**'
+      - '.github/workflows/charla-push.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: charla-push
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zugangsdaten prüfen
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Das Secret CLOUDFLARE_API_TOKEN fehlt noch. Anleitung: spanisch-app/push/README.md"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Server bereitstellen
+        working-directory: spanisch-app/push
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -o pipefail
+          if [ -n "$ACCOUNT" ]; then export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"; fi
+          npm ci --no-audit --no-fund
+          npx wrangler deploy 2>&1 | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -n1)
+          if [ -z "$url" ]; then
+            echo "::error::Adresse des Servers nicht gefunden. Ist die workers.dev-Subdomain eingerichtet? Siehe README."
+            exit 1
+          fi
+          echo "URL=$url" >> "$GITHUB_ENV"
+
+      - name: Server antwortet
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS "$URL/key"; then exit 0; fi
+            sleep 10
+          done
+          # Neue workers.dev-Adressen brauchen manchmal ein paar Minuten, bis sie erreichbar sind
+          echo "::warning::Der Server antwortet noch nicht. Die Adresse wird trotzdem eingetragen."
+
+
+      - name: Adresse in die App schreiben
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '{ "url": "%s" }\n' "$URL" > spanisch-app/public/push.json
+          cp spanisch-app/public/push.json spanisch/push.json
+          git add spanisch-app/public/push.json spanisch/push.json
+          if git diff --cached --quiet; then
+            echo "Adresse unverändert"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Erinnerungsdienst: Adresse für die App"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # GitHub Pages neu bauen (Pushes dieses Workflows lösen das nicht immer aus)
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || echo "Pages baut beim nächsten Push neu"

@@ -1,0 +1,21 @@
+{
+  "name": "charla-push",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tägliche Erinnerung für Charla: kleiner Cloudflare Worker, der Web-Push-Nachrichten verschickt",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled --var ALLOW_LOCAL:1",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^22.20.8",
+    "http_ece": "^1.2.3",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  }
+}
