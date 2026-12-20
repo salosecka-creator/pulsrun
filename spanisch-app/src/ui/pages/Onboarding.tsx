@@ -1,5 +1,5 @@
 /**
- * Erster Start in 4 Bildschirmen: Sprache, über dich, Arbeit und Alltag, Freizeit und Reisen.
+ * Erster Start in 5 Bildschirmen: Sprache, Niveau, über dich, Arbeit und Alltag, Freizeit und Reisen.
  * Daraus werden persönliche Small-Talk-Sätze gebaut. Alles bleibt auf dem Gerät.
  */
 import { useState } from 'react';
@@ -9,6 +9,7 @@ import { Btn, go, ProgressBar, sayEs } from '../components';
 import { Icon } from '../icons';
 import { saveProfile, switchLanguage, useApp } from '../store';
 import { LANG_ORDER, pack, PACKS } from '../../lang';
+import { LevelPicker } from '../LevelPicker';
 
 
 export function Onboarding() {
@@ -16,9 +17,10 @@ export function Onboarding() {
   const [p, setP] = useState<Profile>(app.profile ?? { name: '', ciudad: '', edad: '', gender: 'm', answers: {}, extra: '' });
   const L = pack();
   const region = app.settings.region;
-  // Beim Bearbeiten direkt zu „Über dich“ (Sprache steht in den Einstellungen)
-  const [step, setStep] = useState(app.profile ? 1 : 0);
-  const total = 4;
+  // Beim Bearbeiten direkt zu „Über dich“ (Sprache und Niveau stehen in den Einstellungen)
+  const first = app.profile ? 2 : 0;
+  const [step, setStep] = useState(first);
+  const total = 5;
   const editing = !!app.profile;
   const questions = profileQuestions();
   /** Arbeit und Alltag auf Bildschirm 3, der Rest auf Bildschirm 4 */
@@ -79,6 +81,14 @@ export function Onboarding() {
   } else if (step === 1) {
     body = (
       <>
+        <h1>Wie gut kannst du schon {L.ui.name}?</h1>
+        <p className="muted">Danach richtet sich, wo du einsteigst. Später jederzeit in den Einstellungen änderbar.</p>
+        <LevelPicker />
+      </>
+    );
+  } else if (step === 2) {
+    body = (
+      <>
         <h1>Über dich</h1>
         <label>Vorname<input value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} placeholder="z. B. Tom" /></label>
         <label>Wohnort<input value={p.ciudad} onChange={(e) => setP({ ...p, ciudad: e.target.value })} placeholder="z. B. Hamburg" /></label>
@@ -93,7 +103,7 @@ export function Onboarding() {
         </div>
       </>
     );
-  } else if (step === 2) {
+  } else if (step === 3) {
     body = (
       <>
         <h1>Arbeit und Alltag</h1>
@@ -118,13 +128,13 @@ export function Onboarding() {
   return (
     <div className="page onboarding">
       <div className="ob-top">
-        {step > (editing ? 1 : 0) ? <button className="close" aria-label="Zurück" onClick={() => setStep(step - 1)}><Icon name="back" size={26} /></button>
+        {step > first ? <button className="close" aria-label="Zurück" onClick={() => setStep(step - 1)}><Icon name="back" size={26} /></button>
           : editing ? <button className="close" aria-label="Abbrechen" onClick={() => go('/ich')}><Icon name="x" size={26} /></button> : <span className="close" />}
-        <ProgressBar value={editing ? step : step + 1} max={editing ? total - 1 : total} tone="teal" />
+        <ProgressBar value={step - first + 1} max={total - first} tone="teal" />
       </div>
       <div className="ob-body">{body}</div>
       <div className="bottom-bar"><div className="bottom-bar-inner">
-        {step < total - 1 ? <Btn big onClick={() => setStep(step + 1)}>Weiter</Btn> : <Btn big onClick={finish}>{editing ? 'Speichern' : 'Fertig'}</Btn>}
+        {step < total - 1 ? <Btn big disabled={step === 1 && !app.settings.selfLevel?.[L.id]} onClick={() => setStep(step + 1)}>Weiter</Btn> : <Btn big onClick={finish}>{editing ? 'Speichern' : 'Fertig'}</Btn>}
       </div></div>
     </div>
   );

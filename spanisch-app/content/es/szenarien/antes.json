@@ -1,0 +1,850 @@
+{
+  "id": "antes",
+  "title": "Früher und heute",
+  "icon": "🕰️",
+  "level": "B1",
+  "claude": {
+    "topic": "Über früher sprechen: Kindheit, Gewohnheiten, was sich verändert hat, eine kurze Geschichte erzählen (Imperfekt und einfache Vergangenheit)",
+    "roleplay": "Du bist ein Freund aus Sevilla. Frag mich, wo und wie ich als Kind gelebt habe, was ich früher oft gemacht habe und was heute anders ist. Erzähl auch von dir und frag nach einer lustigen Geschichte. Benutz das Imperfekt (vivía, jugaba, solía) für Gewohnheiten und die einfache Vergangenheit für Ereignisse.",
+    "roleplayMx": "Du bist ein Freund aus Guadalajara. Frag mich, wo und wie ich als Kind gelebt habe, was ich früher oft gemacht habe und was heute anders ist. Erzähl auch von dir und frag nach einer lustigen Geschichte. Benutz das Imperfekt (vivía, jugaba, solía) für Gewohnheiten und die einfache Vergangenheit für Ereignisse."
+  },
+  "lessons": [
+    {
+      "id": "ant-l1",
+      "title": "Als ich klein war",
+      "tip": {
+        "example": "Antes vivía en un pueblo.",
+        "de": "Früher habe ich in einem Dorf gewohnt.",
+        "highlight": "vivía",
+        "text": "Gewohnheiten und Zustände von früher stehen in der *-aba/-ía*-Form: *vivía* (ich wohnte), *jugaba* (ich spielte), *tenía* (ich hatte). Sie beschreibt, wie es damals immer war.",
+        "bridge": "Nur drei Verben sind hier unregelmäßig: *era* (ser), *iba* (ir), *veía* (ver)."
+      },
+      "sentences": [
+        "ant-01",
+        "ant-02",
+        "ant-03",
+        "ant-04",
+        "ant-05",
+        "ant-06",
+        "ant-07",
+        "ant-08",
+        "ant-09",
+        "ant-10",
+        "ant-11"
+      ]
+    },
+    {
+      "id": "ant-l2",
+      "title": "Was sich verändert hat",
+      "tip": {
+        "example": "Ya no vivo con mis padres.",
+        "de": "Ich wohne nicht mehr bei meinen Eltern.",
+        "highlight": "Ya no",
+        "text": "*ya no* heißt „nicht mehr“, *todavía* heißt „immer noch“: *Ya no* vivo allí. *Todavía* hablo con ellos. Für „früher“ sagst du *antes*.",
+        "bridge": "*solía* + Grundform heißt „früher habe ich gewöhnlich“: *Solía* correr (Früher bin ich oft gelaufen)."
+      },
+      "sentences": [
+        "ant-12",
+        "ant-13",
+        "ant-14",
+        "ant-15",
+        "ant-16",
+        "ant-17",
+        "ant-18",
+        "ant-19",
+        "ant-20",
+        "ant-21",
+        "ant-22"
+      ]
+    },
+    {
+      "id": "ant-l3",
+      "title": "Eine Geschichte erzählen",
+      "tip": {
+        "example": "Estaba en un bar cuando alguien me llamó.",
+        "de": "Ich war in einer Bar, als mich jemand rief.",
+        "highlight": "Estaba",
+        "text": "Beim Erzählen arbeiten beide Vergangenheiten zusammen: Die *-aba/-ía*-Form malt die Kulisse (*estaba*, ich war gerade), die einfache Vergangenheit bringt das Ereignis (*llamó*, er rief).",
+        "bridge": "Erzählwörter: *una vez* (einmal), *de repente* (plötzlich), *al final* (am Ende)."
+      },
+      "sentences": [
+        "ant-23",
+        "ant-24",
+        "ant-25",
+        "ant-26",
+        "ant-27",
+        "ant-28",
+        "ant-29",
+        "ant-30",
+        "ant-31",
+        "ant-32",
+        "ant-33"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ant-01",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 1,
+      "es": "¿Dónde vivías de [[pequeño|pequeña]]?",
+      "de": "Wo hast du als Kind gewohnt?",
+      "mx": "¿Dónde vivías de [[niño|niña]]?",
+      "verbs": [
+        "vivir"
+      ],
+      "tense": "pasado",
+      "note": "de pequeño heißt „als Kind“. vivías ist die -ía-Form von vivir: Sie beschreibt, wie es damals war.",
+      "noteMx": "de niño heißt „als Kind“. vivías ist die -ía-Form von vivir: Sie beschreibt, wie es damals war."
+    },
+    {
+      "id": "ant-02",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Cuando era [[niño|niña]], vivía en un pueblo pequeño.",
+      "de": "Als Kind habe ich in einem kleinen Dorf gewohnt.",
+      "verbs": [
+        "ser",
+        "vivir"
+      ],
+      "tense": "pasado",
+      "parts": [
+        "Cuando era [[niño|niña]],",
+        "vivía en un pueblo pequeño."
+      ],
+      "tip": "„als ich Kind war“ heißt cuando era niño",
+      "note": "Wörtlich: Als ich Kind war, wohnte ich in einem kleinen Dorf. Für Zustände von früher nimmt man die -ía-Form: era, vivía.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "ant-03",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Vivíamos cerca del mar.",
+      "de": "Wir haben in der Nähe vom Meer gewohnt.",
+      "verbs": [
+        "vivir"
+      ],
+      "tense": "pasado",
+      "note": "cerca de + el wird zu cerca del. vivíamos = wir wohnten.",
+      "traps": [
+        "al-del",
+        "verbendung"
+      ]
+    },
+    {
+      "id": "ant-04",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Todos los veranos íbamos a la playa.",
+      "de": "Jeden Sommer sind wir an den Strand gefahren.",
+      "verbs": [
+        "ir"
+      ],
+      "tense": "pasado",
+      "parts": [
+        "Todos los veranos",
+        "íbamos a la playa."
+      ],
+      "note": "ir ist in dieser Form unregelmäßig: iba, ibas, iba, íbamos. todos los veranos (jeden Sommer) zeigt die Gewohnheit.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "ant-05",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Jugaba al fútbol todos los días.",
+      "de": "Ich habe jeden Tag Fußball gespielt.",
+      "verbs": [
+        "jugar"
+      ],
+      "tense": "pasado",
+      "altMx": [
+        "Jugaba fútbol todos los días."
+      ],
+      "note": "Bei Sportarten heißt es jugar a: a + el wird zu al fútbol.",
+      "noteMx": "In Mexiko sagt man meist ohne al: jugaba fútbol. Mit al ist es auch richtig.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "ant-06",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¿Y qué te gustaba hacer?",
+      "de": "Und was hast du gern gemacht?",
+      "verbs": [
+        "gustar",
+        "hacer"
+      ],
+      "tense": "pasado",
+      "note": "gustaba ist die -aba-Form von gustar: mir gefiel (damals immer).",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "ant-07",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Me encantaba leer cómics.",
+      "de": "Ich habe total gern Comics gelesen.",
+      "verbs": [
+        "encantar",
+        "leer"
+      ],
+      "tense": "pasado",
+      "note": "encantar funktioniert wie gustar: me encantaba (mir gefiel sehr).",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "ant-08",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Mis padres trabajaban mucho.",
+      "de": "Meine Eltern haben viel gearbeitet.",
+      "verbs": [
+        "trabajar"
+      ],
+      "tense": "pasado",
+      "note": "trabajaban = sie arbeiteten (damals, regelmäßig). Nach einem Verb heißt viel mucho, nicht muy.",
+      "traps": [
+        "muy-mucho",
+        "verbendung"
+      ]
+    },
+    {
+      "id": "ant-09",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Tenía un perro que se llamaba Max.",
+      "de": "Ich hatte einen Hund, der Max hieß.",
+      "verbs": [
+        "tener",
+        "llamarse"
+      ],
+      "tense": "pasado",
+      "note": "que verbindet wie „der, die, das“: un perro que se llamaba … (ein Hund, der … hieß).",
+      "traps": [
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "ant-10",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¿Eras [[un niño tranquilo|una niña tranquila]]?",
+      "de": "Warst du ein ruhiges Kind?",
+      "verbs": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "note": "Charakter beschreibt man mit ser: eras (du warst)."
+    },
+    {
+      "id": "ant-11",
+      "who": "ich",
+      "reg": "locker",
+      "prio": 2,
+      "es": "No, era bastante [[travieso|traviesa]].",
+      "de": "Nein, ich war ziemlich frech.",
+      "verbs": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "note": "bastante heißt ziemlich. travieso ist frech im Sinn von „Unsinn machen“, typisch für Kinder.",
+      "traps": [
+        "ser-estar",
+        "genus-endung"
+      ]
+    },
+    {
+      "id": "ant-12",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¿Has cambiado mucho?",
+      "de": "Hast du dich sehr verändert?",
+      "mx": "¿Cambiaste mucho?",
+      "verbs": [
+        "cambiar"
+      ],
+      "tense": "pasado",
+      "note": "cambiar heißt ändern und sich ändern.",
+      "noteMx": "In Mexiko meist mit der einfachen Vergangenheit: cambiaste (du hast dich verändert)."
+    },
+    {
+      "id": "ant-13",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Antes era muy [[tímido|tímida]].",
+      "de": "Früher war ich sehr schüchtern.",
+      "verbs": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "note": "antes heißt früher. Eigenschaften von damals: era (ich war).",
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ant-14",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Ahora hablo con todo el mundo.",
+      "de": "Jetzt rede ich mit allen.",
+      "verbs": [
+        "hablar"
+      ],
+      "note": "todo el mundo heißt wörtlich „die ganze Welt“, gemeint ist: alle, jeder."
+    },
+    {
+      "id": "ant-15",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Ya no vivo con mis padres.",
+      "de": "Ich wohne nicht mehr bei meinen Eltern.",
+      "verbs": [
+        "vivir"
+      ],
+      "tip": "„nicht mehr“ heißt ya no",
+      "note": "ya no = nicht mehr, es steht vor dem Verb. Bei jemandem wohnen: vivir con alguien.",
+      "traps": [
+        "wortstellung"
+      ]
+    },
+    {
+      "id": "ant-16",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Todavía hablo con mis amigos del colegio.",
+      "de": "Ich habe immer noch Kontakt zu meinen Schulfreunden.",
+      "mx": "Todavía hablo con mis amigos de la escuela.",
+      "verbs": [
+        "hablar"
+      ],
+      "note": "todavía = immer noch. Wörtlich: Ich spreche immer noch mit meinen Freunden von der Schule. In Spanien heißt die Schule oft colegio.",
+      "noteMx": "todavía = immer noch. Wörtlich: Ich spreche immer noch mit meinen Freunden von der Schule.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "ant-17",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Solía salir todos los fines de semana.",
+      "de": "Früher bin ich jedes Wochenende ausgegangen.",
+      "verbs": [
+        "soler",
+        "salir"
+      ],
+      "tense": "pasado",
+      "parts": [
+        "Solía salir",
+        "todos los fines de semana."
+      ],
+      "tip": "„ich pflegte zu“ heißt solía",
+      "note": "soler + Grundform heißt „etwas gewöhnlich tun“. solía salir = ich ging (damals) gewöhnlich aus.",
+      "traps": [
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "ant-18",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Ahora prefiero quedarme en casa.",
+      "de": "Jetzt bleibe ich lieber zu Hause.",
+      "verbs": [
+        "preferir",
+        "quedarse"
+      ],
+      "note": "preferir + Grundform = lieber etwas tun. Das me hängt hinten an: quedarme.",
+      "traps": [
+        "reflexiv",
+        "infinitiv"
+      ]
+    },
+    {
+      "id": "ant-19",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¿Cuánto tiempo hace que vives aquí?",
+      "de": "Wie lange wohnst du schon hier?",
+      "mx": "¿Hace cuánto que vives aquí?",
+      "verbs": [
+        "hacer",
+        "vivir"
+      ],
+      "note": "Wörtlich: Wie viel Zeit macht es, dass du hier wohnst? Spanisch nimmt wie Deutsch die Gegenwart.",
+      "noteMx": "Wörtlich: Seit wie viel macht es, dass du hier wohnst? Spanisch nimmt wie Deutsch die Gegenwart."
+    },
+    {
+      "id": "ant-20",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Vivo aquí desde hace cinco años.",
+      "de": "Ich wohne seit fünf Jahren hier.",
+      "verbs": [
+        "vivir"
+      ],
+      "tip": "„seit fünf Jahren“ heißt desde hace cinco años",
+      "alt": [
+        "Hace cinco años que vivo aquí.",
+        "Llevo cinco años viviendo aquí."
+      ],
+      "note": "seit + Zeitraum = desde hace (desde hace cinco años). seit + Zeitpunkt = desde (desde 2020)."
+    },
+    {
+      "id": "ant-21",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Antes no me gustaba nada la verdura.",
+      "de": "Früher mochte ich überhaupt kein Gemüse.",
+      "mx": "Antes no me gustaban nada las verduras.",
+      "verbs": [
+        "gustar"
+      ],
+      "tense": "pasado",
+      "note": "no … nada = überhaupt nicht. gustaba = gefiel mir (damals).",
+      "noteMx": "no … nada = überhaupt nicht. In Mexiko sagt man meist las verduras, deshalb gustaban (Mehrzahl).",
+      "traps": [
+        "gustar"
+      ]
+    },
+    {
+      "id": "ant-22",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "La ciudad ha cambiado mucho.",
+      "de": "Die Stadt hat sich sehr verändert.",
+      "mx": "La ciudad cambió mucho.",
+      "verbs": [
+        "cambiar"
+      ],
+      "tense": "pasado",
+      "note": "ha cambiado: bis heute spürbar, deshalb he/has/ha + Partizip.",
+      "noteMx": "In Mexiko meist mit der einfachen Vergangenheit: cambió."
+    },
+    {
+      "id": "ant-23",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¿Te ha pasado algo gracioso?",
+      "de": "Ist dir mal etwas Lustiges passiert?",
+      "mx": "¿Te pasó algo chistoso?",
+      "verbs": [
+        "pasar"
+      ],
+      "tense": "pasado",
+      "note": "gracioso heißt lustig, witzig. pasar heißt hier passieren.",
+      "noteMx": "chistoso heißt in Mexiko lustig, witzig."
+    },
+    {
+      "id": "ant-24",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "Una vez estaba en un bar con unos amigos.",
+      "de": "Einmal war ich mit ein paar Freunden in einer Bar.",
+      "verbs": [
+        "estar"
+      ],
+      "tense": "pasado",
+      "parts": [
+        "Una vez",
+        "estaba en un bar",
+        "con unos amigos."
+      ],
+      "tip": "Die Kulisse beschreibt estaba (ich war gerade)",
+      "note": "una vez = einmal. estaba malt die Kulisse: Wo warst du, als es passierte?",
+      "traps": [
+        "ser-estar"
+      ]
+    },
+    {
+      "id": "ant-25",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Era tarde y no había nadie en la calle.",
+      "de": "Es war spät und niemand war auf der Straße.",
+      "verbs": [
+        "ser",
+        "haber"
+      ],
+      "tense": "pasado",
+      "parts": [
+        "Era tarde",
+        "y no había nadie",
+        "en la calle."
+      ],
+      "note": "Kulisse mit -ía/-aba: era tarde (es war spät), no había nadie (es gab niemanden). Doppelte Verneinung ist im Spanischen richtig."
+    },
+    {
+      "id": "ant-26",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 1,
+      "es": "De repente, alguien me llamó por mi nombre.",
+      "de": "Plötzlich hat mich jemand bei meinem Namen gerufen.",
+      "verbs": [
+        "llamar"
+      ],
+      "tense": "pasado",
+      "parts": [
+        "De repente,",
+        "alguien me llamó",
+        "por mi nombre."
+      ],
+      "tip": "„plötzlich“ heißt de repente",
+      "note": "Das Ereignis steht in der einfachen Vergangenheit: llamó (er/sie rief). de repente = plötzlich.",
+      "traps": [
+        "verbendung"
+      ]
+    },
+    {
+      "id": "ant-27",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Era un compañero del colegio.",
+      "de": "Es war ein Schulfreund von früher.",
+      "mx": "Era un compañero de la escuela.",
+      "verbs": [
+        "ser"
+      ],
+      "tense": "pasado",
+      "note": "Wörtlich: Es war ein Kamerad von der Schule. compañero heißt Kollege, Mitschüler, Kamerad.",
+      "traps": [
+        "al-del"
+      ]
+    },
+    {
+      "id": "ant-28",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¡No me digas! ¿Y qué hiciste?",
+      "de": "Echt jetzt? Und was hast du gemacht?",
+      "verbs": [
+        "decir",
+        "hacer"
+      ],
+      "tense": "pasado",
+      "note": "¡No me digas! heißt wörtlich „Sag mir nicht!“, gemeint ist: Echt? Ach was! hiciste = du machtest."
+    },
+    {
+      "id": "ant-29",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Hacía diez años que no lo veía.",
+      "de": "Ich hatte ihn zehn Jahre lang nicht gesehen.",
+      "verbs": [
+        "hacer",
+        "ver"
+      ],
+      "tense": "pasado",
+      "alt": [
+        "Hacía diez años que no le veía."
+      ],
+      "altMx": [],
+      "note": "Wörtlich: Es machte zehn Jahre, dass ich ihn nicht sah. Gleiches Muster wie hace cinco años que … in der Gegenwart."
+    },
+    {
+      "id": "ant-30",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Nos quedamos hablando hasta las tres.",
+      "de": "Wir haben bis drei Uhr geredet.",
+      "verbs": [
+        "quedarse",
+        "hablar"
+      ],
+      "tense": "pasado",
+      "note": "quedarse + -ando heißt „hängen bleiben und weitermachen“: Wir blieben (sitzen) und redeten bis drei.",
+      "traps": [
+        "reflexiv"
+      ]
+    },
+    {
+      "id": "ant-31",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 2,
+      "es": "Al final, perdí el último autobús.",
+      "de": "Am Ende habe ich den letzten Bus verpasst.",
+      "mx": "Al final, perdí el último camión.",
+      "verbs": [
+        "perder"
+      ],
+      "tense": "pasado",
+      "note": "perder heißt verlieren und verpassen. al final = am Ende.",
+      "noteMx": "perder heißt verlieren und verpassen. Den Stadtbus nennt man in Mexiko oft camión."
+    },
+    {
+      "id": "ant-32",
+      "who": "lokal",
+      "reg": "locker",
+      "prio": 2,
+      "es": "¡Qué casualidad!",
+      "de": "Was für ein Zufall!",
+      "note": "casualidad heißt Zufall, nicht Lässigkeit.",
+      "traps": [
+        "falsche-freunde"
+      ]
+    },
+    {
+      "id": "ant-33",
+      "who": "ich",
+      "reg": "neutral",
+      "prio": 3,
+      "es": "Mientras esperaba, empecé a hablar con el camarero.",
+      "de": "Während ich wartete, kam ich mit dem Kellner ins Gespräch.",
+      "mx": "Mientras esperaba, empecé a hablar con el mesero.",
+      "verbs": [
+        "esperar",
+        "empezar"
+      ],
+      "tense": "pasado",
+      "parts": [
+        "Mientras esperaba,",
+        "empecé a hablar",
+        "con el camarero."
+      ],
+      "partsMx": [
+        "Mientras esperaba,",
+        "empecé a hablar",
+        "con el mesero."
+      ],
+      "note": "mientras (während) + -aba-Form für die Kulisse, dann das Ereignis: empecé (ich fing an). Nach empezar kommt a + Grundform.",
+      "noteMx": "mientras (während) + -aba-Form für die Kulisse, dann das Ereignis: empecé (ich fing an). Kellner heißt in Mexiko mesero.",
+      "traps": [
+        "infinitiv"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "ant-d1",
+      "title": "Deine Kindheit",
+      "lesson": "ant-l1",
+      "turns": [
+        {
+          "lokal": "ant-01"
+        },
+        {
+          "ich": "ant-02",
+          "wrong": [
+            "ant-20",
+            "ant-15"
+          ]
+        },
+        {
+          "ich": "ant-03",
+          "wrong": [
+            "ant-14",
+            "ant-18"
+          ]
+        },
+        {
+          "lokal": "ant-06"
+        },
+        {
+          "ich": "ant-05",
+          "wrong": [
+            "ant-31",
+            "ant-24"
+          ]
+        },
+        {
+          "ich": "ant-07",
+          "wrong": [
+            "ant-21",
+            "ant-13"
+          ]
+        },
+        {
+          "lokal": "ant-10"
+        },
+        {
+          "ich": "ant-11",
+          "wrong": [
+            "ant-27",
+            "ant-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ant-d2",
+      "title": "Früher und heute",
+      "lesson": "ant-l2",
+      "turns": [
+        {
+          "lokal": "ant-12"
+        },
+        {
+          "ich": "ant-13",
+          "wrong": [
+            "ant-11",
+            "ant-27"
+          ]
+        },
+        {
+          "ich": "ant-14",
+          "wrong": [
+            "ant-08",
+            "ant-30"
+          ]
+        },
+        {
+          "lokal": "ant-19"
+        },
+        {
+          "ich": "ant-20",
+          "wrong": [
+            "ant-29",
+            "ant-03"
+          ]
+        },
+        {
+          "ich": "ant-15",
+          "wrong": [
+            "ant-02",
+            "ant-09"
+          ]
+        },
+        {
+          "ich": "ant-17",
+          "wrong": [
+            "ant-05",
+            "ant-04"
+          ]
+        },
+        {
+          "ich": "ant-18",
+          "wrong": [
+            "ant-07",
+            "ant-33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ant-d3",
+      "title": "Was für ein Zufall",
+      "lesson": "ant-l3",
+      "turns": [
+        {
+          "lokal": "ant-23"
+        },
+        {
+          "ich": "ant-24",
+          "wrong": [
+            "ant-03",
+            "ant-14"
+          ]
+        },
+        {
+          "ich": "ant-25",
+          "wrong": [
+            "ant-13",
+            "ant-22"
+          ]
+        },
+        {
+          "ich": "ant-26",
+          "wrong": [
+            "ant-09",
+            "ant-16"
+          ]
+        },
+        {
+          "ich": "ant-27",
+          "wrong": [
+            "ant-11",
+            "ant-08"
+          ]
+        },
+        {
+          "lokal": "ant-28"
+        },
+        {
+          "ich": "ant-29",
+          "wrong": [
+            "ant-20",
+            "ant-17"
+          ]
+        },
+        {
+          "lokal": "ant-32"
+        },
+        {
+          "ich": "ant-30",
+          "wrong": [
+            "ant-04",
+            "ant-18"
+          ]
+        },
+        {
+          "ich": "ant-31",
+          "wrong": [
+            "ant-05",
+            "ant-15"
+          ]
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "Ein Freund aus Sevilla will wissen, wie du früher gelebt hast und was heute anders ist. Erzähl von deiner Kindheit und von einer Begegnung, die dich überrascht hat. Claude spielt den Freund.",
+    "situationMx": "Ein Freund aus Guadalajara will wissen, wie du früher gelebt hast und was heute anders ist. Erzähl von deiner Kindheit und von einer Begegnung, die dich überrascht hat. Claude spielt den Freund.",
+    "goals": [
+      "Erzählen, wo und wie du als Kind gelebt hast",
+      "Sagen, was du früher oft gemacht hast (solía, -aba/-ía)",
+      "Sagen, was sich verändert hat (ya no, todavía, ahora)",
+      "Eine kurze Geschichte erzählen: erst die Kulisse, dann das Ereignis"
+    ],
+    "phrases": [
+      "ant-02",
+      "ant-04",
+      "ant-15",
+      "ant-17",
+      "ant-24",
+      "ant-26"
+    ]
+  }
+}

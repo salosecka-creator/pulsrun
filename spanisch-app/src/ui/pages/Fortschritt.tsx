@@ -7,6 +7,8 @@ import { computeStreak, dayKey, estimateLevel, lastDays, LEVEL_TARGETS, PROGNOSI
 import { Card, Header, ProgressBar, Ring } from '../components';
 import { Icon } from '../icons';
 import { useApp, useContent } from '../store';
+import { pack } from '../../lang';
+import { selfLevelOf } from '../../core/level';
 
 function weeksText(w: number | null): string {
   if (w === null) return 'noch offen';
@@ -19,7 +21,7 @@ export function Fortschritt() {
   const app = useApp();
   const content = useContent();
   const cards = [...app.cards.values()].filter((c) => content.sentences.has(c.id));
-  const level = estimateLevel(cards);
+  const level = estimateLevel(cards, Date.now(), selfLevelOf(app.settings.selfLevel?.[pack().id]));
   const sc = scenarioProgress(content, app.cards);
   const verbBars = verbProgress(content, app.cards, verbs()).sort((a, b) => b.total - a.total);
   const week = lastDays(app.dayLog, 7);

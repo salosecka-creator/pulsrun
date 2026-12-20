@@ -145,6 +145,16 @@ export function Ring({ value, max, size = 44, stroke = 5, tone = 'teal', childre
   );
 }
 
+/** 1 bis 3 Sterne einer Lektion (Bronze, Silber, Gold) */
+export const MEDAL = ['', 'Bronze', 'Silber', 'Gold'] as const;
+export function Stars({ n, of = 3, size = 15 }: { n: number; of?: number; size?: number }) {
+  return (
+    <span className={`stars ${of === 3 ? 'arc' : ''}`} role="img" aria-label={`${MEDAL[n] || 'kein Stern'}, ${n} von ${of} Sternen`}>
+      {Array.from({ length: of }, (_, i) => i + 1).map((k) => <Icon key={k} name="star" size={of === 3 && k === 2 ? size + 4 : size} fill={k <= n ? 'currentColor' : 'none'} className={k <= n ? '' : 'off'} />)}
+    </span>
+  );
+}
+
 export function Card({ children, className = '', onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
   return <div className={`card ${className}`} onClick={onClick}>{children}</div>;
 }

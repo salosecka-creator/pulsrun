@@ -8,11 +8,23 @@ describe('Wiederholungsplan (FSRS)', () => {
   it('nur vorgestellte Karte (gehört, nachgesprochen) ist sofort fällig', () => {
     expect(isDue(newCardState('a', t0), t0)).toBe(true);
   });
-  it('gelernt erst nach eigenem, zuletzt richtigem Abruf', () => {
+  it('gelernt nach dem ersten eigenen richtigen Abruf, ein späterer Fehler nimmt das nicht zurück', () => {
     expect(isLearned(newCardState('a', t0))).toBe(false);
     expect(isLearned(reviewCard(newCardState('a', t0), Rating.Again, t0))).toBe(false);
     expect(isLearned(reviewCard(newCardState('a', t0), Rating.Hard, t0))).toBe(true);
-    expect(isLearned(reviewCard(newCardState('a', t0), Rating.Good, t0))).toBe(true);
+    const ok = reviewCard(newCardState('a', t0), Rating.Good, t0);
+    expect(isLearned(ok)).toBe(true);
+    expect(isLearned(reviewCard(ok, Rating.Again, t0 + 60_000))).toBe(true);
+    expect(isLearned(reviewCard(reviewCard(newCardState('a', t0), Rating.Again, t0), Rating.Good, t0 + 60_000))).toBe(true);
+  });
+  it('ältere Daten ohne Zähler: im Langzeitplan gewesen zählt als gelernt', () => {
+    let s = reviewCard(newCardState('a', t0), Rating.Good, t0);
+    s = reviewCard(s, Rating.Good, t0 + 600_000);
+    s = reviewCard(s, Rating.Again, t0 + 3 * DAY);
+    const legacy = { ...s, okCount: undefined };
+    expect(isLearned(legacy)).toBe(true);
+    const legacyWrong = { ...reviewCard(newCardState('b', t0), Rating.Again, t0), okCount: undefined };
+    expect(isLearned(legacyWrong)).toBe(false);
   });
   it('nächster Wiederholungstermin', () => {
     const a = reviewCard(reviewCard(newCardState('a', t0), Rating.Good, t0), Rating.Good, t0 + 600_000);

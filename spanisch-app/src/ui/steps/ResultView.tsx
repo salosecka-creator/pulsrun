@@ -4,8 +4,9 @@
  */
 import { useEffect, useMemo } from 'react';
 import type { Content } from '../../core/content';
+import type { LessonStatus } from '../../core/session';
 import { dayKey, lastDays } from '../../core/progress';
-import { AudioButtons, Btn, Card, CountUp, Ring, sound } from '../components';
+import { AudioButtons, Btn, Card, CountUp, MEDAL, Ring, sound, Stars } from '../components';
 import { Icon } from '../icons';
 import { useApp } from '../store';
 
@@ -33,8 +34,10 @@ export function StreakView({ streak, onNext }: { streak: number; onNext: () => v
   );
 }
 
-export function ResultView({ ids, content, stats, dialogTitle, onDialog, onConversation, onMore, onEnd }: {
+export function ResultView({ ids, content, stats, lesson, dialogTitle, onDialog, onConversation, onMore, onEnd }: {
   ids: string[]; content: Content; stats: { correct: number; total: number; fresh: number; xp: number };
+  /** Stand der Lektion nach dieser Einheit (fehlt bei reinen Wiederholungen) */
+  lesson?: { number: number; title: string; status: LessonStatus };
   /** Titel des freiwilligen Rollenspiels (nur wenn es eins gibt und es noch nicht gespielt wurde) */
   dialogTitle?: string; onDialog: () => void;
   onConversation: () => void; onMore: () => void; onEnd: () => void;
@@ -57,6 +60,7 @@ export function ResultView({ ids, content, stats, dialogTitle, onDialog, onConve
         <div className="kpi-teal"><small>Auf Anhieb</small><b><CountUp to={pct} />%</b></div>
         <div className="kpi-coral"><small>Neue Sätze</small><b><CountUp to={stats.fresh} /></b></div>
       </div>
+      {lesson && <LessonState {...lesson} />}
       <Card className="goal-card">
         <Ring value={today} max={goal} size={64} stroke={7} tone="sun"><Icon name="star" size={22} /></Ring>
         <div>
@@ -84,6 +88,27 @@ export function ResultView({ ids, content, stats, dialogTitle, onDialog, onConve
         <Btn kind="ghost" onClick={onEnd}>Fertig für jetzt</Btn>
       </div>
     </div>
+  );
+}
+
+/** Klare Aussage, wo die Lektion steht: geschafft, noch offene Sätze oder noch neue Sätze */
+function LessonState({ number, title, status }: { number: number; title: string; status: LessonStatus }) {
+  const { total, learned, twice, stable, fresh, pending, done, stars } = status;
+  let text: string;
+  if (stars === 3) text = 'Alle Sätze sitzen sicher. Mehr geht nicht.';
+  else if (stars === 2) text = `Jeden Satz zweimal richtig gesagt. Gold gibt es, wenn alle sicher sitzen (${stable} von ${total}): mehrmals mit ein paar Tagen Abstand gekonnt.`;
+  else if (stars === 1) text = `Jeden Satz einmal richtig gesagt. Für Silber jeden Satz ein zweites Mal richtig sagen (${twice} von ${total}).`;
+  else if (fresh.length) text = `${learned} von ${total} Sätzen geschafft. Weiter geht es mit ${fresh.length === 1 ? 'dem letzten neuen Satz' : `den restlichen ${fresh.length} neuen Sätzen`}.`;
+  else text = `${learned} von ${total} Sätzen geschafft. ${pending.length === 1 ? 'Ein Satz hat noch nicht geklappt, er kommt' : `${pending.length} Sätze haben noch nicht geklappt, sie kommen`} in den nächsten Einheiten gleich zu Beginn dran.`;
+  return (
+    <Card className={`lesson-state ${done ? `done medal-${stars}` : ''}`}>
+      {done ? <span className="ls-stars"><Stars n={stars} size={18} /></span>
+        : <Ring value={learned} max={total} size={64} stroke={7} tone="teal"><b className="ls-num">{learned}/{total}</b></Ring>}
+      <div>
+        <b>Lektion {number}: {done ? <span className="medal-name">{MEDAL[stars]}</span> : title}</b>
+        <div className="muted small">{text}</div>
+      </div>
+    </Card>
   );
 }
 

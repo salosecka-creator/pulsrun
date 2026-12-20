@@ -115,9 +115,9 @@ describe(`Inhalte ${lang}`, () => {
     }
   });
 
-  it('jedes Thema hat ein Niveau, A1 kommt vor A2', () => {
+  it('jedes Thema hat ein Niveau, A1 vor A2 vor B1', () => {
     const levels = scenarioFiles().map((sc) => sc.level);
-    levels.forEach((l, i) => expect(['A1', 'A2'], scenarioFiles()[i].id).toContain(l));
+    levels.forEach((l, i) => expect(['A1', 'A2', 'B1'], scenarioFiles()[i].id).toContain(l));
     expect(levels.join(','), 'Reihenfolge').toBe([...levels].sort().join(','));
   });
 

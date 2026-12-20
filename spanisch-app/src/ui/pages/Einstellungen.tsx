@@ -1,5 +1,5 @@
 /**
- * Einstellungen: Region, Stimmen, Tempo, Antwortart, Freihand, Design, Sicherung.
+ * Einstellungen: Region, Niveau, Stimmen, Tempo, Antwortart, Freihand, Design, Sicherung.
  */
 import { useEffect, useRef, useState } from 'react';
 import type { AnswerMode } from '../../core/types';
@@ -9,6 +9,7 @@ import { hasExactVoice, isIOS, isStandalone, Listener, loadVoices, recognitionSu
 import { Btn, Card, go, Header, sayDe, sayEs } from '../components';
 import { deleteReport, importBackup, resetEverything, saveSettings, setMicStatus, switchLanguage, useApp } from '../store';
 import { LANG_ORDER, pack, PACKS } from '../../lang';
+import { LevelPicker } from '../LevelPicker';
 
 export function Einstellungen() {
   const app = useApp();
@@ -101,6 +102,11 @@ export function Einstellungen() {
           {L.regions.length > 1 ? `Die Variante steuert Stimme, Wortschatz, Anrede und Lautschrift (${region.note}).` : `${L.ui.name}: ${region.note}.`}
           {' '}Jede Sprache hat ihren eigenen Lernstand. Profil, Punkte und Tagesserie gelten für alle.
         </p>
+      </Card>
+
+      <h3 className="group-h">Dein Niveau in {L.ui.name}</h3>
+      <Card>
+        <LevelPicker />
       </Card>
 
       <h3 className="group-h">Ton und Stimme</h3>

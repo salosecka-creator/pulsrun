@@ -494,6 +494,46 @@
       "id": "llover",
       "de": "regnen",
       "core": false
+    },
+    {
+      "id": "soler",
+      "de": "gewöhnlich tun, pflegen",
+      "core": false
+    },
+    {
+      "id": "opinar",
+      "de": "meinen, denken",
+      "core": false
+    },
+    {
+      "id": "parecer",
+      "de": "scheinen, finden",
+      "core": false
+    },
+    {
+      "id": "creer",
+      "de": "glauben",
+      "core": false
+    },
+    {
+      "id": "depender",
+      "de": "abhängen",
+      "core": false
+    },
+    {
+      "id": "saber",
+      "de": "wissen",
+      "core": false
+    },
+    {
+      "id": "ayudar",
+      "de": "helfen",
+      "core": false
+    },
+    {
+      "id": "pensar",
+      "de": "denken, überlegen",
+      "core": false
     }
   ]
 }

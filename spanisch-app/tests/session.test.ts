@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildContent } from '../src/core/content';
-import { buildSession, findSentenceWithWord, freshForSession, isFresh, nextLesson, pickMerksaetze } from '../src/core/session';
+import { buildSession, findSentenceWithWord, freshForSession, isFresh, lessonStatus, nextLesson, pickMerksaetze } from '../src/core/session';
 import { buildPlacement, knownLessons } from '../src/core/placement';
 import { markKnown, newCardState, Rating, reviewCard, type CardState } from '../src/core/srs';
 import { computeStreak, dayKey, estimateLevel, lastDays } from '../src/core/progress';
@@ -39,6 +39,65 @@ describe('Einheit zusammenstellen', () => {
     const second = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: 'res-l3', now: t0, rng });
     expect(second.dialogId).toBe('res-d1');
     expect(second.steps.some((x) => x.kind === 'dialog')).toBe(false);
+  });
+
+  it('Lektion mit offenen Sätzen: genau diese kommen dran, danach ist sie geschafft', () => {
+    const l3 = content.scenarios.find((x) => x.id === 'restaurante')!.lessons[2];
+    const cards = new Map<string, CardState>();
+    const [miss1, miss2, ...rest] = l3.sentenceIds;
+    for (const id of rest) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    // Zwei Sätze nur mit ganzer Lösung bzw. falsch: noch nie richtig gesagt
+    for (const id of [miss1, miss2]) cards.set(id, reviewCard(newCardState(id, t0), Rating.Again, t0));
+    // Ein schon geschaffter Satz, der später einmal danebenging, bleibt geschafft
+    cards.set(rest[0], reviewCard(cards.get(rest[0])!, Rating.Again, t0 + 60_000));
+    const st = lessonStatus(l3.sentenceIds, cards);
+    expect(st).toMatchObject({ total: l3.sentenceIds.length, learned: l3.sentenceIds.length - 2, fresh: [], done: false });
+    expect(st.pending.sort()).toEqual([miss1, miss2].sort());
+
+    const s = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: l3.id, now: t0, rng });
+    expect(s.steps.find((x) => x.kind === 'section' && x.phase === 'thema')).toMatchObject({ title: 'Offene Sätze' });
+    expect(s.steps.filter((x) => x.kind === 'repeat').map((x) => ('sid' in x ? x.sid : '')).sort()).toEqual([miss1, miss2].sort());
+    const asked = s.steps.filter((x) => x.kind === 'recall' || x.kind === 'listen').map((x) => ('sid' in x ? x.sid : ''));
+    expect(asked).toEqual(expect.arrayContaining([miss1, miss2]));
+    expect(s.newIds).toEqual([]);
+
+    for (const id of [miss1, miss2]) cards.set(id, reviewCard(cards.get(id)!, Rating.Hard, t0 + 120_000));
+    expect(lessonStatus(l3.sentenceIds, cards).done).toBe(true);
+  });
+
+  it('Sterne: Bronze nach einmal, Silber nach zweimal richtig, Gold wenn alles gefestigt ist', () => {
+    const l = content.scenarios.find((x) => x.id === 'restaurante')!.lessons[1];
+    const cards = new Map<string, CardState>();
+    expect(lessonStatus(l.sentenceIds, cards).stars).toBe(0);
+    for (const id of l.sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    expect(lessonStatus(l.sentenceIds, cards).stars).toBe(1);
+    // Vertiefen nimmt zuerst die Sätze, die für Silber noch fehlen
+    const [a, ...rest] = l.sentenceIds;
+    for (const id of rest) cards.set(id, reviewCard(cards.get(id)!, Rating.Good, t0 + 600_000));
+    const deep = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: l.id, now: t0 + 700_000, rng });
+    const deepIds = deep.steps.filter((x) => x.kind === 'recall' || x.kind === 'listen').map((x) => ('sid' in x ? x.sid : ''));
+    expect(deepIds).toContain(a);
+    cards.set(a, reviewCard(cards.get(a)!, Rating.Good, t0 + 600_000));
+    expect(lessonStatus(l.sentenceIds, cards).stars).toBe(2);
+    // Mit Abstand wiederholt: nach einigen Wochen gefestigt
+    let t = t0 + 600_000;
+    for (let k = 0; k < 4; k++) {
+      t = Math.max(...l.sentenceIds.map((id) => new Date(cards.get(id)!.card.due).getTime()));
+      for (const id of l.sentenceIds) cards.set(id, reviewCard(cards.get(id)!, Rating.Good, t));
+    }
+    expect(lessonStatus(l.sentenceIds, cards).stars).toBe(3);
+  });
+
+  it('offene Sätze früherer Lektionen kommen in der nächsten Einheit im Aufwärmen zuerst', () => {
+    const [l1, l2] = content.scenarios.find((x) => x.id === 'restaurante')!.lessons;
+    const cards = new Map<string, CardState>();
+    for (const id of l1.sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0 - 86_400_000 * 2));
+    const miss = l1.sentenceIds[3];
+    cards.set(miss, reviewCard(newCardState(miss, t0), Rating.Again, t0 - 86_400_000 * 2));
+    const s = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', now: t0, rng });
+    expect(s.lessonId).toBe(l2.id);
+    const firstPractice = s.steps.find((x) => 'sid' in x);
+    expect(firstPractice && 'sid' in firstPractice ? firstPractice.sid : '').toBe(miss);
   });
 
   it('neue Sätze gleichmäßig verteilen: 3 bis 5 pro Einheit', () => {
@@ -167,7 +226,7 @@ describe('Fortschritt', () => {
     expect(e2.weeksToA2).toBeNull();
     expect(e2.daysActive).toBe(3);
   });
-  it('nur vorgestellte oder zuletzt falsche Sätze zählen nicht als gelernt', () => {
+  it('nur vorgestellte oder noch nie richtig gesagte Sätze zählen nicht als gelernt', () => {
     const intro = newCardState('a', t0);
     const wrong = reviewCard(newCardState('b', t0), Rating.Again, t0);
     const right = reviewCard(newCardState('c', t0), Rating.Good, t0);

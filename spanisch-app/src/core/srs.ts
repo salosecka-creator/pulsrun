@@ -18,6 +18,8 @@ export interface CardState {
   lastSeen: number;
   reviews: number;
   lastGrade: number;
+  /** Wie oft selbst richtig gesagt (mit oder ohne kleine Hilfe). Fehlt bei älteren Daten. */
+  okCount?: number;
 }
 
 export type Verdict = 'richtig' | 'fast' | 'falsch' | 'unklar';
@@ -39,7 +41,8 @@ export function gradeFromResult(verdict: Verdict, hintLevel: number): Grade {
 export function reviewCard(state: CardState, grade: Grade, now = Date.now()): CardState {
   const card = reviveCard(state.card);
   const { card: next } = scheduler.next(card, new Date(now), grade);
-  return { ...state, card: next, lastSeen: now, reviews: state.reviews + 1, lastGrade: grade };
+  const okCount = okTimes(state) + (grade >= Rating.Hard ? 1 : 0);
+  return { ...state, card: next, lastSeen: now, reviews: state.reviews + 1, lastGrade: grade, okCount };
 }
 
 /** Für den Einstufungstest: Satz als bereits bekannt markieren (zweimal „leicht“). */
@@ -77,11 +80,25 @@ export function isStable(state: CardState): boolean {
 }
 
 /**
- * „Gelernt“: selbst gesagt (bzw. verstanden) und beim letzten Mal geschafft.
- * Nur Hören und Nachsprechen zählt nicht, ein zuletzt falscher Versuch auch nicht.
+ * Wie oft ein Satz schon richtig gesagt wurde. Ältere Daten kennen den Zähler noch nicht:
+ * Ein Satz im Langzeitplan war mindestens zweimal richtig (so verlässt er die Lernphase),
+ * ein zuletzt geschaffter oder früher schon einmal gekonnter Satz mindestens einmal.
+ */
+export function okTimes(state: CardState): number {
+  if (state.okCount !== undefined) return state.okCount;
+  if (state.reviews === 0) return 0;
+  const c = state.card;
+  if (c.state === State.Review) return 2;
+  return state.lastGrade >= Rating.Hard || c.lapses > 0 || c.state === State.Relearning ? 1 : 0;
+}
+
+/**
+ * „Gelernt“: mindestens einmal selbst richtig gesagt (bzw. verstanden), auch mit kleiner Hilfe.
+ * Nur Hören und Nachsprechen zählt nicht, ebenso wenig die ganze Lösung anzeigen.
+ * Ein späterer Fehler macht den Satz nicht wieder „ungelernt“: Er kommt dann einfach öfter zum Wiederholen.
  */
 export function isLearned(state: CardState): boolean {
-  return state.reviews > 0 && state.card.state !== State.New && state.lastGrade >= Rating.Hard;
+  return okTimes(state) > 0;
 }
 
 /** Fällige Karten, die am längsten überfälligen zuerst. */
