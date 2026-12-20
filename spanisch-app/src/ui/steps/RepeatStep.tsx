@@ -3,8 +3,9 @@
  * (eigene Sätze) bzw. hören und verstehen (Sätze von Einheimischen). Wird nicht bewertet.
  */
 import { useState } from 'react';
-import { compareAnswer } from '../../core/match';
-import { AudioButtons, BottomBar, Btn, Card, SentenceView, Sheet, TaskHead } from '../components';
+import { flushSync } from 'react-dom';
+import { compareAnswer, isCompleteAnswer, spellingHints } from '../../core/match';
+import { AudioButtons, BottomBar, Btn, Card, NextButton, SentenceView, Sheet, TaskHead } from '../components';
 import { SpellingHint } from '../SpeakTask';
 import { AnswerInput } from '../AnswerInput';
 import { recordPractice } from '../store';
@@ -15,6 +16,8 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
   const s = content.sentences.get(sid)!;
   const [heard, setHeard] = useState<null | { ok: boolean; text?: string }>(null);
   const [attempt, setAttempt] = useState(0);
+  /** „Nochmal“ startet das Mikrofon im selben Antippen */
+  const [micNow, setMicNow] = useState(false);
   const finish = async () => { await recordPractice({ sid, kind: 'repeat', verdict: 'richtig', hintLevel: 0, graded: false }); onComplete([]); };
 
   if (s.who === 'lokal') {
@@ -30,7 +33,8 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
     <div>
       <TaskHead info={tasks().repeat} />
       <Card><SentenceView s={s} autoPlay onLookup={onLookup} /></Card>
-      {!heard && <AnswerInput key={attempt} solution={s.text} label="Nachsprechen" onAnswer={(a) => {
+      {!heard && <AnswerInput key={attempt} solution={s.text} label="Nachsprechen" autoStart={micNow}
+        accept={(t) => isCompleteAnswer(t, [s.text, ...s.alt], content.vocab)} onAnswer={(a) => {
         if (a.self) { setHeard({ ok: a.self !== 'falsch' }); return; }
         const r = compareAnswer(a.text ?? '', [s.text, ...s.alt], content.vocab);
         setHeard({ ok: r.verdict === 'richtig' || r.verdict === 'unklar' || r.verdict === 'fast', text: a.text });
@@ -42,8 +46,8 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
           {heard.ok && heard.text && <SpellingHint said={heard.text} target={s.text} />}
           {!heard.ok && <><div className="es">{s.text}</div><AudioButtons text={s.text} /></>}
           <div className="row nowrap">
-            {!heard.ok && <Btn kind="ghost" onClick={() => { setHeard(null); setAttempt((n) => n + 1); }}>Nochmal</Btn>}
-            <Btn big kind={heard.ok ? 'ok' : 'primary'} onClick={finish}>Weiter</Btn>
+            {!heard.ok && <Btn kind="ghost" onClick={() => flushSync(() => { setMicNow(true); setHeard(null); setAttempt((n) => n + 1); })}>Nochmal</Btn>}
+            {heard.ok ? <NextButton onNext={finish} linger={!!heard.text && spellingHints(heard.text, s.text).length > 0} /> : <Btn big onClick={finish}>Weiter</Btn>}
           </div>
         </Sheet>
       )}

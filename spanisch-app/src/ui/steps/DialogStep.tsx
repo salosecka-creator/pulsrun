@@ -3,7 +3,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Sentence } from '../../core/types';
-import { Btn, Card, sayEs, Sheet, TappableText, TaskHead } from '../components';
+import { Card, NextButton, sayEs, Sheet, TappableText, TaskHead } from '../components';
 import { SpeakTask, type SpeakOutcome } from '../SpeakTask';
 import { recordPractice } from '../store';
 import { pack } from '../../lang';
@@ -79,7 +79,7 @@ export function DialogStep({ dialogId, content, onComplete, onLookup }: StepProp
       {finished && (
         <Sheet ok title="Rollenspiel geschafft!">
           <p>{results.filter((r) => r.ok).length} von {results.length} Antworten auf Anhieb richtig.</p>
-          <Btn big kind="ok" onClick={() => onComplete(results)}>Weiter</Btn>
+          <NextButton onNext={() => onComplete(results)} linger />
         </Sheet>
       )}
     </div>

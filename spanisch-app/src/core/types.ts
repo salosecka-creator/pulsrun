@@ -237,6 +237,8 @@ export interface Settings {
   dailyGoal: number;
   /** Töne bei richtig/falsch und am Ende einer Einheit (Standard: an) */
   sounds?: boolean;
+  /** Weniger tippen: Aufnahme endet von selbst, sobald der Satz richtig ist, und es geht von selbst weiter (Standard: an) */
+  autoNext?: boolean;
   /** Lautschrift unter den Sätzen anzeigen (Standard: aus) */
   showAus?: boolean;
   /** Selbsteinschätzung je Sprache (bestimmt das Einstiegsthema) */

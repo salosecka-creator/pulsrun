@@ -5,14 +5,16 @@
  * Rückmeldung erscheint als Feld von unten (wie bei bekannten Lern-Apps).
  */
 import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import type { Sentence } from '../core/types';
-import { compareAnswer, isNear, resolveDoubts, spellingHints, type MatchResult } from '../core/match';
+import { compareAnswer, isCompleteAnswer, isGreen, resolveDoubts, spellingHints, type MatchResult } from '../core/match';
 import { errorLabel } from '../core/errors';
 import { traps } from '../core/content';
 import { diffHint, personHint, sentenceTip } from '../core/hints';
 import type { Verdict } from '../core/srs';
 import { AnswerInput, type Answer } from './AnswerInput';
-import { AudioButtons, Aus, Btn, NoteToggle, Rich, sayEs, Sheet, TappableText } from './components';
+import { isRecording } from '../services/speech';
+import { AudioButtons, Aus, Btn, NextButton, NoteToggle, Rich, sayEs, Sheet, TappableText } from './components';
 import { Icon } from './icons';
 import { pack } from '../lang';
 
@@ -51,11 +53,19 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
   const [attempt, setAttempt] = useState(0);
   /** Erkannter Text zum Korrigieren („Falsch verstanden?“): öffnet das Textfeld statt des Mikrofons */
   const [prefill, setPrefill] = useState<string | undefined>(undefined);
+  /** Nächstes Mikrofon direkt starten (Knopf „Nochmal versuchen“ / „Jetzt nachsprechen“ ist das nötige Antippen) */
+  const [micNow, setMicNow] = useState(false);
   const played = useRef(false);
   const solutions = useMemo(() => [s.text, ...s.alt], [s]);
+  /** Ganzer Satz richtig erkannt: Aufnahme endet ohne „Fertig“ */
+  const accept = (t: string) => isCompleteAnswer(t, solutions, vocab);
+  /** Phase wechseln und das Mikrofon im selben Antippen starten (iPhone verlangt das) */
+  const toMic = (next: Phase) => {
+    flushSync(() => { setMicNow(true); setAttempt((n) => n + 1); setPhase(next); });
+  };
 
   /** Lösung pro Aufgabe nur einmal automatisch vorlesen */
-  const playOnce = (text: string) => { if (!played.current) { played.current = true; setTimeout(() => sayEs(text), 250); } };
+  const playOnce = (text: string) => { if (!played.current) { played.current = true; setTimeout(() => { if (!isRecording()) sayEs(text); }, 250); } };
 
   const showFeedback = (r: MatchResult) => {
     if (r.verdict === 'fast' && !firstTry) {
@@ -83,6 +93,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
 
   const onAnswer = (a: Answer) => {
     setPrefill(undefined);
+    setMicNow(false);
     if (a.self) {
       setSelfVerdict(a.self);
       if (a.self === 'richtig') { onDone({ verdict: 'richtig', hintLevel: hint, self: true }); return; }
@@ -93,7 +104,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
     setSaid(text);
     const r = compareAnswer(text, solutions, vocab);
     // Kleine Tipp- oder Hörfehler (Wort sehr ähnlich): grün werten, nur Schreib-Hinweis zeigen
-    if (r.verdict === 'unklar' && r.doubts.every((d) => isNear(d.heard.toLowerCase(), d.meant.toLowerCase()))) { showFeedback(resolveDoubts(r, true)); return; }
+    if (r.verdict === 'unklar' && isGreen(r)) { showFeedback(resolveDoubts(r, true)); return; }
     if (r.verdict === 'unklar') { setResult(r); setPhase('doubt'); return; }
     showFeedback(r);
   };
@@ -121,7 +132,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
               <div className="muted small">Jetzt selbst sagen.</div>
             </div>
           )}
-          {phase === 'ask' && <AnswerInput key={attempt} solution={s.text} onAnswer={onAnswer} initialText={prefill} />}
+          {phase === 'ask' && <AnswerInput key={attempt} solution={s.text} onAnswer={onAnswer} initialText={prefill} accept={accept} autoStart={micNow} />}
           {phase === 'ask' && allowHints && hint < 3 && (
             <button className="link hint-btn" onClick={() => { const n = hint + 1; setHint(n); if (n >= 3) playOnce(s.text); }}>
               <Icon name="bulb" size={18} />{hint === 0 ? 'Tipp zeigen' : hint === 1 ? 'Satzanfang zeigen' : 'Lösung zeigen'}
@@ -148,7 +159,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
           <div className="said">Verstanden: „{said}“</div>
           {firstDiff && <p>{diffHint(firstDiff, s, false, said)}</p>}
           <CorrectLink onClick={correct} />
-          <Btn big onClick={() => { setAttempt((n) => n + 1); setPhase('ask'); }}>Nochmal versuchen</Btn>
+          <Btn big onClick={() => toMic('ask')}>Nochmal versuchen</Btn>
           <button className="link muted" onClick={() => showFeedback({ ...firstTry, verdict: 'falsch' })}>Lösung zeigen</button>
         </Sheet>
       )}
@@ -179,7 +190,9 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
           {isOk && result.target !== s.text && <div className="muted small">Auch richtig. Üblicher: {s.text}</div>}
           {isOk && said && <SpellingHint said={said} target={result.target} />}
           <AudioButtons text={isOk ? result.target : s.text}>{isOk && <NoteToggle note={s.note} />}</AudioButtons>
-          <Btn big kind={isOk ? 'ok' : 'primary'} onClick={() => (isOk ? finish() : setPhase('repeat'))}>{isOk ? 'Weiter' : 'Jetzt nachsprechen'}</Btn>
+          {isOk
+            ? <NextButton onNext={finish} linger={secondOk || result.target !== s.text || (!!said && spellingHints(said, result.target).length > 0)} />
+            : <Btn big onClick={() => toMic('repeat')}><Icon name="mic" />Jetzt nachsprechen</Btn>}
         </Sheet>
       )}
 
@@ -195,9 +208,13 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       {phase === 'repeat' && (
         <>
           <AnswerInput
+            key={attempt}
             solution={s.text}
             label="Nachsprechen"
+            accept={accept}
+            autoStart={micNow}
             onAnswer={(a) => {
+              setMicNow(false);
               if (a.self) { setRepeatOk(a.self === 'richtig'); setPhase('repeated'); return; }
               const r = compareAnswer(a.text ?? '', solutions, vocab);
               setRepeatOk(r.verdict === 'richtig' || r.verdict === 'unklar');
@@ -210,7 +227,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       {phase === 'repeated' && (
         <Sheet ok={!!repeatOk} tone={repeatOk ? 'richtig' : null} title={repeatOk ? `${pack().ui.thatsIt} Genau so.` : 'Gut geübt'}>
           {!repeatOk && <p className="muted">Der Satz kommt bald wieder dran.</p>}
-          <Btn big kind={repeatOk ? 'ok' : 'primary'} onClick={finish}>Weiter</Btn>
+          {repeatOk ? <NextButton onNext={finish} /> : <Btn big onClick={finish}>Weiter</Btn>}
         </Sheet>
       )}
     </div>

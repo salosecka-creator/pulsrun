@@ -679,3 +679,12 @@ details > summary::-webkit-details-marker { display: none; }
 .streak-view:has(.reminder-offer) .streak-num { font-size: 3.2rem; margin-top: 0; }
 .streak-view:has(.reminder-offer) h1 { font-size: 1.35rem; margin: 4px 0 2px; }
 .streak-view .reminder-offer { margin-top: 18px; }
+
+/* Weiter-Knopf, der nach einer richtigen Antwort von selbst auslöst (Balken läuft durch) */
+.next-btn { position: relative; overflow: hidden; }
+.next-btn .next-label { position: relative; }
+.next-btn .auto-fill {
+  position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0);
+  background: rgba(255, 255, 255, 0.32); animation: auto-fill linear forwards;
+}
+@keyframes auto-fill { to { transform: scaleX(1); } }
