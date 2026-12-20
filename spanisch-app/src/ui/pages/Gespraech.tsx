@@ -1,11 +1,14 @@
 /**
  * Gesprächsbrücke: Auftrag für die Claude-App erzeugen und Ergebnis wieder einlesen.
+ * Wahlweise zum ganzen Thema oder zu einer einzelnen Lektion. Claude sagt nichts vor:
+ * Tipps gibt es nur auf Zuruf („Pista“), der Spickzettel in der App ist zugeklappt.
  */
 import { useMemo, useState } from 'react';
 import { buildPrompt, parseResult, type ParsedResult } from '../../core/claudeBridge';
 import { answerKey, profileQuestions } from '../../core/content';
 import { estimateLevel } from '../../core/progress';
-import type { Profile } from '../../core/types';
+import type { Lesson, Profile, Scenario, Sentence } from '../../core/types';
+import type { Content } from '../../core/content';
 import { Btn, Card, go, Header, sayEs, useCenterActive } from '../components';
 import { Icon } from '../icons';
 import { pack } from '../../lang';
@@ -31,7 +34,25 @@ export function profileSummary(p: Profile | null): string {
   return lines.join('\n');
 }
 
-export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
+/** Ohne Sternchen-Markierung (*so*) aus den Lektionstipps */
+const plain = (t: string) => t.replace(/\*/g, '');
+
+/** Mission zu einer Lektion: Ziele sind die wichtigsten eigenen Sätze, nur auf Deutsch (die Lösung sucht man selbst). */
+export function lessonMission(sc: Scenario, lesson: Lesson, content: Content) {
+  const ss = lesson.sentenceIds.map((id) => content.sentences.get(id)).filter((s): s is Sentence => !!s);
+  const own = ss.filter((s) => s.who === 'ich');
+  const goals = [...own].sort((a, b) => a.prio - b.prio).slice(0, 4).map((s) => `Auf ${pack().ui.name} sagen: „${s.de}“`);
+  return {
+    situation: sc.mission.situation,
+    goals,
+    focus: `${plain(lesson.tip.text)}${lesson.tip.bridge ? ` ${plain(lesson.tip.bridge)}` : ''}`,
+    targets: own.map((s) => s.text),
+    roleLines: ss.filter((s) => s.who === 'lokal').map((s) => s.text),
+    phrases: own.map((s) => s.id),
+  };
+}
+
+export function Gespraech({ scenarioId: initial, lessonId: initialLesson }: { scenarioId?: string; lessonId?: string }) {
   const app = useApp();
   const content = useContent();
   const recent = getRecent();
@@ -43,17 +64,24 @@ export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
   const [keepM, setKeepM] = useState<boolean[]>([]);
   const [keepF, setKeepF] = useState<boolean[]>([]);
   const [saved, setSaved] = useState<string | null>(null);
+  const [lessonId, setLessonId] = useState<string | null>(initialLesson ?? null);
+  const [showPhrases, setShowPhrases] = useState(false);
 
   const sc = content.scenarios.find((s) => s.id === scenarioId) ?? content.scenarios[0];
+  const lesson = sc.lessons.find((l) => l.id === lessonId);
+  const lm = lesson ? lessonMission(sc, lesson, content) : null;
+  const mission = lm ? { situation: lm.situation, goals: lm.goals } : sc.mission;
+  const phraseIds = lm ? lm.phrases : sc.mission.phrases;
   const prompt = useMemo(() => {
     const level = estimateLevel([...app.cards.values()], Date.now(), selfLevelOf(app.settings.selfLevel?.[pack().id]));
     const topErrors = app.errors.filter((e) => !e.resolved).sort((a, b) => b.count - a.count || b.lastAt - a.lastAt).slice(0, 5);
-    const sentences = recent.ids.map((id) => content.sentences.get(id)).filter((s) => s && s.scenario === sc.id).map((s) => s!.text).slice(0, 8);
+    const sentences = lm ? [] : recent.ids.map((id) => content.sentences.get(id)).filter((s) => s && s.scenario === sc.id && s.who === 'ich').map((s) => s!.text).slice(0, 8);
     return buildPrompt({
       region: app.settings.region, profile: app.profile, profileSummary: profileSummary(app.profile), levelLabel: level.label === 'A1' ? 'A1 bis A2' : level.label,
-      scenarioTopic: sc.claude.topic, roleplay: sc.claude.roleplay, mission: sc.mission, recentSentences: sentences, topErrors,
+      scenarioTopic: sc.claude.topic, roleplay: sc.claude.roleplay, mission, recentSentences: sentences, topErrors,
+      lesson: lesson && lm ? { title: lesson.title, focus: lm.focus, targets: lm.targets, roleLines: lm.roleLines } : undefined,
     });
-  }, [sc.id, app.cards, app.errors, app.profile, app.settings.region]);
+  }, [sc.id, lessonId, app.cards, app.errors, app.profile, app.settings.region]);
 
   const copyAndOpen = async () => {
     try {
@@ -86,22 +114,31 @@ export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
       <Header title="Mission: frei sprechen" />
       <div className="sc-tabs" ref={tabsRef}>
         {content.scenarios.map((x) => (
-          <button key={x.id} className={x.id === sc.id ? 'on' : ''} onClick={() => setScenarioId(x.id)}><span>{x.icon}</span>{x.title}</button>
+          <button key={x.id} className={x.id === sc.id ? 'on' : ''} onClick={() => { setScenarioId(x.id); setLessonId(null); setShowPhrases(false); }}><span>{x.icon}</span>{x.title}</button>
+        ))}
+      </div>
+      <div className="choices wrap lesson-pick">
+        <button className={`chip ${!lesson ? 'on' : ''}`} onClick={() => { setLessonId(null); setShowPhrases(false); }}>Ganzes Thema</button>
+        {sc.lessons.map((l, i) => (
+          <button key={l.id} className={`chip ${lesson?.id === l.id ? 'on' : ''}`} onClick={() => { setLessonId(l.id); setShowPhrases(false); }}>Lektion {i + 1}: {l.title}</button>
         ))}
       </div>
 
       <Card className="mission-card">
-        <div className="muted small">Deine Mission</div>
-        <h2>{sc.icon} {sc.title}</h2>
-        <p>{sc.mission.situation}</p>
+        <div className="muted small">Deine Mission{lesson ? ` · Lektion ${sc.lessons.indexOf(lesson) + 1}` : ''}</div>
+        <h2>{sc.icon} {lesson ? lesson.title : sc.title}</h2>
+        <p>{mission.situation}</p>
         <ul className="goals">
-          {sc.mission.goals.map((g, i) => <li key={i}><Icon name="check" size={18} />{g}</li>)}
+          {mission.goals.map((g, i) => <li key={i}><Icon name="check" size={18} />{g}</li>)}
         </ul>
       </Card>
 
       <Card>
-        <h3>Diese Sätze helfen dir</h3>
-        {sc.mission.phrases.map((id) => {
+        <button className="link phrases-toggle" onClick={() => setShowPhrases(!showPhrases)}>
+          <Icon name="book" size={18} />{showPhrases ? 'Spickzettel zuklappen' : 'Spickzettel aufklappen'}
+        </button>
+        <p className="small faint">{showPhrases ? 'Satz antippen zum Anhören.' : 'Erst selbst versuchen. Hier stehen die Lösungen, falls du gar nicht weiterkommst.'}</p>
+        {showPhrases && phraseIds.map((id) => {
           const ph = content.sentences.get(id);
           if (!ph) return null;
           return (
@@ -111,7 +148,6 @@ export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
             </div>
           );
         })}
-        <p className="small faint">Satz antippen zum Anhören.</p>
       </Card>
 
       <Card>
@@ -120,10 +156,10 @@ export function Gespraech({ scenarioId: initial }: { scenarioId?: string }) {
           <li><span>Unten auf <b>„Mission kopieren und Claude öffnen“</b> tippen.</span></li>
           <li><span>In Claude ins Textfeld tippen, <b>„Einsetzen“</b> wählen und senden.</span></li>
           <li><span>Rechts unten den <b>Sprachmodus</b> starten (Symbol mit den Linien). Claude erklärt kurz auf Deutsch, worum es geht, und fragt „{pack().claude.letsStart}“. Sag „{pack().claude.yes}“.</span></li>
-          <li><span>Jetzt auf {pack().ui.name} sprechen. Nach jeder Frage bekommst du einen Antwortanfang als Hilfe („{pack().claude.hintWord}“).</span></li>
+          <li><span>Jetzt frei auf {pack().ui.name} sprechen. Claude sagt dir nichts vor. Kommst du nicht weiter, sag „{pack().claude.hintWord}“: erst ein Stichwort, beim zweiten Mal ein Satzanfang.</span></li>
           <li><span>Am Ende <b>„Fertig“</b> sagen. Claude schreibt dir Merksätze und Fehler. Diese Nachricht kopieren und unten einfügen.</span></li>
         </ol>
-        <p className="small muted">Sprachbefehle im Gespräch: <span className="cmd">Hilfe</span> Erklärung auf Deutsch · <span className="cmd">{pack().claude.noHints}</span> ohne Hilfen · <span className="cmd">{pack().claude.withHints}</span> mit Hilfen · <span className="cmd">Fertig</span> beenden</p>
+        <p className="small muted">Sprachbefehle im Gespräch: <span className="cmd">{pack().claude.hintWord}</span> Stichwort · <span className="cmd">Hilfe</span> Erklärung auf Deutsch · <span className="cmd">Fertig</span> beenden</p>
         <Btn big onClick={copyAndOpen}><Icon name="copy" />Mission kopieren und Claude öffnen</Btn>
         {copied === 'ja' && <p className="ok-text">Kopiert. Jetzt in Claude einsetzen und senden.</p>}
         {copied === 'fehler' && <p className="warn">Kopieren hat nicht geklappt. Text unten lange antippen, „Alles auswählen“ und „Kopieren“.</p>}

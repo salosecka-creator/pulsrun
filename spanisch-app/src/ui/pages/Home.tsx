@@ -168,6 +168,7 @@ function LessonPanel({ lesson, index, scenarioId, status, onClose }: { lesson: L
         {!started && (
           <Btn big kind="ghost" onClick={() => go(`/einstufung/${scenarioId}/${lesson.id}`)}>Kann ich schon: kurz testen</Btn>
         )}
+        {started && <button className="link center-link" onClick={() => go(`/gespraech/${scenarioId}/${lesson.id}`)}>Diese Lektion frei mit Claude sprechen</button>}
         <button className="link center-link" onClick={() => go(`/spick/${scenarioId}`)}>Sätze im Spickzettel ansehen</button>
       </div>
     </div>

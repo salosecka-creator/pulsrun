@@ -66,13 +66,29 @@ describe('Gesprächsauftrag', () => {
 });
 
 describe('Gesprächsauftrag mit Mission und Hilfen', () => {
+  it('sagt nichts vor: Tipps nur auf Zuruf, Zielsätze nur für Claude', () => {
+    const p = buildPrompt({
+      region: 'es', profile: null, profileSummary: '', levelLabel: 'B1', scenarioTopic: 'Restaurant', roleplay: 'Kellner',
+      recentSentences: [], topErrors: [],
+      lesson: { title: 'Getränke bestellen', focus: 'Bestellen mit me pone', targets: ['Me pone una caña, por favor.'], roleLines: ['¿Qué os pongo?'] },
+    });
+    expect(p).toContain('Sag mir nie vor');
+    expect(p).toContain('Tipps nur auf Zuruf');
+    expect(p).not.toMatch(/häng eine kurze Hilfe an/);
+    expect(p).toContain('Zielsätze (nur für dich)');
+    expect(p).toContain('Me pone una caña, por favor.');
+    expect(p).toContain('Schwerpunkt dieser Lektion („Getränke bestellen“, nur für dich');
+    expect(p).toContain('¿Qué os pongo?');
+    expect(p).toContain('Niveau B1');
+    expect(parseResult(p).merksaetze.every((m) => m.es.startsWith('<'))).toBe(true);
+  });
   it('enthält Mission, Pista-Hilfe und Hilfe-Befehl', () => {
     const p = buildPrompt({
       region: 'mx', profile: null, profileSummary: '', levelLabel: 'A1 bis A2', scenarioTopic: 'Weg', roleplay: 'Einheimische',
       mission: { situation: 'Du suchst den Bahnhof.', goals: ['Nach dem Weg fragen', 'Nachfragen'] }, recentSentences: [], topErrors: [],
     });
     expect(p).toContain('Du suchst den Bahnhof.');
-    expect(p).toContain('Pista:');
+    expect(p).toContain('„Pista“');
     expect(p).toContain('„Hilfe“');
     expect(p).toContain('¿Empezamos?');
     expect(p).toContain('ustedes');

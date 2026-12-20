@@ -50,7 +50,7 @@ export function App() {
     case '': page = <Home />; break;
     case 'lernen': page = <Player key={arg} />; break;
     case 'profil': page = <Onboarding />; break;
-    case 'gespraech': page = <Gespraech key={arg} scenarioId={arg} />; break;
+    case 'gespraech': page = <Gespraech key={`${arg}/${arg2}`} scenarioId={arg} lessonId={arg2} />; break;
     case 'einfuehrung': page = <Einfuehrung />; break;
     case 'freihand': page = <Freihand />; break;
     case 'spick': page = <Spick key={arg} scenarioId={arg} />; break;
