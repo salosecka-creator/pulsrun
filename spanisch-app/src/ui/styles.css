@@ -656,3 +656,8 @@ details > summary::-webkit-details-marker { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .correct-link { display: flex; align-items: center; gap: 6px; margin: 2px 0 8px; }
+
+/* Gespräch mit Claude: Lektion wählen, Spickzettel zum Aufklappen */
+.lesson-pick { margin: -4px 0 12px; }
+.lesson-pick .chip { font-size: 0.86rem; padding: 8px 12px; }
+.phrases-toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }

@@ -113,7 +113,7 @@ export function Player() {
         lesson={lessonInfo(content, session, app.cards)}
         dialogTitle={session.dialogId && bonus === 'aus' ? dialogTitle(content, session.dialogId) : undefined}
         onDialog={() => setBonus('laeuft')}
-        onConversation={() => go(`/gespraech/${session.scenarioId || app.lastScenario}`)}
+        onConversation={() => go(`/gespraech/${session.scenarioId || app.lastScenario}${session.lessonId ? `/${session.lessonId}` : ''}`)}
         onMore={() => {
           const st = getState();
           const sc = session.scenarioId || st.lastScenario;
