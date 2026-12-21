@@ -25,9 +25,7 @@ export function go(path: string) {
  */
 export function sayEs(text: string, slow = false): Promise<void> {
   esSeq++;
-  const p = sayEsInner(text, slow);
-  esIdle = p.catch(() => undefined);
-  return p;
+  return sayEsInner(text, slow);
 }
 
 async function sayEsInner(text: string, slow: boolean): Promise<void> {
@@ -47,12 +45,10 @@ async function sayEsInner(text: string, slow: boolean): Promise<void> {
  * hört das Mikrofon ihn mit: Dann darf die Aufnahme nicht von selbst als „richtig“ enden.
  */
 let esSeq = 0;
-let esIdle: Promise<void> = Promise.resolve();
 export const esPlaybackSeq = () => esSeq;
-/** Wartet, bis der zuletzt gestartete Satz zu Ende vorgelesen ist (höchstens maxMs). */
-export function whenEsIdle(maxMs = 8000): Promise<void> {
-  return Promise.race([esIdle, new Promise<void>((r) => setTimeout(r, maxMs))]);
-}
+
+/** „Weniger tippen“ eingeschaltet? (Standard: an) */
+export const autoNextOn = () => getState().settings.autoNext !== false;
 
 /** Vorlesen auf Deutsch: natürliche Aufnahme (falls vorhanden), sonst Handystimme. */
 export async function sayDe(text: string): Promise<void> {
@@ -401,36 +397,29 @@ export function Sheet({ ok, title, children, tone }: { ok: boolean; title: strin
 }
 
 /**
- * „Weiter“ nach einer richtigen Antwort, das von selbst auslöst: erst wird die Lösung zu Ende vorgelesen,
- * dann läuft ein kurzer Balken im Knopf durch. Jedes Antippen irgendwo hält an (z. B. um ein Wort nachzuschlagen
- * oder die Lösung nochmal zu hören); danach geht es nur per Knopf weiter. Abschaltbar in den Einstellungen.
+ * „Weiter“ nach einer richtigen Antwort, das von selbst auslöst: Ein kurzer Balken läuft im Knopf durch
+ * (knapp eine Sekunde, mit Zusatzhinweis etwas länger), dann geht es weiter. Wer früher weiter will, tippt drauf.
+ * Jedes Antippen woanders hält an (z. B. um ein Wort nachzuschlagen oder die Lösung anzuhören);
+ * danach geht es nur per Knopf weiter. Abschaltbar in den Einstellungen.
  */
 export function NextButton({ onNext, label = 'Weiter', kind = 'ok', auto = true, linger = false }: {
   onNext: () => void; label?: string; kind?: 'ok' | 'primary'; auto?: boolean; linger?: boolean;
 }) {
-  const enabled = auto && getState().settings.autoNext !== false;
-  const [phase, setPhase] = useState<'warten' | 'laeuft' | 'aus'>(enabled ? 'warten' : 'aus');
-  const ms = linger ? 2600 : 1300;
+  const enabled = auto && autoNextOn();
+  const [phase, setPhase] = useState<'laeuft' | 'aus'>(enabled ? 'laeuft' : 'aus');
+  const ms = linger ? 1800 : 850;
   const next = useRef(onNext);
   next.current = onNext;
   useEffect(() => {
     if (!enabled) return;
     let stopped = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const stop = () => { stopped = true; if (timer) clearTimeout(timer); setPhase('aus'); };
-    // Lösung startet kurz nach dem Feld (siehe SpeakTask.playOnce), deshalb erst einen Moment warten
-    const start = setTimeout(async () => {
-      await whenEsIdle();
-      if (stopped) return;
-      setPhase('laeuft');
-      timer = setTimeout(() => { if (!stopped) { stopped = true; next.current(); } }, ms);
-    }, 450);
+    const timer = setTimeout(() => { if (!stopped) { stopped = true; next.current(); } }, ms);
+    const stop = () => { stopped = true; clearTimeout(timer); setPhase('aus'); };
     document.addEventListener('pointerdown', stop, true);
     document.addEventListener('keydown', stop, true);
     return () => {
       stopped = true;
-      clearTimeout(start);
-      if (timer) clearTimeout(timer);
+      clearTimeout(timer);
       document.removeEventListener('pointerdown', stop, true);
       document.removeEventListener('keydown', stop, true);
     };

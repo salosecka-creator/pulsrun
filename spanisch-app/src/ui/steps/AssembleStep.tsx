@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import type { Step } from '../../core/session';
 import { compareAnswer } from '../../core/match';
-import { Aus, BottomBar, Btn, NextButton, sayEs, Sheet, TappableText, TaskHead } from '../components';
+import { Aus, autoNextOn, BottomBar, Btn, NextButton, sayEs, Sheet, TappableText, TaskHead } from '../components';
 import { getState, recordPractice } from '../store';
 import { pack } from '../../lang';
 import { tasks, type StepProps } from './common';
@@ -21,7 +21,7 @@ export function AssembleStep({ step, content, onComplete, onLookup }: StepProps 
     const r = compareAnswer(answer, [s.text, ...s.alt], content.vocab);
     const ok = r.verdict === 'richtig';
     setChecked(ok);
-    sayEs(s.text);
+    if (!ok || !autoNextOn()) sayEs(s.text);
     await recordPractice({ sid: s.id, kind: 'assemble', verdict: ok ? 'richtig' : 'falsch', hintLevel: 0, diffs: r.diffs, said: answer, expected: s.text });
   };
   // Alle Bausteine gelegt: kurz danach von selbst prüfen (Antippen eines gelegten Bausteins nimmt ihn zurück und stoppt das)

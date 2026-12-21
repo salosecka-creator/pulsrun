@@ -9,7 +9,7 @@ import { setIntroSeen } from '../store';
 const SLIDES: { icon: IconName; tone: string; title: string; text: string }[] = [
   { icon: 'mic', tone: 'coral', title: 'Du sprichst', text: 'In fast jeder Übung sagst du den Satz laut: Mikrofon antippen und sprechen. Stimmt der Satz, geht es von selbst weiter. Sonst tippst du auf „Fertig“ und siehst, was verstanden wurde. Klappt das Mikrofon nicht, kannst du tippen.' },
   { icon: 'ear', tone: 'violet', title: 'Du verstehst echte Antworten', text: 'Kellner, Passanten und neue Bekannte reden in normalem Tempo. Du lernst, sie zu verstehen. Jedes Wort kannst du antippen und nachschlagen.' },
-  { icon: 'repeat', tone: 'teal', title: 'Die App merkt sich alles', text: 'Fehler und schwierige Sätze kommen genau dann wieder, wenn du sie fast vergessen hättest. Jede Einheit beginnt mit deinen Fehlern vom letzten Mal.' },
+  { icon: 'repeat', tone: 'teal', title: 'Die App merkt sich alles', text: 'Jede Einheit bleibt bei einem Thema und wird von leicht nach schwer anspruchsvoller. Zwischendurch kommt eine kurze Wiederholung mit Sätzen, die noch wackeln, genau dann, wenn du sie fast vergessen hättest.' },
   { icon: 'chat', tone: 'sun', title: 'Dann frei sprechen', text: 'Nach ein paar Lektionen übst du in der Claude-App ein echtes Gespräch zur Situation. Charla erstellt dir dafür eine Mission.' },
 ];
 

@@ -688,3 +688,6 @@ details > summary::-webkit-details-marker { display: none; }
   background: rgba(255, 255, 255, 0.32); animation: auto-fill linear forwards;
 }
 @keyframes auto-fill { to { transform: scaleX(1); } }
+
+/* Abschnitt „Kurze Wiederholung“ farblich abgesetzt */
+.phase-label.phase-mini { color: var(--sun); }

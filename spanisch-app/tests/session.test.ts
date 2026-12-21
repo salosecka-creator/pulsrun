@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildContent } from '../src/core/content';
-import { buildSession, findSentenceWithWord, freshForSession, isFresh, lessonStatus, nextLesson, pickMerksaetze } from '../src/core/session';
+import { buildSession, difficulty, findSentenceWithWord, freshForSession, isFresh, lessonStatus, nextLesson, pickMerksaetze } from '../src/core/session';
 import { buildPlacement, knownLessons } from '../src/core/placement';
 import { markKnown, newCardState, Rating, reviewCard, type CardState } from '../src/core/srs';
 import { computeStreak, dayKey, estimateLevel, lastDays } from '../src/core/progress';
@@ -88,7 +88,7 @@ describe('Einheit zusammenstellen', () => {
     expect(lessonStatus(l.sentenceIds, cards).stars).toBe(3);
   });
 
-  it('offene Sätze früherer Lektionen kommen in der nächsten Einheit im Aufwärmen zuerst', () => {
+  it('offene Sätze früherer Lektionen kommen in der kurzen Wiederholung zwischendurch, nicht am Anfang', () => {
     const [l1, l2] = content.scenarios.find((x) => x.id === 'restaurante')!.lessons;
     const cards = new Map<string, CardState>();
     for (const id of l1.sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0 - 86_400_000 * 2));
@@ -96,8 +96,15 @@ describe('Einheit zusammenstellen', () => {
     cards.set(miss, reviewCard(newCardState(miss, t0), Rating.Again, t0 - 86_400_000 * 2));
     const s = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', now: t0, rng });
     expect(s.lessonId).toBe(l2.id);
-    const firstPractice = s.steps.find((x) => 'sid' in x);
-    expect(firstPractice && 'sid' in firstPractice ? firstPractice.sid : '').toBe(miss);
+    // Thema zuerst: Abschnitt, Tipp, dann die neuen Sätze
+    expect(s.steps[0]).toMatchObject({ kind: 'section', phase: 'thema' });
+    expect(s.steps[1]).toMatchObject({ kind: 'tip' });
+    expect(s.steps[2]).toMatchObject({ kind: 'repeat' });
+    const kinds = s.steps.map((x) => (x.kind === 'section' ? x.phase : x.kind));
+    const mini = kinds.indexOf('mini');
+    expect(mini).toBeGreaterThan(kinds.lastIndexOf('repeat'));
+    expect(mini).toBeLessThan(kinds.indexOf('anwenden'));
+    expect(s.steps[mini + 1]).toMatchObject({ sid: miss, review: true });
   });
 
   it('neue Sätze gleichmäßig verteilen: 3 bis 5 pro Einheit', () => {
@@ -111,7 +118,7 @@ describe('Einheit zusammenstellen', () => {
     expect(freshForSession([], 5)).toHaveLength(0);
   });
 
-  it('kurze Einheit: höchstens 16 Übungen, jeder Satz höchstens zweimal, auch mit vielen fälligen Sätzen und Fehlern', () => {
+  it('kurze Einheit: höchstens 16 Übungen, jeder Satz höchstens zweimal (plus Erkennen), auch mit vielen fälligen Sätzen und Fehlern', () => {
     const later = t0 + 30 * 86_400_000;
     const cards = new Map<string, CardState>();
     for (const sc of content.scenarios.slice(0, 3)) for (const l of sc.lessons.slice(0, 2)) for (const id of l.sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
@@ -121,20 +128,77 @@ describe('Einheit zusammenstellen', () => {
       const practice = s.steps.filter((x) => x.kind !== 'section' && x.kind !== 'tip' && x.kind !== 'merksaetze');
       expect(practice.length).toBeLessThanOrEqual(16);
       const count = new Map<string, number>();
-      for (const x of practice) if ('sid' in x) count.set(x.sid, (count.get(x.sid) ?? 0) + 1);
+      // Auswahl (Erkennen) ist nur ein kurzes Antippen und zählt hier nicht mit
+      for (const x of practice) if ('sid' in x && x.kind !== 'choose') count.set(x.sid, (count.get(x.sid) ?? 0) + 1);
       expect(Math.max(...count.values())).toBeLessThanOrEqual(2);
-      const warm = s.steps.filter((x) => 'sid' in x && !s.newIds.includes(x.sid)).length;
-      expect(warm).toBeGreaterThanOrEqual(2);
-      expect(warm).toBeLessThanOrEqual(6);
+      // Kurze Wiederholung: 0 bis 3 Sätze, aus anderen Themen höchstens einer
+      const review = s.steps.filter((x) => 'review' in x && x.review).map((x) => ('sid' in x ? x.sid : ''));
+      expect(review.length).toBeLessThanOrEqual(3);
+      expect(review.filter((id) => content.sentences.get(id)!.scenario !== sc.id).length).toBeLessThanOrEqual(1);
+      // Vor dem Thema kommt nichts: erste Übung ist der Tipp
+      expect(s.steps.find((x) => x.kind !== 'section')).toMatchObject({ kind: 'tip' });
     }
   });
 
-  it('beginnt mit eigenen Fehlern und Merksätzen', () => {
-    const err: ErrorEntry = { id: 'e1', sentenceId: 'cam-17', said: 'puede hablo', expected: 'puede hablar', type: 'infinitiv', source: 'uebung', firstAt: t0, lastAt: t0, count: 1, fixedStreak: 0, resolved: false };
-    const s = buildSession({ content, cards: new Map(), errors: [err], merksaetze: ['res-29'], scenarioId: 'restaurante', now: t0, rng });
-    expect(s.steps[0]).toMatchObject({ kind: 'section', phase: 'aufwaermen' });
-    const warm = s.steps.slice(1, 3).map((x) => ('sid' in x ? x.sid : ''));
-    expect(warm).toEqual(['cam-17', 'res-29']);
+  it('erste Lektion eines Themas: nur dieses Thema, auch wenn es Fehler und Merksätze aus anderen Themen gibt', () => {
+    const cards = new Map<string, CardState>();
+    for (const l of content.scenarios.find((x) => x.id === 'restaurante')!.lessons) for (const id of l.sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    const err: ErrorEntry = { id: 'e1', sentenceId: 'res-12', said: 'x', expected: 'y', type: 'wortschatz', source: 'uebung', firstAt: t0, lastAt: t0, count: 1, fixedStreak: 0, resolved: false };
+    const s = buildSession({ content, cards, errors: [err], merksaetze: ['res-29', 'res-04'], scenarioId: 'camino', now: t0 + 30 * 86_400_000, rng });
+    expect(s.lessonId).toBe('cam-l1');
+    const ids = s.steps.filter((x) => 'sid' in x).map((x) => ('sid' in x ? x.sid : ''));
+    expect(ids.every((id) => content.sentences.get(id)!.scenario === 'camino')).toBe(true);
+    expect(s.steps.some((x) => x.kind === 'section' && x.phase === 'aufwaermen')).toBe(false);
+  });
+
+  it('eigene Fehler aus diesem Thema kommen in die kurze Wiederholung', () => {
+    const cards = new Map<string, CardState>();
+    for (const id of content.scenarios.find((x) => x.id === 'camino')!.lessons[0].sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    const err: ErrorEntry = { id: 'e1', sentenceId: 'cam-02', said: 'x', expected: 'y', type: 'wortschatz', source: 'uebung', firstAt: t0, lastAt: t0, count: 1, fixedStreak: 0, resolved: false };
+    const s = buildSession({ content, cards, errors: [err], merksaetze: [], scenarioId: 'camino', now: t0, rng });
+    expect(s.lessonId).toBe('cam-l2');
+    expect(s.steps.filter((x) => 'review' in x && x.review).map((x) => ('sid' in x ? x.sid : ''))).toContain('cam-02');
+  });
+
+  it('Aufbau von leicht nach schwer: kurze Sätze zuerst, Erkennen per Auswahl, dann hören, bauen, frei sagen', () => {
+    const s = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'camino', now: t0, rng });
+    const fresh = s.newIds.map((id) => content.sentences.get(id)!);
+    // Die erste Einheit der Lektion bekommt die leichtesten Sätze
+    const all = content.scenarios.find((x) => x.id === 'camino')!.lessons[0].sentenceIds.map((id) => difficulty(content.sentences.get(id)!));
+    expect(Math.max(...fresh.map(difficulty))).toBeLessThanOrEqual([...all].sort((a, b) => a - b)[fresh.length - 1]);
+    const repeats = s.steps.filter((x) => x.kind === 'repeat').map((x) => difficulty(content.sentences.get('sid' in x ? x.sid : '')!));
+    expect(repeats).toEqual([...repeats].sort((a, b) => a - b));
+    // Erste Lektion eines Themas: bis zu 3 Auswahl-Aufgaben, jede mit 3 verschiedenen Sätzen und genau einer richtigen
+    const choose = s.steps.filter((x) => x.kind === 'choose');
+    expect(choose.length).toBeGreaterThanOrEqual(2);
+    expect(choose.length).toBeLessThanOrEqual(3);
+    for (const c of choose) {
+      if (c.kind !== 'choose') continue;
+      // Auswahl kommt nach dem Einführen des Satzes, mit mindestens einem anderen Satz dazwischen (abwechselnd)
+      const at = s.steps.indexOf(c);
+      const intro = s.steps.findIndex((x) => x.kind === 'repeat' && x.sid === c.sid);
+      expect(at - intro).toBeGreaterThanOrEqual(2);
+      expect(new Set(c.options).size).toBe(3);
+      expect(c.options[c.answer]).toBe(content.sentences.get(c.sid)!.text);
+    }
+    // Selbst sagen: erst verstehen, dann bauen, dann frei sagen (kurze zuerst)
+    const after = s.steps.slice(s.steps.findIndex((x) => x.kind === 'section' && x.phase === 'anwenden') + 1).filter((x) => x.kind !== 'merksaetze');
+    const order = after.map((x) => x.kind);
+    const rank = { listen: 0, assemble: 1, recall: 2 } as Record<string, number>;
+    expect(order.map((k) => rank[k])).toEqual([...order.map((k) => rank[k])].sort((a, b) => a - b));
+    const recalls = after.filter((x) => x.kind === 'recall').map((x) => difficulty(content.sentences.get('sid' in x ? x.sid : '')!));
+    expect(recalls).toEqual([...recalls].sort((a, b) => a - b));
+  });
+
+  it('Vertiefen: kurze Wiederholung in der Mitte', () => {
+    const l = content.scenarios.find((x) => x.id === 'restaurante')!.lessons[1];
+    const cards = new Map<string, CardState>();
+    for (const sc of content.scenarios.filter((x) => x.id === 'restaurante')) for (const ll of sc.lessons.slice(0, 3)) for (const id of ll.sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    const s = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: l.id, now: t0 + 30 * 86_400_000, rng });
+    const kinds = s.steps.map((x) => (x.kind === 'section' ? x.phase : x.kind));
+    const mini = kinds.indexOf('mini');
+    expect(mini).toBeGreaterThan(kinds.indexOf('tip') + 1);
+    expect(mini).toBeLessThan(kinds.indexOf('merksaetze') - 1);
   });
 
   it('nächste Lektion folgt nach der ersten, aber erst wenn ihre Sätze selbst gesagt wurden', () => {
@@ -153,12 +217,16 @@ describe('Einheit zusammenstellen', () => {
     expect(isFresh(cards, 'b')).toBe(false);
   });
 
-  it('fällige Wiederholungen werden eingebaut', () => {
+  it('fällige Sätze aus anderen Themen: höchstens einer, nicht in der ersten Lektion eines Themas', () => {
     const cards = new Map<string, CardState>();
-    const c = reviewCard(newCardState('cam-02', t0), Rating.Good, t0);
-    cards.set('cam-02', c);
-    const s = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', now: t0 + 30 * 86_400_000, rng });
-    expect(s.steps.some((x) => 'sid' in x && x.sid === 'cam-02')).toBe(true);
+    for (const id of ['cam-02', 'cam-03']) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    const later = t0 + 30 * 86_400_000;
+    const first = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: 'res-l1', now: later, rng });
+    expect(first.steps.some((x) => 'sid' in x && x.sid.startsWith('cam-'))).toBe(false);
+    const second = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: 'res-l2', now: later, rng });
+    const other = second.steps.filter((x) => 'sid' in x && x.sid.startsWith('cam-'));
+    expect(other).toHaveLength(1);
+    expect(other[0]).toMatchObject({ review: true });
   });
 
   it('Hörverstehen hat 3 verschiedene Antworten mit genau einer richtigen', () => {

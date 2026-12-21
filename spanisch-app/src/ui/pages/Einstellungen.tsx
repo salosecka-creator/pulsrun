@@ -233,7 +233,7 @@ export function Einstellungen() {
           )}
         </Card>
       </details>
-      <p className="muted small center">Charla · privat · Lernstand nur auf diesem Gerät · Version 4</p>
+      <p className="muted small center">Charla · privat · Lernstand nur auf diesem Gerät · Version 5</p>
     </div>
   );
 }

@@ -135,14 +135,21 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
       // Lief inzwischen ein Satz über den Lautsprecher, hat das Mikrofon ihn womöglich mitgehört
       if (!autoOn || esPlaybackSeq() !== playsAtStart) return false;
       if (!accept!(join(detectCommand(t).rest))) return false;
-      autoTimer.current = setTimeout(() => { autoTimer.current = null; if (listener.current === l) done(); }, wait);
+      autoTimer.current = setTimeout(() => {
+        autoTimer.current = null;
+        if (listener.current !== l) return;
+        // Der Text steht schon fest: sofort auswerten, nicht auf das Ende der Erkennung warten (Safari braucht dafür oft eine Weile)
+        listener.current = null;
+        l.abort();
+        deliver(t);
+      }, wait);
       return true;
     };
     const l = new Listener(speechLangFor(getState().settings.region), {
       onText: (t) => {
         setLive(t);
         if (detectCommand(t).command === 'listo') { done(); return; }
-        checkAuto(t, 700);
+        checkAuto(t, 450);
       },
       onListening: setMicOn,
       onPause: (t) => {
