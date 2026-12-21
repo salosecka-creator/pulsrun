@@ -27,7 +27,7 @@ export function Ueben() {
           <h2>Wiederholen</h2>
           <p className="muted">
             {due.length
-              ? `${due.length} ${due.length === 1 ? 'Satz ist' : 'Sätze sind'} jetzt fällig. Jeder kommt kurz bevor du ihn vergessen würdest.`
+              ? `${due.length} ${due.length === 1 ? 'Satz ist' : 'Sätze sind'} jetzt fällig.`
               : nextAt
                 ? `Gerade ist nichts fällig. Die nächste Wiederholung kommt ${whenText(nextAt)}.`
                 : 'Noch nichts zu wiederholen. Lerne zuerst ein paar Sätze im Lernpfad.'}

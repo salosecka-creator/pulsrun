@@ -122,13 +122,53 @@ export function Badge({ children, tone = 'grey' }: { children: ReactNode; tone?:
   return <span className={`badge badge-${tone}`}>{children}</span>;
 }
 
+/** Tonlage des Satzes (nur wenn sie zählt). Wer spricht, sagt schon der Auftrag. */
 export function RegisterBadge({ s }: { s: Sentence }) {
   return (
     <>
-      {s.who === 'lokal' ? <Badge tone="violet">Einheimische sagen</Badge> : <Badge tone="teal">Du sagst</Badge>}
       {s.reg === 'formell' && <Badge>förmlich</Badge>}
       {s.reg === 'locker' && <Badge>locker</Badge>}
     </>
+  );
+}
+
+/**
+ * Ausgangssatz einer Aufgabe als Sprechblase mit Lautsprecher. Bewusst keine Karte: So hebt er sich klar
+ * von den Antworten (Karten mit Rahmen) ab. Der Lautsprecher liest ihn vor.
+ */
+export function Prompt({ text, badges, onSpeak, lang = 'de' }: { text: ReactNode; badges?: ReactNode; onSpeak?: () => void; lang?: string }) {
+  return (
+    <div className="prompt">
+      {badges && <div className="prompt-badges">{badges}</div>}
+      <div className="prompt-row">
+        {onSpeak
+          ? <button className="prompt-speaker" aria-label="Vorlesen" onClick={onSpeak}><Icon name="speaker" size={22} /></button>
+          : <span className="prompt-speaker" aria-hidden><Icon name="chat" size={22} /></span>}
+        <div className="prompt-bubble" lang={lang}>{text}</div>
+      </div>
+    </div>
+  );
+}
+
+/** Antwortmöglichkeiten; nach dem Prüfen Haken an der richtigen, Kreuz an der falsch gewählten, Rest blass */
+export function Options({ options, picked, answer, checked, onPick, lang }: {
+  options: ReactNode[]; picked: number | null; answer: number; checked: boolean; onPick: (i: number) => void; lang?: string;
+}) {
+  return (
+    <div className={`options ${checked ? 'checked' : ''}`}>
+      {options.map((o, i) => {
+        const right = checked && i === answer;
+        const wrong = checked && picked === i && i !== answer;
+        return (
+          <button key={i} disabled={checked} lang={lang} onClick={() => onPick(i)}
+            className={`option ${!checked && picked === i ? 'picked' : ''} ${right ? 'right' : ''} ${wrong ? 'wrong' : ''}`}>
+            <span className="option-text">{o}</span>
+            {right && <Icon name="check" size={20} />}
+            {wrong && <Icon name="x" size={20} />}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 

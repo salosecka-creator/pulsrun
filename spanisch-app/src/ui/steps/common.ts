@@ -30,8 +30,8 @@ export function tasks(): Record<string, TaskInfo> {
         'Tipp auf ein Wort, um seine Bedeutung zu sehen.',
       ] },
     },
-    choose: { icon: 'bulb', tone: 'teal', title: 'Welcher Satz passt?', sub: `Was heißt das auf ${L}? Tipp auf den passenden Satz.` },
-    hear: { icon: 'ear', tone: 'violet', title: 'So klingt es bei Einheimischen', sub: 'Hör zu und merk dir die Bedeutung.' },
+    choose: { icon: 'bulb', tone: 'teal', title: 'Welcher Satz passt?' },
+    hear: { icon: 'ear', tone: 'violet', title: 'So klingt es bei Einheimischen' },
     recall: {
       icon: 'chat', tone: 'teal', title: `Sag es auf ${L}`,
       coach: { key: 'recall', title: `Sag es auf ${L}`, steps: [
@@ -40,16 +40,16 @@ export function tasks(): Record<string, TaskInfo> {
         'Du hängst fest? „Tipp zeigen“ hilft zuerst mit einem Wort, dann mit dem Satzanfang, zuletzt mit der Lösung.',
       ] },
     },
-    fix: { icon: 'target', tone: 'sun', title: 'Sag es richtig', sub: 'Dieser Fehler stammt aus deinem Gespräch mit Claude.' },
+    fix: { icon: 'target', tone: 'sun', title: `Sag es richtig auf ${L}` },
     listen: {
-      icon: 'ear', tone: 'violet', title: 'Was hörst du?', sub: 'Tipp auf die passende Bedeutung.',
+      icon: 'ear', tone: 'violet', title: 'Was hörst du?',
       coach: { key: 'listen', title: 'Hörverstehen', steps: [
         'Jemand sagt etwas in normalem Tempo, wie im echten Leben.',
         'Tipp auf die Bedeutung, die passt.',
         'Zu schnell? „Langsam“ spielt es langsamer ab.',
       ] },
     },
-    assemble: { icon: 'book', tone: 'sun', title: 'Bau den Satz', sub: 'Tipp die Wörter in der richtigen Reihenfolge an.' },
+    assemble: { icon: 'book', tone: 'sun', title: 'Bau den Satz' },
     dialog: {
       icon: 'chat', tone: 'coral', title: 'Rollenspiel',
       coach: { key: 'dialog', title: 'Rollenspiel', steps: [

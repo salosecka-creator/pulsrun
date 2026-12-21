@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import type { Step } from '../../core/session';
 import { compareAnswer } from '../../core/match';
-import { Aus, autoNextOn, BottomBar, Btn, NextButton, sayEs, Sheet, TappableText, TaskHead } from '../components';
+import { Aus, autoNextOn, BottomBar, Btn, NextButton, Prompt, sayDe, sayEs, Sheet, TappableText, TaskHead } from '../components';
 import { getState, recordPractice } from '../store';
 import { pack } from '../../lang';
 import { tasks, type StepProps } from './common';
@@ -34,11 +34,11 @@ export function AssembleStep({ step, content, onComplete, onLookup }: StepProps 
   return (
     <div>
       <TaskHead info={tasks().assemble} />
-      <div className="prompt-card"><div className="big-de">{s.de}</div></div>
-      <div className="assembled">{picked.length ? picked.map((i, k) => (
+      <Prompt text={s.de} onSpeak={() => sayDe(s.de)} />
+      <div className={`assembled ${checked === null ? '' : checked ? 'right' : 'wrong'}`} lang={pack().id}>{picked.map((i, k) => (
         <button key={k} className="tile on" disabled={checked !== null} onClick={() => setPicked(picked.filter((x) => x !== i))}>{step.tiles[i]}</button>
-      )) : <span className="faint small">Tipp die Wörter unten an.</span>}</div>
-      <div className="tiles">
+      ))}</div>
+      <div className="tiles" lang={pack().id}>
         {step.tiles.map((t, i) => (
           <button key={i} className="tile" disabled={picked.includes(i) || checked !== null} onClick={() => setPicked([...picked, i])}>{t}</button>
         ))}
