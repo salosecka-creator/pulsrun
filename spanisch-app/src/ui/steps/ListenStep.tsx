@@ -3,7 +3,7 @@
  */
 import { useEffect, useState } from 'react';
 import type { Step } from '../../core/session';
-import { AudioButtons, Aus, BottomBar, Btn, NextButton, NoteToggle, sayEs, Sheet, TappableText, TaskHead } from '../components';
+import { AudioButtons, Aus, Badge, BottomBar, Btn, NextButton, NoteToggle, Options, sayEs, Sheet, TappableText, TaskHead } from '../components';
 import { getState, recordPractice } from '../store';
 import { Icon } from '../icons';
 import { pack } from '../../lang';
@@ -26,18 +26,14 @@ export function ListenStep({ step, content, onComplete, onLookup }: StepProps & 
   };
   return (
     <div>
-      <TaskHead info={step.review ? { ...tasks().listen, sub: `Wiederholung · ${content.scenarios.find((x) => x.id === s.scenario)?.title ?? ''}` } : tasks().listen} />
+      <TaskHead info={tasks().listen} />
+      {step.review && <div className="badges"><Badge tone="violet">Wiederholung · {content.scenarios.find((x) => x.id === s.scenario)?.title ?? ''}</Badge></div>}
       <div className="listen-controls">
         <button className="big-play" onClick={() => sayEs(s.text)} aria-label="Nochmal anhören"><Icon name="speaker" size={48} /></button>
         <button className="big-play slow" onClick={() => { setUsedSlow(true); sayEs(s.text, true); }} aria-label="Langsam anhören"><Icon name="turtle" size={30} /></button>
       </div>
-      <div className="options">
-        {step.options.map((o, i) => (
-          <button key={i} disabled={checked}
-            className={`option ${!checked && picked === i ? 'picked' : ''} ${checked && i === step.answer ? 'right' : ''} ${checked && picked === i && !ok ? 'wrong' : ''}`}
-            onClick={() => (quick ? check(i) : setPicked(i))}>{o}</button>
-        ))}
-      </div>
+      <Options options={step.options} picked={picked} answer={step.answer} checked={checked}
+        onPick={(i) => (quick ? check(i) : setPicked(i))} />
       {!quick && !checked && <BottomBar><Btn big disabled={picked === null} onClick={() => picked !== null && check(picked)}>Prüfen</Btn></BottomBar>}
       {checked && (
         <Sheet ok={ok} title={ok ? pack().ui.exact : 'Gemeint war:'}>

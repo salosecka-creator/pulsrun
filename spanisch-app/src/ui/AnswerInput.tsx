@@ -194,7 +194,6 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
           <button className="mic" onClick={() => listen()} aria-label={label}><Icon name="mic" size={40} /></button>
           <button className="side-btn" onClick={() => setMode('selbst')} aria-label="Selbst vergleichen"><Icon name="ear" size={22} /><span>Vergleichen</span></button>
         </div>
-        <div className="hint">Antippen und sprechen</div>
       </BottomBar>
     );
   }
@@ -208,7 +207,7 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
           {rec === 'auswerten' && 'Einen Moment …'}
         </div>
         <button className={`live ${rec === 'hoert' ? '' : 'still'}`} onClick={edit} disabled={rec === 'auswerten'} aria-label="Erkannten Text korrigieren">
-          {shown ? <>„{shown}“</> : <span className="muted">{rec === 'hoert' ? (accept && settings.autoNext !== false ? 'Sprich jetzt. Stimmt der Satz, geht es von selbst weiter.' : `Sprich jetzt. Danach „Fertig“ tippen oder „${pack().ui.doneWord}“ sagen.`) : 'Noch nichts erkannt.'}</span>}
+          {shown ? <>„{shown}“</> : <span className="muted">{rec === 'hoert' ? (accept && settings.autoNext !== false ? 'Sprich jetzt …' : `Sprich jetzt. Danach „Fertig“ tippen oder „${pack().ui.doneWord}“ sagen.`) : 'Noch nichts erkannt.'}</span>}
         </button>
         {rec === 'pause' && <button className="btn btn-secondary btn-big" onClick={() => { setRec('hoert'); listener.current?.resume(); }}><Icon name="mic" />Weitersprechen</button>}
         <div className="row nowrap rec-actions">

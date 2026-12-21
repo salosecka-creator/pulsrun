@@ -4,8 +4,7 @@
  */
 import { useState } from 'react';
 import type { Step } from '../../core/session';
-import { AudioButtons, Aus, autoNextOn, BottomBar, Btn, NextButton, sayDe, sayEs, Sheet, TappableText, TaskHead } from '../components';
-import { Icon } from '../icons';
+import { AudioButtons, Aus, autoNextOn, BottomBar, Btn, NextButton, Options, Prompt, sayDe, sayEs, Sheet, TappableText, TaskHead } from '../components';
 import { recordPractice } from '../store';
 import { pack } from '../../lang';
 import { tasks, type StepProps } from './common';
@@ -28,17 +27,9 @@ export function ChooseStep({ step, content, onComplete, onLookup }: StepProps & 
   return (
     <div>
       <TaskHead info={tasks().choose} />
-      <div className="prompt-card">
-        <div className="big-de">{s.de}</div>
-        <button className="link small" onClick={() => sayDe(s.de)}><Icon name="speaker" size={16} /> Deutsch vorlesen</button>
-      </div>
-      <div className="options">
-        {step.options.map((o, i) => (
-          <button key={i} disabled={checked} lang={pack().id}
-            className={`option ${!checked && picked === i ? 'picked' : ''} ${checked && i === step.answer ? 'right' : ''} ${checked && picked === i && !ok ? 'wrong' : ''}`}
-            onClick={() => (quick ? check(i) : setPicked(i))}>{o}</button>
-        ))}
-      </div>
+      <Prompt text={s.de} onSpeak={() => sayDe(s.de)} />
+      <Options options={step.options} picked={picked} answer={step.answer} checked={checked} lang={pack().id}
+        onPick={(i) => (quick ? check(i) : setPicked(i))} />
       {!quick && !checked && <BottomBar><Btn big disabled={picked === null} onClick={() => picked !== null && check(picked)}>Prüfen</Btn></BottomBar>}
       {checked && (
         <Sheet ok={ok} title={ok ? pack().ui.exact : 'Richtig ist:'}>
