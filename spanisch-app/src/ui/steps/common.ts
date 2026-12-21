@@ -30,6 +30,7 @@ export function tasks(): Record<string, TaskInfo> {
         'Tipp auf ein Wort, um seine Bedeutung zu sehen.',
       ] },
     },
+    choose: { icon: 'bulb', tone: 'teal', title: 'Welcher Satz passt?', sub: `Was heißt das auf ${L}? Tipp auf den passenden Satz.` },
     hear: { icon: 'ear', tone: 'violet', title: 'So klingt es bei Einheimischen', sub: 'Hör zu und merk dir die Bedeutung.' },
     recall: {
       icon: 'chat', tone: 'teal', title: `Sag es auf ${L}`,

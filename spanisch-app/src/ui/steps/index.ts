@@ -4,6 +4,7 @@ export { TipStep } from './TipStep';
 export { RepeatStep } from './RepeatStep';
 export { RecallStep } from './RecallStep';
 export { ListenStep } from './ListenStep';
+export { ChooseStep } from './ChooseStep';
 export { AssembleStep } from './AssembleStep';
 export { DialogStep } from './DialogStep';
 export { ResultView, StreakView } from './ResultView';

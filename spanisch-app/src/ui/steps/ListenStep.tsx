@@ -26,7 +26,7 @@ export function ListenStep({ step, content, onComplete, onLookup }: StepProps & 
   };
   return (
     <div>
-      <TaskHead info={tasks().listen} />
+      <TaskHead info={step.review ? { ...tasks().listen, sub: `Wiederholung · ${content.scenarios.find((x) => x.id === s.scenario)?.title ?? ''}` } : tasks().listen} />
       <div className="listen-controls">
         <button className="big-play" onClick={() => sayEs(s.text)} aria-label="Nochmal anhören"><Icon name="speaker" size={48} /></button>
         <button className="big-play slow" onClick={() => { setUsedSlow(true); sayEs(s.text, true); }} aria-label="Langsam anhören"><Icon name="turtle" size={30} /></button>

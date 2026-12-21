@@ -161,7 +161,7 @@ function LessonPanel({ lesson, index, scenarioId, status, onClose }: { lesson: L
             {pending.slice(0, 4).map((id) => { const s = content.sentences.get(id); return s ? <li key={id}><b>{s.text}</b><span>{s.de}</span></li> : null; })}
           </ul>
         )}
-        {onlyOpen && <p className="muted small">{pending.length === 1 ? 'Sobald er einmal klappt, ist die Lektion geschafft. Er kommt auch von selbst im Aufwärmen dran.' : 'Sobald jeder einmal klappt, ist die Lektion geschafft. Sie kommen auch von selbst im Aufwärmen dran.'}</p>}
+        {onlyOpen && <p className="muted small">{pending.length === 1 ? 'Sobald er einmal klappt, ist die Lektion geschafft. Er kommt auch von selbst in der kurzen Wiederholung dran.' : 'Sobald jeder einmal klappt, ist die Lektion geschafft. Sie kommen auch von selbst in der kurzen Wiederholung dran.'}</p>}
         <Btn big onClick={() => startLesson(scenarioId, lesson.id)}>
           {done ? 'Vertiefen' : onlyOpen ? (pending.length === 1 ? 'Offenen Satz üben' : `Die ${pending.length} offenen Sätze üben`) : started ? 'Weiterlernen' : 'Lektion starten'}
         </Btn>

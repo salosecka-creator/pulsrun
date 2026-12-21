@@ -1,23 +1,25 @@
 /**
- * Baut eine kurze Lerneinheit (etwa 5 Minuten):
- * 1. Aufwärmen mit eigenen Fehlern, fälligen Sätzen und den Merksätzen vom letzten Mal
- * 2. Thema des Tages (kurzer Tipp)
- * 3. Neue Sätze hören und nachsprechen, danach selbst sagen
- * 4. Abschluss mit 3 Merksätzen, danach freiwillig das Rollenspiel
+ * Baut eine kurze Lerneinheit (etwa 5 Minuten), die beim Thema bleibt:
+ * 1. Thema (kurzer Tipp), neue Sätze hören und nachsprechen (kurze zuerst)
+ * 2. dazwischen erkennen per Auswahl
+ * 3. Kurze Wiederholung zwischendurch (Sätze, die noch wackeln)
+ * 4. Selbst sagen, von leicht nach schwer
+ * 5. Abschluss mit 3 Merksätzen, danach freiwillig das Rollenspiel
  */
 import type { Content } from './content';
 import type { ErrorEntry, Sentence } from './types';
 import { dueCards, isLearned, isStable, okTimes, type CardState } from './srs';
 import { normalize } from './text';
 
-export type Phase = 'aufwaermen' | 'thema' | 'anwenden' | 'wiederholen' | 'abschluss';
+export type Phase = 'aufwaermen' | 'thema' | 'mini' | 'anwenden' | 'wiederholen' | 'abschluss';
 
 export type Step =
   | { kind: 'section'; phase: Phase; title: string; text?: string }
   | { kind: 'tip'; lessonId: string }
   | { kind: 'repeat'; sid: string }
-  | { kind: 'recall'; sid: string }
-  | { kind: 'listen'; sid: string; options: string[]; answer: number }
+  | { kind: 'recall'; sid: string; review?: boolean }
+  | { kind: 'listen'; sid: string; options: string[]; answer: number; review?: boolean }
+  | { kind: 'choose'; sid: string; options: string[]; answer: number }
   | { kind: 'assemble'; sid: string; tiles: string[] }
   | { kind: 'dialog'; dialogId: string }
   | { kind: 'merksaetze' };
@@ -167,11 +169,56 @@ function forNextStar(ids: string[], cards: Map<string, CardState>, rng: () => nu
   return shuffle(ids, rng).sort((a, b) => score(a) - score(b));
 }
 
+/** Schwierigkeit eines Satzes: Wortzahl, weniger wichtige Sätze (prio 2, 3) etwas später */
+export function difficulty(s: Sentence): number {
+  const words = s.text.replace(/[¿?¡!.,;:]/g, ' ').split(/\s+/).filter(Boolean).length;
+  return words + (s.prio - 1) * 0.5;
+}
+
+/** Leichte Sätze zuerst; bei gleicher Schwierigkeit bleibt die Reihenfolge der Lektion. */
+export function easyFirst(ids: string[], content: Content): string[] {
+  const d = (id: string) => { const s = content.sentences.get(id); return s ? difficulty(s) : 99; };
+  return ids.map((id, i) => ({ id, i, d: d(id) })).sort((a, b) => a.d - b.d || a.i - b.i).map((x) => x.id);
+}
+
 /**
- * Eine Einheit dauert etwa 5 Minuten:
- * kurzes Aufwärmen (offene Sätze, Fehler, fällige Sätze, Merksätze), Tipp, 3 bis 5 neue Sätze (hören und
- * nachsprechen, danach selbst sagen). Jeder Satz kommt in einer Einheit höchstens zweimal dran; was nicht saß,
- * kommt in der nächsten Einheit wieder. Das Rollenspiel ist ein freiwilliges Extra am Ende.
+ * Erkennen (Auswahl): deutscher Satz, drei Sätze in der Lernsprache, einer passt.
+ * Ablenker zuerst aus den neuen Sätzen dieser Einheit, dann aus der Lektion, dann aus dem Thema.
+ */
+export function chooseStep(s: Sentence, content: Content, pool: Sentence[], rng: () => number = Math.random): Step {
+  const sameLesson = [...content.sentences.values()].filter((x) => x.lesson === s.lesson);
+  const sameTopic = [...content.sentences.values()].filter((x) => x.scenario === s.scenario);
+  const seen = new Set([normalize(s.text)]);
+  const distract: string[] = [];
+  for (const tier of [pool, sameLesson, sameTopic]) {
+    for (const x of shuffle(tier.filter((x) => x.id !== s.id && x.who === s.who && x.de !== s.de), rng)) {
+      if (distract.length >= 2) break;
+      const k = normalize(x.text);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      distract.push(x.text);
+    }
+  }
+  const options = shuffle([s.text, ...distract], rng);
+  return { kind: 'choose', sid: s.id, options, answer: options.indexOf(s.text) };
+}
+
+/** Übung für die kurze Wiederholung (markiert, damit sie als Wiederholung erkennbar ist) */
+function reviewStep(s: Sentence, content: Content, rng: () => number): Step {
+  const st = practiceStep(s, content, rng);
+  return st.kind === 'recall' || st.kind === 'listen' ? { ...st, review: true } : st;
+}
+
+/**
+ * Eine Einheit dauert etwa 5 Minuten und bleibt beim Thema. Sie steigert sich von leicht zu schwer:
+ * Tipp zum Thema, neue Sätze hören und nachsprechen (kurze zuerst), dazwischen erkennen per Auswahl, eine kurze Wiederholung
+ * (2 bis 3 Sätze, die noch wackeln), dann jeden neuen Satz selbst sagen (Hören, Bauen, dann frei sprechen, kurze zuerst).
+ * Jeder Satz kommt in einer Einheit höchstens zweimal frei dran; was nicht saß, kommt später wieder.
+ * Das Rollenspiel ist ein freiwilliges Extra am Ende.
+ *
+ * Kurze Wiederholung: zuerst Sätze dieses Themas (noch nie richtig gesagt, eigene Fehler, fällig, Merksätze).
+ * Ein Satz aus einem anderen Thema nur, wenn noch Platz ist, und nie in der ersten Lektion eines Themas.
+ * Alles andere Fällige gibt es gesammelt unter Üben › Wiederholen.
  *
  * Drei Arten, je nach Stand der Lektion:
  * - neu: es gibt noch nie gesagte Sätze
@@ -189,9 +236,11 @@ export function buildSession(input: SessionInput): Session {
   // Thema der Einheit: nächste offene Lektion (oder die gewählte)
   const sc = content.scenarios.find((x) => x.id === scenarioId)!;
   const lesson = (input.lessonId && sc.lessons.find((l) => l.id === input.lessonId)) || nextLesson(content, scenarioId, cards)!;
+  const lessonIdx = sc.lessons.indexOf(lesson);
   const known = (id: string) => content.sentences.has(id);
-  const open = lesson.sentenceIds.filter((id) => isFresh(cards, id) && known(id));
-  const pendingHere = lesson.sentenceIds.filter((id) => isPending(cards, id) && known(id));
+  // Leichte Sätze zuerst: die erste Einheit einer Lektion bekommt die kurzen, die nächste die längeren
+  const open = easyFirst(lesson.sentenceIds.filter((id) => isFresh(cards, id) && known(id)), content);
+  const pendingHere = easyFirst(lesson.sentenceIds.filter((id) => isPending(cards, id) && known(id)), content);
   const mode: 'neu' | 'nachholen' | 'vertiefen' = open.length ? 'neu' : pendingHere.length ? 'nachholen' : 'vertiefen';
   const fresh = mode === 'neu' ? freshForSession(open, maxNew)
     : mode === 'nachholen' ? pendingHere.slice(0, maxNew)
@@ -200,43 +249,66 @@ export function buildSession(input: SessionInput): Session {
   const used = new Set<string>(fresh);
   const deepen = mode === 'vertiefen';
 
-  // 1. Aufwärmen: wenige Sätze von früher, je weniger neue Sätze, desto mehr Wiederholung.
-  // Zuerst Sätze dieses Themas, die noch nie richtig saßen: So wird jede Lektion von selbst fertig.
-  const budget = input.maxReviews ?? (deepen ? 3 : Math.min(5, Math.max(2, 11 - 2 * freshS.length)));
-  const warm: Sentence[] = [];
-  const take = (id: string) => {
-    const s = get(id);
-    if (s && !used.has(s.id) && warm.length < budget) { warm.push(s); used.add(s.id); }
+  // Kurze Wiederholung: Sätze, die noch wackeln
+  const budget = input.maxReviews ?? (freshS.length >= 4 || deepen ? 2 : 3);
+  const cand: string[] = [];
+  const add = (id: string) => { if (!cand.includes(id) && !used.has(id) && known(id)) cand.push(id); };
+  sc.lessons.flatMap((l) => l.sentenceIds).filter((id) => isPending(cards, id)).forEach(add);
+  errors.filter((e) => !e.resolved).sort((a, b) => b.lastAt - a.lastAt).forEach((e) => add(e.sentenceId));
+  dueCards([...cards.values()], now).forEach((c) => add(c.id));
+  merksaetze.forEach(add);
+  const inTopic = (id: string) => get(id)!.scenario === scenarioId;
+  const topicStart = lessonIdx <= 0;
+  const review = [...cand.filter(inTopic), ...(topicStart ? [] : cand.filter((id) => !inTopic(id)).slice(0, 1))]
+    .slice(0, budget).map((id) => get(id)!);
+  const pushReview = () => {
+    if (!review.length) return;
+    const other = [...new Set(review.filter((s) => s.scenario !== scenarioId).map((s) => content.scenarios.find((x) => x.id === s.scenario)?.title).filter(Boolean))];
+    steps.push({ kind: 'section', phase: 'mini', title: 'Kurze Wiederholung', text: other.length ? `Auch aus: ${other.join(', ')}` : 'Sätze, die noch wackeln.' });
+    for (const s of review) steps.push(reviewStep(s, content, rng));
   };
-  const pendingElsewhere = sc.lessons.flatMap((l) => l.sentenceIds).filter((id) => isPending(cards, id));
-  for (const id of pendingElsewhere.slice(0, 2)) take(id);
-  const openErrors = errors.filter((e) => !e.resolved).sort((a, b) => b.lastAt - a.lastAt);
-  for (const e of openErrors.slice(0, 2)) take(e.sentenceId);
-  for (const c of dueCards([...cards.values()], now)) take(c.id);
-  for (const id of merksaetze) take(id);
-  if (warm.length) {
-    steps.push({ kind: 'section', phase: 'aufwaermen', title: 'Aufwärmen', text: 'Zum Start ein paar Sätze von früher.' });
-    for (const s of warm) steps.push(practiceStep(s, content, rng));
-  }
 
-  // 2. Thema und neue Sätze (oder Vertiefung, wenn alles geschafft ist)
-  const sectionText = mode === 'neu' ? `${freshS.length} Sätze: erst hören und nachsprechen, dann selbst sagen.`
+  // 1. Thema zuerst: Tipp, dann die Sätze dieser Einheit
+  const sectionText = mode === 'neu' ? `${freshS.length} Sätze: hören und nachsprechen, erkennen, dann selbst sagen.`
     : mode === 'nachholen' ? `${freshS.length === 1 ? 'Dieser Satz hat' : `Diese ${freshS.length} Sätze haben`} noch nicht geklappt. Danach ist die Lektion geschafft.`
     : 'Diese Sätze kennst du schon. Jetzt festigen wir sie.';
   steps.push({ kind: 'section', phase: 'thema', title: mode === 'neu' ? 'Neue Sätze' : mode === 'nachholen' ? 'Offene Sätze' : 'Vertiefen', text: sectionText });
   steps.push({ kind: 'tip', lessonId: lesson.id });
-  for (const s of freshS) steps.push(deepen ? practiceStep(s, content, rng) : { kind: 'repeat', sid: s.id });
 
-  // 3. Selbst sagen: jeder neue Satz genau einmal, gemischt
-  if (!deepen) {
-    steps.push({ kind: 'section', phase: 'anwenden', title: 'Selbst sagen', text: 'Jetzt ohne Vorlage.' });
-    const quiz = shuffle(freshS, rng);
-    // Offene Sätze selbst sagen statt zusammensetzen
-    const assembleCandidate = mode === 'neu' ? quiz.find((s) => s.who === 'ich' && s.text.split(/\s+/).length >= 4) : undefined;
-    for (const s of quiz) steps.push(s === assembleCandidate ? assembleStep(s, content, rng) : practiceStep(s, content, rng));
+  if (deepen) {
+    // Vertiefen: erste Hälfte, kurze Wiederholung, zweite Hälfte
+    const half = Math.ceil(freshS.length / 2);
+    for (const s of freshS.slice(0, half)) steps.push(practiceStep(s, content, rng));
+    pushReview();
+    for (const s of freshS.slice(half)) steps.push(practiceStep(s, content, rng));
+  } else {
+    // 2. Neue Sätze einführen und gleich per Auswahl erkennen, abwechselnd: Satz 1, Satz 2, Auswahl zu Satz 1,
+    // Satz 3, Auswahl zu Satz 2 ... (leichter Einstieg, Abwechslung, kurzer Abstand zum Abrufen).
+    // Am Anfang eines Themas etwas mehr Auswahl. Zuerst eigene Sätze; hat die Lektion kaum welche
+    // (nur Antworten von Einheimischen), auch diese, damit nicht nur Hören-Aufgaben hintereinander kommen.
+    const k = mode === 'neu' ? (lessonIdx <= 0 ? 3 : 2) : 0;
+    const picked = new Set([...freshS.filter((s) => s.who === 'ich'), ...freshS.filter((s) => s.who !== 'ich')].slice(0, k));
+    const toCheck = freshS.filter((s) => picked.has(s));
+    freshS.forEach((s, i) => {
+      steps.push({ kind: 'repeat', sid: s.id });
+      if (i > 0 && toCheck.length && freshS.indexOf(toCheck[0]) < i) steps.push(chooseStep(toCheck.shift()!, content, freshS, rng));
+    });
+    for (const s of toCheck) steps.push(chooseStep(s, content, freshS, rng));
+
+    // 3. Kurze Wiederholung zwischendurch
+    pushReview();
+
+    // 4. Selbst sagen: jeder Satz genau einmal, von leicht nach schwer (verstehen, bauen, frei sagen)
+    const own = freshS.filter((s) => s.who === 'ich');
+    steps.push({ kind: 'section', phase: 'anwenden', title: own.length ? 'Selbst sagen' : 'Verstehen', text: 'Jetzt ohne Vorlage.' });
+    const assembleCandidate = mode === 'neu' ? [...own].reverse().find((s) => s.text.split(/\s+/).length >= 4) : undefined;
+    const byDifficulty = (a: Sentence, b: Sentence) => difficulty(a) - difficulty(b);
+    for (const s of freshS.filter((x) => x.who !== 'ich')) steps.push(practiceStep(s, content, rng));
+    if (assembleCandidate) steps.push(assembleStep(assembleCandidate, content, rng));
+    for (const s of own.filter((x) => x !== assembleCandidate).sort(byDifficulty)) steps.push(practiceStep(s, content, rng));
   }
 
-  // 4. Abschluss
+  // 5. Abschluss
   steps.push({ kind: 'merksaetze' });
   // Rollenspiel als Extra erst, wenn mit dieser Einheit alle Sätze der Lektion eingeführt sind
   const lessonDone = mode !== 'neu' || open.length <= fresh.length;

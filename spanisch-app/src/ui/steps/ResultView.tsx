@@ -71,7 +71,7 @@ export function ResultView({ ids, content, stats, lesson, dialogTitle, onDialog,
         </div>
       </Card>
       <h3 className="section-h">Deine 3 Merksätze</h3>
-      <p className="muted small">Sie kommen in den nächsten Einheiten im Aufwärmen wieder.</p>
+      <p className="muted small">Sie kommen in einer der nächsten Einheiten in der kurzen Wiederholung wieder.</p>
       {ids.map((id) => {
         const s = content.sentences.get(id);
         if (!s) return null;

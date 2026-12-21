@@ -11,7 +11,7 @@ import { Btn, go, ProgressBar } from './components';
 import { Icon } from './icons';
 import { getSession, setRecent, setSession } from './sessionHolder';
 import { customFor, getState, setLastScenario, setMerksaetze, useApp, useContent } from './store';
-import { AssembleStep, DialogStep, ListenStep, RecallStep, RepeatStep, ResultView, StreakView, TipStep, type StepResult } from './steps';
+import { AssembleStep, ChooseStep, DialogStep, ListenStep, RecallStep, RepeatStep, ResultView, StreakView, TipStep, type StepResult } from './steps';
 
 export function startLesson(scenarioId: string, lessonId?: string) {
   const st = getState();
@@ -96,8 +96,9 @@ export function Player() {
     body = null;
   } else if (step.kind === 'tip') body = <TipStep key={idx} lessonId={step.lessonId} {...props} />;
   else if (step.kind === 'repeat') body = <RepeatStep key={idx} sid={step.sid} {...props} />;
-  else if (step.kind === 'recall') body = <RecallStep key={idx} sid={step.sid} {...props} />;
+  else if (step.kind === 'recall') body = <RecallStep key={idx} sid={step.sid} review={step.review} {...props} />;
   else if (step.kind === 'listen') body = <ListenStep key={idx} step={step} {...props} />;
+  else if (step.kind === 'choose') body = <ChooseStep key={idx} step={step} {...props} />;
   else if (step.kind === 'assemble') body = <AssembleStep key={idx} step={step} {...props} />;
   else if (step.kind === 'dialog') body = <DialogStep key={idx} dialogId={step.dialogId} {...props} />;
   else if (step.kind === 'merksaetze' && bonus === 'laeuft' && session.dialogId) {

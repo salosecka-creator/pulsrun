@@ -14,7 +14,7 @@ import { diffHint, personHint, sentenceTip } from '../core/hints';
 import type { Verdict } from '../core/srs';
 import { AnswerInput, type Answer } from './AnswerInput';
 import { isRecording } from '../services/speech';
-import { AudioButtons, Aus, Btn, NextButton, NoteToggle, Rich, sayEs, Sheet, TappableText } from './components';
+import { AudioButtons, Aus, autoNextOn, Btn, NextButton, NoteToggle, Rich, sayEs, Sheet, TappableText } from './components';
 import { Icon } from './icons';
 import { pack } from '../lang';
 
@@ -79,6 +79,8 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       setResult({ ...r, verdict: 'fast', diffs: firstTry.diffs, allDiffs: firstTry.allDiffs });
     } else setResult(r);
     setPhase('feedback');
+    // Richtig gesagt und „Weniger tippen“ an: nicht vorlesen, es geht gleich weiter (Anhören per Knopf)
+    if (r.verdict === 'richtig' && autoNextOn()) return;
     playOnce(r.verdict === 'richtig' ? r.target : s.text);
   };
 
