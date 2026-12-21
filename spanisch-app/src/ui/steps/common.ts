@@ -31,7 +31,6 @@ export function tasks(): Record<string, TaskInfo> {
       ] },
     },
     choose: { icon: 'bulb', tone: 'teal', title: 'Welcher Satz passt?' },
-    hear: { icon: 'ear', tone: 'violet', title: 'So klingt es bei Einheimischen' },
     recall: {
       icon: 'chat', tone: 'teal', title: `Sag es auf ${L}`,
       coach: { key: 'recall', title: `Sag es auf ${L}`, steps: [

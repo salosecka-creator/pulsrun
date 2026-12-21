@@ -17,8 +17,8 @@ describe('Einheit zusammenstellen', () => {
     const kinds = s.steps.map((x) => x.kind);
     expect(s.steps[0]).toMatchObject({ kind: 'section', phase: 'thema' });
     expect(kinds[1]).toBe('tip');
-    // Lektion 1 hat 10 Sätze: zwei kurze Einheiten mit je 5 neuen Sätzen
-    expect(kinds.filter((k) => k === 'repeat').length).toBe(5);
+    // Lektion 1 hat 10 Sätze: drei kurze Einheiten mit 4, 3 und 3 neuen Sätzen
+    expect(kinds.filter((k) => k === 'repeat').length).toBe(4);
     expect(kinds).not.toContain('build');
     // Jeder neue Satz wird danach genau einmal ganz selbst gesagt (abgefragt)
     const recalled = s.steps.filter((x) => x.kind === 'recall' || x.kind === 'assemble' || x.kind === 'listen').map((x) => ('sid' in x ? x.sid : ''));
@@ -26,19 +26,23 @@ describe('Einheit zusammenstellen', () => {
     expect(kinds).not.toContain('dialog');
     expect(kinds[kinds.length - 1]).toBe('merksaetze');
     expect(s.steps.some((x) => x.kind === 'section' && x.phase === 'aufwaermen')).toBe(false);
-    expect(s.newIds).toHaveLength(5);
+    expect(s.newIds).toHaveLength(4);
     expect(s.lessonId).toBe('res-l1');
     expect(s.dialogId).toBeUndefined();
   });
 
   it('Rollenspiel der Lektion: erst als freiwilliges Extra, wenn die Lektion mit dieser Einheit fertig ist', () => {
-    const first = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: 'res-l3', now: t0, rng });
-    expect(first.dialogId).toBeUndefined();
     const cards = new Map<string, CardState>();
-    for (const id of first.newIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
-    const second = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: 'res-l3', now: t0, rng });
-    expect(second.dialogId).toBe('res-d1');
-    expect(second.steps.some((x) => x.kind === 'dialog')).toBe(false);
+    const total = content.scenarios.find((x) => x.id === 'restaurante')!.lessons.find((l) => l.id === 'res-l3')!.sentenceIds.length;
+    let introduced = 0;
+    for (;;) {
+      const unit = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', lessonId: 'res-l3', now: t0, rng });
+      introduced += unit.newIds.length;
+      expect(unit.steps.some((x) => x.kind === 'dialog')).toBe(false);
+      if (introduced < total) { expect(unit.dialogId).toBeUndefined(); }
+      else { expect(unit.dialogId).toBe('res-d1'); break; }
+      for (const id of unit.newIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    }
   });
 
   it('Lektion mit offenen Sätzen: genau diese kommen dran, danach ist sie geschafft', () => {
@@ -102,8 +106,9 @@ describe('Einheit zusammenstellen', () => {
     expect(s.steps[2]).toMatchObject({ kind: 'repeat' });
     const kinds = s.steps.map((x) => (x.kind === 'section' ? x.phase : x.kind));
     const mini = kinds.indexOf('mini');
-    expect(mini).toBeGreaterThan(kinds.lastIndexOf('repeat'));
-    expect(mini).toBeLessThan(kinds.indexOf('anwenden'));
+    // In der Mitte: nach den ersten neuen Sätzen, vor den restlichen
+    expect(mini).toBeGreaterThan(kinds.indexOf('repeat'));
+    expect(mini).toBeLessThan(kinds.lastIndexOf('repeat'));
     expect(s.steps[mini + 1]).toMatchObject({ sid: miss, review: true });
   });
 
@@ -160,34 +165,46 @@ describe('Einheit zusammenstellen', () => {
     expect(s.steps.filter((x) => 'review' in x && x.review).map((x) => ('sid' in x ? x.sid : ''))).toContain('cam-02');
   });
 
-  it('Aufbau von leicht nach schwer: kurze Sätze zuerst, Erkennen per Auswahl, dann hören, bauen, frei sagen', () => {
+  it('Aufbau von leicht nach schwer: ein Satz nach dem anderen, nachsprechen, erkennen, dann schwerer anwenden', () => {
     const s = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'camino', now: t0, rng });
     const fresh = s.newIds.map((id) => content.sentences.get(id)!);
-    // Die erste Einheit der Lektion bekommt die leichtesten Sätze
+    expect(fresh.length).toBeLessThanOrEqual(4);
+    // Die erste Einheit der Lektion bekommt die leichtesten Sätze, in steigender Schwierigkeit
     const all = content.scenarios.find((x) => x.id === 'camino')!.lessons[0].sentenceIds.map((id) => difficulty(content.sentences.get(id)!));
     expect(Math.max(...fresh.map(difficulty))).toBeLessThanOrEqual([...all].sort((a, b) => a - b)[fresh.length - 1]);
     const repeats = s.steps.filter((x) => x.kind === 'repeat').map((x) => difficulty(content.sentences.get('sid' in x ? x.sid : '')!));
     expect(repeats).toEqual([...repeats].sort((a, b) => a - b));
-    // Erste Lektion eines Themas: bis zu 3 Auswahl-Aufgaben, jede mit 3 verschiedenen Sätzen und genau einer richtigen
-    const choose = s.steps.filter((x) => x.kind === 'choose');
-    expect(choose.length).toBeGreaterThanOrEqual(2);
-    expect(choose.length).toBeLessThanOrEqual(3);
-    for (const c of choose) {
-      if (c.kind !== 'choose') continue;
-      // Auswahl kommt nach dem Einführen des Satzes, mit mindestens einem anderen Satz dazwischen (abwechselnd)
-      const at = s.steps.indexOf(c);
-      const intro = s.steps.findIndex((x) => x.kind === 'repeat' && x.sid === c.sid);
-      expect(at - intro).toBeGreaterThanOrEqual(2);
-      expect(new Set(c.options).size).toBe(3);
-      expect(c.options[c.answer]).toBe(content.sentences.get(c.sid)!.text);
+    const practice = s.steps.filter((x) => x.kind !== 'section' && x.kind !== 'tip' && x.kind !== 'merksaetze');
+    for (const [i, x] of practice.entries()) {
+      if (x.kind !== 'repeat') continue;
+      // Gleich nach dem Nachsprechen: diesen Satz erkennen (3 verschiedene Sätze, genau einer richtig)
+      const c = practice[i + 1];
+      expect(c).toMatchObject({ kind: 'choose', sid: x.sid });
+      if (c.kind === 'choose') {
+        expect(new Set(c.options).size).toBe(3);
+        expect(c.options[c.answer]).toBe(content.sentences.get(c.sid)!.text);
+      }
+      // Danach eine Stufe schwerer: eigener Satz bauen oder frei sagen, Antwort von Einheimischen hören.
+      // Erst nachdem der nächste Satz eingeführt ist (kleiner Abstand), nie zwei unbekannte Sätze am Stück.
+      const later = practice.slice(i + 2).find((y) => 'sid' in y && y.sid === x.sid && y.kind !== 'choose')!;
+      const who = content.sentences.get(x.sid)!.who;
+      expect(who === 'ich' ? ['recall', 'assemble'] : ['listen']).toContain(later.kind);
+      const between = practice.slice(i + 2, practice.indexOf(later)).filter((y) => y.kind === 'repeat').length;
+      expect(between).toBeLessThanOrEqual(1);
     }
-    // Selbst sagen: erst verstehen, dann bauen, dann frei sagen (kurze zuerst)
-    const after = s.steps.slice(s.steps.findIndex((x) => x.kind === 'section' && x.phase === 'anwenden') + 1).filter((x) => x.kind !== 'merksaetze');
-    const order = after.map((x) => x.kind);
-    const rank = { listen: 0, assemble: 1, recall: 2 } as Record<string, number>;
-    expect(order.map((k) => rank[k])).toEqual([...order.map((k) => rank[k])].sort((a, b) => a - b));
-    const recalls = after.filter((x) => x.kind === 'recall').map((x) => difficulty(content.sentences.get('sid' in x ? x.sid : '')!));
-    expect(recalls).toEqual([...recalls].sort((a, b) => a - b));
+    // Nie zwei Einführungen direkt hintereinander
+    for (let i = 1; i < practice.length; i++) expect(practice[i].kind === 'repeat' && practice[i - 1].kind === 'repeat').toBe(false);
+  });
+
+  it('Lektion nur mit Antworten von Einheimischen: jeder Satz wird nachgesprochen, erkannt und gehört', () => {
+    const cards = new Map<string, CardState>();
+    for (const id of content.scenarios.find((x) => x.id === 'camino')!.lessons[0].sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
+    const s = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'camino', now: t0, rng });
+    expect(s.lessonId).toBe('cam-l2');
+    for (const id of s.newIds) {
+      const kinds = s.steps.filter((x) => 'sid' in x && x.sid === id).map((x) => x.kind);
+      expect(kinds).toEqual(['repeat', 'choose', 'listen']);
+    }
   });
 
   it('Vertiefen: kurze Wiederholung in der Mitte', () => {
