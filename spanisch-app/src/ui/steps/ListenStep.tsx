@@ -3,8 +3,8 @@
  */
 import { useEffect, useState } from 'react';
 import type { Step } from '../../core/session';
-import { AudioButtons, Aus, BottomBar, Btn, NoteToggle, sayEs, Sheet, TappableText, TaskHead } from '../components';
-import { recordPractice } from '../store';
+import { AudioButtons, Aus, BottomBar, Btn, NextButton, NoteToggle, sayEs, Sheet, TappableText, TaskHead } from '../components';
+import { getState, recordPractice } from '../store';
 import { Icon } from '../icons';
 import { pack } from '../../lang';
 import { tasks, type StepProps } from './common';
@@ -16,9 +16,13 @@ export function ListenStep({ step, content, onComplete, onLookup }: StepProps & 
   const [usedSlow, setUsedSlow] = useState(false);
   useEffect(() => { const t = setTimeout(() => sayEs(s.text), 350); return () => clearTimeout(t); }, [step.sid]);
   const ok = picked === step.answer;
-  const check = async () => {
+  /** „Weniger tippen“: Antippen einer Bedeutung ist die Antwort, ohne extra „Prüfen“ */
+  const [quick] = useState(() => getState().settings.autoNext !== false);
+  const check = async (i: number) => {
+    if (checked) return;
+    setPicked(i);
     setChecked(true);
-    await recordPractice({ sid: s.id, kind: 'listen', verdict: ok ? 'richtig' : 'falsch', hintLevel: usedSlow ? 1 : 0, expected: s.text });
+    await recordPractice({ sid: s.id, kind: 'listen', verdict: i === step.answer ? 'richtig' : 'falsch', hintLevel: usedSlow ? 1 : 0, expected: s.text });
   };
   return (
     <div>
@@ -31,17 +35,18 @@ export function ListenStep({ step, content, onComplete, onLookup }: StepProps & 
         {step.options.map((o, i) => (
           <button key={i} disabled={checked}
             className={`option ${!checked && picked === i ? 'picked' : ''} ${checked && i === step.answer ? 'right' : ''} ${checked && picked === i && !ok ? 'wrong' : ''}`}
-            onClick={() => setPicked(i)}>{o}</button>
+            onClick={() => (quick ? check(i) : setPicked(i))}>{o}</button>
         ))}
       </div>
-      {!checked && <BottomBar><Btn big disabled={picked === null} onClick={check}>Prüfen</Btn></BottomBar>}
+      {!quick && !checked && <BottomBar><Btn big disabled={picked === null} onClick={() => picked !== null && check(picked)}>Prüfen</Btn></BottomBar>}
       {checked && (
         <Sheet ok={ok} title={ok ? pack().ui.exact : 'Gemeint war:'}>
           <div className="es"><TappableText text={s.text} onLookup={onLookup} /></div>
           <Aus text={s.aus} />
           <div className="de">{s.de}</div>
           <AudioButtons text={s.text} compact><NoteToggle note={s.note} /></AudioButtons>
-          <Btn big kind={ok ? 'ok' : 'primary'} onClick={() => onComplete([{ sid: s.id, ok }])}>Weiter</Btn>
+          {ok ? <NextButton onNext={() => onComplete([{ sid: s.id, ok }])} />
+            : <Btn big onClick={() => onComplete([{ sid: s.id, ok }])}>Weiter</Btn>}
         </Sheet>
       )}
     </div>

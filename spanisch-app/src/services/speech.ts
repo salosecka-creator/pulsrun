@@ -184,6 +184,10 @@ export interface ListenerCallbacks {
   pick?: (alternatives: string[]) => string;
 }
 
+/** Läuft gerade eine Aufnahme (auch pausiert)? Dann darf nichts automatisch vorgelesen werden, sonst hört das Mikrofon mit. */
+let activeListener: object | null = null;
+export const isRecording = () => activeListener !== null;
+
 /**
  * Hört zu, bis stop() aufgerufen wird. Pausen beenden die Antwort NICHT:
  * - Android/Desktop: Beendet der Browser die Erkennung von sich aus, startet sie still neu.
@@ -215,6 +219,7 @@ export class Listener {
   }
 
   private emitDone() {
+    if (activeListener === this) activeListener = null;
     if (this.doneSent) return;
     this.doneSent = true;
     this.log(`fertig, Text: „${this.text}“`);
@@ -225,6 +230,7 @@ export class Listener {
     const Ctor = recognitionCtor();
     if (!Ctor) { this.cb.onUnavailable?.('Spracherkennung wird von diesem Browser nicht unterstützt.'); return; }
     this.Ctor = Ctor;
+    activeListener = this;
     this.active = true;
     this.stopping = false;
     this.doneSent = false;
@@ -280,6 +286,7 @@ export class Listener {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') {
         if (this.text) { this.active = false; this.cb.onPause?.(this.text); return; }
         this.active = false;
+        if (activeListener === this) activeListener = null;
         this.cb.onUnavailable?.(e.error === 'audio-capture' ? 'Kein Mikrofon gefunden.' : 'Mikrofon oder Spracherkennung ist nicht erlaubt (iPhone: Einstellungen › Datenschutz › Spracherkennung und Mikrofon).');
       }
     };
@@ -308,7 +315,7 @@ export class Listener {
       this.log(`Start fehlgeschlagen: ${String(err)}`);
       this.active = false;
       if (this.text) this.cb.onPause?.(this.text);
-      else this.cb.onUnavailable?.('Spracherkennung konnte nicht gestartet werden.');
+      else { if (activeListener === this) activeListener = null; this.cb.onUnavailable?.('Spracherkennung konnte nicht gestartet werden.'); }
     }
   }
 
@@ -337,6 +344,7 @@ export class Listener {
   }
 
   abort(): void {
+    if (activeListener === this) activeListener = null;
     this.active = false;
     this.stopping = true;
     if (this.silenceTimer) clearTimeout(this.silenceTimer);

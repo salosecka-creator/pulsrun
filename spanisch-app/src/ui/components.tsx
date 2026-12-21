@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { parseRich } from '../core/format';
 import { lookupWord } from '../core/content';
 import type { Sentence } from '../core/types';
-import { LANG, speak, speechLangFor, stopSpeaking, unlockAudio } from '../services/speech';
+import { isRecording, LANG, speak, speechLangFor, stopSpeaking, unlockAudio } from '../services/speech';
 import { playClip } from '../services/clips';
 import { playSound, setSoundsEnabled, type SoundName } from '../services/sounds';
 import { addReport, getState, markCoachSeen, saveSettings, useApp } from './store';
@@ -23,7 +23,14 @@ export function go(path: string) {
  * Vorlesen in der Lernsprache: zuerst die natürliche Aufnahme (falls vorhanden und eingeschaltet),
  * sonst die Stimme des Handys.
  */
-export async function sayEs(text: string, slow = false): Promise<void> {
+export function sayEs(text: string, slow = false): Promise<void> {
+  esSeq++;
+  const p = sayEsInner(text, slow);
+  esIdle = p.catch(() => undefined);
+  return p;
+}
+
+async function sayEsInner(text: string, slow: boolean): Promise<void> {
   const { settings } = getState();
   unlockAudio();
   stopSpeaking();
@@ -33,6 +40,18 @@ export async function sayEs(text: string, slow = false): Promise<void> {
   }
   const voiceName = settings.voices?.[settings.region] ?? (settings.region === 'mx' ? settings.voiceMx : settings.region === 'es' ? settings.voiceEs : undefined);
   return speak(text, { lang: speechLangFor(settings.region), rate: settings.rate * (slow ? 0.6 : 0.95), voiceName });
+}
+
+/**
+ * Zähler für vorgelesene Sätze in der Lernsprache. Läuft während einer Aufnahme ein Satz über den Lautsprecher,
+ * hört das Mikrofon ihn mit: Dann darf die Aufnahme nicht von selbst als „richtig“ enden.
+ */
+let esSeq = 0;
+let esIdle: Promise<void> = Promise.resolve();
+export const esPlaybackSeq = () => esSeq;
+/** Wartet, bis der zuletzt gestartete Satz zu Ende vorgelesen ist (höchstens maxMs). */
+export function whenEsIdle(maxMs = 8000): Promise<void> {
+  return Promise.race([esIdle, new Promise<void>((r) => setTimeout(r, maxMs))]);
 }
 
 /** Vorlesen auf Deutsch: natürliche Aufnahme (falls vorhanden), sonst Handystimme. */
@@ -241,7 +260,8 @@ export function SentenceView({ s, showSpanish = true, showGerman = true, onLooku
 }) {
   useEffect(() => {
     if (!autoPlay) return;
-    const t = setTimeout(() => sayEs(s.text), 200);
+    // Schon aufs Mikrofon getippt? Dann nicht mehr vorlesen (das Mikrofon würde die Lösung mithören)
+    const t = setTimeout(() => { if (!isRecording()) sayEs(s.text); }, 200);
     return () => clearTimeout(t);
   }, [s.id, autoPlay]);
   return (
@@ -377,6 +397,49 @@ export function Sheet({ ok, title, children, tone }: { ok: boolean; title: strin
         {children}
       </div>
     </div>
+  );
+}
+
+/**
+ * „Weiter“ nach einer richtigen Antwort, das von selbst auslöst: erst wird die Lösung zu Ende vorgelesen,
+ * dann läuft ein kurzer Balken im Knopf durch. Jedes Antippen irgendwo hält an (z. B. um ein Wort nachzuschlagen
+ * oder die Lösung nochmal zu hören); danach geht es nur per Knopf weiter. Abschaltbar in den Einstellungen.
+ */
+export function NextButton({ onNext, label = 'Weiter', kind = 'ok', auto = true, linger = false }: {
+  onNext: () => void; label?: string; kind?: 'ok' | 'primary'; auto?: boolean; linger?: boolean;
+}) {
+  const enabled = auto && getState().settings.autoNext !== false;
+  const [phase, setPhase] = useState<'warten' | 'laeuft' | 'aus'>(enabled ? 'warten' : 'aus');
+  const ms = linger ? 2600 : 1300;
+  const next = useRef(onNext);
+  next.current = onNext;
+  useEffect(() => {
+    if (!enabled) return;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => { stopped = true; if (timer) clearTimeout(timer); setPhase('aus'); };
+    // Lösung startet kurz nach dem Feld (siehe SpeakTask.playOnce), deshalb erst einen Moment warten
+    const start = setTimeout(async () => {
+      await whenEsIdle();
+      if (stopped) return;
+      setPhase('laeuft');
+      timer = setTimeout(() => { if (!stopped) { stopped = true; next.current(); } }, ms);
+    }, 450);
+    document.addEventListener('pointerdown', stop, true);
+    document.addEventListener('keydown', stop, true);
+    return () => {
+      stopped = true;
+      clearTimeout(start);
+      if (timer) clearTimeout(timer);
+      document.removeEventListener('pointerdown', stop, true);
+      document.removeEventListener('keydown', stop, true);
+    };
+  }, []);
+  return (
+    <Btn big kind={kind} className={`next-btn ${phase === 'laeuft' ? 'auto-running' : ''}`} onClick={onNext}>
+      {phase === 'laeuft' && <span className="auto-fill" style={{ animationDuration: `${ms}ms` }} aria-hidden />}
+      <span className="next-label">{label}</span>
+    </Btn>
   );
 }
 

@@ -2,14 +2,15 @@
  * Antwort geben: Sprechen (Mikrofon in der App), Tippen/Diktieren (iPhone-Tastatur)
  * oder Selbstbewertung (laut sagen, Lösung anhören, selbst vergleichen).
  *
- * Die Aufnahme endet NIE durch eine Pause, nur durch Tippen auf „Fertig“ oder das Fertig-Wort der Sprache („listo“, „pronto“).
+ * Die Aufnahme endet NIE durch eine Pause. Sie endet durch Tippen auf „Fertig“, das Fertig-Wort der Sprache
+ * („listo“, „pronto“) oder von selbst, sobald der ganze Satz richtig erkannt ist (accept, Einstellung „Weniger tippen“).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { AnswerMode } from '../core/types';
 import type { Verdict } from '../core/srs';
 import { bestAlternative, detectCommand } from '../core/match';
 import { keepAudioSessionAlive, speechLangFor, Listener, recognitionSupported, stopSpeaking } from '../services/speech';
-import { BottomBar, sayEs } from './components';
+import { BottomBar, esPlaybackSeq, sayEs } from './components';
 import { Icon } from './icons';
 import { pack } from '../lang';
 import { getState, saveSettings, setMicStatus, useApp } from './store';
@@ -30,8 +31,15 @@ type RecState = 'aus' | 'hoert' | 'pause' | 'auswerten' | 'leer';
  * in ein Textfeld. Dort lassen sich einzelne Buchstaben ändern, und das Mikrofon am Textfeld spricht
  * an der Stelle des Cursors weiter. initialText öffnet direkt das Textfeld (z. B. „Falsch verstanden?“).
  */
-export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialText }: {
+export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialText, accept, autoStart }: {
   solution: string; onAnswer: (a: Answer) => void; label?: string; initialText?: string;
+  /** Ist der (bisher erkannte) Text schon die ganze richtige Antwort? Dann endet die Aufnahme von selbst. */
+  accept?: (text: string) => boolean;
+  /**
+   * Mikrofon sofort starten. Nur setzen, wenn die Komponente direkt durch ein Antippen erscheint
+   * (Eltern-Komponente rendert mit flushSync), denn das iPhone erlaubt die Erkennung nur aus einem Antippen heraus.
+   */
+  autoStart?: boolean;
 }) {
   const { settings, micStatus } = useApp();
   const micPossible = recognitionSupported() && micStatus !== 'nein';
@@ -54,7 +62,10 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
   /** Aufnahme endet nicht mit Prüfen, sondern im Textfeld */
   const toEditor = useRef(false);
 
-  useEffect(() => () => listener.current?.abort(), []);
+  /** Wartezeit, bevor eine als richtig erkannte Antwort automatisch abgeschlossen wird (falls noch etwas nachkommt) */
+  const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearAuto = () => { if (autoTimer.current) { clearTimeout(autoTimer.current); autoTimer.current = null; } };
+  useEffect(() => () => { clearAuto(); listener.current?.abort(); }, []);
 
   const join = (spoken: string) => [base.current.before, spoken, base.current.after].map((x) => x.trim()).filter(Boolean).join(' ');
 
@@ -89,6 +100,7 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
   };
 
   const done = () => {
+    clearAuto();
     if (!listener.current) return;
     setRec('auswerten');
     listener.current.stop();
@@ -96,6 +108,7 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
 
   /** Erkannten Text ins Textfeld holen (Aufnahme endet, nichts wird geprüft) */
   const edit = () => {
+    clearAuto();
     if (!listener.current) { openEditor(join(live)); return; }
     toEditor.current = true;
     setRec('auswerten');
@@ -113,13 +126,31 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
     setProblem('');
     setMicOn(false);
     setMode('mikro');
+    clearAuto();
+    const autoOn = !!accept && getState().settings.autoNext !== false;
+    const playsAtStart = esPlaybackSeq();
+    /** Richtig erkannt? Kurz warten, ob noch etwas nachkommt, dann von selbst abschließen. */
+    const checkAuto = (t: string, wait: number) => {
+      clearAuto();
+      // Lief inzwischen ein Satz über den Lautsprecher, hat das Mikrofon ihn womöglich mitgehört
+      if (!autoOn || esPlaybackSeq() !== playsAtStart) return false;
+      if (!accept!(join(detectCommand(t).rest))) return false;
+      autoTimer.current = setTimeout(() => { autoTimer.current = null; if (listener.current === l) done(); }, wait);
+      return true;
+    };
     const l = new Listener(speechLangFor(getState().settings.region), {
       onText: (t) => {
         setLive(t);
-        if (detectCommand(t).command === 'listo') done();
+        if (detectCommand(t).command === 'listo') { done(); return; }
+        checkAuto(t, 700);
       },
       onListening: setMicOn,
-      onPause: (t) => { setLive(t); setRec('pause'); },
+      onPause: (t) => {
+        setLive(t);
+        // iPhone beendet die Erkennung nach einer Pause selbst: Ist der Satz richtig, gleich auswerten
+        if (checkAuto(t, 0)) return;
+        setRec('pause');
+      },
       onDone: (t) => deliver(t),
       onUnavailable: (reason) => {
         setRec('aus');
@@ -134,7 +165,10 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
     l.start();
   };
 
-  const reset = () => { listener.current?.abort(); listener.current = null; base.current = { before: '', after: '' }; setRec('aus'); setLive(''); };
+  const reset = () => { clearAuto(); listener.current?.abort(); listener.current = null; base.current = { before: '', after: '' }; setRec('aus'); setLive(''); };
+  /** Direkt durch ein Antippen erschienen: Mikrofon gleich starten (spart ein Antippen) */
+  useLayoutEffect(() => { if (autoStart && mode === 'mikro' && rec === 'aus') listen(); }, []);
+
   const toMic = () => { preferDictation = false; emptyStreak = 0; reset(); setMode('mikro'); };
 
   if (mode === 'mikro' && (rec === 'aus' || rec === 'leer')) {
@@ -167,7 +201,7 @@ export function AnswerInput({ solution, onAnswer, label = 'Antworten', initialTe
           {rec === 'auswerten' && 'Einen Moment …'}
         </div>
         <button className={`live ${rec === 'hoert' ? '' : 'still'}`} onClick={edit} disabled={rec === 'auswerten'} aria-label="Erkannten Text korrigieren">
-          {shown ? <>„{shown}“</> : <span className="muted">{rec === 'hoert' ? `Sprich jetzt. Danach „Fertig“ tippen oder „${pack().ui.doneWord}“ sagen.` : 'Noch nichts erkannt.'}</span>}
+          {shown ? <>„{shown}“</> : <span className="muted">{rec === 'hoert' ? (accept && settings.autoNext !== false ? 'Sprich jetzt. Stimmt der Satz, geht es von selbst weiter.' : `Sprich jetzt. Danach „Fertig“ tippen oder „${pack().ui.doneWord}“ sagen.`) : 'Noch nichts erkannt.'}</span>}
         </button>
         {rec === 'pause' && <button className="btn btn-secondary btn-big" onClick={() => { setRec('hoert'); listener.current?.resume(); }}><Icon name="mic" />Weitersprechen</button>}
         <div className="row nowrap rec-actions">

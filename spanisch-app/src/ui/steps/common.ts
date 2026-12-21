@@ -26,7 +26,7 @@ export function tasks(): Record<string, TaskInfo> {
       coach: { key: 'repeat', title: 'Hör zu und sprich nach', steps: [
         'Der Satz wird vorgelesen. „Langsam“ spielt ihn langsamer ab.',
         'Tipp unten auf das Mikrofon und sprich den ganzen Satz nach.',
-        'Tipp auf „Fertig“. Du siehst, was die App verstanden hat.',
+        'Stimmt der Satz, geht es von selbst weiter. Sonst tipp auf „Fertig“.',
         'Tipp auf ein Wort, um seine Bedeutung zu sehen.',
       ] },
     },
@@ -35,7 +35,7 @@ export function tasks(): Record<string, TaskInfo> {
       icon: 'chat', tone: 'teal', title: `Sag es auf ${L}`,
       coach: { key: 'recall', title: `Sag es auf ${L}`, steps: [
         'Oben steht ein Satz auf Deutsch.',
-        `Sag ihn auf ${L}: Mikrofon antippen, sprechen, „Fertig“.`,
+        `Sag ihn auf ${L}: Mikrofon antippen und sprechen. Stimmt der Satz, geht es von selbst weiter.`,
         'Du hängst fest? „Tipp zeigen“ hilft zuerst mit einem Wort, dann mit dem Satzanfang, zuletzt mit der Lösung.',
       ] },
     },
@@ -44,7 +44,7 @@ export function tasks(): Record<string, TaskInfo> {
       icon: 'ear', tone: 'violet', title: 'Was hörst du?', sub: 'Tipp auf die passende Bedeutung.',
       coach: { key: 'listen', title: 'Hörverstehen', steps: [
         'Jemand sagt etwas in normalem Tempo, wie im echten Leben.',
-        'Tipp auf die Bedeutung, die passt, dann auf „Prüfen“.',
+        'Tipp auf die Bedeutung, die passt.',
         'Zu schnell? „Langsam“ spielt es langsamer ab.',
       ] },
     },

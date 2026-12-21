@@ -310,3 +310,22 @@ export function bestAlternative(alternatives: string[], solution: string): strin
   }
   return best;
 }
+
+/** Würde die Antwort grün gewertet? (richtig, oder nur kleine Hör-/Tippfehler, die SpeakTask ohne Rückfrage durchwinkt) */
+export function isGreen(r: MatchResult): boolean {
+  return r.verdict === 'richtig'
+    || (r.verdict === 'unklar' && r.doubts.every((d) => isNear(d.heard.toLowerCase(), d.meant.toLowerCase())));
+}
+
+/**
+ * Darf die Aufnahme von selbst enden? Nur wenn der Satz grün gewertet würde UND bis zum Schluss gesagt ist.
+ * Füllwörter am Ende („por favor“, „gracias“) dürfen in der Wertung fehlen, hier nicht:
+ * Sonst würde die Aufnahme mitten im Satz enden, während man noch spricht.
+ */
+export function isCompleteAnswer(text: string, solutions: string[], vocab: Set<string>): boolean {
+  if (!text.trim()) return false;
+  const r = compareAnswer(text, solutions, vocab);
+  if (!isGreen(r)) return false;
+  const last = [...r.ops].reverse().find((o) => o.kind !== 'extra');
+  return !last || last.kind !== 'fehlt';
+}

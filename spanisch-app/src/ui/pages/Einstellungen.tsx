@@ -128,6 +128,7 @@ export function Einstellungen() {
         <label>Tagesziel: {s.dailyGoal} Punkte (etwa {Math.max(1, Math.round(s.dailyGoal / 50))} {Math.round(s.dailyGoal / 50) > 1 ? 'Einheiten' : 'Einheit'})
           <input type="range" min={20} max={200} step={10} value={s.dailyGoal} onChange={(e) => saveSettings({ dailyGoal: parseInt(e.target.value, 10) })} />
         </label>
+        <Toggle on={s.autoNext !== false} onChange={(v) => saveSettings({ autoNext: v })} title="Weniger tippen" sub="Stimmt dein Satz, endet die Aufnahme von selbst und es geht automatisch weiter. Antippen hält an." />
         <Toggle on={s.showAus === true} onChange={(v) => saveSettings({ showAus: v })} title="Lautschrift anzeigen" sub="Aussprache in deutscher Schreibweise unter jedem Satz" />
         <div className="field">Antworten am liebsten per</div>
         <div className="choices wrap">
@@ -232,7 +233,7 @@ export function Einstellungen() {
           )}
         </Card>
       </details>
-      <p className="muted small center">Charla · privat · Lernstand nur auf diesem Gerät · Version 3</p>
+      <p className="muted small center">Charla · privat · Lernstand nur auf diesem Gerät · Version 4</p>
     </div>
   );
 }
