@@ -354,7 +354,8 @@
       "verbsBr": [
         "precisar"
       ],
-      "note": "vende-se heißt wörtlich „wird verkauft“. Das se hängt in Portugal hinten."
+      "note": "vende-se heißt wörtlich „wird verkauft“. Das se hängt in Portugal hinten.",
+      "noteBr": "Wörtlich: Das braucht kein Rezept. a receita heißt Rezept."
     },
     {
       "id": "p-sal-16",
@@ -644,6 +645,7 @@
         "ir"
       ],
       "note": "devias (wörtlich: du müsstest) ist die übliche Art, einen Rat zu geben.",
+      "noteBr": "devia (wörtlich: du müsstest) ist die übliche Art, einen Rat zu geben.",
       "traps": [
         "al-del",
         "infinitiv"

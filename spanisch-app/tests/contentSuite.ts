@@ -65,12 +65,17 @@ describe(`Inhalte ${lang}`, () => {
           }
           for (const d of sc.dialogs) {
             expect(sc.lessons.some((l) => l.id === d.lesson), d.id).toBe(true);
+            // Das Rollenspiel kommt am Ende der Lektion: eigene Sätze nur aus dieser oder früheren Lektionen
+            const pos = sc.lessons.findIndex((l) => l.id === d.lesson);
+            const lessonOf = (id: string) => sc.lessons.findIndex((l) => l.sentenceIds.includes(id));
             for (const t of d.turns) {
               if (t.lokal) expect(c.sentences.get(t.lokal)?.who, `${d.id} ${t.lokal}`).toBe('lokal');
               if (t.ich) {
                 expect(c.sentences.get(t.ich)?.who, `${d.id} ${t.ich}`).toBe('ich');
+                expect(lessonOf(t.ich), `${d.id}: ${t.ich} erst in einer späteren Lektion`).toBeLessThanOrEqual(pos);
                 for (const w of t.wrong ?? []) {
                   expect(c.sentences.has(w), `${d.id} falsch ${w}`).toBe(true);
+                  expect(c.sentences.get(w)!.who, `${d.id}: Ablenker ${w} ist kein eigener Satz`).toBe('ich');
                   expect(c.sentences.get(w)!.text, `${d.id}: Ablenker gleich Lösung`).not.toBe(c.sentences.get(t.ich)!.text);
                 }
               }

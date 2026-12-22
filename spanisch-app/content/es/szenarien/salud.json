@@ -185,7 +185,8 @@
       "deMx": "Dieser Sirup ist sehr gut.",
       "verbs": ["ir"],
       "verbsMx": ["ser"],
-      "note": "ir bien heißt in Spanien auch „gut helfen, gut tun“: el jarabe va muy bien."
+      "note": "ir bien heißt in Spanien auch „gut helfen, gut tun“: el jarabe va muy bien.",
+      "noteMx": "jarabe heißt Sirup oder Hustensaft. es muy bueno heißt hier: wirkt sehr gut."
     },
     {
       "id": "sal-18", "who": "ich", "reg": "neutral", "prio": 1,

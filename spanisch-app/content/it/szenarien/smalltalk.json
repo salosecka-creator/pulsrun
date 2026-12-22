@@ -216,7 +216,7 @@
       "reg": "neutral",
       "prio": 2,
       "it": "Sì, è la prima volta.",
-      "de": "Ja, das ist das erste Mal.",
+      "de": "Ja, ich bin zum ersten Mal hier.",
       "verbs": [
         "essere"
       ]
@@ -278,7 +278,7 @@
       "reg": "locker",
       "prio": 1,
       "it": "Che lavoro fai?",
-      "de": "Was arbeitest du?",
+      "de": "Was machst du beruflich?",
       "verbs": [
         "fare"
       ]

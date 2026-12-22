@@ -138,7 +138,7 @@
       "id": "tra-11", "who": "lokal", "reg": "neutral", "prio": 2,
       "es": "El veintisiete.",
       "mx": "El que dice Centro.",
-      "de": "Der Siebenundzwanziger.",
+      "de": "Die Linie 27.",
       "deMx": "Der, auf dem Centro steht.",
       "verbsMx": ["decir"],
       "note": "Buslinien nennt man mit el und der Nummer: el veintisiete, el cinco.",

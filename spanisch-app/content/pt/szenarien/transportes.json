@@ -230,7 +230,7 @@
       "reg": "neutral",
       "prio": 2,
       "pt": "O vinte e sete.",
-      "de": "Der Siebenundzwanziger.",
+      "de": "Die Linie 27.",
       "note": "Buslinien nennt man mit o und der Nummer: o vinte e sete."
     },
     {
@@ -423,7 +423,8 @@
       "verbs": [
         "ir"
       ],
-      "note": "Wörtlich: Wohin gehen Sie? Für fahren und gehen nimmt man einfach ir."
+      "note": "Wörtlich: Wohin gehen Sie? Für fahren und gehen nimmt man einfach ir.",
+      "noteBr": "Wörtlich: Wohin fahren wir? So fragt der Taxifahrer in Brasilien locker nach dem Ziel."
     },
     {
       "id": "p-tra-23",
@@ -554,7 +555,8 @@
       "verbsBr": [
         "dar"
       ],
-      "note": "Zahlen 16 bis 19 schreibt man in Portugal dezasseis, dezassete, dezoito, dezanove."
+      "note": "Zahlen 16 bis 19 schreibt man in Portugal dezasseis, dezassete, dezoito, dezanove.",
+      "noteBr": "Deu … (wörtlich: es ergab) heißt „das macht …“. So nennt man in Brasilien den Preis."
     },
     {
       "id": "p-tra-31",

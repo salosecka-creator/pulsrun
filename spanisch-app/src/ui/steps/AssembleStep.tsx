@@ -9,7 +9,7 @@ import { getState, recordPractice } from '../store';
 import { pack } from '../../lang';
 import { tasks, type StepProps } from './common';
 
-export function AssembleStep({ step, content, onComplete, onLookup }: StepProps & { step: Extract<Step, { kind: 'assemble' }> }) {
+export function AssembleStep({ step, content, onComplete }: StepProps & { step: Extract<Step, { kind: 'assemble' }> }) {
   const s = content.sentences.get(step.sid)!;
   const [picked, setPicked] = useState<number[]>([]);
   const [checked, setChecked] = useState<null | boolean>(null);
@@ -46,7 +46,7 @@ export function AssembleStep({ step, content, onComplete, onLookup }: StepProps 
       {checked === null && <BottomBar><Btn big disabled={!picked.length} onClick={check}>Prüfen</Btn></BottomBar>}
       {checked !== null && (
         <Sheet ok={checked} title={checked ? pack().ui.perfect : 'So ist es richtig:'}>
-          <div className="es"><TappableText text={s.text} onLookup={onLookup} /></div>
+          <div className="es"><TappableText text={s.text} /></div>
           <Aus text={s.aus} />
           <div className="de">{s.de}</div>
           {checked ? <NextButton onNext={() => onComplete([{ sid: s.id, ok: true }])} />

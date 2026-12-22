@@ -46,7 +46,7 @@
         "de": "Die Dusche funktioniert nicht.",
         "highlight": "no funciona",
         "text": "Ein Problem meldest du mit dem Ding und *no funciona*: la luz *no funciona* (das Licht geht nicht), el wifi *no funciona*. Das no steht immer direkt vor dem Verb.",
-        "bridge": "Vorsicht: *caliente* heißt warm oder heiß, nicht kalt! Kalt heißt *frío*: agua fría (kaltes Wasser)."
+        "bridge": "*caliente* heißt warm oder heiß, *frío* kalt: agua caliente (warmes Wasser), agua fría (kaltes Wasser)."
       },
       "sentences": ["alo-21", "alo-22", "alo-23", "alo-24", "alo-25", "alo-29", "alo-26", "alo-27", "alo-28", "alo-30"]
     }
@@ -131,7 +131,7 @@
       "es": "¿Cuál es la contraseña del wifi?",
       "de": "Wie lautet das WLAN-Passwort?",
       "verbs": ["ser"],
-      "note": "WLAN heißt el wifi. Bei „welches“ vor es nimmt man cuál, nicht qué.",
+      "note": "WLAN heißt el wifi. „Wie lautet …?“ heißt ¿Cuál es …?: Vor es nimmt man cuál, nicht qué. Genauso: ¿Cuál es tu número?",
       "traps": ["al-del"]
     },
     {
@@ -239,7 +239,7 @@
       "es": "No hay agua caliente.",
       "de": "Es gibt kein warmes Wasser.",
       "verbs": ["haber"],
-      "note": "caliente heißt warm oder heiß, nicht kalt! Kalt heißt frío: agua fría.",
+      "note": "caliente heißt warm oder heiß, frío heißt kalt: agua fría (kaltes Wasser).",
       "traps": ["falsche-freunde"]
     },
     {
@@ -338,15 +338,53 @@
       "title": "Ärger im Zimmer",
       "lesson": "alo-l3",
       "turns": [
-        { "info": "Du rufst an der Rezeption an." },
-        { "ich": "alo-21", "wrong": ["alo-04", "alo-10"] },
-        { "ich": "alo-22", "wrong": ["alo-17", "alo-02"] },
-        { "ich": "alo-23", "wrong": ["alo-11", "alo-07"] },
-        { "lokal": "alo-26" },
-        { "info": "Eine Stunde später rufst du noch einmal an." },
-        { "ich": "alo-25", "wrong": ["alo-06", "alo-15"] },
-        { "lokal": "alo-27" },
-        { "ich": "alo-28", "wrong": ["alo-13", "alo-08"] }
+        {
+          "info": "Du rufst an der Rezeption an."
+        },
+        {
+          "ich": "alo-21",
+          "wrong": [
+            "alo-04",
+            "alo-10"
+          ]
+        },
+        {
+          "ich": "alo-22",
+          "wrong": [
+            "alo-17",
+            "alo-02"
+          ]
+        },
+        {
+          "ich": "alo-23",
+          "wrong": [
+            "alo-11",
+            "alo-07"
+          ]
+        },
+        {
+          "lokal": "alo-26"
+        },
+        {
+          "info": "Eine Stunde später rufst du noch einmal an."
+        },
+        {
+          "ich": "alo-25",
+          "wrong": [
+            "alo-10",
+            "alo-15"
+          ]
+        },
+        {
+          "lokal": "alo-27"
+        },
+        {
+          "ich": "alo-28",
+          "wrong": [
+            "alo-13",
+            "alo-08"
+          ]
+        }
       ]
     }
   ],

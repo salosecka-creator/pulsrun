@@ -20,7 +20,7 @@ export type Step =
   | { kind: 'recall'; sid: string; review?: boolean }
   | { kind: 'listen'; sid: string; options: string[]; answer: number; review?: boolean }
   | { kind: 'choose'; sid: string; options: string[]; answer: number }
-  | { kind: 'assemble'; sid: string; tiles: string[] }
+  | { kind: 'assemble'; sid: string; tiles: string[]; review?: boolean }
   | { kind: 'dialog'; dialogId: string }
   | { kind: 'merksaetze' };
 
@@ -205,10 +205,73 @@ export function chooseStep(s: Sentence, content: Content, pool: Sentence[], rng:
   return { kind: 'choose', sid: s.id, options, answer: options.indexOf(s.text) };
 }
 
-/** Übung für die kurze Wiederholung (markiert, damit sie als Wiederholung erkennbar ist) */
-function reviewStep(s: Sentence, content: Content, rng: () => number): Step {
+/**
+ * Übung für die Wiederholung (markiert, damit sie als Wiederholung erkennbar ist).
+ * Längere eigene Sätze werden abwechselnd aus Bausteinen gebaut: So kommt ein Satz, den du in einer
+ * früheren Einheit gesagt hast, später in neuer Form wieder.
+ */
+function reviewStep(s: Sentence, content: Content, rng: () => number, asAssemble = false): Step {
+  if (asAssemble && s.who === 'ich' && wordCount(s) >= 4) return { ...(assembleStep(s, content, rng) as Extract<Step, { kind: 'assemble' }>), review: true };
   const st = practiceStep(s, content, rng);
   return st.kind === 'recall' || st.kind === 'listen' ? { ...st, review: true } : st;
+}
+
+type Stage = 'intro' | 'choose' | 'apply';
+type Slot = { sentence: number; stage: Stage } | { filler: true };
+
+/**
+ * Reihenfolge der Aufgaben für die neuen Sätze einer Einheit. Jeder Satz durchläuft drei Stufen:
+ * vorstellen (hören, nachsprechen), erkennen (Auswahl), anwenden (selbst sagen oder verstehen).
+ * Erst werden alle Sätze paarweise vorgestellt und erkannt, am Ende kommt jeder noch einmal aus dem Gedächtnis.
+ * Regeln:
+ * - Nie zwei Aufgaben zum selben Satz direkt hintereinander, dazwischen liegt immer mindestens eine andere.
+ * - Höchstens zwei Sätze gleichzeitig, die schon vorgestellt, aber noch nicht erkannt wurden.
+ * - Sätze kommen in der gegebenen Reihenfolge (leichte zuerst) dazu.
+ * Bei sehr kleinen Einheiten (ein Satz) helfen Wiederholungssätze als Abstandhalter, so viele wie da sind.
+ */
+export function scheduleNew(n: number, fillers: number): Slot[] {
+  const STAGES: Stage[] = ['intro', 'choose', 'apply'];
+  const stage = new Array(n).fill(0);
+  const last = new Array(n).fill(-9);
+  const out: Slot[] = [];
+  let nextIntro = 0, usedFillers = 0, nodes = 0;
+  const total = n * 3;
+  const unverified = () => stage.filter((st, i) => i < nextIntro && st === 1).length;
+  const dfs = (done: number): boolean => {
+    if (done === total) return true;
+    if (++nodes > 20000) return false;
+    const pos = out.length;
+    const moves: Slot[] = [];
+    const ready = (st: number) => [...Array(nextIntro).keys()].filter((i) => stage[i] === st && pos - last[i] >= 2).sort((a, b) => last[a] - last[b]);
+    // 1. erkennen, sobald ein anderer Schritt dazwischen lag
+    ready(1).forEach((i) => moves.push({ sentence: i, stage: 'choose' }));
+    // 2. nächsten Satz vorstellen
+    if (nextIntro < n && unverified() < 2) moves.push({ sentence: nextIntro, stage: 'intro' });
+    // 3. anwenden: möglichst spät, damit es eine echte Abfrage aus dem Gedächtnis ist (wer am längsten wartet zuerst)
+    ready(2).forEach((i) => moves.push({ sentence: i, stage: 'apply' }));
+    // 4. Abstandhalter
+    if (usedFillers < fillers) moves.push({ filler: true });
+    for (const m of moves) {
+      out.push(m);
+      if ('filler' in m) {
+        usedFillers++;
+        if (dfs(done)) return true;
+        usedFillers--;
+      } else {
+        const i = m.sentence, prevLast = last[i];
+        if (m.stage === 'intro') nextIntro++;
+        stage[i]++; last[i] = pos;
+        if (dfs(done + 1)) return true;
+        stage[i]--; last[i] = prevLast;
+        if (m.stage === 'intro') nextIntro--;
+      }
+      out.pop();
+    }
+    return false;
+  };
+  if (dfs(0)) return out;
+  // Nicht lösbar (z. B. ein einziger Satz ohne Wiederholung): einfache Reihenfolge
+  return [...Array(n).keys()].flatMap((i) => STAGES.map((st) => ({ sentence: i, stage: st })));
 }
 
 /**
@@ -286,32 +349,43 @@ export function buildSession(input: SessionInput): Session {
     pushReview();
     for (const s of freshS.slice(half)) steps.push(practiceStep(s, content, rng));
   } else {
-    // 2. Ein Satz nach dem anderen, jeder baut auf dem vorigen auf (leichte zuerst). Jeder Bildschirm ist eine Aufgabe:
-    //    Satz hören und nachsprechen, gleich danach erkennen (Auswahl), und mit dem nächsten Satz kommt der vorige
-    //    eine Stufe schwerer dran (eigene Sätze: bauen oder frei sagen; Antworten von Einheimischen: nur hören).
-    //    So ist nie mehr als ein unbekannter Satz auf einmal im Spiel. Die kurze Wiederholung kommt in der Mitte.
-    const own = freshS.filter((s) => s.who === 'ich');
-    const assembleCandidate = mode === 'neu' ? [...own].reverse().find((s) => wordCount(s) >= 4) : undefined;
-    const apply = (s: Sentence) => steps.push(s === assembleCandidate ? assembleStep(s, content, rng) : practiceStep(s, content, rng));
-    const half = Math.ceil(freshS.length / 2);
-    // Ablenker bei der Auswahl: möglichst Sätze, die schon bekannt sind (eben eingeführt oder früher gelernt)
+    // 2. Neue Sätze verschränkt (leichte zuerst): paarweise vorstellen und erkennen, nach der kurzen Wiederholung
+    //    jeden Satz aus dem Gedächtnis. Nie zweimal derselbe Satz direkt hintereinander, höchstens zwei unbekannte
+    //    Sätze gleichzeitig. Bausteine gibt es erst in einer späteren Einheit (als Wiederholung), damit derselbe Satz
+    //    nicht gleich noch einmal in anderer Form kommt.
     const knownInTopic = sc.lessons.flatMap((l) => l.sentenceIds).filter((id) => !isFresh(cards, id) && !used.has(id)).map(get).filter((x): x is Sentence => !!x);
-    let reviewed = false;
-    freshS.forEach((s, i) => {
-      if (i === half && review.length) {
-        pushReview();
-        reviewed = true;
-        steps.push({ kind: 'section', phase: 'thema', title: themeTitle, text: sectionText });
-      }
-      steps.push({ kind: 'repeat', sid: s.id });
-      steps.push(chooseStep(s, content, [...freshS.slice(0, i), ...knownInTopic], rng));
-      if (i > 0) apply(freshS[i - 1]);
+    const order = scheduleNew(freshS.length, freshS.length <= 1 ? review.length : 0);
+    let fillerIdx = 0;
+    let assembleNext = true;
+    const reviewAt = (s: Sentence) => {
+      const st = reviewStep(s, content, rng, assembleNext);
+      if (st.kind === 'assemble') assembleNext = false;
+      else if (s.who === 'ich' && wordCount(s) >= 4) assembleNext = true;
+      return st;
+    };
+    const newSteps: Step[] = order.map((slot) => {
+      if ('filler' in slot) return reviewAt(review[fillerIdx++]);
+      const s = freshS[slot.sentence];
+      if (slot.stage === 'intro') return { kind: 'repeat', sid: s.id };
+      if (slot.stage === 'choose') return chooseStep(s, content, [...freshS.slice(0, slot.sentence), ...knownInTopic], rng);
+      return practiceStep(s, content, rng);
     });
-    if (!reviewed && review.length) {
-      pushReview();
-      steps.push({ kind: 'section', phase: 'thema', title: themeTitle, text: sectionText });
+    const rest = review.slice(fillerIdx);
+    // Kurze Wiederholung zwischen Lernen und Abfrage: nach dem letzten neuen Satz, vor der ersten Abfrage danach
+    const lastIntro = order.reduce((acc, slot, i) => ('stage' in slot && slot.stage === 'intro' ? i : acc), -1);
+    let mid = order.findIndex((slot, i) => i > lastIntro && 'stage' in slot && slot.stage === 'apply');
+    if (mid < 0) mid = newSteps.length;
+    newSteps.slice(0, mid).forEach((st) => steps.push(st));
+    if (rest.length) {
+      const other = [...new Set(rest.filter((s) => s.scenario !== scenarioId).map((s) => content.scenarios.find((x) => x.id === s.scenario)?.title).filter(Boolean))];
+      steps.push({ kind: 'section', phase: 'mini', title: 'Kurze Wiederholung', text: other.length ? `Auch aus: ${other.join(', ')}` : 'Sätze, die noch wackeln.' });
+      rest.forEach((s) => steps.push(reviewAt(s)));
     }
-    if (freshS.length) apply(freshS[freshS.length - 1]);
+    if (mid < newSteps.length) {
+      const recallN = newSteps.slice(mid).filter((st) => st.kind !== 'choose').length;
+      steps.push({ kind: 'section', phase: 'thema', title: 'Aus dem Gedächtnis', text: recallN === 1 ? 'Der Satz von eben, jetzt ohne Vorlage.' : `Die ${recallN} Sätze von eben, jetzt ohne Vorlage.` });
+    }
+    newSteps.slice(mid).forEach((st) => steps.push(st));
   }
 
   // 3. Abschluss
@@ -348,10 +422,25 @@ export function pickMerksaetze(content: Content, results: { sid: string; ok: boo
   return out;
 }
 
-/** Findet einen Satz, in dem ein nachgeschlagenes Wort vorkommt (für „kommt gleich dran“). */
-export function findSentenceWithWord(content: Content, word: string, exclude: Set<string>, learned: Set<string>): Sentence | undefined {
-  const w = normalize(word);
-  if (!w) return undefined;
-  const all = [...content.sentences.values()].filter((s) => !exclude.has(s.id) && normalize(s.text).split(' ').includes(w));
-  return all.find((s) => learned.has(s.id)) ?? all[0];
+/** Wörter eines Satzes in Kleinschreibung, ohne Satzzeichen, Akzente bleiben (está ≠ esta, sí ≠ si). */
+export function wordsOf(text: string): string[] {
+  return text.toLowerCase().replace(/’/g, "'").replace(/[¿?¡!.,;:"“”„«»()…]/g, ' ').split(/\s+/).filter(Boolean);
+}
+
+/**
+ * Beispielsätze für ein nachgeschlagenes Wort: schon gelernte zuerst, dann aus demselben Thema, dann kürzere.
+ * Der Satz, in dem das Wort gerade angetippt wurde, zählt nicht mit.
+ */
+export function sentencesWithWord(content: Content, word: string, excludeText: string, learned: Set<string>, max = 2): Sentence[] {
+  const w = wordsOf(word)[0];
+  if (!w) return [];
+  const skip = normalize(excludeText);
+  const here = [...content.sentences.values()].find((s) => normalize(s.text) === skip)?.scenario;
+  const seen = new Set<string>();
+  const rank = (s: Sentence) => (learned.has(s.id) ? 0 : 2) + (s.scenario === here ? 0 : 1);
+  return [...content.sentences.values()]
+    .filter((s) => normalize(s.text) !== skip && wordsOf(s.text).includes(w))
+    .sort((a, b) => rank(a) - rank(b) || a.text.length - b.text.length)
+    .filter((s) => { const k = normalize(s.text); if (seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, max);
 }

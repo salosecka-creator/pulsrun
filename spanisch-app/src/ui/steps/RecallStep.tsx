@@ -5,7 +5,7 @@ import { Badge, Prompt, RegisterBadge, sayDe, TaskHead } from '../components';
 import { SpeakTask } from '../SpeakTask';
 import { save, tasks, type StepProps } from './common';
 
-export function RecallStep({ sid, content, onComplete, onLookup, review }: StepProps & { sid: string; review?: boolean }) {
+export function RecallStep({ sid, content, onComplete, review }: StepProps & { sid: string; review?: boolean }) {
   const s = content.sentences.get(sid)!;
   const fix = s.source === 'fehler';
   const topic = content.scenarios.find((x) => x.id === s.scenario)?.title;
@@ -16,7 +16,7 @@ export function RecallStep({ sid, content, onComplete, onLookup, review }: StepP
         key={sid}
         s={s}
         vocab={content.vocab}
-        onLookup={onLookup}
+       
         prompt={<Prompt text={s.de} onSpeak={() => sayDe(s.de)} badges={(review || fix || s.reg === 'formell' || s.reg === 'locker' || s.source === 'gespraech') && <>
           {review && <Badge tone="violet">Wiederholung{topic ? ` · ${topic}` : ''}</Badge>}
           {fix && <Badge tone="coral">Dein Fehler aus dem Gespräch</Badge>}

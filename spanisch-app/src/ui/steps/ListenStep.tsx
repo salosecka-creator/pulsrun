@@ -9,7 +9,7 @@ import { Icon } from '../icons';
 import { pack } from '../../lang';
 import { tasks, type StepProps } from './common';
 
-export function ListenStep({ step, content, onComplete, onLookup }: StepProps & { step: Extract<Step, { kind: 'listen' }> }) {
+export function ListenStep({ step, content, onComplete }: StepProps & { step: Extract<Step, { kind: 'listen' }> }) {
   const s = content.sentences.get(step.sid)!;
   const [picked, setPicked] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
@@ -37,7 +37,7 @@ export function ListenStep({ step, content, onComplete, onLookup }: StepProps & 
       {!quick && !checked && <BottomBar><Btn big disabled={picked === null} onClick={() => picked !== null && check(picked)}>Prüfen</Btn></BottomBar>}
       {checked && (
         <Sheet ok={ok} title={ok ? pack().ui.exact : 'Gemeint war:'}>
-          <div className="es"><TappableText text={s.text} onLookup={onLookup} /></div>
+          <div className="es"><TappableText text={s.text} /></div>
           <Aus text={s.aus} />
           <div className="de">{s.de}</div>
           <AudioButtons text={s.text} compact><NoteToggle note={s.note} /></AudioButtons>

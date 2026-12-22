@@ -3,7 +3,7 @@
  * farbiges Banner der Situation und Lernpfad im Zickzack mit Fortschrittsringen.
  * Antippen einer Station öffnet ein Feld mit Start, Kurztest und Spickzettel.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { buildReviewSession, isFresh, lessonStatus, nextLesson, type LessonStatus } from '../../core/session';
 import { dueCards, isLearned } from '../../core/srs';
 import { computeStreak, dayKey } from '../../core/progress';
@@ -12,7 +12,7 @@ import { Btn, go, MEDAL, ProgressBar, Ring, Stars, useCenterActive } from '../co
 import { Icon } from '../icons';
 import { LANG_ORDER, pack, PACKS } from '../../lang';
 import { startCustom, startLesson } from '../Player';
-import { setLastScenario, switchLanguage, useApp, useContent } from '../store';
+import { switchLanguage, useApp, useContent } from '../store';
 
 /** Seitlicher Versatz der Stationen (Zickzack) */
 const OFFSETS = [0, 44, 68, 44, 0, -44, -68, -44];
@@ -20,12 +20,20 @@ const TONES = ['coral', 'teal', 'violet', 'sun'] as const;
 /** Kurzbeschreibung der Niveaus nach dem Europäischen Referenzrahmen */
 export const LEVEL_NAME: Record<Level, string> = { A1: 'Einstieg', A2: 'Aufbau', B1: 'Mittelstufe' };
 
+/**
+ * Thema, das gerade angesehen wird (nur bis die App neu geöffnet wird).
+ * Beim Öffnen gilt das Thema der zuletzt gestarteten Lektion (app.lastScenario),
+ * bloßes Durchblättern anderer Themen ändert das nicht.
+ */
+let viewed: string | null = null;
+
 export function Home() {
   const app = useApp();
   const content = useContent();
-  const [scId, setScId] = useState(app.lastScenario);
+  const [scId, setScId] = useState<string | null>(viewed);
   const [sel, setSel] = useState<string | null>(null);
-  const effectiveSc = content.scenarios.some((s) => s.id === scId) ? scId : app.lastScenario;
+  const has = (id: string | null) => !!id && content.scenarios.some((s) => s.id === id);
+  const effectiveSc = has(scId) ? scId! : app.lastScenario;
   const scIndex = Math.max(0, content.scenarios.findIndex((s) => s.id === effectiveSc));
   const sc = content.scenarios[scIndex] ?? content.scenarios[0];
   const tone = TONES[scIndex % TONES.length];
@@ -40,7 +48,14 @@ export function Home() {
   const selLesson = sc.lessons.find((l) => l.id === sel);
   const nextSc = content.scenarios[scIndex + 1];
   const tabsRef = useCenterActive<HTMLDivElement>(sc.id);
-  const pick = (id: string) => { setScId(id); setLastScenario(id); setSel(null); };
+  const pick = (id: string) => { viewed = id; setScId(id); setSel(null); };
+  // Beim Öffnen direkt zur aktuellen Lektion, falls sie unterhalb des sichtbaren Bereichs liegt
+  useEffect(() => {
+    const node = document.querySelector<HTMLElement>('.path-node.current');
+    if (!node) return;
+    const r = node.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 90) window.scrollTo({ top: window.scrollY + r.top - window.innerHeight / 2 + r.height / 2 });
+  }, []);
 
   return (
     <div className="page home">
@@ -48,7 +63,7 @@ export function Home() {
         <div className="lang-switch" role="group" aria-label="Sprache">
           {LANG_ORDER.map((id) => (
             <button key={id} className={app.settings.language === id ? 'on' : ''} aria-label={PACKS[id].ui.name}
-              onClick={() => { switchLanguage(id); setScId(PACKS[id].scenarios[0].id); setSel(null); }}>{PACKS[id].flag}</button>
+              onClick={() => { viewed = null; switchLanguage(id); setScId(null); setSel(null); }}>{PACKS[id].flag}</button>
           ))}
         </div>
         <div className="stats">

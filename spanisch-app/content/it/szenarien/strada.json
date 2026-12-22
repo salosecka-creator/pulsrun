@@ -423,7 +423,7 @@
         "capire"
       ],
       "tense": "pasado",
-      "note": "capito ist die Vergangenheit von capire (verstehen)."
+      "note": "capito ist das Partizip von capire (verstehen): ho capito = ich habe verstanden."
     },
     {
       "id": "i-str-27",
@@ -528,7 +528,7 @@
           "lokal": "i-str-09"
         },
         {
-          "lokal": "i-str-11"
+          "lokal": "i-str-10"
         },
         {
           "ich": "i-str-17",
@@ -539,26 +539,6 @@
         },
         {
           "lokal": "i-str-18"
-        },
-        {
-          "ich": "i-str-19",
-          "wrong": [
-            "i-str-06",
-            "i-str-24"
-          ]
-        },
-        {
-          "lokal": "i-str-20"
-        },
-        {
-          "ich": "i-str-27",
-          "wrong": [
-            "i-str-26",
-            "i-str-22"
-          ]
-        },
-        {
-          "lokal": "i-str-28"
         }
       ]
     },
@@ -591,7 +571,7 @@
           "lokal": "i-str-31"
         },
         {
-          "ich": "i-str-05",
+          "ich": "i-str-03",
           "wrong": [
             "i-str-24",
             "i-str-26"
@@ -602,16 +582,6 @@
         },
         {
           "lokal": "i-str-16"
-        },
-        {
-          "ich": "i-str-27",
-          "wrong": [
-            "i-str-02",
-            "i-str-22"
-          ]
-        },
-        {
-          "lokal": "i-str-28"
         }
       ]
     },

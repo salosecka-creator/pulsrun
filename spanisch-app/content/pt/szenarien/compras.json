@@ -69,8 +69,8 @@
         "highlight": "Aceitam",
         "text": "Sprichst du das Geschäft als Ganzes an, nimmst du die Mehrzahlform: *Aceitam* cartão? (Nehmen Sie hier Karte?), *Têm* sacos? (Haben Sie Tüten?)",
         "textBr": "Sprichst du das Geschäft als Ganzes an, nimmst du die Mehrzahlform: *Aceitam* cartão? (Nehmen Sie hier Karte?), Vocês *têm* sacola? (Haben Sie Tüten?)",
-        "bridge": "An der Kasse fragt man dich nach dem *contribuinte* (Steuernummer). Als Tourist antwortest du einfach: Não, obrigado.",
-        "bridgeBr": "An der Kasse fragt man dich: *CPF na nota?* (Steuernummer auf den Beleg?). Als Tourist antwortest du einfach: Não, obrigado."
+        "bridge": "An der Kasse fragt man dich nach dem *contribuinte* (Steuernummer). Als Tourist antwortest du einfach: Não, obrigado (als Frau: obrigada).",
+        "bridgeBr": "An der Kasse fragt man dich: *CPF na nota?* (Steuernummer auf den Beleg?). Als Tourist antwortest du einfach: Não, obrigado (als Frau: obrigada)."
       },
       "sentences": [
         "p-com-22",
@@ -296,6 +296,7 @@
         "ajudar"
       ],
       "note": "In Portugal steht nach precisar ein de: precisa de ajuda.",
+      "noteBr": "Wörtlich: Kann ich helfen? So sprechen dich Verkäufer in Brasilien an.",
       "traps": [
         "fehlendes-wort"
       ]
@@ -464,7 +465,8 @@
         "ir",
         "querer"
       ],
-      "note": "Plastiktüten kosten in Portugal ein paar Cent."
+      "note": "Plastiktüten kosten in Portugal ein paar Cent.",
+      "noteBr": "Tüte heißt in Brasilien a sacola. Vai querer …? (Werden Sie … wollen?) hörst du an jeder Kasse."
     },
     {
       "id": "p-com-23",
@@ -571,8 +573,8 @@
       "verbs": [
         "querer"
       ],
-      "note": "Das fragt man in Portugal an jeder Kasse. Als Tourist sagst du einfach: Não, obrigado.",
-      "noteBr": "Der CPF ist die brasilianische Steuernummer. Als Tourist sagst du einfach: Não, obrigado."
+      "note": "Das fragt man in Portugal an jeder Kasse. Als Tourist sagst du einfach: Não, [[obrigado|obrigada]].",
+      "noteBr": "Der CPF ist die brasilianische Steuernummer. Als Tourist sagst du einfach: Não, [[obrigado|obrigada]]."
     },
     {
       "id": "p-com-30",

@@ -34,13 +34,12 @@ export function hintText(s: Sentence, level: number): string | null {
 
 type Phase = 'ask' | 'doubt' | 'retry' | 'feedback' | 'repeat' | 'repeated';
 
-export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLookup }: {
+export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true }: {
   s: Sentence;
   vocab: Set<string>;
   prompt: ReactNode;
   onDone: (o: SpeakOutcome) => void;
   allowHints?: boolean;
-  onLookup?: (w: string) => void;
 }) {
   const [hint, setHint] = useState(0);
   const [phase, setPhase] = useState<Phase>('ask');
@@ -129,7 +128,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
           {allowHints && hint > 0 && hint < 3 && hintLine && <div className="hint-box"><span className="hint-label">{hint === 1 ? 'Tipp' : 'Satzanfang'}</span><Rich text={hintLine} /></div>}
           {allowHints && hint >= 3 && (
             <div className="hint-box">
-              <div className="solution"><TappableText text={s.text} onLookup={onLookup} /></div>
+              <div className="solution"><TappableText text={s.text} /></div>
               <AudioButtons text={s.text} compact />
               <div className="muted small">Jetzt selbst sagen.</div>
             </div>
@@ -187,7 +186,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
               })}
             </ul>
           )}
-          <div className="es"><TappableText text={isOk ? result.target : s.text} onLookup={onLookup} /></div>
+          <div className="es"><TappableText text={isOk ? result.target : s.text} /></div>
           <div className="de">{s.de}</div>
           {isOk && result.target !== s.text && <div className="muted small">Auch richtig. Üblicher: {s.text}</div>}
           {isOk && said && <SpellingHint said={said} target={result.target} />}
@@ -201,7 +200,7 @@ export function SpeakTask({ s, vocab, prompt, onDone, allowHints = true, onLooku
       {(phase === 'repeat' || phase === 'repeated') && (
         <div className="card">
           <div className="muted small">Sprich den ganzen Satz nach:</div>
-          <div className="big-es"><TappableText text={s.text} onLookup={onLookup} /></div>
+          <div className="big-es"><TappableText text={s.text} /></div>
           <Aus text={s.aus} />
           <div className="de">{s.de}</div>
           <AudioButtons text={s.text} />

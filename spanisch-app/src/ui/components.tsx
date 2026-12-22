@@ -2,13 +2,16 @@
  * Wiederverwendbare Bausteine der Oberfläche.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { parseRich } from '../core/format';
 import { lookupWord } from '../core/content';
+import { sentencesWithWord, wordsOf } from '../core/session';
+import { pack } from '../lang';
 import type { Sentence } from '../core/types';
 import { isRecording, LANG, speak, speechLangFor, stopSpeaking, unlockAudio } from '../services/speech';
 import { playClip } from '../services/clips';
 import { playSound, setSoundsEnabled, type SoundName } from '../services/sounds';
-import { addReport, getState, markCoachSeen, saveSettings, useApp } from './store';
+import { addReport, getState, markCoachSeen, saveSettings, useApp, useContent } from './store';
 import { Icon, type IconName } from './icons';
 
 /* ---------- Navigation (Hash-Router) ---------- */
@@ -239,35 +242,78 @@ export function Rich({ text }: { text: string }) {
 
 /* ---------- Text der Lernsprache mit Nachschlagen per Antippen ---------- */
 
-export function TappableText({ text, onLookup, className = '' }: { text: string; onLookup?: (word: string) => void; className?: string }) {
-  const [open, setOpen] = useState<{ word: string; meaning: string | null } | null>(null);
+const PUNCT = /[¿?¡!.,;:"“”„«»()…]/g;
+
+export function TappableText({ text, className = '' }: { text: string; className?: string }) {
+  const [word, setWord] = useState<string | null>(null);
   const parts = text.split(/(\s+)/);
   return (
     <span className={`tappable ${className}`}>
       {parts.map((p, i) => {
         if (!p.trim()) return p;
-        const clean = p.replace(/[¿?¡!.,;:"“”„«»()…]/g, '');
+        const clean = p.replace(PUNCT, '');
+        if (!clean) return p;
         return (
-          <span key={i} className="word" onClick={(e) => { e.stopPropagation(); setOpen({ word: clean, meaning: lookupWord(clean) }); }}>
+          <span key={i} className={`word ${word === clean ? 'on' : ''}`} onClick={(e) => { e.stopPropagation(); setWord(clean); }}>
             {p}
           </span>
         );
       })}
-      {open && (
-        <span className="popover" onClick={(e) => e.stopPropagation()}>
-          <b>{open.word}</b>
-          <span>{open.meaning ?? 'Nicht im Wörterbuch.'}</span>
-          <span className="popover-actions">
-            <button className="pill" onClick={() => sayEs(open.word, true)} aria-label="Wort anhören"><Icon name="speaker" size={16} /></button>
-            {onLookup && open.meaning && (
-              <button className="link" onClick={() => { onLookup(open.word); setOpen(null); }}>Gleich in einem Satz üben</button>
-            )}
-            <button className="link" onClick={() => setOpen(null)}>Schließen</button>
-          </span>
-        </span>
-      )}
+      {word && <WordCard word={word} context={text} onClose={() => setWord(null)} />}
     </span>
   );
+}
+
+/** Wortkarte: Bedeutung, Grundform bei Verben und wie das Wort in anderen Sätzen vorkommt. */
+function WordCard({ word, context, onClose }: { word: string; context: string; onClose: () => void }) {
+  const app = useApp();
+  const content = useContent();
+  const raw = lookupWord(word);
+  const base = raw?.match(/\(→\s*([^)]+)\)/)?.[1].trim();
+  const meaning = raw?.replace(/\s*\(→[^)]*\)/, '').trim();
+  const verb = base ? pack().verbs.find((v) => v.id === base) : undefined;
+  const examples = sentencesWithWord(content, word, context, new Set(app.cards.keys()));
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, []);
+  return createPortal(
+    <div className="word-layer" onClick={(e) => { e.stopPropagation(); onClose(); }}>
+      <div className="word-card" role="dialog" aria-label={`Wort: ${word}`} onClick={(e) => e.stopPropagation()}>
+        <div className="wc-head">
+          <button className="wc-say" onClick={() => sayEs(word)} aria-label="Wort anhören"><Icon name="speaker" size={22} /></button>
+          <span className="wc-word">{raw ? word.toLowerCase() : word}</span>
+          <button className="wc-close" onClick={onClose} aria-label="Schließen"><Icon name="x" size={22} /></button>
+        </div>
+        <div className="wc-meaning">{meaning ?? 'Noch nicht im Wörterbuch.'}</div>
+        {base && (
+          <div className="wc-base">
+            <span className="wc-label">Grundform</span>
+            <b>{base}</b>{verb ? <span> · {verb.de}</span> : null}
+          </div>
+        )}
+        {examples.length > 0 && (
+          <div className="wc-examples">
+            <span className="wc-label">Auch in</span>
+            {examples.map((s) => (
+              <button key={s.id} className="wc-ex" onClick={() => sayEs(s.text)}>
+                <span className="wc-ex-es"><Mark text={s.text} word={word} /></span>
+                <span className="wc-ex-de">{s.de}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/** Hebt ein Wort in einem Satz hervor (Groß- und Kleinschreibung egal, Akzente zählen). */
+function Mark({ text, word }: { text: string; word: string }) {
+  const w = wordsOf(word)[0];
+  return <>{text.split(/(\s+)/).map((p, i) => (wordsOf(p)[0] === w ? <b key={i}>{p}</b> : <span key={i}>{p}</span>))}</>;
 }
 
 /* ---------- Satzkarte ---------- */
@@ -291,8 +337,8 @@ export function NoteToggle({ note }: { note?: string }) {
   );
 }
 
-export function SentenceView({ s, showSpanish = true, showGerman = true, onLookup, autoPlay = false }: {
-  s: Sentence; showSpanish?: boolean; showGerman?: boolean; onLookup?: (w: string) => void; autoPlay?: boolean;
+export function SentenceView({ s, showSpanish = true, showGerman = true, autoPlay = false }: {
+  s: Sentence; showSpanish?: boolean; showGerman?: boolean; autoPlay?: boolean;
 }) {
   useEffect(() => {
     if (!autoPlay) return;
@@ -306,7 +352,7 @@ export function SentenceView({ s, showSpanish = true, showGerman = true, onLooku
         <div className="badges"><RegisterBadge s={s} /></div>
         <MoreMenu s={s} />
       </div>
-      {showSpanish && <div className="es"><TappableText text={s.text} onLookup={onLookup} /></div>}
+      {showSpanish && <div className="es"><TappableText text={s.text} /></div>}
       {showSpanish && <Aus text={s.aus} />}
       {showGerman && <div className="de">{s.de}</div>}
       {showSpanish && <AudioButtons text={s.text}><NoteToggle note={s.note} /></AudioButtons>}

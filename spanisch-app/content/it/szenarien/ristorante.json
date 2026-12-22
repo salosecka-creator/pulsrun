@@ -310,7 +310,7 @@
       "prio": 1,
       "it": "Un cappuccino e un cornetto, per favore.",
       "de": "Einen Cappuccino und ein Hörnchen, bitte.",
-      "note": "Il cornetto ist das italienische Croissant. Cappuccino trinkt man in Italien nur zum Frühstück."
+      "note": "Il cornetto ist das italienische Croissant. Cappuccino trinkt man in Italien vor allem morgens, nach dem Mittagessen eher nicht."
     },
     {
       "id": "i-ris-18",
@@ -390,7 +390,7 @@
       "verbs": [
         "avere"
       ],
-      "note": "Ragù ist die Fleischsoße aus Bologna. Spaghetti Bolognese gibt es dort nicht, man isst Tagliatelle dazu.",
+      "note": "Ragù ist die Fleischsoße aus Bologna. Dort isst man sie mit Tagliatelle, nicht mit Spaghetti.",
       "traps": [
         "al-del"
       ]
@@ -586,6 +586,70 @@
   ],
   "dialogs": [
     {
+      "id": "i-ris-d0",
+      "title": "Etwas ohne Fleisch",
+      "lesson": "i-ris-l3",
+      "turns": [
+        {
+          "lokal": "i-ris-21"
+        },
+        {
+          "ich": "i-ris-22",
+          "wrong": [
+            "i-ris-35",
+            "i-ris-19"
+          ]
+        },
+        {
+          "lokal": "i-ris-23"
+        },
+        {
+          "ich": "i-ris-27",
+          "wrong": [
+            "i-ris-19",
+            "i-ris-36"
+          ]
+        },
+        {
+          "ich": "i-ris-28",
+          "wrong": [
+            "i-ris-33",
+            "i-ris-09"
+          ]
+        },
+        {
+          "info": "Der Kellner empfiehlt die Pizza Margherita."
+        },
+        {
+          "ich": "i-ris-24",
+          "wrong": [
+            "i-ris-16",
+            "i-ris-32"
+          ]
+        },
+        {
+          "ich": "i-ris-29",
+          "wrong": [
+            "i-ris-38",
+            "i-ris-07"
+          ]
+        },
+        {
+          "info": "Nach dem Essen."
+        },
+        {
+          "lokal": "i-ris-30"
+        },
+        {
+          "ich": "i-ris-31",
+          "wrong": [
+            "i-ris-03",
+            "i-ris-13"
+          ]
+        }
+      ]
+    },
+    {
       "id": "i-ris-d1",
       "title": "Abends in der Trattoria",
       "lesson": "i-ris-l1",
@@ -608,9 +672,6 @@
           ]
         },
         {
-          "lokal": "i-ris-05"
-        },
-        {
           "lokal": "i-ris-06"
         },
         {
@@ -621,17 +682,7 @@
           ]
         },
         {
-          "info": "Ihr sitzt draußen. Der Kellner kommt mit der Karte."
-        },
-        {
-          "lokal": "i-ris-12"
-        },
-        {
-          "ich": "i-ris-15",
-          "wrong": [
-            "i-ris-09",
-            "i-ris-38"
-          ]
+          "lokal": "i-ris-05"
         }
       ]
     },

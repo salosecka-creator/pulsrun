@@ -101,7 +101,8 @@
     { "id": "p-res-05", "who": "lokal", "reg": "neutral", "prio": 2,
       "pt": "Dentro ou na esplanada?", "br": "Aqui dentro ou lá fora?",
       "de": "Drinnen oder auf der Terrasse?", "deBr": "Hier drinnen oder draußen?",
-      "note": "„Esplanada“ = Außenbereich eines Cafés oder Restaurants. Typisch Portugal." },
+      "note": "„Esplanada“ = Außenbereich eines Cafés oder Restaurants. Typisch Portugal.",
+      "noteBr": "aqui dentro heißt hier drinnen, lá fora draußen." },
     { "id": "p-res-06", "who": "ich", "reg": "neutral", "prio": 2,
       "pt": "Na esplanada, se possível.", "br": "Lá fora, se der.",
       "de": "Auf der Terrasse, wenn möglich.", "deBr": "Draußen, wenn's geht.",
@@ -204,11 +205,11 @@
       "note": "Wörtlich „Was trägt es?“. „O que é que …?“ ist die typisch portugiesische Fragestellung.",
       "noteBr": "Wörtlich „Was kommt in diesem Gericht?“. vir heißt kommen, nesse = in diesem." },
     { "id": "p-res-23", "who": "lokal", "reg": "neutral", "prio": 2,
-      "pt": "Leva queijo e fiambre.", "br": "Vem com queijo e presunto.",
-      "de": "Da sind Käse und Kochschinken drin.", "deBr": "Das kommt mit Käse und Kochschinken.",
+      "pt": "Leva bacalhau, batata e salsa.", "br": "Vem com frango e catupiry.",
+      "de": "Da sind Stockfisch, Kartoffeln und Petersilie drin.", "deBr": "Das kommt mit Hähnchen und Frischkäse.",
       "verbs": ["levar"], "verbsBr": ["vir"],
-      "note": "Fiambre = Kochschinken. Presunto ist in Portugal roher Schinken.",
-      "noteBr": "Presunto = Kochschinken in Brasilien (in Portugal ist presunto roher Schinken)." },
+      "note": "Vorsicht: salsa heißt Petersilie, nicht Soße. Soße heißt o molho.",
+      "noteBr": "Catupiry ist ein cremiger Frischkäse und steckt in Brasilien in vielen Snacks." },
     { "id": "p-res-24", "who": "ich", "reg": "neutral", "prio": 1,
       "pt": "Sem cebola, por favor.",
       "de": "Ohne Zwiebeln, bitte.",
@@ -289,9 +290,117 @@
   ],
   "dialogs": [
     {
+      "id": "p-res-d0",
+      "title": "Einen Tisch bekommen",
+      "lesson": "p-res-l1",
+      "turns": [
+        {
+          "ich": "p-res-01",
+          "wrong": [
+            "p-res-29",
+            "p-res-37"
+          ]
+        },
+        {
+          "ich": "p-res-02",
+          "wrong": [
+            "p-res-18",
+            "p-res-32"
+          ]
+        },
+        {
+          "lokal": "p-res-05"
+        },
+        {
+          "ich": "p-res-06",
+          "wrong": [
+            "p-res-35",
+            "p-res-24"
+          ]
+        },
+        {
+          "lokal": "p-res-07"
+        },
+        {
+          "ich": "p-res-08",
+          "wrong": [
+            "p-res-30",
+            "p-res-22"
+          ]
+        },
+        {
+          "lokal": "p-res-09"
+        },
+        {
+          "ich": "p-res-10",
+          "wrong": [
+            "p-res-28",
+            "p-res-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-res-d00",
+      "title": "Getränke bestellen",
+      "lesson": "p-res-l2",
+      "turns": [
+        {
+          "info": "Dein Freund möchte ein Bier, du ein Wasser."
+        },
+        {
+          "lokal": "p-res-11"
+        },
+        {
+          "ich": "p-res-12",
+          "wrong": [
+            "p-res-02",
+            "p-res-29"
+          ]
+        },
+        {
+          "ich": "p-res-13",
+          "wrong": [
+            "p-res-36",
+            "p-res-10"
+          ]
+        },
+        {
+          "lokal": "p-res-17"
+        },
+        {
+          "ich": "p-res-18",
+          "wrong": [
+            "p-res-04",
+            "p-res-30"
+          ]
+        },
+        {
+          "info": "Später, beim Essen, möchtest du Wein."
+        },
+        {
+          "ich": "p-res-14",
+          "wrong": [
+            "p-res-08",
+            "p-res-22"
+          ]
+        },
+        {
+          "lokal": "p-res-15"
+        },
+        {
+          "ich": "p-res-16",
+          "wrong": [
+            "p-res-24",
+            "p-res-32"
+          ]
+        }
+      ]
+    },
+    {
       "id": "p-res-d1",
-      "title": "Abends in der Tasca",
-      "titleBr": "Abends im Boteco",
+      "title": "In der Tasca",
+      "titleBr": "In der Bar",
       "lesson": "p-res-l3",
       "turns": [
         { "ich": "p-res-01", "wrong": ["p-res-29", "p-res-35"] },

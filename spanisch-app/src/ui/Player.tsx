@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buildContent } from '../core/content';
-import { buildSession, findSentenceWithWord, lessonStatus, pickMerksaetze, practiceStep, type Phase, type Session, type Step } from '../core/session';
+import { buildSession, lessonStatus, pickMerksaetze, practiceStep, type Phase, type Session, type Step } from '../core/session';
 import { computeStreak, dayKey } from '../core/progress';
 import { stopSpeaking } from '../services/speech';
 import { Btn, go, ProgressBar } from './components';
@@ -73,21 +73,11 @@ export function Player() {
     setIdx((i) => i + 1);
   };
 
-  /** Nachgeschlagenes Wort: passender Satz kommt als nächste Übung dran. */
-  const onLookup = (word: string) => {
-    const learned = new Set([...app.cards.keys()]);
-    const current = step && 'sid' in step ? new Set([step.sid]) : new Set<string>();
-    const s = findSentenceWithWord(content, word, current, learned);
-    if (!s) return;
-    const extra = s.who === 'ich' && !app.cards.has(s.id) ? ({ kind: 'repeat', sid: s.id } as Step) : practiceStep(s, content);
-    setSteps((list) => [...list.slice(0, idx + 1), extra, ...list.slice(idx + 1)]);
-  };
-
   const practiceCount = steps.filter((s) => s.kind !== 'section').length;
   const doneCount = steps.slice(0, idx).filter((s) => s.kind !== 'section').length;
   const section = [...steps.slice(0, idx + 1)].reverse().find((s): s is Extract<Step, { kind: 'section' }> => s.kind === 'section');
 
-  const props = { content, onComplete: next, onLookup };
+  const props = { content, onComplete: next };
 
   let body: ReactNode = null;
   if (!step) {
@@ -102,7 +92,7 @@ export function Player() {
   else if (step.kind === 'assemble') body = <AssembleStep key={idx} step={step} {...props} />;
   else if (step.kind === 'dialog') body = <DialogStep key={idx} dialogId={step.dialogId} {...props} />;
   else if (step.kind === 'merksaetze' && bonus === 'laeuft' && session.dialogId) {
-    body = <DialogStep key="bonus" dialogId={session.dialogId} content={content} onLookup={onLookup} onComplete={() => { stopSpeaking(); setBonus('fertig'); }} />;
+    body = <DialogStep key="bonus" dialogId={session.dialogId} content={content} onComplete={() => { stopSpeaking(); setBonus('fertig'); }} />;
   } else if (step.kind === 'merksaetze') {
     const graded = results;
     const showStreak = !learnedTodayBefore.current && !streakShown;
