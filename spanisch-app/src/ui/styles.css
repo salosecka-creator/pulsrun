@@ -517,6 +517,19 @@ details > summary::-webkit-details-marker { display: none; }
 .assembled .tile:disabled { opacity: 1; }
 .tile.on { opacity: 1; }
 
+/* Wortpaare */
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.pairs-col { display: flex; flex-direction: column; gap: 10px; }
+.pair {
+  min-height: 58px; font: inherit; font-size: 1.02rem; font-weight: 500; padding: 10px 12px; border-radius: 16px;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; overflow-wrap: anywhere;
+  transition: transform 0.08s, background 0.15s, border-color 0.15s, opacity 0.25s;
+}
+.pair:active:not(:disabled) { transform: scale(0.97); }
+.pair.picked { border-color: var(--coral); background: color-mix(in srgb, var(--coral) 8%, var(--card)); }
+.pair.right { border-color: var(--teal); background: var(--ok-bg); opacity: 0.55; cursor: default; }
+.pair.wrong { border-color: var(--coral); background: var(--soft-bg); animation: shake 0.32s ease; }
+
 /* Rollenspiel */
 .chat { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
 .bubble { max-width: 86%; padding: 11px 15px; border-radius: 20px; font-weight: 500; }

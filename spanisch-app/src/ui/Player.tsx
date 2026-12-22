@@ -11,7 +11,7 @@ import { Btn, go, ProgressBar } from './components';
 import { Icon } from './icons';
 import { getSession, setRecent, setSession } from './sessionHolder';
 import { customFor, getState, setLastScenario, setMerksaetze, useApp, useContent } from './store';
-import { AssembleStep, ChooseStep, DialogStep, ListenStep, RecallStep, RepeatStep, ResultView, StreakView, TipStep, type StepResult } from './steps';
+import { AssembleStep, ChooseStep, DialogStep, ListenStep, PairsStep, RecallStep, RepeatStep, ResultView, StreakView, TipStep, type StepResult } from './steps';
 
 export function startLesson(scenarioId: string, lessonId?: string) {
   const st = getState();
@@ -90,6 +90,7 @@ export function Player() {
   else if (step.kind === 'listen') body = <ListenStep key={idx} step={step} {...props} />;
   else if (step.kind === 'choose') body = <ChooseStep key={idx} step={step} {...props} />;
   else if (step.kind === 'assemble') body = <AssembleStep key={idx} step={step} {...props} />;
+  else if (step.kind === 'pairs') body = <PairsStep key={idx} step={step} {...props} />;
   else if (step.kind === 'dialog') body = <DialogStep key={idx} dialogId={step.dialogId} {...props} />;
   else if (step.kind === 'merksaetze' && bonus === 'laeuft' && session.dialogId) {
     body = <DialogStep key="bonus" dialogId={session.dialogId} content={content} onComplete={() => { stopSpeaking(); setBonus('fertig'); }} />;

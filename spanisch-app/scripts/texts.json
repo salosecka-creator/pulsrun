@@ -1963,6 +1963,222 @@
    "key": "c59981ba"
   },
   {
+   "text": "Perdone, ¿me puede ayudar?",
+   "role": "a",
+   "slow": true,
+   "key": "f4c065b3"
+  },
+  {
+   "text": "Perdone, ¿puede ayudarme?",
+   "role": "a",
+   "slow": false,
+   "key": "9caabac1"
+  },
+  {
+   "text": "Sí, claro. ¿Qué necesita?",
+   "role": "b",
+   "slow": true,
+   "key": "4d1e90ed"
+  },
+  {
+   "text": "Estoy perdido.",
+   "role": "a",
+   "slow": true,
+   "key": "947c42a4"
+  },
+  {
+   "text": "No encuentro mi hotel.",
+   "role": "a",
+   "slow": true,
+   "key": "b4b316ab"
+  },
+  {
+   "text": "¿Cómo se llama el hotel?",
+   "role": "b",
+   "slow": true,
+   "key": "129326e5"
+  },
+  {
+   "text": "Está muy cerca. Venga conmigo.",
+   "role": "b",
+   "slow": true,
+   "key": "85d00c96"
+  },
+  {
+   "text": "Muchas gracias por su ayuda.",
+   "role": "a",
+   "slow": true,
+   "key": "f86dc2dd"
+  },
+  {
+   "text": "¿Puede llamar a la policía?",
+   "role": "a",
+   "slow": true,
+   "key": "7bb1d7a0"
+  },
+  {
+   "text": "Por favor, es urgente.",
+   "role": "a",
+   "slow": true,
+   "key": "ca5ff9f4"
+  },
+  {
+   "text": "Tranquilo, ya viene la policía.",
+   "role": "b",
+   "slow": true,
+   "key": "93bd169b"
+  },
+  {
+   "text": "¿Dónde está la comisaría?",
+   "role": "a",
+   "slow": true,
+   "key": "8ffd29d3"
+  },
+  {
+   "text": "¿Qué ha pasado?",
+   "role": "b",
+   "slow": true,
+   "key": "b89b6555"
+  },
+  {
+   "text": "He perdido mi cartera.",
+   "role": "a",
+   "slow": true,
+   "key": "52fbd8ff"
+  },
+  {
+   "text": "¿Cuándo fue?",
+   "role": "b",
+   "slow": true,
+   "key": "faff08ed"
+  },
+  {
+   "text": "Hace una hora, en el metro.",
+   "role": "a",
+   "slow": true,
+   "key": "1252d579"
+  },
+  {
+   "text": "Me han robado el móvil.",
+   "role": "a",
+   "slow": true,
+   "key": "5a40c4ab"
+  },
+  {
+   "text": "¿Cómo es la cartera?",
+   "role": "b",
+   "slow": true,
+   "key": "0d58e310"
+  },
+  {
+   "text": "Es una cartera negra y pequeña.",
+   "role": "a",
+   "slow": true,
+   "key": "bfc3d471"
+  },
+  {
+   "text": "Dentro hay dinero y mis tarjetas.",
+   "role": "a",
+   "slow": true,
+   "key": "780f6322"
+  },
+  {
+   "text": "Tengo que bloquear mis tarjetas.",
+   "role": "a",
+   "slow": true,
+   "key": "7a4e38d1"
+  },
+  {
+   "text": "Rellene este formulario, por favor.",
+   "role": "b",
+   "slow": true,
+   "key": "f82afcaa"
+  },
+  {
+   "text": "Quiero poner una denuncia.",
+   "role": "a",
+   "slow": true,
+   "key": "6977f615"
+  },
+  {
+   "text": "Necesito una copia de la denuncia para el seguro.",
+   "role": "a",
+   "slow": true,
+   "key": "0cec1ba0"
+  },
+  {
+   "text": "Me he dejado las llaves dentro.",
+   "role": "a",
+   "slow": true,
+   "key": "cc1c8410"
+  },
+  {
+   "text": "No puedo entrar en el apartamento.",
+   "role": "a",
+   "slow": true,
+   "key": "9dec780b"
+  },
+  {
+   "text": "¿Llamo a un cerrajero?",
+   "role": "b",
+   "slow": true,
+   "key": "58105b41"
+  },
+  {
+   "text": "Sí, por favor. Me he quedado sin batería.",
+   "role": "a",
+   "slow": true,
+   "key": "2292de1c"
+  },
+  {
+   "text": "Viene en unos veinte minutos.",
+   "role": "b",
+   "slow": true,
+   "key": "d192d382"
+  },
+  {
+   "text": "¿Cuánto va a costar?",
+   "role": "a",
+   "slow": true,
+   "key": "c0050221"
+  },
+  {
+   "text": "Unos ochenta euros.",
+   "role": "b",
+   "slow": true,
+   "key": "79d61dce"
+  },
+  {
+   "text": "He perdido el vuelo.",
+   "role": "a",
+   "slow": true,
+   "key": "a5382d49"
+  },
+  {
+   "text": "No se preocupe, hay otro a las seis.",
+   "role": "b",
+   "slow": true,
+   "key": "31ee2604"
+  },
+  {
+   "text": "¿Dónde puedo cargar el móvil?",
+   "role": "a",
+   "slow": true,
+   "key": "96fd5baa"
+  },
+  {
+   "text": "Perdone, ¿me deja su móvil para llamar?",
+   "role": "a",
+   "slow": true,
+   "key": "82b11252"
+  },
+  {
+   "text": "El coche no arranca.",
+   "role": "a",
+   "slow": true,
+   "key": "2c50b32b"
+  },
+  {
    "text": "¿Dónde vivías de pequeño?",
    "role": "b",
    "slow": true,
@@ -2431,6 +2647,12 @@
    "key": "0d9c3cae"
   },
   {
+   "text": "¿Me puede ayudar?",
+   "role": "a",
+   "slow": true,
+   "key": "9981e1c4"
+  },
+  {
    "text": "Antes vivía en un pueblo.",
    "role": "a",
    "slow": true,
@@ -2807,6 +3029,18 @@
    "role": "a",
    "slow": true,
    "key": "a79a212a"
+  },
+  {
+   "text": "Estoy perdida.",
+   "role": "a",
+   "slow": true,
+   "key": "14818952"
+  },
+  {
+   "text": "Tranquila, ya viene la policía.",
+   "role": "b",
+   "slow": true,
+   "key": "fa133b99"
   },
   {
    "text": "¿Dónde vivías de pequeña?",
@@ -4851,6 +5085,222 @@
    "key": "44027a90"
   },
   {
+   "text": "Disculpe, ¿me puede ayudar?",
+   "role": "a",
+   "slow": true,
+   "key": "b2662c35"
+  },
+  {
+   "text": "Disculpe, ¿puede ayudarme?",
+   "role": "a",
+   "slow": false,
+   "key": "93b8a6d7"
+  },
+  {
+   "text": "Sí, claro. ¿Qué necesita?",
+   "role": "b",
+   "slow": true,
+   "key": "4d1e90ed"
+  },
+  {
+   "text": "Estoy perdido.",
+   "role": "a",
+   "slow": true,
+   "key": "947c42a4"
+  },
+  {
+   "text": "No encuentro mi hotel.",
+   "role": "a",
+   "slow": true,
+   "key": "b4b316ab"
+  },
+  {
+   "text": "¿Cómo se llama el hotel?",
+   "role": "b",
+   "slow": true,
+   "key": "129326e5"
+  },
+  {
+   "text": "Está muy cerca. Venga conmigo.",
+   "role": "b",
+   "slow": true,
+   "key": "85d00c96"
+  },
+  {
+   "text": "Muchas gracias por su ayuda.",
+   "role": "a",
+   "slow": true,
+   "key": "f86dc2dd"
+  },
+  {
+   "text": "¿Puede llamar a la policía?",
+   "role": "a",
+   "slow": true,
+   "key": "7bb1d7a0"
+  },
+  {
+   "text": "Por favor, es urgente.",
+   "role": "a",
+   "slow": true,
+   "key": "ca5ff9f4"
+  },
+  {
+   "text": "Tranquilo, ya viene la policía.",
+   "role": "b",
+   "slow": true,
+   "key": "93bd169b"
+  },
+  {
+   "text": "¿Dónde hay una estación de policía?",
+   "role": "a",
+   "slow": true,
+   "key": "cbe2c7d5"
+  },
+  {
+   "text": "¿Qué pasó?",
+   "role": "b",
+   "slow": true,
+   "key": "d404f1f9"
+  },
+  {
+   "text": "Perdí mi cartera.",
+   "role": "a",
+   "slow": true,
+   "key": "3a7fecaf"
+  },
+  {
+   "text": "¿Cuándo fue?",
+   "role": "b",
+   "slow": true,
+   "key": "faff08ed"
+  },
+  {
+   "text": "Hace una hora, en el metro.",
+   "role": "a",
+   "slow": true,
+   "key": "1252d579"
+  },
+  {
+   "text": "Me robaron el celular.",
+   "role": "a",
+   "slow": true,
+   "key": "1edcd8f5"
+  },
+  {
+   "text": "¿Cómo es la cartera?",
+   "role": "b",
+   "slow": true,
+   "key": "0d58e310"
+  },
+  {
+   "text": "Es una cartera negra y pequeña.",
+   "role": "a",
+   "slow": true,
+   "key": "bfc3d471"
+  },
+  {
+   "text": "Adentro hay dinero y mis tarjetas.",
+   "role": "a",
+   "slow": true,
+   "key": "4ed6e019"
+  },
+  {
+   "text": "Tengo que bloquear mis tarjetas.",
+   "role": "a",
+   "slow": true,
+   "key": "7a4e38d1"
+  },
+  {
+   "text": "Llene este formulario, por favor.",
+   "role": "b",
+   "slow": true,
+   "key": "6ce92f15"
+  },
+  {
+   "text": "Quiero levantar una denuncia.",
+   "role": "a",
+   "slow": true,
+   "key": "6cf34e30"
+  },
+  {
+   "text": "Necesito una copia de la denuncia para el seguro.",
+   "role": "a",
+   "slow": true,
+   "key": "0cec1ba0"
+  },
+  {
+   "text": "Dejé las llaves adentro.",
+   "role": "a",
+   "slow": true,
+   "key": "7819661f"
+  },
+  {
+   "text": "No puedo entrar al departamento.",
+   "role": "a",
+   "slow": true,
+   "key": "8a00e862"
+  },
+  {
+   "text": "¿Llamo a un cerrajero?",
+   "role": "b",
+   "slow": true,
+   "key": "58105b41"
+  },
+  {
+   "text": "Sí, por favor. Me quedé sin pila.",
+   "role": "a",
+   "slow": true,
+   "key": "d11eac58"
+  },
+  {
+   "text": "Viene en unos veinte minutos.",
+   "role": "b",
+   "slow": true,
+   "key": "d192d382"
+  },
+  {
+   "text": "¿Cuánto va a costar?",
+   "role": "a",
+   "slow": true,
+   "key": "c0050221"
+  },
+  {
+   "text": "Unos ochocientos pesos.",
+   "role": "b",
+   "slow": true,
+   "key": "6c480c22"
+  },
+  {
+   "text": "Perdí el vuelo.",
+   "role": "a",
+   "slow": true,
+   "key": "e71801d9"
+  },
+  {
+   "text": "No se preocupe, hay otro a las seis.",
+   "role": "b",
+   "slow": true,
+   "key": "31ee2604"
+  },
+  {
+   "text": "¿Dónde puedo cargar el celular?",
+   "role": "a",
+   "slow": true,
+   "key": "c00f2dc9"
+  },
+  {
+   "text": "Disculpe, ¿me presta su celular para hacer una llamada?",
+   "role": "a",
+   "slow": true,
+   "key": "65db9b22"
+  },
+  {
+   "text": "El carro no arranca.",
+   "role": "a",
+   "slow": true,
+   "key": "09d63ffe"
+  },
+  {
    "text": "¿Dónde vivías de niño?",
    "role": "b",
    "slow": true,
@@ -5319,6 +5769,12 @@
    "key": "15da6321"
   },
   {
+   "text": "¿Me puede ayudar?",
+   "role": "a",
+   "slow": true,
+   "key": "9981e1c4"
+  },
+  {
    "text": "Antes vivía en un pueblo.",
    "role": "a",
    "slow": true,
@@ -5689,6 +6145,18 @@
    "role": "a",
    "slow": true,
    "key": "d222912b"
+  },
+  {
+   "text": "Estoy perdida.",
+   "role": "a",
+   "slow": true,
+   "key": "14818952"
+  },
+  {
+   "text": "Tranquila, ya viene la policía.",
+   "role": "b",
+   "slow": true,
+   "key": "fa133b99"
   },
   {
    "text": "¿Dónde vivías de niña?",
@@ -14261,6 +14729,216 @@
    "key": "c0fab348"
   },
   {
+   "text": "Entschuldigung, können Sie mir helfen?",
+   "role": "a",
+   "slow": false,
+   "key": "5110da33"
+  },
+  {
+   "text": "Ja, klar. Was brauchen Sie?",
+   "role": "a",
+   "slow": false,
+   "key": "d9de7295"
+  },
+  {
+   "text": "Ich habe mich verirrt.",
+   "role": "a",
+   "slow": false,
+   "key": "50c43796"
+  },
+  {
+   "text": "Ich finde mein Hotel nicht.",
+   "role": "a",
+   "slow": false,
+   "key": "02403ec4"
+  },
+  {
+   "text": "Wie heißt das Hotel?",
+   "role": "a",
+   "slow": false,
+   "key": "df68d168"
+  },
+  {
+   "text": "Das ist ganz nah. Kommen Sie mit.",
+   "role": "a",
+   "slow": false,
+   "key": "ff2f1070"
+  },
+  {
+   "text": "Vielen Dank für Ihre Hilfe.",
+   "role": "a",
+   "slow": false,
+   "key": "571fd2d8"
+  },
+  {
+   "text": "Können Sie die Polizei rufen?",
+   "role": "a",
+   "slow": false,
+   "key": "623dc70b"
+  },
+  {
+   "text": "Bitte, es ist dringend.",
+   "role": "a",
+   "slow": false,
+   "key": "02be32f0"
+  },
+  {
+   "text": "Ganz ruhig, die Polizei kommt gleich.",
+   "role": "a",
+   "slow": false,
+   "key": "2922ed96"
+  },
+  {
+   "text": "Wo ist die Polizeiwache?",
+   "role": "a",
+   "slow": false,
+   "key": "e9acb1b0"
+  },
+  {
+   "text": "Was ist passiert?",
+   "role": "a",
+   "slow": false,
+   "key": "2d5152f4"
+  },
+  {
+   "text": "Ich habe meinen Geldbeutel verloren.",
+   "role": "a",
+   "slow": false,
+   "key": "a380b191"
+  },
+  {
+   "text": "Wann war das?",
+   "role": "a",
+   "slow": false,
+   "key": "d77089e4"
+  },
+  {
+   "text": "Vor einer Stunde, in der U-Bahn.",
+   "role": "a",
+   "slow": false,
+   "key": "7f47706f"
+  },
+  {
+   "text": "Mir wurde das Handy gestohlen.",
+   "role": "a",
+   "slow": false,
+   "key": "e77c2ef9"
+  },
+  {
+   "text": "Wie sieht der Geldbeutel aus?",
+   "role": "a",
+   "slow": false,
+   "key": "b728dbe7"
+  },
+  {
+   "text": "Es ist ein kleiner schwarzer Geldbeutel.",
+   "role": "a",
+   "slow": false,
+   "key": "036a0e5f"
+  },
+  {
+   "text": "Darin sind Geld und meine Karten.",
+   "role": "a",
+   "slow": false,
+   "key": "4566d57d"
+  },
+  {
+   "text": "Ich muss meine Karten sperren.",
+   "role": "a",
+   "slow": false,
+   "key": "79418df7"
+  },
+  {
+   "text": "Füllen Sie bitte dieses Formular aus.",
+   "role": "a",
+   "slow": false,
+   "key": "44c8bf81"
+  },
+  {
+   "text": "Ich möchte Anzeige erstatten.",
+   "role": "a",
+   "slow": false,
+   "key": "eac562f3"
+  },
+  {
+   "text": "Ich brauche eine Kopie der Anzeige für die Versicherung.",
+   "role": "a",
+   "slow": false,
+   "key": "957c7a6d"
+  },
+  {
+   "text": "Ich habe die Schlüssel drinnen liegen lassen.",
+   "role": "a",
+   "slow": false,
+   "key": "b938dff2"
+  },
+  {
+   "text": "Ich komme nicht in die Wohnung.",
+   "role": "a",
+   "slow": false,
+   "key": "78f8d41b"
+  },
+  {
+   "text": "Soll ich den Schlüsseldienst rufen?",
+   "role": "a",
+   "slow": false,
+   "key": "72edd855"
+  },
+  {
+   "text": "Ja, bitte. Mein Akku ist leer.",
+   "role": "a",
+   "slow": false,
+   "key": "615bc48b"
+  },
+  {
+   "text": "Er kommt in etwa zwanzig Minuten.",
+   "role": "a",
+   "slow": false,
+   "key": "6a88cd08"
+  },
+  {
+   "text": "Was wird das kosten?",
+   "role": "a",
+   "slow": false,
+   "key": "bf720ffb"
+  },
+  {
+   "text": "Ungefähr achtzig Euro.",
+   "role": "a",
+   "slow": false,
+   "key": "fee6562d"
+  },
+  {
+   "text": "Ich habe den Flug verpasst.",
+   "role": "a",
+   "slow": false,
+   "key": "2cd2a6ac"
+  },
+  {
+   "text": "Keine Sorge, um sechs geht noch einer.",
+   "role": "a",
+   "slow": false,
+   "key": "f5a483b6"
+  },
+  {
+   "text": "Wo kann ich mein Handy aufladen?",
+   "role": "a",
+   "slow": false,
+   "key": "acc7f145"
+  },
+  {
+   "text": "Entschuldigung, darf ich mit Ihrem Handy telefonieren?",
+   "role": "a",
+   "slow": false,
+   "key": "3efb0280"
+  },
+  {
+   "text": "Das Auto springt nicht an.",
+   "role": "a",
+   "slow": false,
+   "key": "59e6dbe0"
+  },
+  {
    "text": "Wo hast du als Kind gewohnt?",
    "role": "a",
    "slow": false,
@@ -15249,6 +15927,18 @@
    "role": "a",
    "slow": false,
    "key": "fbd0eda2"
+  },
+  {
+   "text": "Wo gibt es eine Polizeistation?",
+   "role": "a",
+   "slow": false,
+   "key": "8cdb1abf"
+  },
+  {
+   "text": "Ungefähr achthundert Pesos.",
+   "role": "a",
+   "slow": false,
+   "key": "17732fb0"
   },
   {
    "text": "Wie viele sind Sie?",

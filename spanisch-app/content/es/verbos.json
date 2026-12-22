@@ -534,6 +534,61 @@
       "id": "pensar",
       "de": "denken, überlegen",
       "core": false
+    },
+    {
+      "id": "encontrar",
+      "de": "finden",
+      "core": false
+    },
+    {
+      "id": "robar",
+      "de": "stehlen",
+      "core": false
+    },
+    {
+      "id": "bloquear",
+      "de": "sperren, blockieren",
+      "core": false
+    },
+    {
+      "id": "rellenar",
+      "de": "ausfüllen",
+      "core": false
+    },
+    {
+      "id": "llenar",
+      "de": "füllen, ausfüllen",
+      "core": false
+    },
+    {
+      "id": "levantar",
+      "de": "heben; levantar una denuncia = Anzeige erstatten",
+      "core": false
+    },
+    {
+      "id": "entrar",
+      "de": "hineingehen, hereinkommen",
+      "core": false
+    },
+    {
+      "id": "arrancar",
+      "de": "anspringen, starten",
+      "core": false
+    },
+    {
+      "id": "cargar",
+      "de": "laden, aufladen",
+      "core": false
+    },
+    {
+      "id": "prestar",
+      "de": "leihen",
+      "core": false
+    },
+    {
+      "id": "preocuparse",
+      "de": "sich Sorgen machen",
+      "core": false
     }
   ]
 }

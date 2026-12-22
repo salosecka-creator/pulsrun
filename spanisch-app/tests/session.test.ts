@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { buildContent } from '../src/core/content';
-import { buildSession, difficulty, freshForSession, isFresh, lessonStatus, nextLesson, pickMerksaetze, sentencesWithWord } from '../src/core/session';
+import { buildSession, difficulty, freshForSession, isFresh, lessonStatus, nextLesson, pickMerksaetze, scheduleUnit, sentencesWithWord, shortGloss, wordPairs } from '../src/core/session';
+import { lookupWord } from '../src/core/content';
+import { stripAccents } from '../src/core/text';
 import { buildPlacement, knownLessons } from '../src/core/placement';
 import { markKnown, newCardState, Rating, reviewCard, type CardState } from '../src/core/srs';
 import { computeStreak, dayKey, estimateLevel, lastDays } from '../src/core/progress';
@@ -92,7 +94,7 @@ describe('Einheit zusammenstellen', () => {
     expect(lessonStatus(l.sentenceIds, cards).stars).toBe(3);
   });
 
-  it('offene Sätze früherer Lektionen: kurze Wiederholung nach dem Lernen, vor der Abfrage aus dem Gedächtnis', () => {
+  it('offene Sätze früherer Lektionen: als Wiederholung zwischen den neuen Sätzen, nie vor dem Thema', () => {
     const [l1, l2] = content.scenarios.find((x) => x.id === 'restaurante')!.lessons;
     const cards = new Map<string, CardState>();
     for (const id of l1.sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0 - 86_400_000 * 2));
@@ -100,16 +102,18 @@ describe('Einheit zusammenstellen', () => {
     cards.set(miss, reviewCard(newCardState(miss, t0), Rating.Again, t0 - 86_400_000 * 2));
     const s = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'restaurante', now: t0, rng });
     expect(s.lessonId).toBe(l2.id);
-    // Thema zuerst: Abschnitt, Tipp, dann die neuen Sätze
+    // Thema zuerst: Abschnitt, Tipp, dann der erste neue Satz
     expect(s.steps[0]).toMatchObject({ kind: 'section', phase: 'thema' });
     expect(s.steps[1]).toMatchObject({ kind: 'tip' });
     expect(s.steps[2]).toMatchObject({ kind: 'repeat' });
-    const kinds = s.steps.map((x) => (x.kind === 'section' ? x.phase : x.kind));
-    const mini = kinds.indexOf('mini');
-    // Nach dem letzten neuen Satz, vor der Abfrage
-    expect(mini).toBeGreaterThan(kinds.lastIndexOf('repeat'));
-    expect(mini).toBeLessThan(kinds.lastIndexOf('recall'));
-    expect(s.steps[mini + 1]).toMatchObject({ sid: miss, review: true });
+    // Der noch nie richtig gesagte Satz kommt als markierte Wiederholung, nach dem ersten neuen Satz
+    const at = s.steps.findIndex((x) => 'sid' in x && x.sid === miss);
+    expect(at).toBeGreaterThan(2);
+    expect(s.steps[at]).toMatchObject({ review: true });
+    // Die letzte Übung gehört einem neuen Satz (schwerste Abfrage zum Schluss)
+    const practice = s.steps.filter((x) => x.kind !== 'section' && x.kind !== 'tip' && x.kind !== 'merksaetze');
+    const lastOne = practice[practice.length - 1];
+    expect('sid' in lastOne && s.newIds.includes(lastOne.sid)).toBe(true);
   });
 
   it('neue Sätze gleichmäßig verteilen: 3 bis 5 pro Einheit', () => {
@@ -136,9 +140,9 @@ describe('Einheit zusammenstellen', () => {
       // Auswahl (Erkennen) ist nur ein kurzes Antippen und zählt hier nicht mit
       for (const x of practice) if ('sid' in x && x.kind !== 'choose') count.set(x.sid, (count.get(x.sid) ?? 0) + 1);
       expect(Math.max(...count.values())).toBeLessThanOrEqual(2);
-      // Kurze Wiederholung: 0 bis 3 Sätze, aus anderen Themen höchstens einer
+      // Wiederholung: 0 bis 5 Sätze, aus anderen Themen höchstens einer
       const review = s.steps.filter((x) => 'review' in x && x.review).map((x) => ('sid' in x ? x.sid : ''));
-      expect(review.length).toBeLessThanOrEqual(3);
+      expect(review.length).toBeLessThanOrEqual(5);
       expect(review.filter((id) => content.sentences.get(id)!.scenario !== sc.id).length).toBeLessThanOrEqual(1);
       // Vor dem Thema kommt nichts: erste Übung ist der Tipp
       expect(s.steps.find((x) => x.kind !== 'section')).toMatchObject({ kind: 'tip' });
@@ -165,7 +169,7 @@ describe('Einheit zusammenstellen', () => {
     expect(s.steps.filter((x) => 'review' in x && x.review).map((x) => ('sid' in x ? x.sid : ''))).toContain('cam-02');
   });
 
-  it('Aufbau: leichte Sätze zuerst, paarweise lernen und erkennen, am Ende jeder Satz aus dem Gedächtnis', () => {
+  it('Aufbau: leichte Sätze zuerst; jeder neue Satz wird vorgestellt und mit Abstand abgerufen, lange mit Erkennen dazwischen', () => {
     const s = buildSession({ content, cards: new Map(), errors: [], merksaetze: [], scenarioId: 'camino', now: t0, rng });
     const fresh = s.newIds.map((id) => content.sentences.get(id)!);
     expect(fresh.length).toBeLessThanOrEqual(4);
@@ -175,24 +179,89 @@ describe('Einheit zusammenstellen', () => {
     const repeats = s.steps.filter((x) => x.kind === 'repeat').map((x) => difficulty(content.sentences.get('sid' in x ? x.sid : '')!));
     expect(repeats).toEqual([...repeats].sort((a, b) => a - b));
     const practice = s.steps.filter((x) => x.kind !== 'section' && x.kind !== 'tip' && x.kind !== 'merksaetze');
+    const words = (t: string) => t.replace(/[¿?¡!.,;:]/g, ' ').split(/\s+/).filter(Boolean).length;
     for (const id of s.newIds) {
-      // Jeder neue Satz: nachsprechen, erkennen, selbst sagen (eigene) oder verstehen (Einheimische). Keine Bausteine.
+      const sen = content.sentences.get(id)!;
       const mine = practice.filter((x) => 'sid' in x && x.sid === id).map((x) => x.kind);
-      expect(mine).toEqual(['repeat', 'choose', content.sentences.get(id)!.who === 'ich' ? 'recall' : 'listen']);
+      expect(mine[0]).toBe('repeat');
+      expect(mine[mine.length - 1]).toBe(sen.who === 'ich' ? 'recall' : 'listen');
+      expect(mine.length).toBeLessThanOrEqual(3);
+      if (mine.length === 3) {
+        expect(mine[1]).toBe('choose');
+        expect(sen.who === 'ich' && words(sen.text) >= 6).toBe(true);
+      }
     }
-    const c = practice.find((x) => x.kind === 'choose')!;
-    if (c.kind === 'choose') {
-      expect(new Set(c.options).size).toBe(3);
-      expect(c.options[c.answer]).toBe(content.sentences.get(c.sid)!.text);
-    }
-    // Die Abfrage aus dem Gedächtnis kommt erst, wenn alle Sätze vorgestellt sind
-    const lastRepeat = practice.map((x) => x.kind).lastIndexOf('repeat');
-    const firstRecall = practice.findIndex((x) => x.kind === 'recall');
-    expect(firstRecall).toBeGreaterThan(lastRepeat);
+    // Die letzte Übung ist ein Abruf aus dem Gedächtnis
+    expect(['recall', 'listen']).toContain(practice[practice.length - 1].kind);
     expect(s.steps.some((x) => x.kind === 'section' && x.title === 'Aus dem Gedächtnis')).toBe(true);
+    // Wortpaare aus den Sätzen der Einheit
+    const pairs = practice.find((x) => x.kind === 'pairs');
+    expect(pairs).toBeTruthy();
+    if (pairs?.kind === 'pairs') {
+      expect(pairs.pairs.length).toBeGreaterThanOrEqual(3);
+      const text = fresh.map((x) => x.text.toLowerCase()).join(' ');
+      for (const p of pairs.pairs) expect(text).toContain(p.es);
+    }
+  });
+
+  it('Reihenfolge: zwischen zwei Aufgaben zum selben Satz mindestens eine andere, möglichst zwei; höchstens zwei Sätze offen', () => {
+    for (let n = 1; n <= 4; n++) for (let mask = 0; mask < 1 << n; mask++) for (let f = 0; f <= 5; f++) {
+      const stages = Array.from({ length: n }, (_, i) => (mask & (1 << i) ? 3 : 2));
+      const order = scheduleUnit(stages, f);
+      const label = `${stages.join('')}/${f}`;
+      expect(order.filter((x) => 'filler' in x)).toHaveLength(f);
+      expect('filler' in order[0], label).toBe(false);
+      expect('filler' in order[order.length - 1], label).toBe(false);
+      const last = new Map<number, number>();
+      let open = 0;
+      const seen = new Map<number, number>();
+      order.forEach((x, pos) => {
+        if ('filler' in x) return;
+        expect(x.stage, label).toBe(seen.get(x.sentence) ?? 0);
+        seen.set(x.sentence, x.stage + 1);
+        // Ein einziger Satz ohne genug Wiederholungen dazwischen: Abstand geht nicht anders
+        // (ohne Wiederholungen zwischen den Sätzen klappt das nicht immer; die Einheit bringt immer mindestens die Wortpaare mit)
+        const impossible = f === 0 || (n === 1 && f < stages[0] - 1);
+        if (last.has(x.sentence) && !impossible) expect(pos - last.get(x.sentence)!, label).toBeGreaterThanOrEqual(2);
+        last.set(x.sentence, pos);
+        if (x.stage === 0) open++;
+        if (x.stage === 1) open--;
+        expect(open, label).toBeLessThanOrEqual(2);
+      });
+      stages.forEach((k, i) => expect(seen.get(i), label).toBe(k));
+      // Wunschabstand (2 andere dazwischen), sobald genug Material da ist (in echten Einheiten: Wiederholungen plus Wortpaare)
+      if (f >= Math.max(n + 1, 4)) {
+        const gaps: number[] = [];
+        const lp = new Map<number, number>();
+        order.forEach((x, pos) => { if ('filler' in x) return; if (lp.has(x.sentence)) gaps.push(pos - lp.get(x.sentence)!); lp.set(x.sentence, pos); });
+        expect(Math.min(...gaps), label).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it('Wortpaare: Wörter aus den Sätzen, kurze eindeutige Bedeutung, keine gleichen Wörter, keine Mehrdeutigen', () => {
+    for (const sc of content.scenarios) for (const l of sc.lessons) {
+      const sens = l.sentenceIds.map((id) => content.sentences.get(id)!).filter(Boolean);
+      const pairs = wordPairs(sens.slice(0, 4));
+      if (!pairs.length) continue;
+      expect(pairs.length).toBeGreaterThanOrEqual(3);
+      expect(pairs.length).toBeLessThanOrEqual(4);
+      expect(new Set(pairs.map((p) => p.de.toLowerCase())).size).toBe(pairs.length);
+      expect(new Set(pairs.map((p) => p.es)).size).toBe(pairs.length);
+      for (const p of pairs) {
+        const entry = lookupWord(p.es)!;
+        expect(entry, p.es).not.toMatch(/[;=]|^\(/);
+        expect(p.de, p.es).not.toMatch(/-$/);
+        expect(p.de).toBe(shortGloss(entry));
+        expect(stripAccents(p.de.toLowerCase())).not.toBe(stripAccents(p.es));
+      }
+    }
+    expect(shortGloss('ich finde (→ encontrar)')).toBe('ich finde');
+    expect(shortGloss('Geldbeutel, Brieftasche')).toBe('Geldbeutel');
   });
 
   it('in keiner Einheit kommt derselbe Satz zweimal direkt hintereinander, nie mehr als zwei unbekannte Sätze am Stück', () => {
+    let withNew = 0, withPairs = 0;
     for (const lang of ['es', 'mx'] as const) {
       const c = buildContent(lang, null);
       for (const sc of c.scenarios) {
@@ -207,21 +276,39 @@ describe('Einheit zusammenstellen', () => {
           }
           // Bausteine nur in der Wiederholung (Sätze aus früheren Einheiten)
           for (const x of s.steps) if (x.kind === 'assemble') expect(s.newIds).not.toContain(x.sid);
+          // Erkennen höchstens für zwei neue Sätze; Wortpaare erst, wenn alle neuen Sätze vorgestellt sind
+          expect(practice.filter((x) => x.kind === 'choose' && s.newIds.includes(x.sid)).length).toBeLessThanOrEqual(2);
+          const kinds = s.steps.map((x) => x.kind);
+          const pairsAt = kinds.indexOf('pairs');
+          if (s.newIds.length >= 2 && kinds.includes('repeat')) {
+            withNew++;
+            if (pairsAt >= 0) withPairs++;
+          }
+          if (pairsAt >= 0 && s.newIds.length >= 2) {
+            expect(pairsAt, `${sc.id} Einheit ${u + 1}`).toBeGreaterThan(kinds.lastIndexOf('repeat'));
+            expect(pairsAt, `${sc.id} Einheit ${u + 1}: Wortpaare nicht als letzte Übung`).toBeLessThan(kinds.lastIndexOf('merksaetze') - 1);
+          }
+          // Abwechslung: Sobald es im Thema genug Bekanntes gibt, kommen mindestens 6 verschiedene Sätze dran
+          const knownBefore = sc.lessons.flatMap((l) => l.sentenceIds).filter((id) => !isFresh(cards, id)).length;
+          const distinct = new Set(practice.map((x) => ('sid' in x ? x.sid : ''))).size;
+          if (s.newIds.length && knownBefore >= 6) expect(distinct, `${sc.id} Einheit ${u + 1}`).toBeGreaterThanOrEqual(6);
           if (!s.newIds.length) break;
           for (const id of s.newIds) cards.set(id, reviewCard(newCardState(id, t0), u % 3 ? Rating.Good : Rating.Again, t0 + u * 86_400_000));
         }
       }
     }
+    // Fast jede Einheit mit neuen Sätzen hat eine Runde Wortpaare (fehlt nur, wenn die Sätze zu wenige klare Wörter haben)
+    expect(withPairs / withNew).toBeGreaterThan(0.85);
   });
 
-  it('Lektion nur mit Antworten von Einheimischen: jeder Satz wird nachgesprochen, erkannt und gehört', () => {
+  it('Lektion nur mit Antworten von Einheimischen: jeder Satz wird nachgesprochen und mit Abstand gehört', () => {
     const cards = new Map<string, CardState>();
     for (const id of content.scenarios.find((x) => x.id === 'camino')!.lessons[0].sentenceIds) cards.set(id, reviewCard(newCardState(id, t0), Rating.Good, t0));
     const s = buildSession({ content, cards, errors: [], merksaetze: [], scenarioId: 'camino', now: t0, rng });
     expect(s.lessonId).toBe('cam-l2');
     for (const id of s.newIds) {
       const kinds = s.steps.filter((x) => 'sid' in x && x.sid === id).map((x) => x.kind);
-      expect(kinds).toEqual(['repeat', 'choose', 'listen']);
+      expect(kinds).toEqual(['repeat', 'listen']);
     }
   });
 
