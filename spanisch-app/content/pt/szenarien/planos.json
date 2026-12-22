@@ -360,7 +360,7 @@
       "prio": 1,
       "pt": "Vou chegar um bocadinho [[atrasado|atrasada]].",
       "br": "Vou chegar um pouco [[atrasado|atrasada]].",
-      "de": "Ich komme ein bisschen später.",
+      "de": "Ich komme ein bisschen zu spät.",
       "verbs": [
         "ir",
         "chegar"

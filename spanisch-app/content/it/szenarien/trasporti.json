@@ -605,7 +605,7 @@
           "ich": "i-tra-19",
           "wrong": [
             "i-tra-04",
-            "i-tra-26"
+            "i-tra-31"
           ]
         },
         {
@@ -623,11 +623,7 @@
       "lesson": "i-tra-l3",
       "turns": [
         {
-          "ich": "i-tra-24",
-          "wrong": [
-            "i-tra-20",
-            "i-tra-03"
-          ]
+          "info": "Du kommst am Flughafen an und steigst in ein Taxi."
         },
         {
           "ich": "i-tra-25",
@@ -638,6 +634,13 @@
         },
         {
           "lokal": "i-tra-26"
+        },
+        {
+          "ich": "i-tra-27",
+          "wrong": [
+            "i-tra-06",
+            "i-tra-20"
+          ]
         },
         {
           "ich": "i-tra-28",
@@ -654,6 +657,26 @@
           "wrong": [
             "i-tra-01",
             "i-tra-06"
+          ]
+        },
+        {
+          "info": "Am Abreisetag an der Hotelrezeption."
+        },
+        {
+          "ich": "i-tra-23",
+          "wrong": [
+            "i-tra-12",
+            "i-tra-22"
+          ]
+        },
+        {
+          "info": "Im Taxi."
+        },
+        {
+          "ich": "i-tra-24",
+          "wrong": [
+            "i-tra-20",
+            "i-tra-03"
           ]
         }
       ]

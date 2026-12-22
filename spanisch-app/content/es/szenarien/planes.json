@@ -139,8 +139,10 @@
       "es": "¡Genial, hasta el domingo!",
       "mx": "¡Va, nos vemos el domingo!",
       "de": "Super, bis Sonntag!",
+      "deMx": "Abgemacht, wir sehen uns Sonntag!",
       "verbsMx": ["ver"],
-      "note": "hasta + Tag heißt „bis“: hasta mañana, hasta el lunes."
+      "note": "hasta + Tag heißt „bis“: hasta mañana, hasta el lunes.",
+      "noteMx": "¡Va! heißt in Mexiko „abgemacht“. Nos vemos (wir sehen uns) ist der übliche Abschied."
     },
     {
       "id": "pla-11", "who": "ich", "reg": "neutral", "prio": 1,
@@ -183,7 +185,7 @@
     {
       "id": "pla-16", "who": "ich", "reg": "locker", "prio": 1,
       "es": "Voy a llegar un poco tarde.",
-      "de": "Ich komme ein bisschen später.",
+      "de": "Ich komme ein bisschen zu spät.",
       "verbs": ["ir", "llegar"],
       "tense": "futuro",
       "note": "Wörtlich: Ich werde ein bisschen spät ankommen. un poco heißt ein bisschen.",
@@ -225,6 +227,7 @@
       "de": "Ich bin am Eingang, neben der Bar.",
       "verbs": ["estar"],
       "note": "al lado de heißt neben. de + el wird zu del: al lado del bar.",
+      "noteMx": "a un lado de heißt in Mexiko neben. de + el wird zu del: a un lado del bar.",
       "traps": ["al-del"]
     },
     {

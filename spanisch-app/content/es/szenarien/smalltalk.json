@@ -214,7 +214,7 @@
       "reg": "neutral",
       "prio": 2,
       "es": "Sí, es mi primera vez.",
-      "de": "Ja, das ist mein erstes Mal.",
+      "de": "Ja, ich bin zum ersten Mal hier.",
       "alt": [
         "No, no es mi primera vez."
       ],
@@ -269,7 +269,7 @@
       "verbs": [
         "hablar"
       ],
-      "note": "„Hablas“ mit -s heißt „du sprichst“. Ohne -s, „habla“, heißt es „Sie sprechen“ oder „er/sie spricht“. Das -s am Ende zeigt immer: du.",
+      "note": "„Hablas“ heißt „du sprichst“. Ohne -s, „habla“, heißt es „Sie sprechen“ oder „er/sie spricht“. Die du-Form endet fast immer auf -s: hablas, tienes, eres.",
       "traps": [
         "verbendung"
       ]
@@ -301,7 +301,7 @@
       "verbs": [
         "dedicarse"
       ],
-      "note": "Wörtlich: „Wem widmest du dich?“ Auch üblich: „¿En qué trabajas?“"
+      "note": "Wörtlich: „Womit beschäftigst du dich?“ Auch üblich: „¿En qué trabajas?“"
     },
     {
       "id": "sm-15",

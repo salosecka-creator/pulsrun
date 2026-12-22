@@ -5909,10 +5909,10 @@
    "key": "ef997e46"
   },
   {
-   "text": "Leva queijo e fiambre.",
+   "text": "Leva bacalhau, batata e salsa.",
    "role": "b",
    "slow": true,
-   "key": "8502fa4b"
+   "key": "3c41b736"
   },
   {
    "text": "Sem cebola, por favor.",
@@ -8275,10 +8275,10 @@
    "key": "0d88069e"
   },
   {
-   "text": "Vem com queijo e presunto.",
+   "text": "Vem com frango e catupiry.",
    "role": "b",
    "slow": true,
-   "key": "cb9a1370"
+   "key": "ecb61159"
   },
   {
    "text": "Sem cebola, por favor.",
@@ -12785,10 +12785,10 @@
    "key": "1c6861ab"
   },
   {
-   "text": "Ja, das ist mein erstes Mal.",
+   "text": "Ja, ich bin zum ersten Mal hier.",
    "role": "a",
    "slow": false,
-   "key": "66c23fe1"
+   "key": "60c632a0"
   },
   {
    "text": "Wie lange bleibst du?",
@@ -13343,10 +13343,10 @@
    "key": "26cb86d9"
   },
   {
-   "text": "Der Siebenundzwanziger.",
+   "text": "Die Linie 27.",
    "role": "a",
    "slow": false,
-   "key": "51061210"
+   "key": "71933d8f"
   },
   {
    "text": "Wo ist die Haltestelle?",
@@ -13955,10 +13955,10 @@
    "key": "897a6a8c"
   },
   {
-   "text": "Ich komme ein bisschen später.",
+   "text": "Ich komme ein bisschen zu spät.",
    "role": "a",
    "slow": false,
-   "key": "80f18f89"
+   "key": "f0b1baab"
   },
   {
    "text": "Keine Sorge, ich warte auf dich.",
@@ -15221,6 +15221,12 @@
    "key": "a655bc67"
   },
   {
+   "text": "Abgemacht, wir sehen uns Sonntag!",
+   "role": "a",
+   "slow": false,
+   "key": "f395450f"
+  },
+  {
    "text": "Ich bin angekommen. Wo bist du?",
    "role": "a",
    "slow": false,
@@ -15293,10 +15299,10 @@
    "key": "46784232"
   },
   {
-   "text": "Da sind Käse und Kochschinken drin.",
+   "text": "Da sind Stockfisch, Kartoffeln und Petersilie drin.",
    "role": "a",
    "slow": false,
-   "key": "6059f643"
+   "key": "5341776b"
   },
   {
    "text": "Ist das zum Teilen?",
@@ -15797,10 +15803,10 @@
    "key": "94c57206"
   },
   {
-   "text": "Das kommt mit Käse und Kochschinken.",
+   "text": "Das kommt mit Hähnchen und Frischkäse.",
    "role": "a",
    "slow": false,
-   "key": "ff6d9627"
+   "key": "d84e662e"
   },
   {
    "text": "Ich habe eine Nussallergie.",
@@ -16415,12 +16421,6 @@
    "key": "6501712b"
   },
   {
-   "text": "Ja, das ist das erste Mal.",
-   "role": "a",
-   "slow": false,
-   "key": "e7df89c5"
-  },
-  {
    "text": "Du sprichst sehr gut Italienisch!",
    "role": "a",
    "slow": false,
@@ -16431,12 +16431,6 @@
    "role": "a",
    "slow": false,
    "key": "ac60c3f4"
-  },
-  {
-   "text": "Was arbeitest du?",
-   "role": "a",
-   "slow": false,
-   "key": "732f3f9f"
   },
   {
    "text": "Ich arbeite im Büro, mit vielen Zahlen.",

@@ -23,9 +23,9 @@
         "exampleBr": "Com licença, onde fica a estação?",
         "de": "Entschuldigung, wo ist der Bahnhof?",
         "highlight": "onde fica",
-        "text": "Mit *Onde fica …?* (Wo ist …?) fragst du nach jedem Ort: Bahnhof, Hotel, Strand. Setz einfach den Ort dahinter.",
-        "bridge": "Weißt du nicht, ob es so etwas in der Nähe gibt, fragst du mit *Há …?* (Gibt es …?): Há uma farmácia aqui perto? = Gibt es hier eine Apotheke?",
-        "bridgeBr": "Weißt du nicht, ob es so etwas in der Nähe gibt, fragst du mit *Tem …?* (Gibt es …?): Tem uma farmácia aqui perto? = Gibt es hier eine Apotheke?"
+        "text": "Mit *Onde fica …?* (Wo ist …?) fragst du nach einem bestimmten Ort: dem Bahnhof, deinem Hotel, dem Strand. Den Ort setzt du einfach dahinter.",
+        "bridge": "Ob es so etwas überhaupt in der Nähe gibt, fragst du mit *Há …?* (Gibt es …?): Há uma farmácia aqui perto? = Gibt es hier in der Nähe eine Apotheke?",
+        "bridgeBr": "Ob es so etwas überhaupt in der Nähe gibt, fragst du mit *Tem …?* (Gibt es …?): Tem uma farmácia aqui perto? = Gibt es hier in der Nähe eine Apotheke?"
       },
       "sentences": ["p-cam-01", "p-cam-02", "p-cam-03", "p-cam-04", "p-cam-05", "p-cam-06", "p-cam-28", "p-cam-29"]
     },
@@ -235,6 +235,63 @@
   ],
   "dialogs": [
     {
+      "id": "p-cam-d0",
+      "title": "Unterwegs fragen",
+      "lesson": "p-cam-l1",
+      "turns": [
+        {
+          "ich": "p-cam-01",
+          "wrong": [
+            "p-cam-26",
+            "p-cam-18"
+          ]
+        },
+        {
+          "ich": "p-cam-03",
+          "wrong": [
+            "p-cam-23",
+            "p-cam-22"
+          ]
+        },
+        {
+          "lokal": "p-cam-06"
+        },
+        {
+          "info": "Später suchst du eine Apotheke."
+        },
+        {
+          "ich": "p-cam-02",
+          "wrong": [
+            "p-cam-17",
+            "p-cam-24"
+          ]
+        },
+        {
+          "ich": "p-cam-04",
+          "wrong": [
+            "p-cam-19",
+            "p-cam-23"
+          ]
+        },
+        {
+          "lokal": "p-cam-05"
+        },
+        {
+          "info": "Auf dem Weg zum Strand bist du dir nicht sicher."
+        },
+        {
+          "ich": "p-cam-28",
+          "wrong": [
+            "p-cam-21",
+            "p-cam-22"
+          ]
+        },
+        {
+          "lokal": "p-cam-29"
+        }
+      ]
+    },
+    {
       "id": "p-cam-d1",
       "title": "Der Weg zum Bahnhof",
       "lesson": "p-cam-l3",
@@ -259,16 +316,42 @@
       "title": "Apotheke gesucht",
       "lesson": "p-cam-l2",
       "turns": [
-        { "ich": "p-cam-02", "wrong": ["p-cam-03", "p-cam-21"] },
-        { "lokal": "p-cam-16" },
-        { "info": "Du fragst eine andere Person." },
-        { "ich": "p-cam-02", "wrong": ["p-cam-26", "p-cam-25"] },
-        { "lokal": "p-cam-09" },
-        { "lokal": "p-cam-11" },
-        { "ich": "p-cam-04", "wrong": ["p-cam-22", "p-cam-01"] },
-        { "lokal": "p-cam-05" },
-        { "ich": "p-cam-26", "wrong": ["p-cam-17", "p-cam-03"] },
-        { "lokal": "p-cam-27" }
+        {
+          "ich": "p-cam-02",
+          "wrong": [
+            "p-cam-03",
+            "p-cam-21"
+          ]
+        },
+        {
+          "lokal": "p-cam-16"
+        },
+        {
+          "info": "Du fragst eine andere Person."
+        },
+        {
+          "ich": "p-cam-02",
+          "wrong": [
+            "p-cam-26",
+            "p-cam-25"
+          ]
+        },
+        {
+          "lokal": "p-cam-09"
+        },
+        {
+          "lokal": "p-cam-11"
+        },
+        {
+          "ich": "p-cam-04",
+          "wrong": [
+            "p-cam-22",
+            "p-cam-01"
+          ]
+        },
+        {
+          "lokal": "p-cam-05"
+        }
       ]
     }
   ]

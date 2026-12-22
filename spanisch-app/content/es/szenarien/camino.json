@@ -574,7 +574,8 @@
       "verbs": [
         "ir"
       ],
-      "note": "Wörtlich: „Gehe ich gut zum Strand?“ (voy = ich gehe, von ir). So fragt man in Spanien unterwegs, ob man richtig ist."
+      "note": "Wörtlich: „Gehe ich gut zum Strand?“ (voy = ich gehe, von ir). So fragt man in Spanien unterwegs, ob man richtig ist.",
+      "noteMx": "Wörtlich: „Geht man hier zum Strand?“ se va heißt „man geht“. So fragst du, ob der Weg dorthin führt."
     },
     {
       "id": "cam-29",
@@ -589,6 +590,63 @@
     }
   ],
   "dialogs": [
+    {
+      "id": "cam-d0",
+      "title": "Unterwegs fragen",
+      "lesson": "cam-l1",
+      "turns": [
+        {
+          "ich": "cam-01",
+          "wrong": [
+            "cam-26",
+            "cam-18"
+          ]
+        },
+        {
+          "ich": "cam-03",
+          "wrong": [
+            "cam-23",
+            "cam-22"
+          ]
+        },
+        {
+          "lokal": "cam-06"
+        },
+        {
+          "info": "Später suchst du eine Apotheke."
+        },
+        {
+          "ich": "cam-02",
+          "wrong": [
+            "cam-17",
+            "cam-24"
+          ]
+        },
+        {
+          "ich": "cam-04",
+          "wrong": [
+            "cam-19",
+            "cam-23"
+          ]
+        },
+        {
+          "lokal": "cam-05"
+        },
+        {
+          "info": "Auf dem Weg zum Strand bist du dir nicht sicher."
+        },
+        {
+          "ich": "cam-28",
+          "wrong": [
+            "cam-21",
+            "cam-22"
+          ]
+        },
+        {
+          "lokal": "cam-29"
+        }
+      ]
+    },
     {
       "id": "cam-d1",
       "title": "Der Weg zum Bahnhof",
@@ -699,16 +757,6 @@
         },
         {
           "lokal": "cam-05"
-        },
-        {
-          "ich": "cam-26",
-          "wrong": [
-            "cam-17",
-            "cam-03"
-          ]
-        },
-        {
-          "lokal": "cam-27"
         }
       ]
     }

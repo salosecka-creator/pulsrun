@@ -386,7 +386,8 @@
         "ir"
       ],
       "tense": "pasado",
-      "note": "estive ist die Vergangenheit von estar (ich war). no ano passado heißt letztes Jahr."
+      "note": "estive ist die Vergangenheit von estar (ich war). no ano passado heißt letztes Jahr.",
+      "noteBr": "fui heißt hier „ich war dort“, wörtlich „ich bin hingefahren“ (von ir). no ano passado heißt letztes Jahr."
     },
     {
       "id": "p-con-18",
@@ -710,13 +711,6 @@
         },
         {
           "lokal": "p-con-25"
-        },
-        {
-          "ich": "p-con-30",
-          "wrong": [
-            "p-con-28",
-            "p-con-14"
-          ]
         }
       ]
     },

@@ -162,6 +162,7 @@
       "tip": "„heute habe ich gearbeitet“ heißt hoy he trabajado",
       "tipMx": "„heute habe ich gearbeitet“ heißt hoy trabajé",
       "note": "he + Partizip: he trabajado (ich habe gearbeitet). mucho steht hier nach dem Verb und heißt viel.",
+      "noteMx": "trabajé ist die einfache Vergangenheit von trabajar. In Mexiko nimmt man sie auch für heute. mucho steht hier nach dem Verb und heißt viel.",
       "traps": ["verbendung", "muy-mucho"]
     },
     {
@@ -245,6 +246,7 @@
       "verbsMx": ["aprender"],
       "tense": "pasado",
       "note": "Partizip bei -er-Verben: -ido (aprendido). muchas passt sich an las palabras an.",
+      "noteMx": "aprendí heißt „ich habe gelernt“ (einfache Vergangenheit von aprender). muchas passt sich an las palabras an.",
       "traps": ["muy-mucho", "genus-endung"]
     },
     {
@@ -371,16 +373,53 @@
       "title": "Wie war dein Wochenende?",
       "lesson": "con-l1",
       "turns": [
-        { "lokal": "con-01" },
-        { "ich": "con-08", "wrong": ["con-14", "con-23"] },
-        { "ich": "con-04", "wrong": ["con-22", "con-19"] },
-        { "lokal": "con-05" },
-        { "ich": "con-07", "wrong": ["con-33", "con-16"] },
-        { "ich": "con-02", "wrong": ["con-17", "con-20"] },
-        { "lokal": "con-10" },
-        { "ich": "con-33", "wrong": ["con-07", "con-21"] },
-        { "lokal": "con-25" },
-        { "ich": "con-30", "wrong": ["con-28", "con-14"] }
+        {
+          "lokal": "con-01"
+        },
+        {
+          "ich": "con-08",
+          "wrong": [
+            "con-14",
+            "con-23"
+          ]
+        },
+        {
+          "ich": "con-04",
+          "wrong": [
+            "con-22",
+            "con-19"
+          ]
+        },
+        {
+          "lokal": "con-05"
+        },
+        {
+          "ich": "con-07",
+          "wrong": [
+            "con-33",
+            "con-16"
+          ]
+        },
+        {
+          "ich": "con-02",
+          "wrong": [
+            "con-17",
+            "con-20"
+          ]
+        },
+        {
+          "lokal": "con-10"
+        },
+        {
+          "ich": "con-33",
+          "wrong": [
+            "con-07",
+            "con-21"
+          ]
+        },
+        {
+          "lokal": "con-25"
+        }
       ]
     },
     {

@@ -41,7 +41,7 @@
         "example": "¿Me pone una caña?",
         "exampleMx": "¿Me da una cerveza?",
         "de": "Bekomme ich ein kleines Bier?",
-        "deMx": "Geben Sie mir ein Bier?",
+        "deMx": "Bekomme ich ein Bier?",
         "highlight": "Me pone",
         "highlightMx": "Me da",
         "text": "So bestellst du in Spanien an der Bar: *¿Me pone …?* heißt wörtlich „Stellen Sie mir … hin?“. Dahinter kommt einfach das Getränk. Für Spanier klingt das normal und höflich.",
@@ -154,7 +154,8 @@
         "ser"
       ],
       "verbsMx": [],
-      "note": "„sois“ heißt „ihr seid“. Diese ihr-Form hörst du nur in Spanien. Du antwortest: Somos dos (Wir sind zwei)."
+      "note": "„sois“ heißt „ihr seid“. Diese ihr-Form hörst du nur in Spanien. Du antwortest: Somos dos (Wir sind zwei).",
+      "noteMx": "Kurz für „Für wie viele Personen?“. Du antwortest mit Somos + Zahl: Somos dos (Wir sind zwei)."
     },
     {
       "id": "res-04",
@@ -196,7 +197,8 @@
       "verbs": [
         "poder"
       ],
-      "tip": "„Terrasse“ heißt terraza, „wenn es geht“ heißt si puede ser"
+      "tip": "„Terrasse“ heißt terraza, „wenn es geht“ heißt si puede ser",
+      "tipMx": "„Terrasse“ heißt terraza, „wenn es geht“ heißt si se puede"
     },
     {
       "id": "res-07",
@@ -298,7 +300,8 @@
       ],
       "tip": "Bestellen an der Bar: ¿Me pone …? Kleines Bier vom Fass heißt caña.",
       "tipMx": "Bestellen in Mexiko: ¿Me da …? Bier heißt cerveza.",
-      "note": "Eine „caña“ ist ein kleines gezapftes Bier, etwa 0,2 bis 0,25 l. Flasche mit 0,33 l: „un tercio“."
+      "note": "Eine „caña“ ist ein kleines gezapftes Bier, etwa 0,2 bis 0,25 l. Flasche mit 0,33 l: „un tercio“.",
+      "noteMx": "¿Me da …? heißt wörtlich „Geben Sie mir …?“. So bestellst du in Mexiko ganz normal und höflich."
     },
     {
       "id": "res-13",
@@ -561,7 +564,8 @@
         "Otra orden de tacos,",
         "por favor."
       ],
-      "note": "Typisch an der Bar: „otra de …“ = noch eine (Portion) von …"
+      "note": "Typisch an der Bar: „otra de …“ = noch eine (Portion) von …",
+      "noteMx": "orden heißt in Mexiko Portion: una orden de tacos. otra heißt noch eine."
     },
     {
       "id": "res-29",
@@ -622,7 +626,8 @@
       "verbs": [
         "ser"
       ],
-      "note": "Bei Preisen sagt man meist nur die Zahlen: veintitrés con cincuenta = 23,50."
+      "note": "Bei Preisen sagt man meist nur die Zahlen: veintitrés con cincuenta = 23,50.",
+      "noteMx": "Hunderter: doscientos (200), trescientos (300). Unregelmäßig ist quinientos (500)."
     },
     {
       "id": "res-34",
@@ -699,6 +704,115 @@
     }
   ],
   "dialogs": [
+    {
+      "id": "res-d0",
+      "title": "Einen Tisch bekommen",
+      "lesson": "res-l1",
+      "turns": [
+        {
+          "ich": "res-01",
+          "wrong": [
+            "res-29",
+            "res-37"
+          ]
+        },
+        {
+          "ich": "res-02",
+          "wrong": [
+            "res-18",
+            "res-32"
+          ]
+        },
+        {
+          "lokal": "res-05"
+        },
+        {
+          "ich": "res-06",
+          "wrong": [
+            "res-35",
+            "res-24"
+          ]
+        },
+        {
+          "lokal": "res-07"
+        },
+        {
+          "ich": "res-08",
+          "wrong": [
+            "res-30",
+            "res-22"
+          ]
+        },
+        {
+          "lokal": "res-09"
+        },
+        {
+          "ich": "res-10",
+          "wrong": [
+            "res-28",
+            "res-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "res-d00",
+      "title": "Getränke an der Bar",
+      "titleMx": "Getränke bestellen",
+      "lesson": "res-l2",
+      "turns": [
+        {
+          "info": "Dein Freund möchte ein Bier, du ein Wasser."
+        },
+        {
+          "lokal": "res-11"
+        },
+        {
+          "ich": "res-12",
+          "wrong": [
+            "res-02",
+            "res-29"
+          ]
+        },
+        {
+          "ich": "res-13",
+          "wrong": [
+            "res-36",
+            "res-10"
+          ]
+        },
+        {
+          "lokal": "res-17"
+        },
+        {
+          "ich": "res-18",
+          "wrong": [
+            "res-04",
+            "res-30"
+          ]
+        },
+        {
+          "info": "Später, beim Essen, möchtest du Wein."
+        },
+        {
+          "ich": "res-14",
+          "wrong": [
+            "res-08",
+            "res-22"
+          ]
+        },
+        {
+          "lokal": "res-15"
+        },
+        {
+          "ich": "res-16",
+          "wrong": [
+            "res-24",
+            "res-32"
+          ]
+        }
+      ]
+    },
     {
       "id": "res-d1",
       "title": "Abends in der Tapas-Bar",

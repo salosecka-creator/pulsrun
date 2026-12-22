@@ -114,7 +114,7 @@
         "Cuando era [[niño|niña]],",
         "vivía en un pueblo pequeño."
       ],
-      "tip": "„als ich Kind war“ heißt cuando era niño",
+      "tip": "„als ich Kind war“ heißt cuando era [[niño|niña]]",
       "note": "Wörtlich: Als ich Kind war, wohnte ich in einem kleinen Dorf. Für Zustände von früher nimmt man die -ía-Form: era, vivía.",
       "traps": [
         "verbendung"
@@ -403,7 +403,7 @@
         "vivir"
       ],
       "note": "Wörtlich: Wie viel Zeit macht es, dass du hier wohnst? Spanisch nimmt wie Deutsch die Gegenwart.",
-      "noteMx": "Wörtlich: Seit wie viel macht es, dass du hier wohnst? Spanisch nimmt wie Deutsch die Gegenwart."
+      "noteMx": "Wörtlich: Wie lange ist es her, dass du hier wohnst? Spanisch nimmt wie Deutsch die Gegenwart."
     },
     {
       "id": "ant-20",
