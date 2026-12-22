@@ -686,16 +686,34 @@ details > summary::-webkit-details-marker { display: none; }
 .fh-count { font-size: 1rem; }
 .fh-hint { font-size: 0.8rem; color: #4a4743; }
 
-/* Wörter antippen */
+/* Wörter antippen: dezent gepunktet unterstrichen, Wortkarte von unten */
 .tappable { position: relative; }
-.word { cursor: pointer; border-bottom: 2px dotted transparent; }
-.word:active { border-bottom-color: var(--coral); }
-.popover {
-  position: absolute; left: 0; top: 110%; z-index: 40; display: flex; flex-direction: column; gap: 6px;
-  background: var(--card-2); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
-  font-size: 0.95rem; font-weight: 500; min-width: 230px; box-shadow: var(--shadow);
+.word {
+  cursor: pointer; border-radius: 6px; transition: background 0.15s;
+  text-decoration: underline dotted color-mix(in srgb, currentColor 32%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.22em;
 }
-.popover-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.word.on, .word:active { background: color-mix(in srgb, var(--coral) 18%, transparent); text-decoration-color: var(--coral); }
+.word-layer { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, 0.45); display: flex; align-items: flex-end; justify-content: center; animation: fade-in 0.15s ease-out; }
+@keyframes fade-in { from { opacity: 0; } }
+.word-card {
+  width: 100%; max-width: 560px; background: var(--card); color: var(--text); border-top: 1px solid var(--line);
+  border-radius: 24px 24px 0 0; padding: 18px 20px calc(22px + env(safe-area-inset-bottom)); animation: up 0.22s ease-out;
+  display: flex; flex-direction: column; gap: 14px; max-height: 80vh; overflow-y: auto;
+}
+.wc-head { display: flex; align-items: center; gap: 12px; }
+.wc-word { flex: 1; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.01em; }
+.wc-say, .wc-close { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: var(--card-2); color: var(--text); flex: none; }
+.wc-say { background: var(--coral); border-color: var(--coral); color: #fff; }
+.wc-close { background: transparent; color: var(--muted); }
+.wc-meaning { font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+.wc-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+.wc-base { font-size: 1rem; color: var(--muted); }
+.wc-base b { color: var(--text); }
+.wc-examples { display: flex; flex-direction: column; gap: 8px; }
+.wc-ex { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 14px; background: var(--card-2); border: 0; color: var(--text); font: inherit; }
+.wc-ex-es { font-size: 1.05rem; font-weight: 600; }
+.wc-ex-es b { color: var(--coral); }
+.wc-ex-de { font-size: 0.9rem; color: var(--muted); }
 .spell-hint { font-size: 0.9rem; color: var(--coral); margin: 6px 0; }
 
 @media (prefers-reduced-motion: reduce) {

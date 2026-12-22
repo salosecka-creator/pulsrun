@@ -12,7 +12,7 @@ import { recordPractice } from '../store';
 import { pack } from '../../lang';
 import { tasks, type StepProps } from './common';
 
-export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & { sid: string }) {
+export function RepeatStep({ sid, content, onComplete }: StepProps & { sid: string }) {
   const s = content.sentences.get(sid)!;
   const [heard, setHeard] = useState<null | { ok: boolean; text?: string }>(null);
   const [attempt, setAttempt] = useState(0);
@@ -24,7 +24,7 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
     <div>
       <TaskHead info={tasks().repeat} />
       {s.who === 'lokal' && <div className="badges"><Badge tone="violet">So antworten Einheimische</Badge></div>}
-      <Card><SentenceView s={s} autoPlay onLookup={onLookup} /></Card>
+      <Card><SentenceView s={s} autoPlay /></Card>
       {!heard && <AnswerInput key={attempt} solution={s.text} label="Nachsprechen" autoStart={micNow}
         accept={(t) => isCompleteAnswer(t, [s.text, ...s.alt], content.vocab)} onAnswer={(a) => {
         if (a.self) { setHeard({ ok: a.self !== 'falsch' }); return; }

@@ -14,7 +14,6 @@ export interface StepResult { sid: string; ok: boolean }
 export interface StepProps {
   content: Content;
   onComplete: (r: StepResult[]) => void;
-  onLookup: (w: string) => void;
 }
 
 /** Aufträge und Einweisungen; Texte mit der aktiven Sprache (deshalb als Funktion) */

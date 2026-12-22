@@ -9,7 +9,7 @@ import { recordPractice } from '../store';
 import { pack } from '../../lang';
 import { save, tasks, type StepProps, type StepResult } from './common';
 
-export function DialogStep({ dialogId, content, onComplete, onLookup }: StepProps & { dialogId: string }) {
+export function DialogStep({ dialogId, content, onComplete }: StepProps & { dialogId: string }) {
   const dialog = content.scenarios.flatMap((s) => s.dialogs).find((d) => d.id === dialogId);
   const [i, setI] = useState(0);
   const [log, setLog] = useState<{ who: 'lokal' | 'ich' | 'info'; text: string; de?: string }[]>([]);
@@ -55,7 +55,7 @@ export function DialogStep({ dialogId, content, onComplete, onLookup }: StepProp
       <div className="chat">
         {log.map((m, k) => (
           <div key={k} className={`bubble ${m.who}`} onClick={() => m.who === 'lokal' && sayEs(m.text)}>
-            {m.who === 'info' ? <em>{m.text}</em> : <TappableText text={m.text} onLookup={onLookup} />}
+            {m.who === 'info' ? <em>{m.text}</em> : <TappableText text={m.text} />}
             {m.de && showDe && <div className="bubble-de">{m.de}</div>}
           </div>
         ))}
@@ -67,7 +67,7 @@ export function DialogStep({ dialogId, content, onComplete, onLookup }: StepProp
           <div className="kicker">Du bist dran. Sag auf {pack().ui.name}:</div>
           <div className="big-de">{me.de}</div>
           {answerMode === 'sprechen' ? (
-            <SpeakTask key={i} s={me} vocab={content.vocab} prompt={null} onLookup={onLookup} onDone={(o) => answered(o.verdict === 'richtig', o)} />
+            <SpeakTask key={i} s={me} vocab={content.vocab} prompt={null} onDone={(o) => answered(o.verdict === 'richtig', o)} />
           ) : (
             <ChoiceTurn key={i} options={options} correct={me.id} onDone={answered} />
           )}

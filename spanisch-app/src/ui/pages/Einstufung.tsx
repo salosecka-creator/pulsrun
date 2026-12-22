@@ -57,7 +57,7 @@ export function Einstufung({ scenarioId, lessonId }: { scenarioId: string; lesso
     );
   }
   const it = items[idx];
-  const props = { content, onLookup: () => {}, onComplete: (r: { sid: string; ok: boolean }[]) => done(r[0]?.ok ?? false) };
+  const props = { content, onComplete: (r: { sid: string; ok: boolean }[]) => done(r[0]?.ok ?? false) };
   return (
     <div className="page player">
       <div className="player-top">
