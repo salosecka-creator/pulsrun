@@ -1,11 +1,11 @@
 /**
- * Einführung eines neuen Satzes: immer der ganze Satz. Hören und nachsprechen
- * (eigene Sätze) bzw. hören und verstehen (Sätze von Einheimischen). Wird nicht bewertet.
+ * Einführung eines neuen Satzes: immer der ganze Satz, hören und nachsprechen. Auch Antworten von Einheimischen
+ * werden nachgesprochen (aktiv statt nur anschauen); die Bedeutung steht dabei. Wird nicht bewertet.
  */
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { compareAnswer, isCompleteAnswer, spellingHints } from '../../core/match';
-import { AudioButtons, BottomBar, Btn, Card, NextButton, SentenceView, Sheet, TaskHead } from '../components';
+import { AudioButtons, Badge, Btn, Card, NextButton, SentenceView, Sheet, TaskHead } from '../components';
 import { SpellingHint } from '../SpeakTask';
 import { AnswerInput } from '../AnswerInput';
 import { recordPractice } from '../store';
@@ -20,18 +20,10 @@ export function RepeatStep({ sid, content, onComplete, onLookup }: StepProps & {
   const [micNow, setMicNow] = useState(false);
   const finish = async () => { await recordPractice({ sid, kind: 'repeat', verdict: 'richtig', hintLevel: 0, graded: false }); onComplete([]); };
 
-  if (s.who === 'lokal') {
-    return (
-      <div>
-        <TaskHead info={tasks().hear} />
-        <Card><SentenceView s={s} autoPlay onLookup={onLookup} /></Card>
-        <BottomBar><Btn big onClick={finish}>Weiter</Btn></BottomBar>
-      </div>
-    );
-  }
   return (
     <div>
       <TaskHead info={tasks().repeat} />
+      {s.who === 'lokal' && <div className="badges"><Badge tone="violet">So antworten Einheimische</Badge></div>}
       <Card><SentenceView s={s} autoPlay onLookup={onLookup} /></Card>
       {!heard && <AnswerInput key={attempt} solution={s.text} label="Nachsprechen" autoStart={micNow}
         accept={(t) => isCompleteAnswer(t, [s.text, ...s.alt], content.vocab)} onAnswer={(a) => {
