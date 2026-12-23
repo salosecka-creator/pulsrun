@@ -1,0 +1,470 @@
+{
+  "id": "problemas",
+  "title": "Wenn etwas schiefgeht",
+  "icon": "🆘",
+  "level": "A2",
+  "claude": {
+    "topic": "Wenn etwas schiefgeht: um Hilfe bitten, Verlust und Diebstahl melden, kleine Pannen lösen (he perdido, me han robado, tener que, ir a)",
+    "roleplay": "Du bist Polizist in Sevilla. Ich komme auf die Wache, weil mein Geldbeutel weg ist. Frag, was passiert ist, wann und wo, wie er aussieht und was drin war. Nimm die Anzeige auf und erklär, was ich als Nächstes tun soll. Benutz für heute Passiertes he + Partizip, wie in Spanien üblich.",
+    "roleplayMx": "Du bist Beamter beim Ministerio Público in Guadalajara. Ich komme, weil mein Geldbeutel weg ist. Frag, was passiert ist, wann und wo, wie er aussieht und was drin war. Nimm die Anzeige auf (levantar una denuncia) und erklär, was ich als Nächstes tun soll. Benutz die einfache Vergangenheit, wie in Mexiko üblich."
+  },
+  "lessons": [
+    {
+      "id": "pro-l1",
+      "title": "Um Hilfe bitten",
+      "tip": {
+        "example": "¿Me puede ayudar?",
+        "de": "Können Sie mir helfen?",
+        "highlight": "puede",
+        "text": "Höflich um Hilfe bitten: *¿Me puede* + Grundform? ¿Me puede ayudar? (Können Sie mir helfen?) Ohne me: *¿Puede* llamar a la policía? (Können Sie die Polizei rufen?)",
+        "bridge": "Wie es dir gerade geht, sagst du mit *estar*: estoy perdido (Mann), estoy perdida (Frau) heißt „ich habe mich verirrt“."
+      },
+      "sentences": ["pro-01", "pro-02", "pro-03", "pro-04", "pro-05", "pro-06", "pro-07", "pro-08", "pro-09", "pro-10", "pro-11"]
+    },
+    {
+      "id": "pro-l2",
+      "title": "Verloren oder gestohlen",
+      "tip": {
+        "example": "He perdido mi cartera.",
+        "exampleMx": "Perdí mi cartera.",
+        "de": "Ich habe meinen Geldbeutel verloren.",
+        "highlight": "He perdido",
+        "highlightMx": "Perdí",
+        "text": "Was heute passiert ist, erzählst du in Spanien mit *he* + Partizip: *he perdido* (ich habe verloren), *me han robado* (ich bin bestohlen worden).",
+        "textMx": "Was passiert ist, erzählst du in Mexiko mit der einfachen Vergangenheit: *perdí* (ich habe verloren), *me robaron* (ich bin bestohlen worden).",
+        "bridge": "„vor“ bei Zeitangaben heißt *hace* und steht vorne: hace una hora (vor einer Stunde)."
+      },
+      "sentences": ["pro-12", "pro-13", "pro-14", "pro-15", "pro-16", "pro-17", "pro-18", "pro-19", "pro-20", "pro-21", "pro-22", "pro-23"]
+    },
+    {
+      "id": "pro-l3",
+      "title": "Kleine Pannen",
+      "tip": {
+        "example": "He perdido el vuelo.",
+        "exampleMx": "Perdí el vuelo.",
+        "de": "Ich habe den Flug verpasst.",
+        "highlight": "perdido",
+        "highlightMx": "Perdí",
+        "text": "*perder* heißt verlieren und auch verpassen: he perdido la cartera (verloren), he *perdido* el vuelo (verpasst).",
+        "textMx": "*perder* heißt verlieren und auch verpassen: perdí la cartera (verloren), *perdí* el vuelo (verpasst).",
+        "bridge": "Was gleich passiert, sagst du mit *ir a* + Grundform: ¿Cuánto *va a* costar? (Was wird das kosten?)"
+      },
+      "sentences": ["pro-24", "pro-25", "pro-26", "pro-27", "pro-28", "pro-29", "pro-30", "pro-31", "pro-32", "pro-33", "pro-34", "pro-35"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "pro-01", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "Perdone, ¿me puede ayudar?",
+      "mx": "Disculpe, ¿me puede ayudar?",
+      "de": "Entschuldigung, können Sie mir helfen?",
+      "verbs": ["poder", "ayudar"],
+      "parts": ["Perdone,", "¿me puede", "ayudar?"],
+      "partsMx": ["Disculpe,", "¿me puede", "ayudar?"],
+      "alt": ["Perdone, ¿puede ayudarme?"],
+      "altMx": ["Disculpe, ¿puede ayudarme?"],
+      "tip": "„können Sie mir …?“ heißt ¿me puede …?",
+      "note": "me steht vor puede: ¿me puede ayudar? Genauso richtig ist ¿puede ayudarme?",
+      "noteMx": "Disculpe ist in Mexiko die übliche Art, jemanden anzusprechen. me steht vor puede: ¿me puede ayudar?",
+      "traps": ["wortstellung"]
+    },
+    {
+      "id": "pro-02", "who": "lokal", "reg": "formell", "prio": 1,
+      "es": "Sí, claro. ¿Qué necesita?",
+      "de": "Ja, klar. Was brauchen Sie?",
+      "verbs": ["necesitar"],
+      "note": "necesita ist die Sie-Form von necesitar (brauchen)."
+    },
+    {
+      "id": "pro-03", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Estoy [[perdido|perdida]].",
+      "de": "Ich habe mich verirrt.",
+      "verbs": ["estar"],
+      "tip": "„ich habe mich verirrt“ heißt estoy [[perdido|perdida]]",
+      "note": "Wörtlich: Ich bin verloren. Mit estar, weil es ein Zustand ist. Die Endung passt sich dir an: perdido (Mann), perdida (Frau).",
+      "traps": ["ser-estar", "genus-endung"]
+    },
+    {
+      "id": "pro-04", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "No encuentro mi hotel.",
+      "de": "Ich finde mein Hotel nicht.",
+      "verbs": ["encontrar"],
+      "note": "encontrar (finden) ändert im Stamm o zu ue: encuentro. Das no steht vor dem Verb.",
+      "traps": ["verbendung", "wortstellung"]
+    },
+    {
+      "id": "pro-05", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "¿Cómo se llama el hotel?",
+      "de": "Wie heißt das Hotel?",
+      "verbs": ["llamarse"],
+      "note": "se llama heißt wörtlich „nennt sich“. So fragt man nach Namen.",
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "pro-06", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Está muy cerca. Venga conmigo.",
+      "de": "Das ist ganz nah. Kommen Sie mit.",
+      "verbs": ["estar", "venir"],
+      "note": "Venga ist die höfliche Aufforderung von venir (kommen). conmigo heißt mit mir."
+    },
+    {
+      "id": "pro-07", "who": "ich", "reg": "formell", "prio": 2,
+      "es": "Muchas gracias por su ayuda.",
+      "de": "Vielen Dank für Ihre Hilfe.",
+      "note": "„Danke für“ heißt gracias por, nicht para. su ayuda heißt Ihre Hilfe.",
+      "traps": ["por-para"]
+    },
+    {
+      "id": "pro-08", "who": "ich", "reg": "formell", "prio": 1,
+      "es": "¿Puede llamar a la policía?",
+      "de": "Können Sie die Polizei rufen?",
+      "verbs": ["poder", "llamar"],
+      "tip": "„rufen“ heißt llamar, davor steht a",
+      "note": "Nach puede folgt die Grundform: llamar. Vor la policía steht a: llamar a la policía.",
+      "traps": ["infinitiv", "fehlendes-wort"]
+    },
+    {
+      "id": "pro-09", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Por favor, es urgente.",
+      "de": "Bitte, es ist dringend.",
+      "verbs": ["ser"],
+      "note": "Allgemeine Bewertungen gehen mit ser: es urgente (es ist dringend), es importante (es ist wichtig).",
+      "traps": ["ser-estar"]
+    },
+    {
+      "id": "pro-10", "who": "lokal", "reg": "locker", "prio": 2,
+      "es": "[[Tranquilo|Tranquila]], ya viene la policía.",
+      "de": "Ganz ruhig, die Polizei kommt gleich.",
+      "verbs": ["venir"],
+      "note": "Mit [[tranquilo|tranquila]] beruhigt man jemanden. ya viene heißt hier: ist schon unterwegs."
+    },
+    {
+      "id": "pro-11", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "¿Dónde está la comisaría?",
+      "mx": "¿Dónde hay una estación de policía?",
+      "de": "Wo ist die Polizeiwache?",
+      "deMx": "Wo gibt es eine Polizeistation?",
+      "verbs": ["estar"],
+      "verbsMx": ["haber"],
+      "note": "la comisaría ist die Polizeiwache. Dort erstattest du nach einem Diebstahl Anzeige.",
+      "noteMx": "Mit ¿Dónde hay …? fragst du, ob es in der Nähe eine gibt. Polizeistation heißt la estación de policía."
+    },
+    {
+      "id": "pro-12", "who": "lokal", "reg": "neutral", "prio": 1,
+      "es": "¿Qué ha pasado?",
+      "mx": "¿Qué pasó?",
+      "de": "Was ist passiert?",
+      "verbs": ["haber", "pasar"],
+      "verbsMx": ["pasar"],
+      "tense": "pasado",
+      "note": "Für eben Passiertes nimmt man in Spanien ha + Partizip: ha pasado.",
+      "noteMx": "In Mexiko nimmt man auch für eben Passiertes die einfache Vergangenheit: pasó."
+    },
+    {
+      "id": "pro-13", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "He perdido mi cartera.",
+      "mx": "Perdí mi cartera.",
+      "de": "Ich habe meinen Geldbeutel verloren.",
+      "verbs": ["haber", "perder"],
+      "verbsMx": ["perder"],
+      "tense": "pasado",
+      "tip": "„ich habe verloren“ heißt he perdido",
+      "tipMx": "„ich habe verloren“ heißt perdí",
+      "note": "he + Partizip für etwas, das heute passiert ist. Das Partizip endet auf -ado oder -ido: perdido. la cartera ist der Geldbeutel.",
+      "noteMx": "Was passiert ist, erzählt man in Mexiko mit der einfachen Vergangenheit: perdí (ich habe verloren). la cartera ist der Geldbeutel.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "pro-14", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "¿Cuándo fue?",
+      "de": "Wann war das?",
+      "verbs": ["ser"],
+      "note": "fue ist die Vergangenheit von ser. ¿Cuándo fue? fragt nach dem Zeitpunkt."
+    },
+    {
+      "id": "pro-15", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Hace una hora, en el metro.",
+      "de": "Vor einer Stunde, in der U-Bahn.",
+      "tip": "„vor einer Stunde“ heißt hace una hora",
+      "note": "„vor“ bei Zeitangaben heißt hace und steht vorne: hace una hora (vor einer Stunde), hace dos días (vor zwei Tagen).",
+      "traps": ["wortstellung"]
+    },
+    {
+      "id": "pro-16", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me han robado el móvil.",
+      "mx": "Me robaron el celular.",
+      "de": "Mir wurde das Handy gestohlen.",
+      "verbs": ["haber", "robar"],
+      "verbsMx": ["robar"],
+      "tense": "pasado",
+      "note": "Wörtlich: Sie haben mir das Handy gestohlen. Wer es war, weiß man nicht, darum steht das Verb in der sie-Form: han robado.",
+      "noteMx": "Wörtlich: Sie haben mir das Handy gestohlen. Handy heißt in Mexiko el celular. Wer es war, weiß man nicht, darum die sie-Form: robaron.",
+      "traps": ["verbendung"]
+    },
+    {
+      "id": "pro-17", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "¿Cómo es la cartera?",
+      "de": "Wie sieht der Geldbeutel aus?",
+      "verbs": ["ser"],
+      "note": "¿Cómo es …? fragt, wie etwas aussieht oder wie es ist.",
+      "traps": ["ser-estar"]
+    },
+    {
+      "id": "pro-18", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Es una cartera negra y pequeña.",
+      "de": "Es ist ein kleiner schwarzer Geldbeutel.",
+      "verbs": ["ser"],
+      "parts": ["Es una cartera", "negra y pequeña."],
+      "note": "Farben und Eigenschaften stehen hinter dem Wort. la cartera ist weiblich, darum negra und pequeña mit -a.",
+      "traps": ["genus-endung", "wortstellung"]
+    },
+    {
+      "id": "pro-19", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Dentro hay dinero y mis tarjetas.",
+      "mx": "Adentro hay dinero y mis tarjetas.",
+      "de": "Darin sind Geld und meine Karten.",
+      "verbs": ["haber"],
+      "parts": ["Dentro hay dinero", "y mis tarjetas."],
+      "partsMx": ["Adentro hay dinero", "y mis tarjetas."],
+      "note": "hay heißt „da ist, da sind“, für eins und mehrere gleich. dentro heißt drinnen, darin.",
+      "noteMx": "hay heißt „da ist, da sind“, für eins und mehrere gleich. adentro sagt man in Mexiko für drinnen, darin."
+    },
+    {
+      "id": "pro-20", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Tengo que bloquear mis tarjetas.",
+      "de": "Ich muss meine Karten sperren.",
+      "verbs": ["tener", "bloquear"],
+      "parts": ["Tengo que", "bloquear", "mis tarjetas."],
+      "tip": "„ich muss“ heißt tengo que",
+      "note": "tener que + Grundform heißt müssen. Deutsche Karten sperrst du aus dem Ausland unter +49 116 116.",
+      "traps": ["tener-que", "infinitiv"]
+    },
+    {
+      "id": "pro-21", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "Rellene este formulario, por favor.",
+      "mx": "Llene este formulario, por favor.",
+      "de": "Füllen Sie bitte dieses Formular aus.",
+      "verbs": ["rellenar"],
+      "verbsMx": ["llenar"],
+      "note": "Rellene ist die höfliche Aufforderung von rellenar (ausfüllen).",
+      "noteMx": "Llene ist die höfliche Aufforderung von llenar (ausfüllen)."
+    },
+    {
+      "id": "pro-22", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Quiero poner una denuncia.",
+      "mx": "Quiero levantar una denuncia.",
+      "de": "Ich möchte Anzeige erstatten.",
+      "verbs": ["querer", "poner"],
+      "verbsMx": ["querer", "levantar"],
+      "note": "Anzeige erstatten heißt poner una denuncia. Für die Versicherung brauchst du eine Kopie davon.",
+      "noteMx": "Anzeige erstatten heißt in Mexiko levantar una denuncia. Aufgenommen wird sie meist beim Ministerio Público (Staatsanwaltschaft), nicht von der Polizei auf der Straße."
+    },
+    {
+      "id": "pro-23", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "Necesito una copia de la denuncia para el seguro.",
+      "de": "Ich brauche eine Kopie der Anzeige für die Versicherung.",
+      "verbs": ["necesitar"],
+      "parts": ["Necesito una copia", "de la denuncia", "para el seguro."],
+      "note": "para heißt für, wenn es um Zweck oder Empfänger geht: para el seguro. „der Anzeige“ heißt de la denuncia.",
+      "traps": ["por-para"]
+    },
+    {
+      "id": "pro-24", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Me he dejado las llaves dentro.",
+      "mx": "Dejé las llaves adentro.",
+      "de": "Ich habe die Schlüssel drinnen liegen lassen.",
+      "verbs": ["haber", "dejar"],
+      "verbsMx": ["dejar"],
+      "tense": "pasado",
+      "parts": ["Me he dejado", "las llaves", "dentro."],
+      "partsMx": ["Dejé", "las llaves", "adentro."],
+      "note": "dejarse heißt in Spanien „liegen lassen, vergessen“: me he dejado las llaves.",
+      "noteMx": "dejar heißt hier „liegen lassen“: dejé las llaves adentro (drinnen).",
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "pro-25", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "No puedo entrar en el apartamento.",
+      "mx": "No puedo entrar al departamento.",
+      "de": "Ich komme nicht in die Wohnung.",
+      "verbs": ["poder", "entrar"],
+      "parts": ["No puedo entrar", "en el apartamento."],
+      "partsMx": ["No puedo entrar", "al departamento."],
+      "note": "Wörtlich: Ich kann nicht in die Wohnung hinein. entrar en heißt hineingehen in. Ferienwohnung heißt el apartamento.",
+      "noteMx": "Wörtlich: Ich kann nicht in die Wohnung hinein. In Mexiko sagt man entrar a und für Wohnung el departamento: al = a + el.",
+      "traps": ["a-en", "infinitiv"]
+    },
+    {
+      "id": "pro-26", "who": "lokal", "reg": "locker", "prio": 1,
+      "es": "¿Llamo a un cerrajero?",
+      "de": "Soll ich den Schlüsseldienst rufen?",
+      "verbs": ["llamar"],
+      "note": "Mit der ich-Form als Frage bietet man etwas an: ¿Llamo …? heißt „Soll ich … rufen?“. el cerrajero ist der Schlüsseldienst."
+    },
+    {
+      "id": "pro-27", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "Sí, por favor. Me he quedado sin batería.",
+      "mx": "Sí, por favor. Me quedé sin pila.",
+      "de": "Ja, bitte. Mein Akku ist leer.",
+      "verbs": ["quedarse"],
+      "tense": "pasado",
+      "parts": ["Sí, por favor.", "Me he quedado", "sin batería."],
+      "partsMx": ["Sí, por favor.", "Me quedé", "sin pila."],
+      "tip": "„ohne“ heißt sin",
+      "note": "quedarse sin heißt, dass dir etwas ausgegangen ist. Wörtlich: Ich bin ohne Akku geblieben.",
+      "noteMx": "quedarse sin heißt, dass dir etwas ausgegangen ist. Den Handyakku nennt man in Mexiko oft la pila.",
+      "traps": ["reflexiv"]
+    },
+    {
+      "id": "pro-28", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Viene en unos veinte minutos.",
+      "de": "Er kommt in etwa zwanzig Minuten.",
+      "verbs": ["venir"],
+      "note": "en + Zeitspanne heißt „in“: en veinte minutos (in zwanzig Minuten). unos vor einer Zahl heißt etwa."
+    },
+    {
+      "id": "pro-29", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Cuánto va a costar?",
+      "de": "Was wird das kosten?",
+      "verbs": ["ir", "costar"],
+      "tense": "futuro",
+      "note": "ir a + Grundform beschreibt, was gleich passiert: va a costar (wird kosten).",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "pro-30", "who": "lokal", "reg": "neutral", "prio": 2,
+      "es": "Unos ochenta euros.",
+      "mx": "Unos ochocientos pesos.",
+      "de": "Ungefähr achtzig Euro.",
+      "deMx": "Ungefähr achthundert Pesos.",
+      "note": "ochenta heißt achtzig. unos vor einer Zahl heißt ungefähr.",
+      "noteMx": "ochocientos heißt achthundert. unos vor einer Zahl heißt ungefähr."
+    },
+    {
+      "id": "pro-31", "who": "ich", "reg": "neutral", "prio": 1,
+      "es": "He perdido el vuelo.",
+      "mx": "Perdí el vuelo.",
+      "de": "Ich habe den Flug verpasst.",
+      "verbs": ["haber", "perder"],
+      "verbsMx": ["perder"],
+      "tense": "pasado",
+      "note": "perder heißt verlieren und auch verpassen: perder el vuelo (den Flug verpassen), perder el tren (den Zug verpassen).",
+      "traps": ["wortschatz"]
+    },
+    {
+      "id": "pro-32", "who": "lokal", "reg": "formell", "prio": 2,
+      "es": "No se preocupe, hay otro a las seis.",
+      "de": "Keine Sorge, um sechs geht noch einer.",
+      "verbs": ["preocuparse", "haber"],
+      "note": "No se preocupe ist die höfliche Form von „keine Sorge“. a las seis heißt um sechs."
+    },
+    {
+      "id": "pro-33", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "¿Dónde puedo cargar el móvil?",
+      "mx": "¿Dónde puedo cargar el celular?",
+      "de": "Wo kann ich mein Handy aufladen?",
+      "verbs": ["poder", "cargar"],
+      "parts": ["¿Dónde puedo", "cargar el móvil?"],
+      "partsMx": ["¿Dónde puedo", "cargar el celular?"],
+      "note": "Nach puedo folgt die Grundform: cargar (aufladen).",
+      "noteMx": "Handy heißt in Mexiko el celular. Nach puedo folgt die Grundform: cargar (aufladen).",
+      "traps": ["infinitiv"]
+    },
+    {
+      "id": "pro-34", "who": "ich", "reg": "formell", "prio": 2,
+      "es": "Perdone, ¿me deja su móvil para llamar?",
+      "mx": "Disculpe, ¿me presta su celular para hacer una llamada?",
+      "de": "Entschuldigung, darf ich mit Ihrem Handy telefonieren?",
+      "verbs": ["dejar", "llamar"],
+      "verbsMx": ["prestar", "hacer"],
+      "parts": ["Perdone,", "¿me deja su móvil", "para llamar?"],
+      "partsMx": ["Disculpe,", "¿me presta su celular", "para hacer una llamada?"],
+      "note": "¿Me deja …? heißt wörtlich „Lassen Sie mir …?“. So bittet man in Spanien, etwas kurz benutzen zu dürfen. para + Grundform heißt „um zu“.",
+      "noteMx": "¿Me presta …? heißt „Leihen Sie mir …?“. So bittet man in Mexiko, etwas kurz benutzen zu dürfen. para + Grundform heißt „um zu“.",
+      "traps": ["por-para"]
+    },
+    {
+      "id": "pro-35", "who": "ich", "reg": "neutral", "prio": 2,
+      "es": "El coche no arranca.",
+      "mx": "El carro no arranca.",
+      "de": "Das Auto springt nicht an.",
+      "verbs": ["arrancar"],
+      "note": "arrancar heißt anspringen, starten. Auto heißt in Spanien el coche.",
+      "noteMx": "arrancar heißt anspringen, starten. Auto heißt in Mexiko el carro.",
+      "traps": ["wortschatz"]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "pro-d1",
+      "title": "Verlaufen",
+      "lesson": "pro-l1",
+      "turns": [
+        { "info": "Abends in der Altstadt. Du findest dein Hotel nicht mehr und sprichst eine Frau an." },
+        { "ich": "pro-01", "wrong": ["pro-08", "pro-07"] },
+        { "lokal": "pro-02" },
+        { "ich": "pro-03", "wrong": ["pro-09", "pro-07"] },
+        { "ich": "pro-04", "wrong": ["pro-11", "pro-08"] },
+        { "lokal": "pro-05" },
+        { "info": "Du sagst ihr den Namen." },
+        { "lokal": "pro-06" },
+        { "ich": "pro-07", "wrong": ["pro-03", "pro-09"] },
+        { "info": "Unterwegs reißt ein Mann einer Touristin die Tasche weg und rennt davon." },
+        { "ich": "pro-08", "wrong": ["pro-01", "pro-04"] },
+        { "ich": "pro-09", "wrong": ["pro-07", "pro-11"] },
+        { "info": "Die Frau telefoniert." },
+        { "lokal": "pro-10" }
+      ]
+    },
+    {
+      "id": "pro-d2",
+      "title": "Der Geldbeutel ist weg",
+      "lesson": "pro-l2",
+      "turns": [
+        { "info": "In der U-Bahn merkst du: Dein Geldbeutel ist weg. Jetzt sitzt du bei einer Beamtin." },
+        { "lokal": "pro-12" },
+        { "ich": "pro-13", "wrong": ["pro-16", "pro-20"] },
+        { "lokal": "pro-14" },
+        { "ich": "pro-15", "wrong": ["pro-09", "pro-18"] },
+        { "lokal": "pro-17" },
+        { "ich": "pro-18", "wrong": ["pro-15", "pro-22"] },
+        { "ich": "pro-19", "wrong": ["pro-23", "pro-07"] },
+        { "ich": "pro-22", "wrong": ["pro-08", "pro-16"] },
+        { "lokal": "pro-21" },
+        { "ich": "pro-23", "wrong": ["pro-13", "pro-07"] },
+        { "info": "Draußen fallen dir deine Karten ein." },
+        { "ich": "pro-20", "wrong": ["pro-09", "pro-15"] }
+      ]
+    },
+    {
+      "id": "pro-d3",
+      "title": "Ausgesperrt",
+      "lesson": "pro-l3",
+      "turns": [
+        { "info": "Du kommst zurück zu deiner Ferienwohnung. Die Tür ist zu, der Schlüssel liegt drinnen. Eine Nachbarin kommt vorbei." },
+        { "ich": "pro-24", "wrong": ["pro-31", "pro-35"] },
+        { "ich": "pro-25", "wrong": ["pro-33", "pro-29"] },
+        { "lokal": "pro-26" },
+        { "ich": "pro-27", "wrong": ["pro-07", "pro-31"] },
+        { "info": "Die Nachbarin telefoniert." },
+        { "lokal": "pro-28" },
+        { "ich": "pro-29", "wrong": ["pro-23", "pro-33"] },
+        { "lokal": "pro-30" },
+        { "info": "Zwei Tage später kommst du wegen eines Staus zu spät zum Flughafen." },
+        { "ich": "pro-31", "wrong": ["pro-35", "pro-24"] },
+        { "lokal": "pro-32" }
+      ]
+    }
+  ],
+  "mission": {
+    "situation": "In Sevilla ist in der U-Bahn dein Geldbeutel verschwunden. Du meldest es auf der Polizeiwache und brauchst eine Kopie der Anzeige für die Versicherung. Claude spielt den Polizisten.",
+    "situationMx": "In Guadalajara ist im Bus dein Geldbeutel verschwunden. Du erstattest Anzeige beim Ministerio Público und brauchst eine Kopie für die Versicherung. Claude spielt den Beamten.",
+    "goals": [
+      "Sagen, was passiert ist",
+      "Sagen, wann und wo es war",
+      "Den Geldbeutel beschreiben und sagen, was drin war",
+      "Anzeige erstatten und eine Kopie für die Versicherung verlangen"
+    ],
+    "phrases": ["pro-13", "pro-15", "pro-18", "pro-19", "pro-22", "pro-23"]
+  }
+}

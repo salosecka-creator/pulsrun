@@ -48,6 +48,7 @@ export function tasks(): Record<string, TaskInfo> {
       ] },
     },
     assemble: { icon: 'book', tone: 'sun', title: 'Bau den Satz' },
+    pairs: { icon: 'target', tone: 'violet', title: 'Finde die Paare' },
     dialog: {
       icon: 'chat', tone: 'coral', title: 'Rollenspiel',
       coach: { key: 'dialog', title: 'Rollenspiel', steps: [

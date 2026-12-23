@@ -1,15 +1,15 @@
 /**
  * Baut eine kurze Lerneinheit (etwa 5 Minuten), die beim Thema bleibt:
  * 1. Thema (kurzer Tipp), neue Sätze hören und nachsprechen (kurze zuerst)
- * 2. dazwischen erkennen per Auswahl
- * 3. Kurze Wiederholung zwischendurch (Sätze, die noch wackeln)
- * 4. Selbst sagen, von leicht nach schwer
- * 5. Abschluss mit 3 Merksätzen, danach freiwillig das Rollenspiel
+ * 2. jeder neue Satz kommt mit Abstand noch einmal dran, längere eigene Sätze dazwischen zum Erkennen
+ * 3. dazwischen Sätze dieses Themas aus früheren Einheiten und ein Wortpaar-Spiel
+ * 4. Abschluss mit 3 Merksätzen, danach freiwillig das Rollenspiel
+ * Hintergrund und Quellen: LERNDESIGN.md
  */
-import type { Content } from './content';
+import { lookupWord, type Content } from './content';
 import type { ErrorEntry, Sentence } from './types';
 import { dueCards, isLearned, isStable, okTimes, type CardState } from './srs';
-import { normalize } from './text';
+import { normalize, stripAccents } from './text';
 
 export type Phase = 'aufwaermen' | 'thema' | 'mini' | 'anwenden' | 'wiederholen' | 'abschluss';
 
@@ -22,6 +22,8 @@ export type Step =
   | { kind: 'choose'; sid: string; options: string[]; answer: number }
   | { kind: 'assemble'; sid: string; tiles: string[]; review?: boolean }
   | { kind: 'dialog'; dialogId: string }
+  /** Wortpaare zuordnen (Lernsprache und Deutsch), Wörter aus den Sätzen der Einheit */
+  | { kind: 'pairs'; pairs: { es: string; de: string }[] }
   | { kind: 'merksaetze' };
 
 export interface Session {
@@ -216,75 +218,198 @@ function reviewStep(s: Sentence, content: Content, rng: () => number, asAssemble
   return st.kind === 'recall' || st.kind === 'listen' ? { ...st, review: true } : st;
 }
 
-type Stage = 'intro' | 'choose' | 'apply';
-type Slot = { sentence: number; stage: Stage } | { filler: true };
+type Slot = { sentence: number; stage: number } | { filler: true };
 
 /**
- * Reihenfolge der Aufgaben für die neuen Sätze einer Einheit. Jeder Satz durchläuft drei Stufen:
- * vorstellen (hören, nachsprechen), erkennen (Auswahl), anwenden (selbst sagen oder verstehen).
- * Erst werden alle Sätze paarweise vorgestellt und erkannt, am Ende kommt jeder noch einmal aus dem Gedächtnis.
+ * Reihenfolge der Aufgaben einer Einheit. Jeder neue Satz hat 2 oder 3 Stufen: Stufe 0 vorstellen (hören, nachsprechen),
+ * danach abrufen; längere eigene Sätze bekommen davor eine Stufe Erkennen. Wiederholungssätze (fillers) füllen die Abstände.
  * Regeln:
- * - Nie zwei Aufgaben zum selben Satz direkt hintereinander, dazwischen liegt immer mindestens eine andere.
- * - Höchstens zwei Sätze gleichzeitig, die schon vorgestellt, aber noch nicht erkannt wurden.
+ * - Zwischen zwei Aufgaben zum selben Satz liegen möglichst zwei andere, mindestens eine (der Satz soll aus dem
+ *   Gedächtnis kommen, nicht aus dem Kurzzeitgedächtnis). Dafür werden Wiederholungssätze früh eingestreut.
+ * - Höchstens zwei Sätze gleichzeitig, die vorgestellt, aber noch nicht abgerufen wurden.
  * - Sätze kommen in der gegebenen Reihenfolge (leichte zuerst) dazu.
- * Bei sehr kleinen Einheiten (ein Satz) helfen Wiederholungssätze als Abstandhalter, so viele wie da sind.
+ * - Übrige Wiederholungen verteilen sich gleichmäßig, nie ganz vorne und nie als letzte Aufgabe:
+ *   Das Ende gehört den neuen Sätzen (schwerste Abfrage zum Schluss).
+ * - late: Mindestens eine Lücke liegt nach dem letzten neuen Satz (dort kommen die Wortpaare hin, wenn alle Wörter bekannt sind).
+ * Nur wenn es gar nicht anders geht (ein einziger Satz, keine Wiederholung), folgen zwei Aufgaben direkt aufeinander.
  */
-export function scheduleNew(n: number, fillers: number): Slot[] {
-  const STAGES: Stage[] = ['intro', 'choose', 'apply'];
+export function scheduleUnit(stages: number[], fillers: number, late = false): Slot[] {
+  const greedy = minGap(planGreedy(stages, fillers, 3)) >= 2 ? planGreedy(stages, fillers, 3) : planGreedy(stages, fillers, 2);
+  return planSearch(stages, fillers, greedy, late) ?? greedy;
+}
+
+/** Kleinster Abstand zwischen zwei Aufgaben zum selben Satz (1 = direkt hintereinander) */
+function minGap(order: Slot[]): number {
+  const last = new Map<number, number>();
+  let min = 99;
+  order.forEach((x, pos) => {
+    if ('filler' in x) return;
+    if (last.has(x.sentence)) min = Math.min(min, pos - last.get(x.sentence)!);
+    last.set(x.sentence, pos);
+  });
+  return min;
+}
+
+/** Kostet es, dass keine Lücke nach dem letzten neuen Satz liegt? */
+function latePenalty(order: Slot[], late: boolean): number {
+  if (!late) return 0;
+  const lastIntro = order.reduce((acc, x, i) => ('stage' in x && x.stage === 0 ? i : acc), -1);
+  return order.some((x, i) => i > lastIntro && 'filler' in x) ? 0 : 50;
+}
+
+/**
+ * Bewertung einer Reihenfolge, je kleiner, desto besser: Abstand 2 statt 3 kostet 10, zwei Wiederholungen am Stück 1,
+ * keine Lücke nach dem letzten neuen Satz (late) 50.
+ */
+function planScore(order: Slot[], late: boolean): number {
+  const last = new Map<number, number>();
+  let score = latePenalty(order, late);
+  order.forEach((x, pos) => {
+    if ('filler' in x) { if (pos > 0 && 'filler' in order[pos - 1]) score += 1; return; }
+    if (last.has(x.sentence)) { const g = pos - last.get(x.sentence)!; score += g < 2 ? 1000 : g < 3 ? 10 : 0; }
+    last.set(x.sentence, pos);
+  });
+  return score;
+}
+
+/** Schnelle Planung: nimmt jeweils, was gerade passt (Satz mit genug Abstand, nächster neuer Satz, Wiederholung). */
+function planGreedy(stages: number[], fillers: number, gap: number): Slot[] {
+  const n = stages.length;
   const stage = new Array(n).fill(0);
-  const last = new Array(n).fill(-9);
+  const last = new Array(n).fill(-99);
   const out: Slot[] = [];
-  let nextIntro = 0, usedFillers = 0, nodes = 0;
-  const total = n * 3;
+  let nextIntro = 0, left = fillers;
   const unverified = () => stage.filter((st, i) => i < nextIntro && st === 1).length;
-  const dfs = (done: number): boolean => {
-    if (done === total) return true;
-    if (++nodes > 20000) return false;
+  while (stage.some((st, i) => st < stages[i])) {
     const pos = out.length;
-    const moves: Slot[] = [];
-    const ready = (st: number) => [...Array(nextIntro).keys()].filter((i) => stage[i] === st && pos - last[i] >= 2).sort((a, b) => last[a] - last[b]);
-    // 1. erkennen, sobald ein anderer Schritt dazwischen lag
-    ready(1).forEach((i) => moves.push({ sentence: i, stage: 'choose' }));
-    // 2. nächsten Satz vorstellen
-    if (nextIntro < n && unverified() < 2) moves.push({ sentence: nextIntro, stage: 'intro' });
-    // 3. anwenden: möglichst spät, damit es eine echte Abfrage aus dem Gedächtnis ist (wer am längsten wartet zuerst)
-    ready(2).forEach((i) => moves.push({ sentence: i, stage: 'apply' }));
-    // 4. Abstandhalter
-    if (usedFillers < fillers) moves.push({ filler: true });
-    for (const m of moves) {
-      out.push(m);
-      if ('filler' in m) {
-        usedFillers++;
-        if (dfs(done)) return true;
-        usedFillers--;
-      } else {
-        const i = m.sentence, prevLast = last[i];
-        if (m.stage === 'intro') nextIntro++;
-        stage[i]++; last[i] = pos;
-        if (dfs(done + 1)) return true;
-        stage[i]--; last[i] = prevLast;
-        if (m.stage === 'intro') nextIntro--;
-      }
+    const waiting = [...Array(nextIntro).keys()].filter((i) => stage[i] < stages[i]).sort((a, b) => last[a] - last[b]);
+    const ready = waiting.filter((i) => pos - last[i] >= gap);
+    let pick: Slot;
+    if (ready.length) pick = { sentence: ready[0], stage: stage[ready[0]] };
+    else if (nextIntro < n && unverified() < 2) pick = { sentence: nextIntro, stage: 0 };
+    else if (left > 0) pick = { filler: true };
+    else {
+      const ok = waiting.filter((i) => pos - last[i] >= 2);
+      const i = (ok.length ? ok : waiting)[0];
+      pick = { sentence: i, stage: stage[i] };
+    }
+    out.push(pick);
+    if ('filler' in pick) left--;
+    else {
+      if (pick.stage === 0) nextIntro++;
+      stage[pick.sentence]++;
+      last[pick.sentence] = pos;
+    }
+  }
+  // Übrige Wiederholungen gleichmäßig einstreuen (vergrößert nur Abstände, bricht keine Regel)
+  const len = out.length;
+  const at = Array.from({ length: left }, (_, j) => Math.min(len - 1, Math.max(1, Math.round(((j + 1) * len) / (left + 1)))));
+  for (const k of at.reverse()) out.splice(k, 0, { filler: true });
+  return out;
+}
+
+/**
+ * Gründliche Planung: probiert Reihenfolgen durch (höchstens 4 neue Sätze, das bleibt klein) und nimmt die mit den
+ * größten Abständen. Wiederholungen nie an erster oder letzter Stelle. Ergebnis null, wenn nichts Besseres gefunden wird.
+ */
+function planSearch(stages: number[], fillers: number, start: Slot[], late: boolean): Slot[] | null {
+  const n = stages.length;
+  const total = stages.reduce((a, b) => a + b, 0) + fillers;
+  let bestScore = planScore(start, late);
+  let best: Slot[] | null = null;
+  let budget = 40_000;
+  const stage = new Array(n).fill(0);
+  const last = new Array(n).fill(-99);
+  const out: Slot[] = [];
+  const go = (nextIntro: number, left: number, score: number) => {
+    if (score >= bestScore || budget-- <= 0) return;
+    const pos = out.length;
+    if (pos === total) {
+      const final = score + latePenalty(out, late);
+      if (final < bestScore) { bestScore = final; best = [...out]; }
+      return;
+    }
+    const unverified = stage.filter((st, i) => i < nextIntro && st === 1).length;
+    const waiting = [...Array(nextIntro).keys()].filter((i) => stage[i] < stages[i] && pos - last[i] >= 2).sort((a, b) => last[a] - last[b]);
+    const wide = waiting.filter((i) => pos - last[i] >= 3);
+    const tight = waiting.filter((i) => pos - last[i] < 3);
+    const take = (i: number, cost: number, intro: boolean) => {
+      const prev = last[i];
+      out.push({ sentence: i, stage: stage[i] });
+      stage[i]++;
+      last[i] = pos;
+      go(intro ? nextIntro + 1 : nextIntro, left, score + cost);
+      stage[i]--;
+      last[i] = prev;
+      out.pop();
+    };
+    for (const i of wide) take(i, 0, false);
+    if (nextIntro < n && unverified < 2) take(nextIntro, 0, true);
+    if (left > 0 && pos > 0 && pos < total - 1) {
+      out.push({ filler: true });
+      go(nextIntro, left - 1, score + (pos > 0 && 'filler' in out[pos - 1] ? 1 : 0));
       out.pop();
     }
-    return false;
+    for (const i of tight) take(i, 10, false);
   };
-  if (dfs(0)) return out;
-  // Nicht lösbar (z. B. ein einziger Satz ohne Wiederholung): einfache Reihenfolge
-  return [...Array(n).keys()].flatMap((i) => STAGES.map((st) => ({ sentence: i, stage: st })));
+  go(0, fillers, 0);
+  return best;
+}
+
+/** Kurze deutsche Bedeutung aus einem Wörterbucheintrag: erste Bedeutung, ohne Klammern und Grundform-Pfeil. */
+export function shortGloss(entry: string): string {
+  return entry.split(';')[0].replace(/\([^)]*\)/g, '').split(',')[0].replace(/→.*$/, '').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Wortpaare für „Finde die Paare“: Wörter aus den Sätzen der Einheit mit kurzer, eindeutiger deutscher Bedeutung.
+ * Die ersten newCount Sätze sind die neuen: ihre Wörter zuerst, jeweils Hauptwörter vor anderen, weil sie sich am
+ * klarsten zuordnen lassen. Weniger als 3 Paare: keine Runde.
+ */
+export function wordPairs(sentences: Sentence[], newCount = sentences.length, max = 4, lookup: (w: string) => string | null = lookupWord): { es: string; de: string }[] {
+  const cands: { es: string; de: string; noun: boolean; order: number }[] = [];
+  const seenEs = new Set<string>(), seenDe = new Set<string>();
+  sentences.forEach((s, order) => {
+    for (const w of wordsOf(s.text)) {
+      if (w.length < 3 || /\d/.test(w) || w.includes("'") || seenEs.has(w)) continue;
+      const entry = lookup(w);
+      // Nicht als Paar: mehrere Bedeutungen oder Redewendungen („favor; por favor = bitte“), Bedeutung nur in einer
+      // Wendung („(aria condizionata) Klimaanlage“, „(dass) du hast“), Wortteile („Gesundheits-“), Verlaufsformen („suchend“)
+      if (!entry || /[;=]/.test(entry) || entry.startsWith('(')) continue;
+      const de = shortGloss(entry);
+      if (de.endsWith('-') || (/(ando|endo|indo)$/.test(w) && /end$/.test(de))) continue;
+      // Gleiche Wörter (hotel = Hotel) sind kein Rätsel
+      const plain = (x: string) => stripAccents(x.toLowerCase()).replace(/s$/, '');
+      if (plain(de) === plain(w)) continue;
+      const noun = /^[A-ZÄÖÜ]/.test(de);
+      // Kurze Wörter nur als Hauptwort (té = Tee), sonst sind es meist Füllwörter (una, por, que)
+      if (w.length < 4 && !noun) continue;
+      // Zu kurze kleingeschriebene Bedeutungen („ist“, „und“) sind als Paar zu nichtssagend
+      if ((!noun && de.length < 4) || de.length > 18 || seenDe.has(de.toLowerCase())) continue;
+      seenEs.add(w);
+      seenDe.add(de.toLowerCase());
+      cands.push({ es: w, de, noun, order });
+    }
+  });
+  // Wörter aus den neuen Sätzen zuerst (Hauptwörter vor anderen), dann aus den Wiederholungssätzen
+  const rank = (c: (typeof cands)[number]) => (c.order < newCount ? 0 : 2) + (c.noun ? 0 : 1);
+  const picked = cands.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i).map((x) => x.c).slice(0, max);
+  return picked.length >= 3 ? picked.map(({ es, de }) => ({ es, de })) : [];
 }
 
 /**
  * Eine Einheit dauert etwa 5 Minuten, bleibt beim Thema und bringt höchstens 4 neue Sätze, leichte zuerst.
- * Ein Satz nach dem anderen: hören und nachsprechen, gleich erkennen (Auswahl), mit dem nächsten Satz eine Stufe
- * schwerer anwenden (bauen oder frei sagen; Antworten von Einheimischen nur hören). Jeder Bildschirm ist eine Aufgabe,
- * nie sind mehrere unbekannte Sätze auf einmal im Spiel. In der Mitte eine kurze Wiederholung (2 bis 3 Sätze, die noch wackeln).
- * Jeder Satz kommt in einer Einheit höchstens zweimal (plus Erkennen) dran; was nicht saß, kommt später wieder.
- * Das Rollenspiel ist ein freiwilliges Extra am Ende.
+ * Wiederholung mit Abwechslung (siehe LERNDESIGN.md): Jeder neue Satz wird vorgestellt (hören, nachsprechen) und kommt
+ * mit Abstand genau einmal aus dem Gedächtnis dran (selbst sagen; Antworten von Einheimischen verstehen). Lange eigene
+ * Sätze (ab 6 Wörtern, höchstens zwei je Einheit) bekommen dazwischen einen Erkennen-Schritt. Die Abstände füllen Sätze dieses Themas aus früheren
+ * Einheiten (verteiltes Wiederholen festigt mehr als mehrfaches Wiederholen am Stück) und eine Runde „Finde die Paare“
+ * mit Wörtern aus der Einheit. So kommen pro Einheit 8 bis 10 verschiedene Sätze dran statt 4 bis 5.
+ * Nie zwei Aufgaben zum selben Satz direkt hintereinander, nie mehr als zwei unbekannte Sätze gleichzeitig,
+ * Bausteine nur für Sätze aus früheren Einheiten. Das Rollenspiel ist ein freiwilliges Extra am Ende.
  *
- * Kurze Wiederholung: zuerst Sätze dieses Themas (noch nie richtig gesagt, eigene Fehler, fällig, Merksätze).
- * Ein Satz aus einem anderen Thema nur, wenn noch Platz ist, und nie in der ersten Lektion eines Themas.
- * Alles andere Fällige gibt es gesammelt unter Üben › Wiederholen.
+ * Wiederholungssätze: zuerst dieses Thema (noch nie richtig gesagt, eigene Fehler, fällig, Merksätze, dann die
+ * wackeligsten Sätze früherer Einheiten). Ein Satz aus einem anderen Thema nur, wenn er fällig ist, höchstens einer
+ * und nie in der ersten Lektion eines Themas. Alles andere Fällige gibt es gesammelt unter Üben › Wiederholen.
  *
  * Drei Arten, je nach Stand der Lektion:
  * - neu: es gibt noch nie gesagte Sätze
@@ -316,16 +441,24 @@ export function buildSession(input: SessionInput): Session {
   const deepen = mode === 'vertiefen';
 
   // Kurze Wiederholung: Sätze, die noch wackeln
-  const budget = input.maxReviews ?? (freshS.length >= 4 || deepen ? 2 : 3);
+  // Je weniger neue Sätze, desto mehr bekannte: Die Einheit bleibt gleich lang, wird aber nicht eintöniger.
+  const budget = input.maxReviews ?? (deepen ? 2 : freshS.length >= 4 ? 3 : freshS.length === 3 ? 4 : 5);
   const cand: string[] = [];
   const add = (id: string) => { if (!cand.includes(id) && !used.has(id) && known(id)) cand.push(id); };
-  sc.lessons.flatMap((l) => l.sentenceIds).filter((id) => isPending(cards, id)).forEach(add);
+  const topicIds = sc.lessons.flatMap((l) => l.sentenceIds);
+  topicIds.filter((id) => isPending(cards, id)).forEach(add);
   errors.filter((e) => !e.resolved).sort((a, b) => b.lastAt - a.lastAt).forEach((e) => add(e.sentenceId));
-  dueCards([...cards.values()], now).forEach((c) => add(c.id));
+  const due = new Set(dueCards([...cards.values()], now).map((c) => c.id));
+  due.forEach(add);
   merksaetze.forEach(add);
+  // Sätze dieses Themas aus früheren Einheiten, die wackeligsten zuerst (auch wenn sie noch nicht fällig sind)
+  topicIds.filter((id) => !isFresh(cards, id))
+    .sort((a, b) => cards.get(a)!.card.stability - cards.get(b)!.card.stability || cards.get(a)!.lastSeen - cards.get(b)!.lastSeen)
+    .forEach(add);
   const inTopic = (id: string) => get(id)!.scenario === scenarioId;
   const topicStart = lessonIdx <= 0;
-  const review = [...cand.filter(inTopic), ...(topicStart ? [] : cand.filter((id) => !inTopic(id)).slice(0, 1))]
+  const otherDue = cand.filter((id) => !inTopic(id) && (due.has(id) || isPending(cards, id) || errors.some((e) => !e.resolved && e.sentenceId === id)));
+  const review = [...cand.filter(inTopic), ...(topicStart ? [] : otherDue.slice(0, 1))]
     .slice(0, budget).map((id) => get(id)!);
   const pushReview = () => {
     if (!review.length) return;
@@ -349,12 +482,21 @@ export function buildSession(input: SessionInput): Session {
     pushReview();
     for (const s of freshS.slice(half)) steps.push(practiceStep(s, content, rng));
   } else {
-    // 2. Neue Sätze verschränkt (leichte zuerst): paarweise vorstellen und erkennen, nach der kurzen Wiederholung
-    //    jeden Satz aus dem Gedächtnis. Nie zweimal derselbe Satz direkt hintereinander, höchstens zwei unbekannte
-    //    Sätze gleichzeitig. Bausteine gibt es erst in einer späteren Einheit (als Wiederholung), damit derselbe Satz
-    //    nicht gleich noch einmal in anderer Form kommt.
-    const knownInTopic = sc.lessons.flatMap((l) => l.sentenceIds).filter((id) => !isFresh(cards, id) && !used.has(id)).map(get).filter((x): x is Sentence => !!x);
-    const order = scheduleNew(freshS.length, freshS.length <= 1 ? review.length : 0);
+    // 2. Neue Sätze (leichte zuerst): vorstellen, mit Abstand abrufen; dazwischen bekannte Sätze und Wortpaare.
+    const knownInTopic = topicIds.filter((id) => !isFresh(cards, id) && !used.has(id)).map(get).filter((x): x is Sentence => !!x);
+    // Erkennen-Schritt nur für lange eigene Sätze (ab 6 Wörtern), höchstens für die zwei längsten der Einheit
+    const longOnes = freshS.filter((s) => s.who === 'ich' && wordCount(s) >= 6)
+      .sort((a, b) => wordCount(b) - wordCount(a)).slice(0, 2).map((s) => s.id);
+    const stages = freshS.map((s) => (longOnes.includes(s.id) ? 3 : 2));
+    // Die Wortpaar-Runde zählt als eine Lücke: Sie trennt Aufgaben zum selben Satz wie eine Wiederholung
+    // Wörter aus den Sätzen der Einheit, bei Bedarf aus zuletzt gelernten Sätzen dieses Themas
+    const recent = [...knownInTopic].sort((a, b) => cards.get(b.id)!.lastSeen - cards.get(a.id)!.lastSeen);
+    const pairs = wordPairs([...freshS, ...review, ...recent], freshS.length);
+    const order = scheduleUnit(stages, review.length + (pairs.length ? 1 : 0), pairs.length > 0);
+    const lastIntro = order.reduce((acc, slot, i) => ('stage' in slot && slot.stage === 0 ? i : acc), -1);
+    const fillerSlots = order.map((slot, i) => ('filler' in slot ? i : -1)).filter((i) => i >= 0);
+    // Wortpaare: erste Lücke nach dem letzten neuen Satz (alle Wörter sind dann bekannt), sonst die letzte Lücke
+    const pairsAt = pairs.length ? fillerSlots.find((i) => i > lastIntro) ?? fillerSlots[fillerSlots.length - 1] : -1;
     let fillerIdx = 0;
     let assembleNext = true;
     const reviewAt = (s: Sentence) => {
@@ -363,29 +505,19 @@ export function buildSession(input: SessionInput): Session {
       else if (s.who === 'ich' && wordCount(s) >= 4) assembleNext = true;
       return st;
     };
-    const newSteps: Step[] = order.map((slot) => {
+    const newSteps: Step[] = order.map((slot, i) => {
+      if (i === pairsAt) return { kind: 'pairs', pairs };
       if ('filler' in slot) return reviewAt(review[fillerIdx++]);
       const s = freshS[slot.sentence];
-      if (slot.stage === 'intro') return { kind: 'repeat', sid: s.id };
-      if (slot.stage === 'choose') return chooseStep(s, content, [...freshS.slice(0, slot.sentence), ...knownInTopic], rng);
+      if (slot.stage === 0) return { kind: 'repeat', sid: s.id };
+      if (slot.stage < stages[slot.sentence] - 1) return chooseStep(s, content, [...freshS.slice(0, slot.sentence), ...knownInTopic], rng);
       return practiceStep(s, content, rng);
     });
-    const rest = review.slice(fillerIdx);
-    // Kurze Wiederholung zwischen Lernen und Abfrage: nach dem letzten neuen Satz, vor der ersten Abfrage danach
-    const lastIntro = order.reduce((acc, slot, i) => ('stage' in slot && slot.stage === 'intro' ? i : acc), -1);
-    let mid = order.findIndex((slot, i) => i > lastIntro && 'stage' in slot && slot.stage === 'apply');
-    if (mid < 0) mid = newSteps.length;
-    newSteps.slice(0, mid).forEach((st) => steps.push(st));
-    if (rest.length) {
-      const other = [...new Set(rest.filter((s) => s.scenario !== scenarioId).map((s) => content.scenarios.find((x) => x.id === s.scenario)?.title).filter(Boolean))];
-      steps.push({ kind: 'section', phase: 'mini', title: 'Kurze Wiederholung', text: other.length ? `Auch aus: ${other.join(', ')}` : 'Sätze, die noch wackeln.' });
-      rest.forEach((s) => steps.push(reviewAt(s)));
+    newSteps.slice(0, lastIntro + 1).forEach((st) => steps.push(st));
+    if (lastIntro + 1 < newSteps.length) {
+      steps.push({ kind: 'section', phase: 'anwenden', title: 'Aus dem Gedächtnis', text: 'Die Sätze von eben, jetzt ohne Vorlage.' });
+      newSteps.slice(lastIntro + 1).forEach((st) => steps.push(st));
     }
-    if (mid < newSteps.length) {
-      const recallN = newSteps.slice(mid).filter((st) => st.kind !== 'choose').length;
-      steps.push({ kind: 'section', phase: 'thema', title: 'Aus dem Gedächtnis', text: recallN === 1 ? 'Der Satz von eben, jetzt ohne Vorlage.' : `Die ${recallN} Sätze von eben, jetzt ohne Vorlage.` });
-    }
-    newSteps.slice(mid).forEach((st) => steps.push(st));
   }
 
   // 3. Abschluss
